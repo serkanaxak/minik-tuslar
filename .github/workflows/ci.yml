@@ -1,0 +1,122 @@
+# Katmanlı CI (harness şablonu). İş adları main korumasında zorunlu kontrol: kalite, veritabani, e2e.
+# Sağlayıcı GitHub değişkenleriyle seçilir (dosya değişmez): CI_RUNNER (ubuntu-latest | ubicloud-standard-N),
+# CI_MODE (remote | local). local: testler Mac'te `scripts/check.sh --full --stamp` ile koşar, burada yalnızca damga doğrulanır.
+# İşler her zaman başlar (zorunlu kontroller rapor versin), gereksizse adımlar atlanır ve iş saniyeler içinde geçer.
+name: ci
+on:
+  pull_request:
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  statuses: read
+
+jobs:
+  degisiklik:
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    outputs:
+      code: ${{ steps.d.outputs.code }}
+      db: ${{ steps.d.outputs.db }}
+      e2e: ${{ steps.d.outputs.e2e }}
+      e2e_mode: ${{ steps.d.outputs.e2e_mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: d
+        run: |
+          git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD" > /tmp/files.txt
+          python3 -I - <<'PY'
+          import json, os, fnmatch
+          cfg = json.load(open(".claude/project.json"))
+          p = cfg.get("paths", {})
+          files = [l.strip() for l in open("/tmp/files.txt") if l.strip()]
+          def hit(f, pats): return any(f.startswith(x) if x.endswith("/") else fnmatch.fnmatch(f, x) for x in pats)
+          docs = p.get("docs_only", ["docs/", "*.md"])
+          code = [f for f in files if not hit(f, docs)]
+          full = any(hit(f, p.get("shared", []) + [".github/", "package.json", "pnpm-lock.yaml", "pyproject.toml", "uv.lock", ".claude/project.json"]) for f in code)
+          db = any(hit(f, p.get("db", [])) for f in code)
+          e2e = full or any(hit(f, p.get("e2e", [])) for f in code)
+          out = {"code": bool(code), "db": db or full, "e2e": e2e, "e2e_mode": "full" if full else "changed"}
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              for k, v in out.items():
+                  fh.write(f"{k}={str(v).lower() if isinstance(v, bool) else v}\n")
+          print(out)
+          PY
+
+  kalite:
+    needs: degisiklik
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    env:
+      RUN: ${{ vars.CI_MODE != 'local' && needs.degisiklik.outputs.code == 'true' }}
+    steps:
+      - &checkout
+        uses: actions/checkout@v4
+      - &local
+        name: yerel damga
+        if: vars.CI_MODE == 'local'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/commits/${{ github.event.pull_request.head.sha }}/statuses" \
+            --jq '[.[] | select(.context=="yerel-check" and .state=="success")] | length')
+          [ "$n" -gt 0 ] || { echo "yerel-check damgası yok: Mac'te bash scripts/check.sh --full --stamp"; exit 1; }
+      - &supabase
+        if: env.RUN == 'true' && hashFiles('supabase/config.toml') != ''
+        uses: supabase/setup-cli@v1
+      - &pnpm
+        if: env.RUN == 'true' && hashFiles('pnpm-lock.yaml') != ''
+        run: corepack enable
+      - &node
+        if: env.RUN == 'true' && hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - &python
+        if: env.RUN == 'true' && hashFiles('pyproject.toml') != ''
+        uses: astral-sh/setup-uv@v5
+      - &setup
+        name: kurulum
+        if: env.RUN == 'true'
+        run: |
+          cmd=$(python3 -I -c 'import json;print(json.load(open(".claude/project.json")).get("commands",{}).get("ci_setup",""))')
+          [ -z "$cmd" ] || bash -c "$cmd"
+      - name: kalite
+        if: env.RUN == 'true'
+        run: bash scripts/check.sh
+
+  veritabani:
+    needs: degisiklik
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    env:
+      RUN: ${{ vars.CI_MODE != 'local' && needs.degisiklik.outputs.db == 'true' }}
+    steps:
+      - *checkout
+      - *local
+      - *supabase
+      - *pnpm
+      - *node
+      - *python
+      - *setup
+      - name: veritabani
+        if: env.RUN == 'true'
+        run: bash scripts/check.sh --only-db
+
+  e2e:
+    needs: degisiklik
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 25
+    env:
+      RUN: ${{ vars.CI_MODE != 'local' && needs.degisiklik.outputs.e2e == 'true' }}
+      E2E_MODE: ${{ needs.degisiklik.outputs.e2e_mode }}
+    steps:
+      - *checkout
+      - *local
+      - *supabase
+      - *pnpm
+      - *node
+      - *python
+      - *setup
+      - name: e2e
+        if: env.RUN == 'true'
+        run: bash scripts/check.sh --only-e2e

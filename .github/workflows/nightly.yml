@@ -1,0 +1,37 @@
+# Gece tam koşu (harness şablonu): tüm kalite, veritabanı ve tam e2e + check_nightly_steps (ör. erişilebilirlik).
+# /devam her başlangıçta son gece koşusuna bakar; kırıksa önce onu bildirir.
+name: nightly
+on:
+  schedule:
+    - cron: "17 1 * * *"   # 04:17 İstanbul
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tam:
+    if: vars.CI_MODE != 'local'
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    env:
+      E2E_MODE: full
+    steps:
+      - uses: actions/checkout@v4
+      - if: hashFiles('supabase/config.toml') != ''
+        uses: supabase/setup-cli@v1
+      - if: hashFiles('pnpm-lock.yaml') != ''
+        run: corepack enable
+      - if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: hashFiles('pyproject.toml') != ''
+        uses: astral-sh/setup-uv@v5
+      - name: kurulum
+        run: |
+          cmd=$(python3 -I -c 'import json;print(json.load(open(".claude/project.json")).get("commands",{}).get("ci_setup",""))')
+          [ -z "$cmd" ] || bash -c "$cmd"
+      - name: tam paket
+        run: bash scripts/check.sh --full
+      - name: gece ekleri
+        run: |
+          python3 -I -c 'import json;[print(c) for c in (json.load(open(".claude/project.json")).get("check_nightly_steps") or {}).values() if c]' > /tmp/extra.txt
+          while IFS= read -r c; do bash -c "$c"; done < /tmp/extra.txt

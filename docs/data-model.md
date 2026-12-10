@@ -1,0 +1,61 @@
+# Veri modeli
+
+Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tuslar`) tutulur. Sahibi cihazdır, cihazdan dışarı gönderilmez.
+
+## Depolar (object store)
+
+### `profiles`
+| alan | tür | not |
+|---|---|---|
+| id | string (uuid) | anahtar |
+| name | string | yalnızca ekranda gösterilir |
+| color | string | favori renk (token adı) |
+| companion | string | karakter kimliği |
+| gender | `null \| "girl" \| "boy"` | isteğe bağlı, varsayılan null |
+| genderAffects | `"none" \| "character" \| "suggestions"` | varsayılan "none" |
+| settings | ProfileSettings | aşağıda |
+| createdAt | number | |
+
+### ProfileSettings (profil içinde)
+- `mode`: `"next" \| "letter" \| "levels"`
+- `topics`: `("animals"\|"colors"\|"vehicles"\|"numbers")[]`
+- `language`: `"tr" \| "en" \| "both"`
+- `voice`: `"files" \| "tts" \| "parent"`
+- `cooldownMs`: 0-3000, varsayılan 2000; `everyKeyNew`: boolean
+- `sessionMinutes`: number \| null (varsayılan 10)
+- `wrongKeySound`: boolean (varsayılan false)
+
+### `progress`
+| alan | tür | not |
+|---|---|---|
+| profileId | string | anahtar parçası |
+| levelId | string | anahtar parçası |
+| completedAt | number \| null | |
+| bestCorrect | number | |
+
+### `customLevels`
+| alan | tür | not |
+|---|---|---|
+| id | string | anahtar |
+| profileId | string \| null | null ise tüm profiller |
+| name | string | |
+| topic | string | |
+| keys | string[] | `KeyboardEvent.code` değerleri |
+| goal | number | geçmek için doğru basış |
+
+### `recordings`
+| alan | tür | not |
+|---|---|---|
+| itemId | string | anahtar parçası (ör. `animals.cow`) |
+| lang | `"tr" \| "en"` | anahtar parçası |
+| blob | Blob | ebeveyn ses kaydı |
+
+### `app` (tek kayıt)
+- `activeProfileId`, `parentLock`: `{ corner: true, secretCombo: string \| null }`
+
+## İçerik (repoda, salt okunur)
+`content/<topic>.json`: `{ id, tr, en, letterTr, letterEn, image, sound? }` öğeleri. Ses ve görsel dosyaları `public/assets/` altında, lisansları `assets/LICENSES.md` dosyasında.
+
+## Erişim kuralları
+- Ebeveyn kilidi açılmadan `profiles`, `customLevels` ve `recordings` için yazma ekranı açılmaz.
+- Dışa aktarma ya da ağ isteği yok. Service worker yalnızca kendi dosyalarını önbelleğe alır.

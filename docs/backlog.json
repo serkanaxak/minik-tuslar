@@ -1,0 +1,75 @@
+{
+  "phases": [
+    {
+      "id": "F0",
+      "title": "Altyapı",
+      "status": "active",
+      "goal": "Repo, CI ve yayın iskeleti çalışıyor",
+      "exit": ["CI kalite işi yeşil", "boş PWA sayfası Cloudflare Pages'te yayında", "PR önizleme linki çalışıyor"]
+    },
+    {
+      "id": "F1",
+      "title": "İlk oynanabilir sürüm",
+      "status": "todo",
+      "goal": "Çocuk tam ekranda hayvanlar konusunu 'sıradaki' modunda TR sesle sakin şekilde oynayabiliyor",
+      "exit": ["herhangi bir tuş/dokunuş sıradaki hayvanı görsel+TR ses ile gösteriyor", "2 sn bekleme ve sessiz baloncuk çalışıyor", "köşe kilidi ile çıkılıyor", "Mac ve telefonda denendi"]
+    },
+    {
+      "id": "F2",
+      "title": "İçerik ve harf modu",
+      "status": "todo",
+      "goal": "4 konu TR+EN kelime sesleri ve doğal seslerle tam, harfe göre mod çalışıyor",
+      "exit": ["4 konunun bütün öğeleri görsel+TR+EN sesli", "assets/LICENSES.md her dosyayı listeliyor", "harf modu ve konuya özel tuş işlevleri çalışıyor"]
+    },
+    {
+      "id": "F3",
+      "title": "Bölüm modu",
+      "status": "todo",
+      "goal": "Ekran klavyeli bölüm modu hazır müfredat ve özel bölümlerle çalışıyor",
+      "exit": ["B1-B5 hazır müfredat oynanıyor", "ebeveyn özel bölüm kurabiliyor", "yanlış tuşta olumsuz geri bildirim yok, pıt opsiyonel", "mobilde dokunma daireleri"]
+    },
+    {
+      "id": "F4",
+      "title": "Ebeveyn ekranı ve profiller",
+      "status": "todo",
+      "goal": "Çoklu profil ve bütün opsiyonlar ebeveyn ekranından ayarlanıyor",
+      "exit": ["çoklu profil ve ilerleme IndexedDB'de", "oturum süresi ve uyku bitişi", "tarayıcı TTS ve ebeveyn ses kaydı", "cinsiyet ve gizli tuş opsiyonları"]
+    },
+    {
+      "id": "F5",
+      "title": "Yayın ve aile testi",
+      "status": "todo",
+      "goal": "Çevrimdışı çalışan PWA aile testini geçiyor",
+      "exit": ["çevrimdışı açılıyor, ana ekrana ekleniyor", "Mac, Windows, telefonda smoke e2e", "2 hafta aile testi: 10+ kelime, kazara çıkış yok"]
+    }
+  ],
+  "items": [
+    { "id": "F0-A", "phase": "F0", "title": "Vite + React + TS + PWA iskeleti, check.sh adımları ve CI", "status": "todo", "owner": "claude", "deps": [], "touches": ["package.json", "src/", "scripts/", ".github/"], "risk": "low", "pr": null },
+    { "id": "F0-B", "phase": "F0", "title": "Cloudflare Pages yayın ayarı ve PR önizleme", "status": "todo", "owner": "claude", "deps": ["F0-A", "F0-S1"], "touches": [".github/", "README.md"], "risk": "low", "pr": null },
+    { "id": "F0-S1", "phase": "F0", "title": "Cloudflare hesabı açma ve Pages projesini GitHub reposuna bağlama", "status": "todo", "owner": "serkan", "deps": [], "risk": "low", "pr": null },
+
+    { "id": "F1-A", "phase": "F1", "title": "İçerik formatı (content/*.json) ve hayvanlar ilk 10 öğe, Fluent Emoji görselleri, LICENSES.md", "status": "todo", "owner": "claude", "deps": ["F0-A"], "touches": ["content/", "public/assets/", "assets/LICENSES.md"], "risk": "low", "pr": null },
+    { "id": "F1-B", "phase": "F1", "title": "Oyun ekranı: tuş/dokunuş → sıradaki öğe, bekleme + sessiz baloncuk, sakin animasyon", "status": "todo", "owner": "claude", "deps": ["F1-A"], "touches": ["src/game/", "src/domain/"], "risk": "medium", "pr": null },
+    { "id": "F1-C", "phase": "F1", "title": "Ses çalıcı ve ses üretim betiği (Gemini TTS, geliştirme anında), hayvanlar TR sesleri", "status": "todo", "owner": "claude", "deps": ["F1-A", "F1-S1"], "touches": ["scripts/audio/", "public/assets/audio/", "src/audio/"], "risk": "medium", "pr": null },
+    { "id": "F1-D", "phase": "F1", "title": "Tam ekran, engellenebilir tuşları yakalama, köşe basılı tut + toplama sorusu kilidi", "status": "todo", "owner": "claude", "deps": ["F1-B"], "touches": ["src/game/", "src/parent/"], "risk": "medium", "pr": null },
+    { "id": "F1-S1", "phase": "F1", "title": "Gemini API anahtarı alıp yerel .env dosyasına girme", "status": "todo", "owner": "serkan", "deps": [], "risk": "low", "pr": null },
+
+    { "id": "F2-A", "phase": "F2", "title": "4 konunun tüm öğeleri ve görselleri (hayvan ~20, renk ~8, taşıt ~12, sayı 1-10)", "status": "todo", "owner": "claude", "deps": ["F1-A"], "touches": ["content/", "public/assets/", "assets/LICENSES.md"], "risk": "low", "pr": null },
+    { "id": "F2-B", "phase": "F2", "title": "TR+EN kelime sesleri ve dil ayarı (tr/en/both)", "status": "todo", "owner": "claude", "deps": ["F2-A", "F1-C"], "touches": ["public/assets/audio/", "src/audio/"], "risk": "low", "pr": null },
+    { "id": "F2-C", "phase": "F2", "title": "Açık lisanslı hayvan/taşıt doğal sesleri, eksikleri üret", "status": "todo", "owner": "claude", "deps": ["F2-A"], "touches": ["public/assets/sfx/", "assets/LICENSES.md"], "risk": "medium", "pr": null },
+    { "id": "F2-D", "phase": "F2", "title": "Harfe göre mod ve konuya özel tuş işlevleri (renk ekranı, sayma, ok ile yürüme)", "status": "todo", "owner": "claude", "deps": ["F2-A"], "touches": ["src/domain/", "src/game/"], "risk": "medium", "pr": null },
+
+    { "id": "F3-A", "phase": "F3", "title": "Bölüm motoru (saf fonksiyon) ve hazır müfredat B1-B5, testler", "status": "todo", "owner": "claude", "deps": ["F2-D"], "touches": ["src/domain/levels/"], "risk": "medium", "pr": null },
+    { "id": "F3-B", "phase": "F3", "title": "Ekran klavyesi ve parlayan tuş, mobil dokunma daireleri, karakter bakışı, opsiyonel pıt", "status": "todo", "owner": "claude", "deps": ["F3-A"], "touches": ["src/game/levels/"], "risk": "medium", "pr": null },
+    { "id": "F3-C", "phase": "F3", "title": "Ebeveyn özel bölüm kurucu", "status": "todo", "owner": "claude", "deps": ["F3-A", "F4-A"], "touches": ["src/parent/levels/"], "risk": "low", "pr": null },
+
+    { "id": "F4-A", "phase": "F4", "title": "IndexedDB katmanı, çoklu profil, ilerleme kaydı", "status": "todo", "owner": "claude", "deps": ["F1-D"], "touches": ["src/storage/", "src/parent/"], "risk": "medium", "pr": null },
+    { "id": "F4-B", "phase": "F4", "title": "Ebeveyn ayar ekranı: mod, konu, dil, bekleme, renk/karakter, cinsiyet opsiyonları, gizli tuş", "status": "todo", "owner": "claude", "deps": ["F4-A"], "touches": ["src/parent/"], "risk": "low", "pr": null },
+    { "id": "F4-C", "phase": "F4", "title": "Oturum süresi ve uyku bitişi", "status": "todo", "owner": "claude", "deps": ["F4-A"], "touches": ["src/game/", "src/domain/"], "risk": "low", "pr": null },
+    { "id": "F4-D", "phase": "F4", "title": "Ses kaynağı seçenekleri: tarayıcı TTS ve ebeveyn ses kaydı", "status": "todo", "owner": "claude", "deps": ["F4-A"], "touches": ["src/audio/", "src/parent/"], "risk": "medium", "pr": null },
+
+    { "id": "F5-A", "phase": "F5", "title": "Çevrimdışı önbellek, manifest, ana ekrana ekleme, OS kısayol uyarısı", "status": "todo", "owner": "claude", "deps": ["F4-D"], "touches": ["vite.config.ts", "public/", "src/"], "risk": "medium", "pr": null },
+    { "id": "F5-B", "phase": "F5", "title": "Smoke e2e (masaüstü + mobil görünüm) ve erişilebilirlik kontrolü", "status": "todo", "owner": "claude", "deps": ["F5-A"], "touches": ["tests/e2e/"], "risk": "low", "pr": null },
+    { "id": "F5-S1", "phase": "F5", "title": "2 haftalık aile testi ve gözlem notları", "status": "todo", "owner": "serkan", "deps": ["F5-B"], "risk": "low", "pr": null }
+  ]
+}

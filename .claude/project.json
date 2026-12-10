@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "live": false,
+  "name": "minik-tuslar",
+  "github": {
+    "owner": "serkanaxak",
+    "repo": "minik-tuslar",
+    "merge": "claude"
+  },
+  "docs": {
+    "state": "docs/STATE.md",
+    "backlog": "docs/backlog.json",
+    "decisions": "docs/decisions.md",
+    "plans": "docs/plans",
+    "spec": "docs/spec.md"
+  },
+  "check_steps": {
+    "typecheck": "pnpm typecheck",
+    "lint": "pnpm lint",
+    "unit": "pnpm test"
+  },
+  "check_db_steps": {},
+  "check_e2e_steps": {
+    "e2e": "pnpm build && pnpm test:e2e"
+  },
+  "check_nightly_steps": {},
+  "commands": {
+    "check": "bash scripts/check.sh",
+    "check_db": "bash scripts/check.sh --db",
+    "check_full": "bash scripts/check.sh --full",
+    "format": "pnpm exec prettier --write --log-level silent",
+    "ci_setup": "pnpm install --frozen-lockfile"
+  },
+  "paths": {
+    "docs_only": [
+      "docs/",
+      "*.md"
+    ],
+    "db": [],
+    "e2e": [
+      "src/",
+      "public/",
+      "content/",
+      "tests/e2e/"
+    ],
+    "shared": [
+      "src/domain/",
+      "src/audio/",
+      "vite.config.ts"
+    ]
+  },
+  "ci": {
+    "provider": "github",
+    "runner": "ubuntu-latest",
+    "budget_min": 8,
+    "required": [
+      "kalite"
+    ]
+  },
+  "loop": {
+    "handoff_tokens": 250000,
+    "merge_night": "pr-only"
+  },
+  "tools": {
+    "mcp": [],
+    "llm": {
+      "agy": ""
+    }
+  },
+  "stop_and_ask": [
+    "adding analytics, ads, tracking or any network request beyond own static files",
+    "adding an image or sound whose licence is not CC0/CC-BY/CC-BY-SA/MIT or not listed in assets/LICENSES.md",
+    "anything that weakens the calmness rules in docs/spec.md (flashing, loud sounds, faster pacing by default)",
+    "storing or sending personal data outside the device"
+  ]
+}

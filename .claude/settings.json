@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": { "commit": "", "pr": "" },
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(python3 -I *hx.py *)",
+      "Bash(bash *scripts/pr_wait.sh *)",
+      "Bash(bash scripts/check.sh*)",
+      "Bash(git status*)", "Bash(git diff*)", "Bash(git log*)", "Bash(git show*)",
+      "Bash(git fetch*)", "Bash(git pull --ff-only*)", "Bash(git switch *)",
+      "Bash(git add *)", "Bash(git commit *)",
+      "Bash(git push -u origin claude/*)", "Bash(git push origin claude/*)",
+      "Bash(gh pr create *)", "Bash(gh pr view *)", "Bash(gh pr list*)", "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)", "Bash(gh pr merge * --auto --squash --delete-branch)",
+      "Bash(gh pr merge * --squash --delete-branch)",
+      "Bash(gh run list *)", "Bash(gh run view *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)", "Bash(git push -f*)", "Bash(git push origin main*)",
+      "Bash(gh pr merge *--admin*)",
+      "Read(./.env)", "Read(./.env.local)", "Read(./.env.production)", "Edit(./.env)"
+    ]
+  },
+  "enableAllProjectMcpServers": false,
+  "enabledMcpjsonServers": []
+}

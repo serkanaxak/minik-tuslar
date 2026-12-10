@@ -1,0 +1,77 @@
+# Minik Tuşlar — Spec
+
+## Problem
+2 yaşındaki çocuklar ebeveyn bilgisayarda çalışırken klavye ve mouse ile oynamak istiyor. Var olan "tuşa bas, ses çıksın" siteleri hızlı, parlak ve uyarıcı; öğretici bir yapıları yok. Ayrıca çocuk rastgele basarken pencereyi kapatabiliyor ya da ayarlara girebiliyor.
+
+Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir tarayıcı oyunu. Mac, Windows ve telefonda (dokunmatik) çalışır, uygulama gibi yüklenir (PWA) ve internetsiz açılır.
+
+## Kullanıcılar
+- **Çocuk (oyuncu):** 2 yaş civarı. Okuma bilmez, tuşa rastgele basar, dokunur. Tek görevi basmak, bakmak ve dinlemek.
+- **Ebeveyn (yönetici):** Profili, konuları, modu ve süreyi ayarlar. Ebeveyn kilidinin arkasındaki ekranları yalnızca o kullanır.
+- Önce bizim aile, sonra herkese ücretsiz. Repo public (açık kaynak).
+
+## Kapsam (ilk yayın = aşağıdakilerin hepsi; fazlara bölünerek yapılır)
+
+### Oyun modları
+1. **Serbest mod, "sıradaki":** Hangi tuşa basılırsa basılsın seçili konudaki sıradaki öğe gelir: görsel, kelime sesi (TR/EN), varsa doğal ses (möö, korna).
+2. **Serbest mod, "harfe göre":** Basılan harf o harfle başlayan bir öğeyi getirir (İ → İnek). Rakam tuşları sayılar konusunu tetikler. Karşılığı olmayan tuş "sıradaki" gibi davranır.
+3. **Bölüm modu:** Her bölümde yalnızca birkaç tuş aktiftir. Ekranın altında sade bir klavye çizimi vardır ve aktif tuş orada yumuşakça parlar. Mobilde aktif alanlar büyük dokunma daireleri olur. Bölümü geçince sıradaki açılır.
+   - Hazır müfredat (varsayılan): B1 Boşluk → B2 Boşluk+Enter → B3 ok tuşları (karakter sağa sola yürür) → B4 rakamlar 1-3 → B5 öğenin baş harfi. Bölümler seçili konuyla iç içedir.
+   - Ebeveynin kurduğu özel bölüm: aktif tuşları ve geçmek için gereken doğru basış sayısını o seçer.
+   - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar. İsteğe bağlı nötr "pıt" sesi açılabilir.
+   - Bölüm sonu: sakin bir kutlama (karakter alkışlar, tek yıldız), yanıp sönme yok.
+4. Tuşların işlevi konuya göre değişir. Örneğin renklerde ekran yumuşakça o renge döner, sayılarda rakam kadar nesne belirip tek tek sayılır, hayvan ve taşıtlarda ok tuşları karakteri yürütür.
+
+### Konular (ilk yayın)
+- Hayvanlar (~20) ve sesleri · Renkler (~8) · Taşıtlar (~12) ve sesleri · Sayılar 1-10.
+- Her öğe: görsel, TR kelime, EN kelime, varsa doğal ses.
+
+### Sakinlik kuralları (değiştirilemez çekirdek)
+- Bir öğe sesiyle birlikte ~2 sn ekranda kalır. Bu sürede basılan tuşlar yalnızca küçük, sessiz bir baloncuk yapar (varsayılan). Seçenek: "her tuş yeni öğe" ve 0-3 sn bekleme ayarı.
+- Yanıp sönme yok (saniyede 3'ten fazla parlaklık değişimi yasak), sert renk geçişi yok. Pastel arka plan ve tek seferde tek ana öğe.
+- Ses seviyesine üst sınır var, ani yüksek ses yok.
+- Oturum süresi varsayılan 10 dk. Ebeveyn değiştirebilir ya da kapatabilir. Süre dolunca karakter esneyip uyur, ekran yavaşça kararır.
+
+### Ses
+- Varsayılan: önceden üretilmiş TR ve EN kelime sesleri, repoda dosya olarak tutulur.
+- Seçenekler: tarayıcının hazır sesi (TTS) ve ebeveynin kendi sesini kaydetmesi (cihazda saklanır).
+- Doğal sesler (hayvan, taşıt): açık lisanslı kaynaklardan (CC0 ya da CC-BY) alınır. Bulunamazsa geliştirme sırasında Gemini ile üretilir.
+- Dil: ayarlardan TR, EN ya da ikisi birden (önce TR, ardından EN).
+
+### Kişiselleştirme ve profiller
+- Birden fazla çocuk profili olabilir. Profilde ad, favori renk, eşlik eden karakter (ayıcık, kedi…), ayarlar ve bölüm ilerlemesi tutulur.
+- Varsayılan "favori renk + karakter" seçimidir. İsteğe bağlı cinsiyet seçeneği yalnızca hitabı ve karakteri etkiler ya da (ayrı bir seçenekle) konu önerilerini değiştirir.
+
+### Ebeveyn kilidi
+- Varsayılan: sağ üst köşeye 3 sn basılı tutunca basit bir toplama sorusu çıkar ("7+5=?"). Doğru cevapla ebeveyn ekranı açılır.
+- İsteğe bağlı: gizli tuş kombinasyonu (yalnızca masaüstü).
+- Oyun tam ekranda açılır. Tarayıcının izin verdiği tuşlar (Esc, F5, Backspace ile geri gitme, sağ tık, Tab) engellenir.
+
+## MVP'de YOK
+- Hesap, giriş, sunucu, bulut senkronizasyonu.
+- Reklam ve ödeme (belki ileride, yalnızca ebeveyn ekranında).
+- Analitik ya da takip kodu.
+- Cmd+Q, Cmd+Tab, Alt+F4, Windows tuşu gibi işletim sistemi kısayollarını engellemek. Tarayıcı buna izin vermiyor, ebeveyne bir uyarı gösterilecek.
+- Telif hakkı olan karakterler ve görseller.
+- TR ve EN dışındaki diller, 4 konu dışındaki konular.
+- Mağaza uygulaması (App Store, Play Store).
+
+## Kurallar
+- Kişisel veri cihazdan çıkmaz. Profil adı ve ses kaydı yalnızca tarayıcının yerel depolamasında (IndexedDB) tutulur.
+- Her görsel ve ses dosyasının lisansı `assets/LICENSES.md` dosyasında kaynağıyla birlikte listelenir. Lisansı belirsiz dosya repoya giremez.
+- API anahtarları (Gemini) yalnızca geliştirme sırasında çalışan betiklerde kullanılır, hiçbir zaman tarayıcıya ya da repoya girmez.
+- Arayüz metinleri TR ve EN sözlük dosyalarında tutulur.
+- Erişilebilirlik: ebeveyn ekranları klavyeyle kullanılabilir ve kontrast WCAG AA düzeyindedir.
+
+## Başarı ölçütleri (ilk yayın)
+- Çocuk 4 konuyu Mac, Windows ve telefonda sorunsuz oynuyor, oyundan kazara çıkamıyor ve ebeveyn ekranına giremiyor.
+- 2 hafta içinde en az 10 kelimeyi tanıyor (ebeveyn gözlemi, analitik yok).
+- Çevrimdışı açılıyor, ana ekrana eklenebiliyor.
+- Basılan tuşa 100 ms içinde tepki veriyor.
+
+## Varsayımlar
+- Varsayım: Tüm veri cihazda tutulur, sunucu yok. Cihaz değiştirilince profil yeniden kurulur.
+- Varsayım: Görseller Microsoft Fluent Emoji (MIT) setinden gelir, eksik kalan için OpenMoji (CC-BY-SA) kullanılır.
+- Varsayım: Kelime sesleri Gemini TTS ile bir kez üretilir. Kalitesi yetersiz kalırsa başka bir TTS ya da ebeveyn kaydına geçilir.
+- Varsayım: Yayın Cloudflare Pages'te yapılır, alan adı şimdilik `*.pages.dev`.
+- Varsayım: Proje adı "Minik Tuşlar" (repo `minik-tuslar`).
