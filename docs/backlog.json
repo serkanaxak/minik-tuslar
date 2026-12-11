@@ -132,7 +132,7 @@
       "id": "F1-A",
       "phase": "F1",
       "title": "İçerik formatı (content/*.json), ilk 10 hayvan, Fluent Emoji görselleri, LICENSES.md, varlık önbelleği",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F0-A"
