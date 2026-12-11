@@ -14,12 +14,31 @@ import type { GameState } from '../domain/press';
 import { DEFAULT_SETTINGS } from '../domain/settings';
 import { addBubble, randomBubblePosition } from './bubbles';
 import type { Bubble } from './bubbles';
+import { HOLD_MS } from '../domain/lock';
 import { tr } from '../i18n/tr';
 
 const ITEMS = getTopic('animals').items;
 const BUBBLE_MS = 1000;
 
-export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
+export function Game({
+  audio = noopAudio,
+  active = true,
+  onCornerHold,
+  onActivity,
+}: {
+  audio?: AudioPort;
+  /** Soru ya da ebeveyn ekranı açıkken false: girdiler öğe göstermez. */
+  active?: boolean;
+  onCornerHold?: () => void;
+  /** Etkin oyunda her tuş/dokunuş (tam ekrana sessiz dönüş için). */
+  onActivity?: (e: { key?: string }) => void;
+}) {
+  const activeRef = useRef(active);
+  const activityRef = useRef(onActivity);
+  useLayoutEffect(() => {
+    activeRef.current = active;
+    activityRef.current = onActivity;
+  });
   const stateRef = useRef<GameState>(INITIAL_STATE);
   const nextId = useRef(0);
   const preloaded = useRef<HTMLImageElement[]>([]);
@@ -68,7 +87,8 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
         }
       } else {
         const id = nextId.current++;
-        const pos = at ?? randomBubblePosition(window.innerWidth, window.innerHeight);
+        const pos =
+          at ?? randomBubblePosition(window.innerWidth, window.innerHeight);
         setBubbles((l) => addBubble(l, { id, ...pos }));
         const t = window.setTimeout(() => {
           timers.current.delete(t);
@@ -84,6 +104,10 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
   // makine) ilk tuş kaybolur.
   useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (!activeRef.current) return;
+      // Tab, Backspace, boşluk, oklar, F tuşları: tarayıcı eylemi olmasın.
+      e.preventDefault();
+      activityRef.current?.({ key: e.key });
       if (e.repeat) return;
       handle();
     };
@@ -95,12 +119,15 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
     <main
       className="stage"
       aria-label={tr.appName}
-      onPointerDown={(e) =>
+      onContextMenu={(e) => e.preventDefault()}
+      onPointerDown={(e) => {
+        if (!activeRef.current) return;
+        activityRef.current?.({});
         handle({
           x: (e.clientX / window.innerWidth) * 100,
           y: (e.clientY / window.innerHeight) * 100,
-        })
-      }
+        });
+      }}
     >
       {current ? (
         <img
@@ -123,6 +150,51 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
           style={{ left: `${b.x}%`, top: `${b.y}%` }}
         />
       ))}
+      {active && onCornerHold ? <Corner onHold={onCornerHold} /> : null}
     </main>
+  );
+}
+
+/** Sağ üst köşe: 3 sn basılı tutunca ebeveyn sorusu. Normal basış yine öğe gösterir. */
+function Corner({ onHold }: { onHold: () => void }) {
+  const timer = useRef<number | undefined>(undefined);
+  const holdRef = useRef(onHold);
+  const [holding, setHolding] = useState(false);
+  useLayoutEffect(() => {
+    holdRef.current = onHold;
+  });
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const end = () => {
+    window.clearTimeout(timer.current);
+    timer.current = undefined;
+    setHolding(false);
+  };
+
+  return (
+    <div
+      className="corner"
+      data-testid="corner"
+      onPointerDown={(e) => {
+        // Dokunmada işaretçi yakalanır; alan dışına çıkışı yakalamak için serbest bırak.
+        try {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        } catch {
+          /* yok say */
+        }
+        window.clearTimeout(timer.current);
+        setHolding(true);
+        timer.current = window.setTimeout(() => {
+          timer.current = undefined;
+          setHolding(false);
+          holdRef.current();
+        }, HOLD_MS);
+      }}
+      onPointerUp={end}
+      onPointerLeave={end}
+      onPointerCancel={end}
+    >
+      {holding ? <span className="corner-ring" /> : null}
+    </div>
   );
 }

@@ -198,7 +198,7 @@
       "id": "F1-D",
       "phase": "F1",
       "title": "Başlat ekranı, tam ekran, tuş yakalama, köşe basılı tut + toplama sorusu kilidi, asgari ebeveyn ekranı",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F1-C"
@@ -213,7 +213,7 @@
         "tests/e2e/"
       ],
       "risk": "high",
-      "pr": null
+      "pr": 9
     },
     {
       "id": "F1-S1",

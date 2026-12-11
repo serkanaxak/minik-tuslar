@@ -3,9 +3,9 @@
 
 ## Şimdi
 - Aktif faz: F1 — İlk oynanabilir sürüm (plan hazır)
-- Sıradaki iş: F1-D (F1-C PR'da: ses betiği, çalıcı, 10 TR kelime sesi Vindemiatrix)
+- Sıradaki iş: F1-S2 (Serkan). F1-D PR'da: başlat ekranı, tam ekran, tuş yakalama, köşe kilidi
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F1-C
+- Açık PR: F1-D
 
 ## Bekleyen Serkan işleri
 - F1-S1 — Gemini anahtarı `minik-tuslar-tts` (FaturaKontrol, ücretli) oluşturuldu; Serkan yerel .env'e `GEMINI_API_KEY=` olarak girecek. Anahtar oturum kaydına düştü: silip yenisini açması önerildi.

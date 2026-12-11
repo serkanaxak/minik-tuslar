@@ -4,6 +4,8 @@ test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
   await expect(page.locator('main')).toBeVisible();
+  await page.getByTestId('start-button').click();
+  await expect(page.getByTestId('start-screen')).toHaveCount(0);
 });
 
 test('tuş: 1. öğe, hemen tuş: aynı öğe + baloncuk, 2 sn sonra 2. öğe', async ({
@@ -39,6 +41,7 @@ test('öğe gösteriminde doğru ses dosyası aynı origin’den istenir', async
     if (r.url().endsWith('.mp3')) reqs.push(new URL(r.url()).pathname);
   });
   await page.reload();
+  await page.getByTestId('start-button').click();
   await page.keyboard.press('a');
   await expect(page.getByTestId('item')).toHaveAttribute('data-item-id', 'cow');
   await expect.poll(() => reqs).toContain('/assets/audio/tr/animals/cow.mp3');

@@ -5,6 +5,12 @@ body,
   margin: 0;
 }
 
+body {
+  overscroll-behavior: none;
+  font-family: system-ui, sans-serif;
+  color: #2b2b2b;
+}
+
 .stage {
   height: 100%;
   display: flex;
@@ -23,9 +29,10 @@ body,
 .stage {
   position: relative;
   overflow: hidden;
-  touch-action: manipulation;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .item {
@@ -94,4 +101,134 @@ body,
       opacity: 0;
     }
   }
+}
+
+.start {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdf3e7;
+  touch-action: none;
+}
+
+.start-button {
+  width: 30vmin;
+  height: 30vmin;
+  min-width: 96px;
+  min-height: 96px;
+  border: 0;
+  border-radius: 50%;
+  background: #f6b8a8;
+  color: #fff;
+  cursor: pointer;
+  padding: 24%;
+}
+
+.start-button svg {
+  width: 100%;
+  height: 100%;
+}
+
+.start-button:focus-visible,
+.btn:focus-visible,
+.dialog-input:focus-visible {
+  outline: 4px solid #1d4e89;
+  outline-offset: 3px;
+}
+
+.corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  touch-action: none;
+}
+
+.corner-ring {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border: 3px solid rgba(43, 43, 43, 0.12);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ring-in 2s linear 1s both;
+}
+
+@keyframes ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(253, 243, 231, 0.9);
+}
+
+.overlay-solid {
+  background: #fdf3e7;
+}
+
+.dialog,
+.parent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  padding: 32px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  color: #1f1f1f;
+}
+
+.dialog-q {
+  font-size: 2rem;
+}
+
+.dialog-input {
+  width: 6em;
+  font-size: 1.5rem;
+  padding: 8px 12px;
+  text-align: center;
+  border: 2px solid #595959;
+  border-radius: 8px;
+  color: #1f1f1f;
+  background: #fff;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 8px 24px;
+  font-size: 1.1rem;
+  border: 2px solid #1d4e89;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d4e89;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #1d4e89;
+  color: #fff;
 }
