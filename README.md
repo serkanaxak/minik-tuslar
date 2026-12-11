@@ -16,4 +16,11 @@ pnpm dev
 bash scripts/check.sh   # typecheck, lint, birim testler
 ```
 
+## Yayın
+
+- Üretim adresi: https://minik-tuslar.pages.dev (Cloudflare Pages, `main` dalı her birleşmede yayınlanır).
+- Her PR için Cloudflare otomatik bir önizleme adresi üretir; PR'daki "Cloudflare Pages" kontrolünde görünür. Ayrı bir workflow ya da GitHub sırrı yoktur.
+- Ayarlar Cloudflare panelindedir: build `pnpm build`, çıktı `dist`, `NODE_VERSION=22` (repoda `.node-version` de var), izleme dışı yol `docs/*`.
+- Güvenlik ve önbellek başlıkları `public/_headers` dosyasındadır (CSP yalnızca kendi kaynağına izin verir).
+
 Kod lisansı: MIT, bkz. [LICENSE](LICENSE).

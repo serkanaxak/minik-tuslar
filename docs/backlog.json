@@ -102,7 +102,7 @@
       "id": "F0-B",
       "phase": "F0",
       "title": "Cloudflare Pages yayın ayarı ve PR önizleme",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F0-A",
