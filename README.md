@@ -8,4 +8,4 @@
 
 Ayrıntılar: [docs/spec.md](docs/spec.md).
 
-Kod lisansı: MIT ([LICENSE](LICENSE)).
+Kod lisansı: MIT.

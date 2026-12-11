@@ -32,3 +32,7 @@ Sonraki bütün işlerin dayandığı boş ama çalışan iskelet. `check.sh` ad
 - `scripts/check.sh` ya da `.github/workflows/*.yml` değiştirmek gerekiyorsa (harness şablonu).
 - Repo lisansı cevabı gelmediyse `LICENSE` dosyası ekleme; PR açıklamasında belirt.
 - Node 22 ile Node 26 arasında yalnız birinde geçen bir araç sürümü çıkarsa.
+
+## Ek (Serkan kararı D-013)
+- Repo köküne MIT `LICENSE` ekle (Copyright (c) 2026 serkanaxak) ve README'deki "Kod lisansı: MIT." satırını `[LICENSE](LICENSE)` bağlantısına çevir.
+- `.claude/project.json` `paths.docs_only` listesine `LICENSE` ekle (yalnız lisans değişikliği CI'da kod sayılmasın).
