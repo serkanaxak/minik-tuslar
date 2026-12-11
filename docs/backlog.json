@@ -44,9 +44,9 @@
     }
   ],
   "items": [
-    { "id": "F0-A", "phase": "F0", "title": "Vite + React + TS + PWA iskeleti, check.sh adımları ve CI", "status": "todo", "owner": "claude", "deps": [], "touches": ["package.json", "src/", "scripts/", ".github/"], "risk": "low", "pr": null },
-    { "id": "F0-B", "phase": "F0", "title": "Cloudflare Pages yayın ayarı ve PR önizleme", "status": "todo", "owner": "claude", "deps": ["F0-A", "F0-S1"], "touches": [".github/", "README.md"], "risk": "low", "pr": null },
-    { "id": "F0-S1", "phase": "F0", "title": "Cloudflare hesabı açma ve Pages projesini GitHub reposuna bağlama", "status": "todo", "owner": "serkan", "deps": [], "risk": "low", "pr": null },
+    { "id": "F0-A", "phase": "F0", "title": "Vite + React + TS + PWA iskeleti, check.sh adımları ve CI", "status": "planned", "owner": "claude", "deps": [], "touches": ["package.json", "pnpm-lock.yaml", "tsconfig*.json", "vite.config.ts", "eslint.config.js", "playwright.config.ts", "index.html", ".node-version", "src/", "public/", "tests/e2e/", "assets/LICENSES.md", ".claude/project.json", "LICENSE", "README.md"], "risk": "low", "pr": null },
+    { "id": "F0-B", "phase": "F0", "title": "Cloudflare Pages yayın ayarı ve PR önizleme", "status": "planned", "owner": "claude", "deps": ["F0-A", "F0-S1"], "touches": ["public/_headers", "README.md", "docs/STATE.md"], "risk": "low", "pr": null },
+    { "id": "F0-S1", "phase": "F0", "title": "Cloudflare hesabı açma ve Pages projesini GitHub reposuna bağlama", "status": "planned", "owner": "serkan", "deps": [], "risk": "low", "pr": null },
 
     { "id": "F1-A", "phase": "F1", "title": "İçerik formatı (content/*.json) ve hayvanlar ilk 10 öğe, Fluent Emoji görselleri, LICENSES.md", "status": "todo", "owner": "claude", "deps": ["F0-A"], "touches": ["content/", "public/assets/", "assets/LICENSES.md"], "risk": "low", "pr": null },
     { "id": "F1-B", "phase": "F1", "title": "Oyun ekranı: tuş/dokunuş → sıradaki öğe, bekleme + sessiz baloncuk, sakin animasyon", "status": "todo", "owner": "claude", "deps": ["F1-A"], "touches": ["src/game/", "src/domain/"], "risk": "medium", "pr": null },

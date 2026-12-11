@@ -7,3 +7,5 @@
 - Görsel ve seslerin lisansları: `assets/LICENSES.md`.
 
 Ayrıntılar: [docs/spec.md](docs/spec.md).
+
+Kod lisansı: MIT ([LICENSE](LICENSE)).
