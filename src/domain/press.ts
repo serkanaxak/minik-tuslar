@@ -9,7 +9,9 @@ export interface GameState {
   shownAt: number | null;
 }
 
-export type PressEffect = { type: 'showItem'; item: Item } | { type: 'bubble' };
+export type PressEffect =
+  | { type: 'showItem'; item: Item }
+  | { type: 'bubble' };
 
 export const INITIAL_STATE: GameState = { index: null, shownAt: null };
 

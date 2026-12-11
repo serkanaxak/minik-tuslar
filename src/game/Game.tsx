@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { getTopic } from '../content';
 import type { Item } from '../content';
 import { noopAudio } from '../audio/port';
@@ -38,6 +44,16 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
     };
   }, []);
 
+  useEffect(() => {
+    return () => {
+      try {
+        audio.stop();
+      } catch {
+        /* yok say */
+      }
+    };
+  }, [audio]);
+
   const handle = useCallback(
     (at?: { x: number; y: number }) => {
       const r = press(stateRef.current, Date.now(), DEFAULT_SETTINGS, ITEMS);
@@ -45,11 +61,14 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
       if (r.effect.type === 'showItem') {
         setCurrent(r.effect.item);
         setShownCount((n) => n + 1);
-        audio.playWord(r.effect.item, DEFAULT_SETTINGS.language);
+        try {
+          audio.playWord(r.effect.item, DEFAULT_SETTINGS.language);
+        } catch {
+          /* ses hatası görseli engellemez */
+        }
       } else {
         const id = nextId.current++;
-        const pos =
-          at ?? randomBubblePosition(window.innerWidth, window.innerHeight);
+        const pos = at ?? randomBubblePosition(window.innerWidth, window.innerHeight);
         setBubbles((l) => addBubble(l, { id, ...pos }));
         const t = window.setTimeout(() => {
           timers.current.delete(t);
@@ -61,7 +80,9 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
     [audio],
   );
 
-  useEffect(() => {
+  // Dinleyici boyamayla aynı anda bağlanmalı: useEffect gecikirse (yüklü
+  // makine) ilk tuş kaybolur.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat) return;
       handle();

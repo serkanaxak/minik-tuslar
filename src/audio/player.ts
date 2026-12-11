@@ -48,6 +48,7 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   let ctx: AudioContextLike | null = null;
   let master: GainLike | null = null;
   let current: SourceLike | null = null;
+  let playToken = 0;
   const buffers = new Map<string, unknown>();
 
   function ensure(): AudioContextLike | null {
@@ -89,6 +90,7 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   }
 
   function stop() {
+    playToken++;
     try {
       current?.stop();
     } catch {
@@ -103,21 +105,29 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     },
     playWord(item: Item, lang: Language) {
       const l = lang === 'en' ? 'en' : 'tr';
-      const c = ensure();
-      if (!c) return;
-      void c.resume().catch(() => {});
-      void load(pathOf(item, l)).then((buf) => {
-        if (!buf || !master) return;
-        stop();
-        const src = c.createBufferSource();
-        src.buffer = buf;
-        src.connect(master);
-        src.onended = () => {
-          if (current === src) current = null;
-        };
-        current = src;
-        src.start();
-      });
+      try {
+        const c = ensure();
+        if (!c) return;
+        const token = ++playToken;
+        void c.resume().catch(() => {});
+        void load(pathOf(item, l))
+          .then((buf) => {
+            // Daha yeni bir basış olduysa eski yükleme sesi kesmez/değiştirmez.
+            if (token !== playToken || !buf || !master) return;
+            stop();
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            src.connect(master);
+            src.onended = () => {
+              if (current === src) current = null;
+            };
+            current = src;
+            src.start();
+          })
+          .catch(() => {});
+      } catch {
+        /* ses hatası görseli bozmaz */
+      }
     },
     stop,
   };

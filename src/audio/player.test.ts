@@ -93,4 +93,25 @@ describe('ses çalıcı', () => {
     expect(() => p2.playWord(cow, 'tr')).not.toThrow();
     await flush();
   });
+  it('eski yükleme yeni basışı ezmez', async () => {
+    const f = fakeCtx();
+    const second = getTopic('animals').items[1]!;
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const fetchFn = vi.fn(async (url: string) => {
+      if (url.includes('cow')) await gate;
+      return { ok: true, arrayBuffer: async () => new ArrayBuffer(8) };
+    });
+    const p = createPlayer({
+      createContext: () => f.ctx,
+      fetchFn,
+      baseUrl: '/',
+    });
+    p.playWord(cow, 'tr');
+    p.playWord(second, 'tr');
+    await flush();
+    release();
+    await flush();
+    expect(f.sources).toHaveLength(1);
+  });
 });
