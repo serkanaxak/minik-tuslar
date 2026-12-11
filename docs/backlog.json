@@ -226,13 +226,54 @@
       "pr": null
     },
     {
+      "id": "F1-E",
+      "phase": "F1",
+      "title": "Hata: TR kelime sesleri İngilizce aksanlı — Türkçe telaffuzla yeniden üretim (önce regresyon testi)",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F1-C"
+      ],
+      "touches": [
+        "scripts/audio/",
+        "public/assets/audio/tr/",
+        "assets/LICENSES.md"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "Regresyon testi önce: istek gövdesi Türkçe dil kodu (tr-TR) ve Türkçe telaffuz talimatı içermeli. Kök neden adayı: speech_config'de dil kodu yok, STYLE İngilizce. Aynı ses Vindemiatrix. Önce 'İnek' örneği Serkan'a dinletilir, onaydan sonra 10 ses yeniden üretilir (ücretli Gemini, küçük maliyet)."
+    },
+    {
+      "id": "F1-F",
+      "phase": "F1",
+      "title": "Çıkış ipucu: başlat ekranında her seferinde kısa hatırlatma + oyunda çok soluk köşe işareti; lock.ts ölü kod temizliği",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F1-D"
+      ],
+      "touches": [
+        "src/game/",
+        "src/domain/lock.ts",
+        "src/domain/lock.test.ts",
+        "src/i18n/",
+        "src/style.css",
+        "tests/e2e/"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-020. Başlat ekranında tek satır (TR/EN i18n): çıkış için sağ üst köşeye 3 sn basılı tut. Oyunda sağ üst köşede ebeveynin bulacağı, çocuğun ilgisini çekmeyecek kadar soluk küçük işaret (yanıp sönme/animasyon yok). Köşe zamanlayıcısı src/domain/lock.ts saf fonksiyonlarını kullansın ya da kullanılmayanlar silinsin (F1-D inceleme bulgusu)."
+    },
+    {
       "id": "F1-S2",
       "phase": "F1",
       "title": "Mac ve telefonda deneme (kontrol listesi, SW dahil)",
       "status": "todo",
       "owner": "serkan",
       "deps": [
-        "F1-D"
+        "F1-D",
+        "F1-E",
+        "F1-F"
       ],
       "risk": "low",
       "pr": null
