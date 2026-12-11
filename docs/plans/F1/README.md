@@ -12,7 +12,7 @@
 6. F1-S2: Serkan Mac (Chrome + Safari) ve telefonda denedi, kontrol listesi işaretli.
 
 ## Sıra
-F1-A → F1-B → F1-C (F1-S1 bitti) → F1-D → F1-S2 (Serkan). B ve C aynı anda yapılmaz: C, B'nin ses kancasını doldurur.
+F1-A → F1-B → F1-C (F1-S1 bitti) → F1-D → F1-S2 ilk deneme → F1-E, F1-F (D-020; birbirinden bağımsız) → F1-S2 yeniden (Türkçe telaffuz ve köşe ipucu dahil). B ve C aynı anda yapılmaz: C, B'nin ses kancasını doldurur.
 
 ## İşler
 | id | başlık | touches | sözleşmeler | risk |
@@ -21,6 +21,8 @@ F1-A → F1-B → F1-C (F1-S1 bitti) → F1-D → F1-S2 (Serkan). B ve C aynı a
 | F1-B | Oyun ekranı: sıradaki öğe, bekleme, sessiz baloncuk | `src/domain/`, `src/game/`, `src/audio/` (yalnız arayüz), `src/App.tsx`, `src/style.css`, `tests/e2e/` | `DEFAULT_SETTINGS` (ProfileSettings şekli); `press()` saf geçişi; `AudioPort` arayüzü (`playWord(item, lang)`, `stop()`) no-op ile | high |
 | F1-C | Ses üretim betiği (Gemini) ve ses çalıcı, 10 TR kelime | `scripts/audio/`, `public/assets/audio/`, `src/audio/`, `package.json`, `eslint.config.js`, `vite.config.ts` (yalnız test include), `assets/LICENSES.md`, `README.md`, `.gitignore`, `src/game/` (yalnız bağlama) | ses yolu `assets/audio/<lang>/<topic>/<id>.mp3`; ses ayarları (D-015); `src/` `scripts/`'i import edemez; ses lisansı D-018 | high |
 | F1-D | Başlat ekranı, tam ekran, tuş yakalama, köşe kilidi + toplama sorusu, asgari ebeveyn ekranı | `src/game/`, `src/parent/`, `src/domain/lock*`, `src/i18n/`, `index.html`, `src/style.css`, `tests/e2e/` | `lock` saf fonksiyonları; "oyun etkin" durumu (kilit açılınca koruma kalkar) | high |
+| F1-E | Hata: TR kelime sesleri Türkçe telaffuzla yeniden üretim | `scripts/audio/`, `public/assets/audio/tr/`, `assets/LICENSES.md` (gerekirse) | ses yolları ve D-015 biçimi aynı; istek dile göre kurulur (`tr-TR`/`en-US`) | low |
+| F1-F | Çıkış ipucu (başlat ekranı), soluk köşe işareti, `lock.ts` ölü kod temizliği | `src/game/`, `src/domain/lock*`, `src/i18n/`, `src/style.css`, `tests/e2e/` | `HOLD_MS` ve kilit akışı aynı; işaret yalnız oyun etkinken | low |
 | F1-S1 | Gemini anahtarı yereldeki anahtar dosyasında (Serkan, bitti) | — | `GEMINI_API_KEY` | low |
 | F1-S2 | Mac ve telefonda deneme (Serkan) | — | kontrol listesi | low |
 

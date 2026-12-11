@@ -229,7 +229,7 @@
       "id": "F1-E",
       "phase": "F1",
       "title": "Hata: TR kelime sesleri İngilizce aksanlı — Türkçe telaffuzla yeniden üretim (önce regresyon testi)",
-      "status": "todo",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F1-C"
@@ -247,7 +247,7 @@
       "id": "F1-F",
       "phase": "F1",
       "title": "Çıkış ipucu: başlat ekranında her seferinde kısa hatırlatma + oyunda çok soluk köşe işareti; lock.ts ölü kod temizliği",
-      "status": "todo",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F1-D"
