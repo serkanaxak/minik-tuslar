@@ -14,6 +14,7 @@ Ayrıntılar: [docs/spec.md](docs/spec.md).
 pnpm i
 pnpm dev
 bash scripts/check.sh   # typecheck, lint, birim testler
+pnpm gen:audio          # kelime seslerini üretir (yerel anahtar ve ffmpeg gerekir)
 ```
 
 ## Yayın
@@ -23,4 +24,4 @@ bash scripts/check.sh   # typecheck, lint, birim testler
 - Ayarlar Cloudflare panelindedir: build `pnpm build`, çıktı `dist`, `NODE_VERSION=22` (repoda `.node-version` de var), izleme dışı yol `docs/*`.
 - Güvenlik ve önbellek başlıkları `public/_headers` dosyasındadır (CSP yalnızca kendi kaynağına izin verir).
 
-Kod lisansı: MIT, bkz. [LICENSE](LICENSE).
+Kod lisansı: MIT, bkz. [LICENSE](LICENSE). Üretilen kelime sesleri (`public/assets/audio/`) MIT kapsamında değildir: tüm hakları saklıdır (Serkan Aksak), izinsiz kullanılamaz. Üçüncü taraf görsellerin lisansları `assets/LICENSES.md` içindedir.

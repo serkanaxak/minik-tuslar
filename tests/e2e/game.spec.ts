@@ -30,3 +30,16 @@ test('dokunma (pointer) aynı davranır', async ({ page }) => {
   await page.mouse.click(100, 100);
   await expect(item).toHaveAttribute('data-item-id', 'cat');
 });
+
+test('öğe gösteriminde doğru ses dosyası aynı origin’den istenir', async ({
+  page,
+}) => {
+  const reqs: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith('.mp3')) reqs.push(new URL(r.url()).pathname);
+  });
+  await page.reload();
+  await page.keyboard.press('a');
+  await expect(page.getByTestId('item')).toHaveAttribute('data-item-id', 'cow');
+  await expect.poll(() => reqs).toContain('/assets/audio/tr/animals/cow.mp3');
+});

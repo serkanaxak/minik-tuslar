@@ -16,3 +16,13 @@
 | `public/assets/img/animals/elephant.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Elephant/Color | MIT | Fluent Emoji Color: Elephant |
 | `public/assets/img/animals/fish.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fish/Color | MIT | Fluent Emoji Color: Fish |
 | `public/assets/img/LICENSE-fluentui-emoji.txt` | https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE | MIT | upstream lisans metni |
+| `public/assets/audio/tr/animals/cow.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/cat.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/dog.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/duck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/chicken.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/sheep.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/horse.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/lion.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/elephant.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/fish.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
