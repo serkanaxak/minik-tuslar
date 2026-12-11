@@ -44,6 +44,8 @@ export interface PlayerDeps {
 
 export function createPlayer(deps: PlayerDeps): AudioPort & {
   preload(items: readonly Item[], lang: 'tr' | 'en'): Promise<void>;
+  /** Kullanıcı dokunuşunda ses bağlamını açar. */
+  unlock(): void;
 } {
   let ctx: AudioContextLike | null = null;
   let master: GainLike | null = null;
@@ -102,6 +104,15 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   return {
     async preload(items, lang) {
       await Promise.all(items.map((it) => load(pathOf(it, lang))));
+    },
+    unlock() {
+      try {
+        void ensure()
+          ?.resume()
+          .catch(() => {});
+      } catch {
+        /* yok say */
+      }
     },
     playWord(item: Item, lang: Language) {
       const l = lang === 'en' ? 'en' : 'tr';
