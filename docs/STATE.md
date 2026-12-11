@@ -3,7 +3,7 @@
 
 ## Şimdi
 - Aktif faz: F1 — İlk oynanabilir sürüm (plan hazır)
-- Sıradaki iş: F1-B (F1-A PR'da: içerik, 10 hayvan görseli, _app önbellek)
+- Sıradaki iş: F1-C (F1-B PR'da: press() saf geçişi, oyun ekranı, baloncuk, AudioPort no-op)
 - Üretim adresi: https://minik-tuslar.pages.dev
 - Açık PR: yok
 

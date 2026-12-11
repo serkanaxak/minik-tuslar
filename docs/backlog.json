@@ -153,7 +153,7 @@
       "id": "F1-B",
       "phase": "F1",
       "title": "Oyun ekranı: tuş/dokunuş → sıradaki öğe, bekleme + sessiz baloncuk, sakin animasyon",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F1-A"
