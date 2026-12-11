@@ -19,3 +19,79 @@ body,
   border-radius: 50%;
   background: #f6b8a8;
 }
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.item {
+  width: 60vmin;
+  height: 60vmin;
+  object-fit: contain;
+  animation: item-in 350ms ease-out both;
+  pointer-events: none;
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bubble {
+  position: absolute;
+  width: 12vmin;
+  height: 12vmin;
+  margin: -6vmin 0 0 -6vmin;
+  border-radius: 50%;
+  background: #cfe8f3;
+  opacity: 0;
+  pointer-events: none;
+  animation: bubble-pop 1s ease-out both;
+}
+
+@keyframes bubble-pop {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation-name: item-fade;
+  }
+  .bubble {
+    animation-name: item-fade-out;
+    transform: none;
+  }
+  @keyframes item-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes item-fade-out {
+    from {
+      opacity: 0.8;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
