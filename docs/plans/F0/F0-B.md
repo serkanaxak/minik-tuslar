@@ -24,3 +24,7 @@ F0-S1'de bağlanan Pages projesinin `main`'i doğru yayınladığını ve PR ön
 - F0-S1 tamamlanmadıysa (proje adı/adresi yok) → `durdu`, Serkan'ı bekle.
 - CSP'ye `'self'` dışında bir kaynak (başka origin, `unsafe-eval`, script için `unsafe-inline`) eklemek gerekirse.
 - Git entegrasyonu önizleme üretmiyorsa ve GitHub Actions + API anahtarına geçmek gerekirse (D-011'i değiştirir).
+
+## Ek (F0-S1 sonrası, 2026-12-11)
+- Pages projesi kuruldu: ad `minik-tuslar`, adres `https://minik-tuslar.pages.dev`, production branch `main`, build `pnpm build`, çıktı `dist`, watch exclude `docs/*`.
+- Panelde `NODE_VERSION=22` girildi ama değeri panelden doğrulanamadı: repo köküne `.node-version` (`22`) ekle; Cloudflare build v3 bunu okur. `packageManager` alanı pnpm sürümü için yeter; build log'unda Node/pnpm sürümünü kontrol et.
