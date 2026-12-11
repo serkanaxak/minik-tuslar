@@ -7,6 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png}'] },
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
         name: 'Minik Tuşlar',
@@ -29,5 +30,6 @@ export default defineConfig({
       },
     }),
   ],
+  build: { assetsDir: '_app' },
   test: { include: ['src/**/*.test.ts', 'src/**/*.test.tsx'] },
 });

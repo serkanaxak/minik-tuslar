@@ -2,8 +2,8 @@
 <!-- ≤40 satır. Ayrıntı backlog.json, plans/ ve decisions.md'de. -->
 
 ## Şimdi
-- Aktif faz: F1 — İlk oynanabilir sürüm (plan yazılmadı; yeni oturumda /devam)
-- Sıradaki iş: F1 faz planı
+- Aktif faz: F1 — İlk oynanabilir sürüm (plan hazır)
+- Sıradaki iş: F1-B (F1-A PR'da: içerik, 10 hayvan görseli, _app önbellek)
 - Üretim adresi: https://minik-tuslar.pages.dev
 - Açık PR: yok
 
