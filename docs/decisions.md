@@ -68,3 +68,7 @@
 
 ### D-019 — F1 görsel stili ve kelime sesi biçimi (2026-12-11)
 **Karar (Serkan):** Görseller Fluent Emoji Color SVG. Kelime sesi tek kelime, yavaş ve sıcak ("İnek"). Ses (voice) seçimi: F1-C "İnek"i 3 sesle üretir, Serkan dinleyip seçer.
+
+### D-020 — F1-S2 geri bildirimi: çıkış ipucu ve Türkçe telaffuz (2026-12-11)
+**Karar (Serkan):** Çıkış köşesi bulunamadı. Başlat ekranında her başlatta kısa çıkış hatırlatması, oyunda çok soluk küçük köşe işareti (ayrı tanıtım akışı yok). TR kelime sesleri İngilizce aksanlı: Türkçe telaffuzla yeniden üretilir (F1-E). Üç iş F1 içinde, F1 kapanmadan; ardından F1-S2 yeniden yapılır.
+**Gerekçe:** İlk oynanabilir sürüm ebeveynin çıkışı bulabileceği ve doğru Türkçe duyulan biçimde bitmeli.

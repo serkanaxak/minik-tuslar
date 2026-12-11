@@ -44,6 +44,7 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 
 ### Ebeveyn kilidi
 - Varsayılan: sağ üst köşeye 3 sn basılı tutunca basit bir toplama sorusu çıkar ("7+5=?"). Doğru cevapla ebeveyn ekranı açılır.
+- Ebeveyne hatırlatma: başlat ekranında her seferinde tek satır çıkış ipucu; oyun sırasında sağ üst köşede çok soluk, hareketsiz küçük bir işaret (çocuğun ilgisini çekmeyecek kadar).
 - İsteğe bağlı: gizli tuş kombinasyonu (yalnızca masaüstü).
 - Oyun tam ekranda açılır. Tarayıcının izin verdiği tuşlar (Esc, F5, Backspace ile geri gitme, sağ tık, Tab) engellenir.
 
