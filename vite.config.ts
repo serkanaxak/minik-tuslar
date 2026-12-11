@@ -31,5 +31,7 @@ export default defineConfig({
     }),
   ],
   build: { assetsDir: '_app' },
-  test: { include: ['src/**/*.test.ts', 'src/**/*.test.tsx'] },
+  test: {
+    include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'scripts/**/*.test.ts'],
+  },
 });

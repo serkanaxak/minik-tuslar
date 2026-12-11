@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "gen:audio": "node --env-file=.env scripts/audio/gen.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
