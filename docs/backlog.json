@@ -173,7 +173,7 @@
       "id": "F1-C",
       "phase": "F1",
       "title": "Ses çalıcı ve ses üretim betiği (Gemini TTS, geliştirme anında), hayvanlar TR sesleri",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F1-B",
