@@ -34,3 +34,14 @@
 
 ### D-010 — Repo ve merge (2026-12-10)
 **Karar (Serkan):** Repo `serkanaxak/minik-tuslar` adıyla public. Zorunlu kontroller yeşilse PR'ı Claude birleştirir (`merge: claude`).
+
+### D-011 — Yayın: Cloudflare Pages Git entegrasyonu (2026-12-10)
+**Karar:** Yayın ve PR önizlemesi Cloudflare Pages'in GitHub entegrasyonuyla yapılır; GitHub Actions'ta deploy işi ve Cloudflare API sırrı yok. Build ayarları (Node 22, `pnpm build`, `dist`) Cloudflare panelinde.
+**Gerekçe:** Repo public, GitHub'da sır tutmamak daha güvenli; önizleme linki kendiliğinden gelir. Cloudflare check'i zorunlu kontrol değildir, zorunlu yalnız `kalite`.
+
+### D-012 — CSP ile "ağ isteği yok" kuralı (2026-12-10)
+**Karar:** `public/_headers` sıkı CSP taşır (`default-src 'self'`, script için `'self'` dışında kaynak yok); smoke e2e sayfanın kendi origin'i dışına istek atmadığını doğrular.
+**Gerekçe:** AGENTS kural 2 elle değil tarayıcı ve test düzeyinde korunur. CSP'ye yeni kaynak eklemek dur-ve-sor konusudur.
+
+### D-013 — Kod lisansı MIT (2026-12-11)
+**Karar (Serkan):** Repo kodu MIT lisanslı. Görsel ve sesler kendi lisanslarıyla kalır, `assets/LICENSES.md` dosyasında listelenir.
