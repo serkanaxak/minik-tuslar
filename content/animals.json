@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cow",
+    "tr": "inek",
+    "en": "cow",
+    "letterTr": "İ",
+    "letterEn": "C",
+    "image": "assets/img/animals/cow.svg"
+  },
+  {
+    "id": "cat",
+    "tr": "kedi",
+    "en": "cat",
+    "letterTr": "K",
+    "letterEn": "C",
+    "image": "assets/img/animals/cat.svg"
+  },
+  {
+    "id": "dog",
+    "tr": "köpek",
+    "en": "dog",
+    "letterTr": "K",
+    "letterEn": "D",
+    "image": "assets/img/animals/dog.svg"
+  },
+  {
+    "id": "duck",
+    "tr": "ördek",
+    "en": "duck",
+    "letterTr": "Ö",
+    "letterEn": "D",
+    "image": "assets/img/animals/duck.svg"
+  },
+  {
+    "id": "chicken",
+    "tr": "tavuk",
+    "en": "chicken",
+    "letterTr": "T",
+    "letterEn": "C",
+    "image": "assets/img/animals/chicken.svg"
+  },
+  {
+    "id": "sheep",
+    "tr": "koyun",
+    "en": "sheep",
+    "letterTr": "K",
+    "letterEn": "S",
+    "image": "assets/img/animals/sheep.svg"
+  },
+  {
+    "id": "horse",
+    "tr": "at",
+    "en": "horse",
+    "letterTr": "A",
+    "letterEn": "H",
+    "image": "assets/img/animals/horse.svg"
+  },
+  {
+    "id": "lion",
+    "tr": "aslan",
+    "en": "lion",
+    "letterTr": "A",
+    "letterEn": "L",
+    "image": "assets/img/animals/lion.svg"
+  },
+  {
+    "id": "elephant",
+    "tr": "fil",
+    "en": "elephant",
+    "letterTr": "F",
+    "letterEn": "E",
+    "image": "assets/img/animals/elephant.svg"
+  },
+  {
+    "id": "fish",
+    "tr": "balık",
+    "en": "fish",
+    "letterTr": "B",
+    "letterEn": "F",
+    "image": "assets/img/animals/fish.svg"
+  }
+]

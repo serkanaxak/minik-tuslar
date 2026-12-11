@@ -24,3 +24,12 @@ test('sayfa açılır, konsol temiz, ağ yalnız kendi origin', async ({
   expect(errors).toEqual([]);
   expect(foreign).toEqual([]);
 });
+
+test('service worker etkinleşir', async ({ page }) => {
+  await page.goto('/');
+  const state = await page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.ready;
+    return reg.active?.state;
+  });
+  expect(state).toBeTruthy();
+});
