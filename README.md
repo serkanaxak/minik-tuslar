@@ -8,4 +8,12 @@
 
 Ayrıntılar: [docs/spec.md](docs/spec.md).
 
-Kod lisansı: MIT.
+## Geliştirme
+
+```
+pnpm i
+pnpm dev
+bash scripts/check.sh   # typecheck, lint, birim testler
+```
+
+Kod lisansı: MIT, bkz. [LICENSE](LICENSE).

@@ -21,7 +21,7 @@
   },
   "check_db_steps": {},
   "check_e2e_steps": {
-    "e2e": "pnpm build && pnpm test:e2e"
+    "e2e": "pnpm build && pnpm exec playwright install --with-deps chromium && pnpm test:e2e"
   },
   "check_nightly_steps": {},
   "commands": {
@@ -34,7 +34,8 @@
   "paths": {
     "docs_only": [
       "docs/",
-      "*.md"
+      "*.md",
+      "LICENSE"
     ],
     "db": [],
     "e2e": [

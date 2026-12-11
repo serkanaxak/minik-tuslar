@@ -1,0 +1,21 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.stage {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdf3e7;
+}
+
+.shape {
+  width: 30vmin;
+  height: 30vmin;
+  border-radius: 50%;
+  background: #f6b8a8;
+}
