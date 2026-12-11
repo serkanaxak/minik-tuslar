@@ -2,10 +2,10 @@
 <!-- ≤40 satır. Ayrıntı backlog.json, plans/ ve decisions.md'de. -->
 
 ## Şimdi
-- Aktif faz: F0 — Altyapı
-- Sıradaki iş: F0 kalanı (backlog.json)
+- Aktif faz: F1 — İlk oynanabilir sürüm (plan yazılmadı; yeni oturumda /devam)
+- Sıradaki iş: F1 faz planı
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F0-B (claude/f0-b-pages-basliklar)
+- Açık PR: yok
 
 ## Bekleyen Serkan işleri
 - F1-S1 — Gemini anahtarı `minik-tuslar-tts` (FaturaKontrol, ücretli) oluşturuldu; Serkan yerel .env'e `GEMINI_API_KEY=` olarak girecek. Anahtar oturum kaydına düştü: silip yenisini açması önerildi.
@@ -14,5 +14,5 @@
 - yok
 
 ## Handoff (son oturum)
-- /kur tamamlandı: spec, kararlar, backlog yazıldı; repo serkanaxak/minik-tuslar (public).
-- F0-S1 bitti: Cloudflare Pages `minik-tuslar` → https://minik-tuslar.pages.dev (main, `pnpm build`, `dist`, NODE_VERSION=22, watch exclude `docs/*`). İlk build kod olmadığı için kırmızı (beklenen).
+- F0 kapandı: F0-A (#3) iskelet + CI, F0-B (#4) `_headers` ile CSP. Üretimde CSP ve `/manifest.webmanifest` 200 doğrulandı; CI e2e (Node 22) yeşil.
+- Doğrulanmadı: uygulama içi tarayıcıda SW kaydı "unknown error" verdi (sw.js 200, application/javascript); CI Chromium'da konsol hatası yok. Gerçek Chrome/telefonda F1'de bakılmalı.

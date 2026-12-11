@@ -3,7 +3,7 @@
     {
       "id": "F0",
       "title": "Altyapı",
-      "status": "active",
+      "status": "done",
       "goal": "Repo, CI ve yayın iskeleti çalışıyor",
       "exit": [
         "CI kalite işi yeşil",
