@@ -48,7 +48,8 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
         audio.playWord(r.effect.item, DEFAULT_SETTINGS.language);
       } else {
         const id = nextId.current++;
-        const pos = at ?? randomBubblePosition(window.innerWidth, window.innerHeight);
+        const pos =
+          at ?? randomBubblePosition(window.innerWidth, window.innerHeight);
         setBubbles((l) => addBubble(l, { id, ...pos }));
         const t = window.setTimeout(() => {
           timers.current.delete(t);

@@ -127,7 +127,7 @@ export interface Args {
   out: string | null;
 }
 
-export const DEFAULT_VOICE = 'Sulafat';
+export const DEFAULT_VOICE = 'Vindemiatrix';
 
 export function parseArgs(argv: readonly string[]): Args {
   const a: Args = {

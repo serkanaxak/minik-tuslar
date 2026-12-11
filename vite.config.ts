@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,mp3}'] },
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
         name: 'Minik Tuşlar',
