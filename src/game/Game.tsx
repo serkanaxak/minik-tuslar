@@ -16,6 +16,8 @@ const BUBBLE_MS = 1000;
 export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
   const stateRef = useRef<GameState>(INITIAL_STATE);
   const nextId = useRef(0);
+  const preloaded = useRef<HTMLImageElement[]>([]);
+  const timers = useRef<Set<number>>(new Set());
   const [current, setCurrent] = useState<Item | null>(null);
   const [shownCount, setShownCount] = useState(0);
   const [bubbles, setBubbles] = useState<readonly Bubble[]>([]);
@@ -24,7 +26,16 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
     for (const it of ITEMS) {
       const img = new Image();
       img.src = `${import.meta.env.BASE_URL}${it.image}`;
+      preloaded.current.push(img);
     }
+  }, []);
+
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      for (const t of pending) window.clearTimeout(t);
+      pending.clear();
+    };
   }, []);
 
   const handle = useCallback(
@@ -37,12 +48,13 @@ export function Game({ audio = noopAudio }: { audio?: AudioPort }) {
         audio.playWord(r.effect.item, DEFAULT_SETTINGS.language);
       } else {
         const id = nextId.current++;
-        const pos = at ?? randomBubblePosition();
+        const pos = at ?? randomBubblePosition(window.innerWidth, window.innerHeight);
         setBubbles((l) => addBubble(l, { id, ...pos }));
-        window.setTimeout(
-          () => setBubbles((l) => l.filter((b) => b.id !== id)),
-          BUBBLE_MS,
-        );
+        const t = window.setTimeout(() => {
+          timers.current.delete(t);
+          setBubbles((l) => l.filter((b) => b.id !== id));
+        }, BUBBLE_MS);
+        timers.current.add(t);
       }
     },
     [audio],

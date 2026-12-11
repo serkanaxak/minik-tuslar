@@ -15,6 +15,13 @@ const items = [mk('a'), mk('b'), mk('c')];
 const s = DEFAULT_SETTINGS;
 
 describe('press', () => {
+  it('saat geri giderse bekleme bitmiş sayılır', () => {
+    const first = press(INITIAL_STATE, 5000, s, items).state;
+    const r = press(first, 1000, s, items);
+    expect(r.effect.type).toBe('showItem');
+    expect(r.state.shownAt).toBe(1000);
+  });
+
   it('ilk basış 1. öğeyi gösterir', () => {
     const r = press(INITIAL_STATE, 1000, s, items);
     expect(r.effect).toEqual({ type: 'showItem', item: items[0] });

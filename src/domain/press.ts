@@ -31,6 +31,7 @@ export function press(
   const cooling =
     !settings.everyKeyNew &&
     state.shownAt !== null &&
+    now >= state.shownAt &&
     now - state.shownAt < clampCooldown(settings.cooldownMs);
   if (cooling) return { state, effect: { type: 'bubble' } };
 
