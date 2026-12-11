@@ -11,7 +11,7 @@ A calm, educational keyboard/touch game for ~2-year-olds, in the browser (Mac, W
 ## Unchangeable rules
 1. Calmness: one main item at a time, ~2s default cooldown, no flashing (>3 luminance changes/s), capped volume, gentle transitions. Defaults never get faster or louder.
 2. No network requests except the app's own static files. No analytics, ads, trackers, CDNs or fonts from third parties.
-3. Every asset in `public/assets/` is listed in `assets/LICENSES.md` with source and licence (CC0, CC-BY, CC-BY-SA, MIT only).
+3. Every asset in `public/assets/` is listed in `assets/LICENSES.md` with source and licence: third-party assets CC0, CC-BY, CC-BY-SA, MIT only; audio we generate is "all rights reserved".
 4. API keys (Gemini) only in build-time scripts under `scripts/`, read from `.env`; never imported by `src/`.
 5. Game rules (item sequencing, letter mapping, levels, cooldown, session timer) are pure functions under `src/domain/`, tests first.
 6. UI text in `src/i18n/tr.ts` and `src/i18n/en.ts`; content words in `content/*.json`; code identifiers in English.

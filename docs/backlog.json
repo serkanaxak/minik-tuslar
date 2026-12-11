@@ -14,13 +14,14 @@
     {
       "id": "F1",
       "title": "İlk oynanabilir sürüm",
-      "status": "todo",
+      "status": "active",
       "goal": "Çocuk tam ekranda hayvanlar konusunu 'sıradaki' modunda TR sesle sakin şekilde oynayabiliyor",
       "exit": [
-        "herhangi bir tuş/dokunuş sıradaki hayvanı görsel+TR ses ile gösteriyor",
-        "2 sn bekleme ve sessiz baloncuk çalışıyor",
-        "köşe kilidi ile çıkılıyor",
-        "Mac ve telefonda denendi"
+        "herhangi bir tuş/dokunuş sıradaki hayvanı görsel+TR ses ile gösteriyor (e2e)",
+        "2 sn bekleme ve sessiz baloncuk çalışıyor (birim+e2e)",
+        "köşe kilidi ile çıkılıyor (e2e)",
+        "service worker etkin (smoke e2e + gerçek Chrome)",
+        "Mac ve telefonda denendi (F1-S2)"
       ]
     },
     {
@@ -130,16 +131,20 @@
     {
       "id": "F1-A",
       "phase": "F1",
-      "title": "İçerik formatı (content/*.json) ve hayvanlar ilk 10 öğe, Fluent Emoji görselleri, LICENSES.md",
-      "status": "todo",
+      "title": "İçerik formatı (content/*.json), ilk 10 hayvan, Fluent Emoji görselleri, LICENSES.md, varlık önbelleği",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F0-A"
       ],
       "touches": [
         "content/",
-        "public/assets/",
-        "assets/LICENSES.md"
+        "src/content/",
+        "public/assets/img/",
+        "assets/LICENSES.md",
+        "vite.config.ts",
+        "public/_headers",
+        "tests/e2e/smoke.spec.ts"
       ],
       "risk": "low",
       "pr": null
@@ -148,59 +153,87 @@
       "id": "F1-B",
       "phase": "F1",
       "title": "Oyun ekranı: tuş/dokunuş → sıradaki öğe, bekleme + sessiz baloncuk, sakin animasyon",
-      "status": "todo",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F1-A"
       ],
       "touches": [
+        "src/domain/",
         "src/game/",
-        "src/domain/"
+        "src/audio/",
+        "src/App.tsx",
+        "src/style.css",
+        "tests/e2e/"
       ],
-      "risk": "medium",
+      "risk": "high",
       "pr": null
     },
     {
       "id": "F1-C",
       "phase": "F1",
       "title": "Ses çalıcı ve ses üretim betiği (Gemini TTS, geliştirme anında), hayvanlar TR sesleri",
-      "status": "todo",
+      "status": "planned",
       "owner": "claude",
       "deps": [
-        "F1-A",
+        "F1-B",
         "F1-S1"
       ],
       "touches": [
         "scripts/audio/",
         "public/assets/audio/",
-        "src/audio/"
+        "src/audio/",
+        "src/game/",
+        "package.json",
+        "eslint.config.js",
+        "vite.config.ts",
+        "assets/LICENSES.md",
+        "README.md",
+        ".gitignore"
       ],
-      "risk": "medium",
+      "risk": "high",
       "pr": null
     },
     {
       "id": "F1-D",
       "phase": "F1",
-      "title": "Tam ekran, engellenebilir tuşları yakalama, köşe basılı tut + toplama sorusu kilidi",
-      "status": "todo",
+      "title": "Başlat ekranı, tam ekran, tuş yakalama, köşe basılı tut + toplama sorusu kilidi, asgari ebeveyn ekranı",
+      "status": "planned",
       "owner": "claude",
       "deps": [
-        "F1-B"
+        "F1-C"
       ],
       "touches": [
         "src/game/",
-        "src/parent/"
+        "src/parent/",
+        "src/domain/",
+        "src/i18n/",
+        "index.html",
+        "src/style.css",
+        "tests/e2e/"
       ],
-      "risk": "medium",
+      "risk": "high",
       "pr": null
     },
     {
       "id": "F1-S1",
       "phase": "F1",
       "title": "Gemini API anahtarı alıp yerel .env dosyasına girme",
-      "status": "todo",
+      "status": "done",
       "owner": "serkan",
       "deps": [],
+      "risk": "low",
+      "pr": null
+    },
+    {
+      "id": "F1-S2",
+      "phase": "F1",
+      "title": "Mac ve telefonda deneme (kontrol listesi, SW dahil)",
+      "status": "todo",
+      "owner": "serkan",
+      "deps": [
+        "F1-D"
+      ],
       "risk": "low",
       "pr": null
     },
