@@ -3,8 +3,8 @@
 
 ## Şimdi
 - Aktif faz: F0 — Altyapı
-- Sıradaki iş: F0-A — Vite + React + TS + PWA iskeleti ve CI
-- Açık PR: yok
+- Sıradaki iş: F0 kalanı (backlog.json)
+- Açık PR: F0-A (claude/f0-a-iskelet), CI bekleniyor
 
 ## Bekleyen Serkan işleri
 - F1-S1 — Gemini anahtarı `minik-tuslar-tts` (FaturaKontrol, ücretli) oluşturuldu; Serkan yerel .env'e `GEMINI_API_KEY=` olarak girecek. Anahtar oturum kaydına düştü: silip yenisini açması önerildi.
