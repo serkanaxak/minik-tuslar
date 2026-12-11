@@ -13,7 +13,6 @@ import { fileURLToPath } from 'node:url';
 import {
   ENDPOINT,
   MODEL,
-  SAMPLE_VOICES,
   buildRequest,
   extractAudioBase64,
   ffmpegArgs,
@@ -38,7 +37,12 @@ function checkFfmpeg(): void {
     fail('ffmpeg bulunamadı. Kurun (macOS: brew install ffmpeg).');
 }
 
-async function synth(text: string, voice: string): Promise<Buffer> {
+async function synth(
+  text: string,
+  voice: string,
+  lang: Lang,
+  languageCode: string | null,
+): Promise<Buffer> {
   const key = process.env['GEMINI_API_KEY'];
   if (!key)
     fail(
@@ -47,7 +51,9 @@ async function synth(text: string, voice: string): Promise<Buffer> {
   const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-    body: JSON.stringify(buildRequest(text, voice)),
+    body: JSON.stringify(
+      buildRequest(text, voice, lang, languageCode ? { languageCode } : {}),
+    ),
   });
   if (!res.ok) {
     const body = (await res.text()).slice(0, 300).replaceAll(key, '***');
@@ -89,11 +95,17 @@ async function main(): Promise<void> {
     const dir = args.out
       ? resolve(args.out)
       : join(ROOT, 'scripts', 'audio', 'samples');
-    for (const v of SAMPLE_VOICES) {
-      const dest = join(dir, `${item.id}-${v.name}.mp3`);
-      toMp3(await synth(spokenText(item.tr, 'tr'), v.name), dest);
-      console.log(`${v.name} (${v.description}): ${dest}`);
-    }
+    const dest = join(dir, `${item.id}-${args.voice}.mp3`);
+    toMp3(
+      await synth(
+        spokenText(item.tr, 'tr'),
+        args.voice,
+        'tr',
+        args.languageCode,
+      ),
+      dest,
+    );
+    console.log(`${args.voice}: ${dest}`);
     return;
   }
 
@@ -109,7 +121,15 @@ async function main(): Promise<void> {
     fail(`${jobs.length} çağrı, sınır ${MAX_CALLS}. Serkan onayı gerekir.`);
   console.log(`Model ${MODEL}, ses ${args.voice}, ${jobs.length} dosya.`);
   for (const j of jobs) {
-    toMp3(await synth(spokenText(j.item.tr, j.lang), args.voice), j.dest);
+    toMp3(
+      await synth(
+        spokenText(j.item.tr, j.lang),
+        args.voice,
+        j.lang,
+        args.languageCode,
+      ),
+      j.dest,
+    );
     console.log(`yazıldı: ${j.dest}`);
   }
 }
