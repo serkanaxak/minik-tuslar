@@ -302,7 +302,7 @@
       "id": "F2-E",
       "phase": "F2",
       "title": "Asgari ayarlar (konu çoklu/mod/dil) ebeveyn ekranında, IndexedDB tek profil, konu konu sıra",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F2-A"

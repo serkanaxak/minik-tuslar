@@ -3,9 +3,10 @@
 
 ## Şimdi
 - Aktif faz: F2 — plan `docs/plans/F2/` (onaylı)
-- Sıradaki iş: F2-E (ayarlar), sonra F2-B → F2-C → F2-D → F2-S1
+- Sıradaki iş: F2-B (TR+EN sesler), sonra F2-C → F2-D → F2-S1
+- F2-E notu: harf modu F2-D'ye kadar "sıradaki" gibi; F2-B'ye kadar EN ve hayvan dışı konular sessiz.
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F2-A
+- Açık PR: F2-E
 
 ## Bekleyen Serkan işleri
 - Gemini anahtarı `minik-tuslar-tts` oturum kaydına düşmüştü: silip yenisini açması ve yerel anahtar dosyasını güncellemesi önerildi (F2-B ses üretiminden önce).
