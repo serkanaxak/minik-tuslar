@@ -346,7 +346,7 @@
       "id": "F2-C",
       "phase": "F2",
       "title": "Doğal sesler (hayvan, taşıt), açık lisanslı ya da üretilmiş",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F2-B"
