@@ -73,6 +73,11 @@ export function Game({
 
   const entries = useMemo(() => playlist(settings), [settings]);
   const items = useMemo(() => entries.map((e) => e.item), [entries]);
+  // Harf araması yinelenmeyen listede: karışık sıradaki sarma sayacı bozmaz.
+  const catalog = useMemo(
+    () => playlist({ topics: settings.topics, order: 'byTopic' }),
+    [settings],
+  );
 
   useEffect(() => {
     preloaded.current = preloadPlan(settings).images.map((path) => {
@@ -107,7 +112,7 @@ export function Game({
           ? letterPick(
               input,
               settings.language,
-              entries,
+              catalog,
               NUMBER_ENTRIES,
               stateRef.current.cursors ?? {},
             )
@@ -160,7 +165,7 @@ export function Game({
         timers.current.add(t);
       }
     },
-    [audio, settings, entries, items],
+    [audio, settings, entries, items, catalog],
   );
 
   // Dinleyici boyamayla aynı anda bağlanmalı: useEffect gecikirse (yüklü

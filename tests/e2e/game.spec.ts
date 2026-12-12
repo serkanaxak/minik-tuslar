@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { passSetup, start } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
   await expect(page.locator('main')).toBeVisible();
-  await page.getByTestId('start-button').click();
-  await expect(page.getByTestId('start-screen')).toHaveCount(0);
+  await passSetup(page);
 });
 
 /** En uzun dizi (kelime + 300 ms + doğal ses) bundan kısa (D-021, D-022). */
@@ -48,7 +48,7 @@ test('öğe gösteriminde doğru ses dosyası aynı origin’den istenir', async
     if (r.url().endsWith('.mp3')) reqs.push(new URL(r.url()).pathname);
   });
   await page.reload();
-  await page.getByTestId('start-button').click();
+  await start(page);
   await page.keyboard.press('a');
   await expect(page.getByTestId('item')).toHaveAttribute('data-item-id', 'cow');
   await expect.poll(() => reqs).toContain('/assets/audio/tr/animals/cow.mp3');
@@ -70,7 +70,7 @@ test('dil "ikisi": TR ve EN sesi aynı origin’den istenir', async ({ page }) =
     };
   });
   await page.reload();
-  await page.getByTestId('start-button').click();
+  await start(page);
   const vp = page.viewportSize()!;
   await page.mouse.move(vp.width - 20, 20);
   await page.mouse.down();

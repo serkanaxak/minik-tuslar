@@ -1,17 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { passSetup, start } from './helpers';
 
 function ids(topic: string): string[] {
   const url = new URL(`../../content/${topic}.json`, import.meta.url);
   return (JSON.parse(readFileSync(url, 'utf8')) as { id: string }[]).map(
     (i) => i.id,
   );
-}
-
-async function start(page: Page) {
-  await page.getByTestId('start-button').click();
-  await expect(page.getByTestId('start-screen')).toHaveCount(0);
 }
 
 async function openParent(page: Page) {
@@ -62,7 +58,7 @@ function storedSettings(page: Page) {
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
-  await start(page);
+  await passSetup(page);
   await openParent(page);
 });
 
@@ -107,6 +103,7 @@ test('iki konu: birincinin son öğesinden sonra ikincinin ilk öğesi', async (
   await choose(page, 'checkbox', 'Renkler');
   await choose(page, 'checkbox', 'Taşıtlar');
   await choose(page, 'checkbox', 'Hayvanlar');
+  await choose(page, 'radio', 'Konu konu');
   await page.getByRole('button', { name: 'Oyuna dön' }).click();
 
   const item = page.getByTestId('item');

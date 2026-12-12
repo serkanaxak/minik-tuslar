@@ -26,17 +26,32 @@ function defaultProfile(now: number) {
   };
 }
 
+function defaultApp() {
+  return {
+    activeProfileId: PROFILE_ID,
+    parentLock: { corner: true, secretCombo: null },
+  };
+}
+
+/** İlk açılış kurulumu bu cihazda tamamlandı mı (D-029). */
+export async function isSetupDone(store: KeyValueStore): Promise<boolean> {
+  const app = (await store.get('app', 'app')) as
+    { setupDone?: unknown } | undefined;
+  return app?.setupDone === true;
+}
+
+export async function markSetupDone(store: KeyValueStore): Promise<void> {
+  const app = (await store.get('app', 'app')) as object | undefined;
+  await store.put('app', { ...(app ?? defaultApp()), setupDone: true }, 'app');
+}
+
 /** Profil ve app kaydı yoksa kurar; saklanan ayarı normalleştirip döner. */
 export async function loadSettings(
   store: KeyValueStore,
   now: number,
 ): Promise<ProfileSettings> {
   if (!(await store.get('app', 'app'))) {
-    const app = {
-      activeProfileId: PROFILE_ID,
-      parentLock: { corner: true, secretCombo: null },
-    };
-    await store.put('app', app, 'app');
+    await store.put('app', defaultApp(), 'app');
   }
   const profile = (await store.get('profiles', PROFILE_ID)) as
     { settings?: unknown } | undefined;

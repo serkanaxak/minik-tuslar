@@ -8,12 +8,16 @@ import { StartScreen } from './game/StartScreen';
 import { enterFullscreen, exitFullscreen } from './game/fullscreen';
 import { LockDialog } from './parent/LockDialog';
 import { ParentHome } from './parent/ParentHome';
+import { Setup } from './parent/Setup';
+import { tr } from './i18n/tr';
 
-type Phase = 'start' | 'playing' | 'question' | 'parent';
+/** `startQuestion` ve `settings`: başlat ekranından açılan kilit ve ayarlar. */
+type Phase =
+  'start' | 'startQuestion' | 'settings' | 'playing' | 'question' | 'parent';
 
 /** Ebeveynin seçtikleri değişince oyun baştan kurulur. */
 function gameKey(s: ProfileSettings): string {
-  return `${s.topics.join()}|${s.mode}|${s.language}`;
+  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}`;
 }
 
 export function App() {
@@ -23,7 +27,8 @@ export function App() {
   const wantFullscreen = useRef(false);
   const lastRetry = useRef(0);
 
-  const { settings, loaded, storageFailed, update } = useSettings();
+  const { settings, setupDone, loaded, storageFailed, update, finishSetup } =
+    useSettings();
 
   useEffect(() => {
     if (!loaded) return;
@@ -81,20 +86,45 @@ export function App() {
         onActivity={onActivity}
       />
       {/* Saklanan ayar okunmadan başlatılırsa ilk öğe yanlış konudan gelirdi. */}
-      {phase === 'start' && loaded ? <StartScreen onStart={start} /> : null}
-      {phase === 'question' ? (
+      {phase === 'start' && loaded ? (
+        setupDone ? (
+          <StartScreen
+            onStart={start}
+            onSettings={() => setPhase('startQuestion')}
+          />
+        ) : (
+          <Setup
+            settings={settings}
+            onChange={update}
+            storageFailed={storageFailed}
+            onPlay={() => {
+              finishSetup();
+              start();
+            }}
+          />
+        )
+      ) : null}
+      {phase === 'question' || phase === 'startQuestion' ? (
         <LockDialog
-          onSuccess={() => setPhase('parent')}
-          onCancel={() => setPhase('playing')}
+          onSuccess={() =>
+            setPhase(phase === 'question' ? 'parent' : 'settings')
+          }
+          onCancel={() => setPhase(phase === 'question' ? 'playing' : 'start')}
         />
       ) : null}
-      {phase === 'parent' ? (
+      {phase === 'parent' || phase === 'settings' ? (
         <ParentHome
           settings={settings}
           onChange={update}
           storageFailed={storageFailed}
-          onResume={resume}
-          onEnd={end}
+          actions={
+            phase === 'parent'
+              ? [
+                  { label: tr.resumeGame, onClick: resume },
+                  { label: tr.endGame, onClick: end },
+                ]
+              : [{ label: tr.done, onClick: () => setPhase('start') }]
+          }
         />
       ) : null}
     </>

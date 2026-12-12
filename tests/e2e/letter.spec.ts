@@ -1,10 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-
-async function start(page: Page) {
-  await page.getByTestId('start-button').click();
-  await expect(page.getByTestId('start-screen')).toHaveCount(0);
-}
+import { passSetup } from './helpers';
 
 /** Köşeye 3 sn basıp ebeveyn ekranında seçer ve oyuna döner. */
 async function setup(
@@ -13,7 +9,7 @@ async function setup(
 ) {
   await page.clock.install({ time: 0 });
   await page.goto('/');
-  await start(page);
+  await passSetup(page);
   const vp = page.viewportSize()!;
   await page.mouse.move(vp.width - 20, 20);
   await page.mouse.down();
@@ -100,7 +96,7 @@ test('ok: hayvan sağa yürür, yeni öğe gelmez, ekranda kalır', async ({
 }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
-  await start(page);
+  await passSetup(page);
   const item = page.getByTestId('item');
 
   // Öğe yokken ok ilk öğeyi getirir.
