@@ -73,3 +73,22 @@
 **Karar (Serkan):** Çıkış köşesi bulunamadı. Başlat ekranında her başlatta kısa çıkış hatırlatması, oyunda çok soluk küçük köşe işareti (ayrı tanıtım akışı yok). TR kelime sesleri İngilizce aksanlı: Türkçe telaffuzla yeniden üretilir (F1-E). Üç iş F1 içinde, F1 kapanmadan; ardından F1-S2 yeniden yapılır.
 **Gerekçe:** İlk oynanabilir sürüm ebeveynin çıkışı bulabileceği ve doğru Türkçe duyulan biçimde bitmeli.
 **F1-E sonucu (Serkan onayı):** TR sesler `language: tr-TR`, ses Vindemiatrix ve Türkçe stil talimatıyla üretilir: "Ana dili Türkçe olan, İstanbul Türkçesi konuşan sıcak bir anne sesi; tek kelime, yavaş ve net". İngilizce talimat ve yalnız `language` yetmedi.
+
+### D-021 — Ses dizisi ve öğenin kalma süresi (2026-12-12)
+**Karar:** Bir öğede ses dizisi TR → EN (dil "ikisi") → doğal ses, parçalar arası ~300 ms; sayıda sayma da diziye girer. Öğe `max(cooldownMs, dizi bitişi)` kadar kalır, bu sürede basış baloncuktur; yalnız `everyKeyNew` diziyi keser. Süre bilinmiyorsa `cooldownMs` geçerli. Kural `src/domain/`'de saf.
+**Gerekçe:** Spec "öğe sesiyle birlikte kalır"; çocuk basarken EN ya da doğal sesin hep kesilmesi öğretmeyi bozar. Varsayılanı yavaşlatır, hızlandırmaz (kural 1).
+
+### D-022 — Doğal ses yolu ve biçimi (2026-12-12)
+**Karar:** Doğal ses `public/assets/sfx/<topic>/<id>.mp3`; içerikte `sound` bu yolu taşır (testle doğrulanır). MP3 mono, ≤ 3 sn, fade-in/out, D-015 loudness ve tavan. `LICENSES.md` satırı kaynak sayfa, yazar, lisans ve "kırpıldı, normalize edildi" notunu taşır; CC-BY/SA atıfları ebeveyn ekranında da görünür.
+
+### D-023 — Harf eşleme kuralı (2026-12-12)
+**Karar:** Basılan karakter dil "tr"/"ikisi"nde `toLocaleUpperCase('tr')` ile `letterTr`'ye, "en"de `toLocaleUpperCase('en')` ile `letterEn`'e eşlenir (Türkçe klavyede `ı`→I, `i`→İ). Aynı harfte birden çok öğe sırayla döner. Çoklu konuda bütün seçili konularda `TOPICS` sırasıyla aranır. Rakam 1-9 ve 0 (=10) sayılar konusunu, konu seçili olmasa da tetikler. Eşleşmeyen tuş ve dokunuş "sıradaki" gibi davranır; bekleme kuralı aynı.
+
+### D-024 — F2 ayarları ve çoklu konu (2026-12-12)
+**Karar (Serkan):** Konu, mod ve dil ebeveyn ekranında seçilir, IndexedDB'de tek profilde kalıcıdır (F4 genişletir). Varsayılan tek konu; ebeveyn birden çok konu seçerse konu konu art arda gelir (karışık değil): bir konunun bütün öğeleri bitince sıradaki seçili konu (`TOPICS` sırası), sonda başa döner. Harf modunda eşleşme bütün seçili konularda aranır (D-023).
+
+### D-025 — Renk ve sayı görünümü (2026-12-12)
+**Karar (Serkan):** Renk bir gelişinde bizim çizdiğimiz yumuşak daire (MIT), sonrakinde o renkte Fluent nesnesi: kırmızı Red apple, turuncu Tangerine, sarı Banana, yeşil Frog, mavi Whale, mor Grapes, pembe Cherry blossom, kahverengi Teddy bear. Ekranda hep tek ana öğe; iki durumda da ekran o rengin açık tonuna döner. Sayı: Fluent keycap rakamı, sayarken birer birer beliren yuvarlaklar.
+
+### D-026 — Doğal ses kaynağı ve Gemini çağrı sınırı (2026-12-12)
+**Karar (Serkan):** Doğal sesler Wikimedia Commons'tan CC0/CC-BY/CC-BY-SA; bulunamayana Gemini TTS ile anne sesiyle yansıma ("möö", lisansı D-018). F2 üretim sınırı 120 çağrı; önce EN örneği ("cow") dinlenir, onaydan sonra tek seferde üretilir.
