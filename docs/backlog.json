@@ -247,7 +247,7 @@
       "id": "F1-F",
       "phase": "F1",
       "title": "Çıkış ipucu: başlat ekranında her seferinde kısa hatırlatma + oyunda çok soluk köşe işareti; lock.ts ölü kod temizliği",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F1-D"

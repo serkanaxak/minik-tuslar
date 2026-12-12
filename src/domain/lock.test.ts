@@ -1,25 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  HOLD_MS,
-  checkAnswer,
-  holdElapsed,
-  isHoldComplete,
-  makeQuestion,
-} from './lock';
-
-describe('köşe basılı tutma', () => {
-  it('2999 ms tamamlanmaz, 3000 ms tamamlanır', () => {
-    expect(isHoldComplete(1000, 1000 + HOLD_MS - 1)).toBe(false);
-    expect(isHoldComplete(1000, 1000 + HOLD_MS)).toBe(true);
-  });
-  it('bırakınca (null) sıfırlanır', () => {
-    expect(holdElapsed(null, 99999)).toBe(0);
-    expect(isHoldComplete(null, 99999)).toBe(false);
-  });
-  it('saat geriye giderse negatif olmaz', () => {
-    expect(holdElapsed(500, 100)).toBe(0);
-  });
-});
+import { checkAnswer, makeQuestion } from './lock';
 
 describe('soru üretimi', () => {
   it('sayılar her zaman 2-9 aralığında', () => {

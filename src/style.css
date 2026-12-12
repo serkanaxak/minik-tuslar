@@ -113,7 +113,24 @@ body {
   touch-action: none;
 }
 
+.start {
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.start-hint {
+  margin: 0;
+  max-width: 28em;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #595959;
+}
+
 .start-button {
+  flex: none;
   width: 30vmin;
   height: 30vmin;
   min-width: 96px;
@@ -145,6 +162,17 @@ body {
   width: 80px;
   height: 80px;
   touch-action: none;
+}
+
+.corner-dot {
+  position: absolute;
+  top: 34px;
+  right: 34px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(43, 43, 43, 0.15);
+  pointer-events: none;
 }
 
 .corner-ring {

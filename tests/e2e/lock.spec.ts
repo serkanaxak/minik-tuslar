@@ -34,6 +34,20 @@ test('köşe 3 sn basılı: soru; doğru cevap: ebeveyn ekranı; Oyunu bitir: ba
   await expect(page.getByTestId('parent-home')).toBeVisible();
   await page.getByRole('button', { name: 'Oyunu bitir' }).click();
   await expect(page.getByTestId('start-screen')).toBeVisible();
+  await expect(page.getByTestId('exit-hint')).toBeVisible();
+});
+
+test('köşe işareti oyunda var ve hareketsiz; soru açıkken yok; ipucu oyunda yok', async ({
+  page,
+}) => {
+  await expect(page.getByTestId('exit-hint')).toHaveCount(0);
+  const dot = page.getByTestId('corner-dot');
+  await expect(dot).toBeVisible();
+  expect(await dot.evaluate((el) => getComputedStyle(el).animationName)).toBe(
+    'none',
+  );
+  await openQuestion(page);
+  await expect(dot).toHaveCount(0);
 });
 
 test('yanlış cevap sessizce oyuna döner; öğe durumu korunur', async ({
@@ -73,7 +87,9 @@ test('20 sn işlemsiz: oyuna döner', async ({ page }) => {
 });
 
 test('köşe 3 sn dolmadan bırakılırsa soru açılmaz', async ({ page }) => {
-  await holdCorner(page, 2900);
+  // Saati durdur: gerçek zaman akışı 1 ms'lik sınırı kaydırmasın.
+  await page.clock.pauseAt(60000);
+  await holdCorner(page, 2999);
   await page.mouse.up();
   await page.clock.runFor(1000);
   await expect(page.getByTestId('lock-dialog')).toHaveCount(0);

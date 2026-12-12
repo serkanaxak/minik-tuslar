@@ -15,6 +15,9 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
           <polygon points="38,28 38,72 74,50" fill="currentColor" />
         </svg>
       </button>
+      <p className="start-hint" data-testid="exit-hint">
+        {tr.exitHint}
+      </p>
     </div>
   );
 }

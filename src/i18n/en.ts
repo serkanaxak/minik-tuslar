@@ -9,4 +9,5 @@ export const en: Dict = {
   cancel: 'Cancel',
   resumeGame: 'Back to game',
   endGame: 'End game',
+  exitHint: 'Exit: press and hold the top-right corner for 3 seconds',
 };
