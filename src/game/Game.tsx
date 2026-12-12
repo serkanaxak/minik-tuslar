@@ -245,7 +245,6 @@ function Figure({
   return (
     <div
       className={count ? 'figure figure-count' : 'figure'}
-      data-testid="figure"
       style={{ '--x': x, '--y': y } as CSSProperties}
     >
       <img

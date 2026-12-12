@@ -51,9 +51,9 @@ export function soundPlan(
 }
 
 /**
- * Parça sürelerinden her parçanın başlangıcı ve dizinin bitişi. `slotsMs[i]`
- * olan parça (sayma adımı) sonrakini tam o kadar sonra başlatır; süresi null
- * (ses yok) parça adımsızsa atlanır.
+ * Parça sürelerinden her parçanın başlangıcı ve dizinin bitişi. Art arda iki
+ * adımlı parça (sayma) `slotsMs[i]` aralıkla başlar; son sayıdan sonraki parça
+ * yine `GAP_MS` aradan sonra gelir. Süresi null (ses yok) parça adımsızsa atlanır.
  */
 export function scheduleSequence(
   durationsMs: readonly (number | null)[],
@@ -68,7 +68,12 @@ export function scheduleSequence(
   durationsMs.forEach((d, i) => {
     startsMs.push(at);
     if (d !== null) end = at + d;
-    at += slotsMs[i] ?? (d === null ? 0 : d + GAP_MS);
+    const slot = slotsMs[i];
+    if (slot !== undefined && (d === null || slotsMs[i + 1] !== undefined)) {
+      at += slot;
+    } else if (d !== null) {
+      at += d + GAP_MS;
+    }
   });
   return { startsMs, totalMs: end };
 }

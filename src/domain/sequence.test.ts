@@ -85,7 +85,14 @@ describe('sayma', () => {
     ]);
   });
 
-  it('adımlı parçalar sabit aralıkla, sonraki parça adım sonunda', () => {
+  it('ikisi: EN kelime son sayıdan 300 ms sonra başlar (D-021)', () => {
+    expect(scheduleSequence([500, 800, 400, 700], [900, 900, 900])).toEqual({
+      startsMs: [0, 900, 1800, 2500],
+      totalMs: 3200,
+    });
+  });
+
+  it('adımlı parçalar sabit aralıkla', () => {
     expect(scheduleSequence([500, 800, 600, 700], [900, 900, 900])).toEqual({
       startsMs: [0, 900, 1800, 2700],
       totalMs: 3400,
