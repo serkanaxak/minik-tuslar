@@ -7,6 +7,7 @@ export const tr = {
   cancel: 'Vazgeç',
   resumeGame: 'Oyuna dön',
   endGame: 'Oyunu bitir',
+  exitHint: 'Çıkış: sağ üst köşeye 3 saniye basılı tutun',
 };
 
 export type Dict = typeof tr;

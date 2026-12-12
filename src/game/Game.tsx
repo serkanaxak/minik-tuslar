@@ -194,6 +194,11 @@ function Corner({ onHold }: { onHold: () => void }) {
       onPointerLeave={end}
       onPointerCancel={end}
     >
+      <span
+        className="corner-dot"
+        data-testid="corner-dot"
+        aria-hidden="true"
+      />
       {holding ? <span className="corner-ring" /> : null}
     </div>
   );

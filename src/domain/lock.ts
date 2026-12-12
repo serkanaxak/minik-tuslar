@@ -1,20 +1,8 @@
 /** Ebeveyn kilidi: köşe basılı tutma ve toplama sorusu (saf fonksiyonlar). */
 
 export const HOLD_MS = 3000;
-/** İlerleme halkası bu süreden sonra görünür. */
-export const HOLD_RING_AFTER_MS = 1000;
 /** Soru penceresi bu kadar işlemsiz kalırsa oyuna döner. */
 export const QUESTION_IDLE_MS = 20000;
-
-/** Basış başladıysa geçen süre; basılmıyorsa 0 (bırakınca/çıkınca sıfırlanır). */
-export function holdElapsed(downAt: number | null, now: number): number {
-  if (downAt === null) return 0;
-  return Math.max(0, now - downAt);
-}
-
-export function isHoldComplete(downAt: number | null, now: number): boolean {
-  return downAt !== null && holdElapsed(downAt, now) >= HOLD_MS;
-}
 
 export interface Question {
   a: number;
