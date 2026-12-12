@@ -6,19 +6,38 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { Item } from '../content';
+import type { CSSProperties } from 'react';
+import { NUMBERS } from '../content';
+import type { Item, TopicId } from '../content';
 import { noopAudio } from '../audio/port';
 import type { AudioPort } from '../audio/port';
 import { INITIAL_STATE, press } from '../domain/press';
 import type { GameState } from '../domain/press';
 import { DEFAULT_SETTINGS, playlist, preloadPlan } from '../domain/settings';
-import type { ProfileSettings } from '../domain/settings';
+import type { PlaylistEntry, ProfileSettings } from '../domain/settings';
+import { lightTone } from '../domain/color';
+import { letterPick } from '../domain/letter';
+import type { KeyInput } from '../domain/letter';
+import { countDurationMs, countStepMs } from '../domain/sequence';
+import { CENTER, WALK_STEPS, isWalkable, walk } from '../domain/walk';
 import { addBubble, randomBubblePosition } from './bubbles';
 import type { Bubble } from './bubbles';
 import { HOLD_MS } from '../domain/lock';
 import { tr } from '../i18n/tr';
 
 const BUBBLE_MS = 1000;
+
+const NUMBER_ENTRIES: readonly PlaylistEntry[] = NUMBERS.map((item) => ({
+  topic: 'numbers',
+  item,
+}));
+
+interface Shown {
+  item: Item;
+  topic: TopicId;
+  /** Renk: bu gelişte nesne görseli. */
+  alt: boolean;
+}
 
 export function Game({
   audio = noopAudio,
@@ -46,7 +65,9 @@ export function Game({
   const nextId = useRef(0);
   const preloaded = useRef<HTMLImageElement[]>([]);
   const timers = useRef<Set<number>>(new Set());
-  const [current, setCurrent] = useState<Item | null>(null);
+  const currentRef = useRef<Shown | null>(null);
+  const [current, setCurrent] = useState<Shown | null>(null);
+  const [position, setPosition] = useState(CENTER);
   const [shownCount, setShownCount] = useState(0);
   const [bubbles, setBubbles] = useState<readonly Bubble[]>([]);
 
@@ -80,22 +101,50 @@ export function Game({
   }, [audio]);
 
   const handle = useCallback(
-    (at?: { x: number; y: number }) => {
-      const r = press(stateRef.current, Date.now(), settings, items);
+    (at?: { x: number; y: number }, input?: KeyInput) => {
+      const pick =
+        settings.mode === 'letter' && input
+          ? letterPick(
+              input,
+              settings.language,
+              entries,
+              NUMBER_ENTRIES,
+              stateRef.current.cursors ?? {},
+            )
+          : null;
+      const r = press(
+        stateRef.current,
+        Date.now(),
+        settings,
+        items,
+        pick && { item: pick.entry.item, cursors: pick.cursors },
+      );
       stateRef.current = r.state;
       if (r.effect.type === 'showItem') {
-        setCurrent(r.effect.item);
+        const { item, alt = false } = r.effect;
+        const { topic } = pick ? pick.entry : entries[r.state.index!]!;
+        const next = { item, topic, alt };
+        currentRef.current = next;
+        setCurrent(next);
+        setPosition(CENTER);
         setShownCount((n) => n + 1);
-        const shown = r.state;
-        const { topic } = entries[shown.index!]!;
+        // Sayma bitene kadar öğe kalır, ses çalınamasa da (D-021).
+        const countEnd =
+          'value' in item
+            ? Date.now() +
+              countDurationMs(item.value as number, settings.language)
+            : 0;
+        const shown = countEnd ? { ...r.state, holdUntil: countEnd } : r.state;
+        stateRef.current = shown;
         try {
-          void audio
-            .playItem(r.effect.item, topic, settings.language)
-            .then((ms) => {
-              // Bu arada yeni öğe geldiyse eski dizinin süresi geçersiz.
-              if (ms === null || stateRef.current !== shown) return;
-              stateRef.current = { ...shown, holdUntil: Date.now() + ms };
-            });
+          void audio.playItem(item, topic, settings.language).then((ms) => {
+            // Bu arada yeni öğe geldiyse eski dizinin süresi geçersiz.
+            if (ms === null || stateRef.current !== shown) return;
+            stateRef.current = {
+              ...shown,
+              holdUntil: Math.max(countEnd, Date.now() + ms),
+            };
+          });
         } catch {
           /* ses hatası görseli engellemez */
         }
@@ -123,7 +172,13 @@ export function Game({
       e.preventDefault();
       activityRef.current?.({ key: e.key });
       if (e.repeat) return;
-      handle();
+      // Hayvan ve taşıtta ok yeni öğe getirmez, gösterileni yürütür.
+      const shown = currentRef.current;
+      if (shown && isWalkable(shown.topic) && walk(CENTER, e.key)) {
+        setPosition((p) => walk(p, e.key) ?? p);
+        return;
+      }
+      handle(undefined, { key: e.key, code: e.code });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -132,6 +187,11 @@ export function Game({
   return (
     <main
       className="stage"
+      style={
+        current && 'hex' in current.item
+          ? { backgroundColor: lightTone(current.item.hex as string) }
+          : undefined
+      }
       aria-label={tr.appName}
       onContextMenu={(e) => e.preventDefault()}
       onPointerDown={(e) => {
@@ -144,14 +204,12 @@ export function Game({
       }}
     >
       {current ? (
-        <img
+        <Figure
           key={shownCount}
-          className="item"
-          data-testid="item"
-          data-item-id={current.id}
-          src={`${import.meta.env.BASE_URL}${current.image}`}
-          alt={current.tr}
-          draggable={false}
+          shown={current}
+          x={position.x / WALK_STEPS}
+          y={position.y / WALK_STEPS}
+          stepMs={countStepMs(settings.language)}
         />
       ) : (
         <div className="shape" aria-hidden="true" />
@@ -166,6 +224,54 @@ export function Game({
       ))}
       {active && onCornerHold ? <Corner onHold={onCornerHold} /> : null}
     </main>
+  );
+}
+
+/** Tek ana öğe; sayıda altında birer birer beliren yuvarlaklar. */
+function Figure({
+  shown: { item, alt },
+  x,
+  y,
+  stepMs,
+}: {
+  shown: Shown;
+  /** -1..1: ekran kenarlarına göre konum. */
+  x: number;
+  y: number;
+  stepMs: number;
+}) {
+  const image = alt && 'altImage' in item ? (item.altImage as string) : null;
+  const count = 'value' in item ? (item.value as number) : 0;
+  return (
+    <div
+      className={count ? 'figure figure-count' : 'figure'}
+      style={{ '--x': x, '--y': y } as CSSProperties}
+    >
+      <img
+        className="item"
+        data-testid="item"
+        data-item-id={item.id}
+        src={`${import.meta.env.BASE_URL}${image ?? item.image}`}
+        alt={item.tr}
+        draggable={false}
+      />
+      {count ? (
+        <div
+          className="dots"
+          style={{ '--columns': Math.min(count, 5) } as CSSProperties}
+          aria-hidden="true"
+        >
+          {Array.from({ length: count }, (_, i) => (
+            <span
+              key={i}
+              className="dot"
+              data-testid="dot"
+              style={{ animationDelay: `${i * stepMs}ms` }}
+            />
+          ))}
+        </div>
+      ) : null}
+    </div>
   );
 }
 

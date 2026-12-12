@@ -1,0 +1,54 @@
+import type { Language, PlaylistEntry } from './settings';
+
+/** Harf başına kaç kez seçildiği: aynı harfte öğeler sırayla döner. */
+export type LetterCursors = Readonly<Record<string, number>>;
+
+export interface KeyInput {
+  /** KeyboardEvent.key */
+  key: string;
+  /** KeyboardEvent.code */
+  code: string;
+}
+
+/** Basılan rakam (0-9); Shift'li ya da AZERTY rakam sırası `code` ile tanınır. */
+function digitOf({ key, code }: KeyInput): number | null {
+  if (/^[0-9]$/.test(key)) return Number(key);
+  const m = /^Digit([0-9])$/.exec(code);
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Harfe göre mod (D-023). Eşleşme yoksa null: çağıran "sıradaki" gibi davranır.
+ * `cursors` yalnız öğe gerçekten gösterilirse saklanmalı.
+ */
+export function letterPick(
+  input: KeyInput,
+  language: Language,
+  entries: readonly PlaylistEntry[],
+  numbers: readonly PlaylistEntry[],
+  cursors: LetterCursors,
+): { entry: PlaylistEntry; cursors: LetterCursors } | null {
+  const digit = digitOf(input);
+  if (digit !== null) {
+    const value = digit === 0 ? 10 : digit;
+    const entry = numbers.find(
+      (e) => 'value' in e.item && e.item.value === value,
+    );
+    return entry ? { entry, cursors } : null;
+  }
+  if (input.key.length !== 1) return null;
+  const en = language === 'en';
+  // TR klavyede Shift+i "İ" verir; EN harflerinde I sayılır.
+  const letter = en
+    ? input.key.toLocaleUpperCase('en').replace('İ', 'I')
+    : input.key.toLocaleUpperCase('tr');
+  const matches = entries.filter(
+    (e) => (en ? e.item.letterEn : e.item.letterTr) === letter,
+  );
+  if (matches.length === 0) return null;
+  const seen = cursors[letter] ?? 0;
+  return {
+    entry: matches[seen % matches.length]!,
+    cursors: { ...cursors, [letter]: seen + 1 },
+  };
+}

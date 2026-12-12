@@ -17,6 +17,8 @@ body {
   align-items: center;
   justify-content: center;
   background: #fdf3e7;
+  /* Renk tonu yumuşak döner (≥ 600 ms). */
+  transition: background-color 700ms ease;
 }
 
 .shape {
@@ -54,6 +56,39 @@ body {
   }
 }
 
+/* Sahne boyutunda katman: translate yüzdeleri ekrana göredir. */
+.figure {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vmin;
+  pointer-events: none;
+  translate: calc(var(--x) * (50% - 30vmin)) calc(var(--y) * (50% - 30vmin));
+  transition: translate 400ms ease-in-out;
+}
+
+.figure-count .item {
+  width: 42vmin;
+  height: 42vmin;
+}
+
+.dots {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 7vmin);
+  gap: 2vmin;
+}
+
+.dot {
+  width: 7vmin;
+  height: 7vmin;
+  border-radius: 50%;
+  background: #8ab6d6;
+  animation: item-in 350ms ease-out both;
+}
+
 .bubble {
   position: absolute;
   width: 12vmin;
@@ -78,8 +113,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item {
+  .item,
+  .dot {
     animation-name: item-fade;
+  }
+  .figure {
+    transition: none;
   }
   .bubble {
     animation-name: item-fade-out;

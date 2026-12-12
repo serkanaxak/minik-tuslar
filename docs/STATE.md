@@ -3,11 +3,11 @@
 
 ## Şimdi
 - Aktif faz: F2 — plan `docs/plans/F2/` (onaylı)
-- Sıradaki iş: F2-D → F2-S1
+- Sıradaki iş: F2-C (PR #17, dinleme bekliyor) → F2-S1
 - F2-C: PR açık, Serkan sesleri dinlemeden birleşmez (liste: yerel, git dışı `scripts/sfx/raw/dinle.html`). Sesi olmayan: keçi, kamyon (yansıma ayrıca ele alınacak). Balık, tavşan, kaplumbağada ses beklenmiyor.
-- F2-B bitti (1 geçici ses hariç, aşağıda); harf modu F2-D'ye kadar "sıradaki" gibi.
+- F2-B bitti (1 geçici ses hariç, aşağıda); F2-D (harf modu, renk tonu, sayma, ok ile yürüme) bitti.
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F2-C
+- Açık PR: F2-C (#17)
 
 ## Bekleyen işler
 - GEÇİCİ SES (yarın, Gemini kotası açılınca; küçük ayrı PR): `public/assets/audio/en/vehicles/ambulance.mp3` TR kaydının kopyası. Dosyayı sil → `pnpm gen:audio` → `assets/LICENSES.md` satırındaki GEÇİCİ notunu "kelime sesi (D-018)" yap.

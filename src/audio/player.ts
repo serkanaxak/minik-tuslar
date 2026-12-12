@@ -107,11 +107,16 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   function startSequence(
     c: AudioContextLike,
     out: GainLike,
-    parts: readonly BufferLike[],
+    parts: readonly (BufferLike | null)[],
+    slotsMs: readonly (number | undefined)[],
   ): number | null {
-    const plan = scheduleSequence(parts.map((b) => b.duration * 1000));
+    const plan = scheduleSequence(
+      parts.map((b) => (b ? b.duration * 1000 : null)),
+      slotsMs,
+    );
     const t0 = c.currentTime;
     parts.forEach((buf, i) => {
+      if (!buf) return;
       const src = c.createBufferSource();
       src.buffer = buf;
       src.connect(out);
@@ -150,12 +155,17 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
         const c = ensure();
         if (!c) return null;
         void c.resume().catch(() => {});
+        const plan = soundPlan(item, language);
         const loaded = await Promise.all(
-          soundPlan(item, language).map((part) =>
+          plan.map((part) =>
             load(
-              part.kind === 'word'
-                ? wordAudioPath(part.lang, topic, item.id)
-                : part.path,
+              part.kind === 'natural'
+                ? part.path
+                : wordAudioPath(
+                    part.lang,
+                    topic,
+                    part.kind === 'count' ? part.id : item.id,
+                  ),
             ),
           ),
         );
@@ -164,7 +174,8 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
         return startSequence(
           c,
           master,
-          loaded.filter((b) => b !== null),
+          loaded,
+          plan.map((part) => (part.kind === 'count' ? part.slotMs : undefined)),
         );
       } catch {
         /* ses hatası görseli bozmaz */
