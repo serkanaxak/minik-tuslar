@@ -383,6 +383,33 @@
       "pr": null
     },
     {
+      "id": "F2-F",
+      "phase": "F2",
+      "title": "İlk açılışta adım adım kurulum (konu → mod → dil → oyna), başlat ekranında ayarlar düğmesi; çoklu konuda karışık sıra varsayılan, ayardan konu konu",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F2-E",
+        "F2-D"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-028. Kurulum cihazda bir kez; bitince saklanır."
+    },
+    {
+      "id": "F2-G",
+      "phase": "F2",
+      "title": "Eksik sesler: EN ambulance (geçici TR kopyasının yerine), keçi ve kamyon doğal sesi",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F2-C"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "Gemini günlük kotası 11:00 TRT'de açılır; F2 toplam sınırı 120, ~97 harcandı. Serkan dinlemeden birleşmez."
+    },
+    {
       "id": "F2-S1",
       "phase": "F2",
       "title": "Yeni seslerin dinlenmesi ve Mac/telefonda 4 konu denemesi",
@@ -390,7 +417,9 @@
       "owner": "serkan",
       "deps": [
         "F2-C",
-        "F2-D"
+        "F2-D",
+        "F2-F",
+        "F2-G"
       ],
       "risk": "low",
       "pr": null
