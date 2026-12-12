@@ -2,7 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DEFAULT_SETTINGS } from '../domain/settings';
 import type { ProfileSettings } from '../domain/settings';
 import { openStore } from './idb';
-import { loadSettings, saveSettings } from './profile';
+import {
+  isSetupDone,
+  loadSettings,
+  markSetupDone,
+  saveSettings,
+} from './profile';
 import type { KeyValueStore } from './profile';
 
 /**
@@ -11,6 +16,7 @@ import type { KeyValueStore } from './profile';
  */
 export function useSettings() {
   const [settings, setSettings] = useState<ProfileSettings>(DEFAULT_SETTINGS);
+  const [setupDone, setSetupDone] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [storageFailed, setStorageFailed] = useState(false);
   const store = useRef<Promise<KeyValueStore> | null>(null);
@@ -21,9 +27,12 @@ export function useSettings() {
     let alive = true;
     store.current ??= openStore();
     store.current
-      .then((s) => loadSettings(s, Date.now()))
-      .then((value) => {
-        if (alive) setSettings(value);
+      .then(async (s) => {
+        const value = await loadSettings(s, Date.now());
+        const done = await isSetupDone(s);
+        if (!alive) return;
+        setSettings(value);
+        setSetupDone(done);
       })
       .catch(() => {
         if (alive) setStorageFailed(true);
@@ -36,14 +45,33 @@ export function useSettings() {
     };
   }, []);
 
-  const update = useCallback((next: ProfileSettings) => {
-    setSettings(next);
+  const write = useCallback((save: (s: KeyValueStore) => Promise<void>) => {
     const opened = store.current;
     if (!opened) return;
     writes.current = writes.current
-      .then(async () => saveSettings(await opened, next, Date.now()))
+      .then(async () => save(await opened))
       .catch(() => setStorageFailed(true));
   }, []);
 
-  return { settings, loaded, storageFailed, update };
+  const update = useCallback(
+    (next: ProfileSettings) => {
+      setSettings(next);
+      write((s) => saveSettings(s, next, Date.now()));
+    },
+    [write],
+  );
+
+  const finishSetup = useCallback(() => {
+    setSetupDone(true);
+    write(markSetupDone);
+  }, [write]);
+
+  return {
+    settings,
+    setupDone,
+    loaded,
+    storageFailed,
+    update,
+    finishSetup,
+  };
 }

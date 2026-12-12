@@ -4,10 +4,12 @@ import type { Item, TopicId } from '../content';
 export type GameMode = 'next' | 'letter' | 'levels';
 export type Language = 'tr' | 'en' | 'both';
 export type VoiceSource = 'files' | 'tts' | 'parent';
+export type TopicOrder = 'mixed' | 'byTopic';
 
 export interface ProfileSettings {
   mode: GameMode;
   topics: TopicId[];
+  order: TopicOrder;
   language: Language;
   voice: VoiceSource;
   /** 0-3000 ms */
@@ -23,6 +25,7 @@ export const MAX_COOLDOWN_MS = 3000;
 export const DEFAULT_SETTINGS: ProfileSettings = {
   mode: 'next',
   topics: ['animals'],
+  order: 'mixed',
   language: 'tr',
   voice: 'files',
   cooldownMs: 2000,
@@ -47,6 +50,7 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
   return {
     mode: oneOf(r.mode, ['next', 'letter', 'levels'], d.mode),
     topics: topics.length > 0 ? topics : [...d.topics],
+    order: oneOf(r.order, ['mixed', 'byTopic'], d.order),
     language: oneOf(r.language, ['tr', 'en', 'both'], d.language),
     voice: oneOf(r.voice, ['files', 'tts', 'parent'], d.voice),
     cooldownMs:
@@ -68,13 +72,22 @@ export interface PlaylistEntry {
   item: Item;
 }
 
-/** Seçili konuların öğeleri, konu konu (TOPICS sırasıyla) tek liste (D-024). */
+/**
+ * Seçili konuların tek oyun listesi (TOPICS sırasıyla). `byTopic`: konu konu,
+ * her öğe bir kez. `mixed`: konular dönüşümlü, kısa konu kendi içinde başa
+ * sarar (D-029).
+ */
 export function playlist(
-  settings: Pick<ProfileSettings, 'topics'>,
+  settings: Pick<ProfileSettings, 'topics' | 'order'>,
 ): PlaylistEntry[] {
-  return TOPICS.filter((t) => settings.topics.includes(t.id)).flatMap((t) =>
-    t.items.map((item) => ({ topic: t.id, item })),
+  const groups = TOPICS.filter((t) => settings.topics.includes(t.id)).map((t) =>
+    t.items.map((item): PlaylistEntry => ({ topic: t.id, item })),
   );
+  if (settings.order === 'byTopic') return groups.flat();
+  const longest = Math.max(0, ...groups.map((g) => g.length));
+  return Array.from({ length: longest }, (_, i) =>
+    groups.map((g) => g[i % g.length]!),
+  ).flat();
 }
 
 /** Oyun başında önyüklenecekler. Harf modunda rakam tuşları için sayılar da. */
@@ -89,7 +102,7 @@ export function preloadPlan(
     settings.mode === 'letter'
       ? [...settings.topics, 'numbers']
       : settings.topics;
-  const entries = playlist({ topics });
+  const entries = playlist({ topics, order: 'byTopic' });
   const items = entries.map((e) => e.item);
   return {
     entries,

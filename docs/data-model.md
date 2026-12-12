@@ -19,6 +19,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 ### ProfileSettings (profil içinde)
 - `mode`: `"next" \| "letter" \| "levels"`
 - `topics`: `("animals"\|"colors"\|"vehicles"\|"numbers")[]`
+- `order`: `"mixed" \| "byTopic"` (varsayılan `"mixed"`; birden çok konuda öğe sırası, D-029)
 - `language`: `"tr" \| "en" \| "both"`
 - `voice`: `"files" \| "tts" \| "parent"`
 - `cooldownMs`: 0-3000, varsayılan 2000; `everyKeyNew`: boolean
@@ -52,10 +53,11 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 
 ### `app` (tek kayıt)
 - `activeProfileId`, `parentLock`: `{ corner: true, secretCombo: string \| null }`
+- `setupDone`: boolean, isteğe bağlı; yok ya da false ise ilk açılış kurulumu gösterilir (D-029)
 
 ## İçerik (repoda, salt okunur)
 `content/<topic>.json`: `{ id, tr, en, letterTr, letterEn, image, sound? }` öğeleri; renkte ayrıca `hex` ve `altImage` (D-025), sayıda `value` (1-10). `sound` = `assets/sfx/<topic>/<id>.mp3` (D-022). Ses ve görsel dosyaları `public/assets/` altında, lisansları `assets/LICENSES.md` dosyasında. Yollar sözleşmeyle (D-014): görsel `assets/img/<topic>/<id>.<ext>`, kelime sesi `assets/audio/<lang>/<topic>/<id>.mp3`; öğe anahtarı `<topic>.<id>`.
 
 ## Erişim kuralları
-- Ebeveyn kilidi açılmadan `profiles`, `customLevels` ve `recordings` için yazma ekranı açılmaz.
+- Ebeveyn kilidi açılmadan `profiles`, `customLevels` ve `recordings` için yazma ekranı açılmaz. Tek istisna: ilk açılış kurulumu (`setupDone` yokken) konu, mod ve dili kilitsiz yazar (D-029).
 - Dışa aktarma ya da ağ isteği yok. Service worker yalnızca kendi dosyalarını önbelleğe alır.

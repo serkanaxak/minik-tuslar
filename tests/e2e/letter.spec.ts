@@ -1,10 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-
-async function start(page: Page) {
-  await page.getByTestId('start-button').click();
-  await expect(page.getByTestId('start-screen')).toHaveCount(0);
-}
+import { passSetup } from './helpers';
 
 /** Köşeye 3 sn basıp ebeveyn ekranında seçer ve oyuna döner. */
 async function setup(
@@ -13,7 +9,7 @@ async function setup(
 ) {
   await page.clock.install({ time: 0 });
   await page.goto('/');
-  await start(page);
+  await passSetup(page);
   const vp = page.viewportSize()!;
   await page.mouse.move(vp.width - 20, 20);
   await page.mouse.down();
@@ -72,6 +68,22 @@ test('harf modu: A harfli taşıt, 3 tuşu sayar (üç yuvarlak)', async ({
   await expect.poll(() => reqs).toContain('/assets/audio/en/numbers/three.mp3');
 });
 
+test('harf modu, iki konu karışık: eşleşmeler konu konu döner', async ({
+  page,
+}) => {
+  await setup(page, [
+    ['checkbox', 'Taşıtlar'],
+    ['radio', 'Harfe göre'],
+  ]);
+  const item = page.getByTestId('item');
+  // Karışık listede A sırası "car" ile başlardı; harf araması konu konudur.
+  for (const id of ['horse', 'lion', 'bee', 'car']) {
+    await page.keyboard.press('a');
+    await expect(item).toHaveAttribute('data-item-id', id);
+    await page.clock.runFor(AFTER_SEQUENCE_MS);
+  }
+});
+
 test('renk: ekran açık tona döner, ikinci gelişte nesne', async ({ page }) => {
   await setup(page, [
     ['checkbox', 'Renkler'],
@@ -100,7 +112,7 @@ test('ok: hayvan sağa yürür, yeni öğe gelmez, ekranda kalır', async ({
 }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
-  await start(page);
+  await passSetup(page);
   const item = page.getByTestId('item');
 
   // Öğe yokken ok ilk öğeyi getirir.

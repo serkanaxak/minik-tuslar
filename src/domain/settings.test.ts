@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getTopic } from '../content';
+import type { TopicId } from '../content';
+import { letterPick } from './letter';
 import { INITIAL_STATE, press } from './press';
 import {
   DEFAULT_SETTINGS,
@@ -7,6 +9,7 @@ import {
   playlist,
   preloadPlan,
 } from './settings';
+import type { PlaylistEntry } from './settings';
 
 describe('normalizeSettings', () => {
   it('boş ya da bozuk girdi varsayılanı verir', () => {
@@ -30,6 +33,7 @@ describe('normalizeSettings', () => {
     expect(
       normalizeSettings({
         mode: 'fast',
+        order: 'random',
         language: 'de',
         voice: 1,
         everyKeyNew: 'yes',
@@ -38,6 +42,13 @@ describe('normalizeSettings', () => {
         cooldownMs: '100',
       }),
     ).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it('order: eksik ya da bozuksa karışık, "konu konu" korunur', () => {
+    for (const order of [undefined, null, 'random', 1]) {
+      expect(normalizeSettings({ order }).order).toBe('mixed');
+    }
+    expect(normalizeSettings({ order: 'byTopic' }).order).toBe('byTopic');
   });
 
   it('sessionMinutes null korunur', () => {
@@ -72,20 +83,24 @@ describe('playlist', () => {
   const vehicles = getTopic('vehicles').items;
 
   it('tek konu: yalnız o konunun öğeleri', () => {
-    const list = playlist({ topics: ['colors'] });
+    const list = playlist({ topics: ['colors'], order: 'byTopic' });
     expect(list.map((e) => e.item)).toEqual(colors);
     expect(list.every((e) => e.topic === 'colors')).toBe(true);
   });
 
   it('iki konu seçim sırasından bağımsız TOPICS sırasıyla art arda', () => {
-    const list = playlist({ topics: ['vehicles', 'colors'] });
+    const list = playlist({
+      topics: ['vehicles', 'colors'],
+      order: 'byTopic',
+    });
     expect(list.map((e) => e.item)).toEqual([...colors, ...vehicles]);
   });
 
   it('press konu sınırında geçer ve sonda başa döner', () => {
-    const items = playlist({ topics: ['colors', 'vehicles'] }).map(
-      (e) => e.item,
-    );
+    const items = playlist({
+      topics: ['colors', 'vehicles'],
+      order: 'byTopic',
+    }).map((e) => e.item);
     let state = INITIAL_STATE;
     const seen: string[] = [];
     for (let i = 0; i <= items.length; i++) {
@@ -96,6 +111,91 @@ describe('playlist', () => {
     expect(seen[colors.length - 1]).toBe(colors.at(-1)!.id);
     expect(seen[colors.length]).toBe(vehicles[0]!.id);
     expect(seen.at(-1)).toBe(colors[0]!.id);
+  });
+});
+
+describe('playlist: karışık (D-029)', () => {
+  const mixed = (...topics: TopicId[]) => playlist({ topics, order: 'mixed' });
+  const size = (id: TopicId) => getTopic(id).items.length;
+
+  /** Döngü sınırı dahil art arda iki öğe aynı konudan değil. */
+  const alternates = (list: PlaylistEntry[]) =>
+    list.every((e, i) => e.topic !== list[(i + 1) % list.length]!.topic);
+
+  it('tek konu: konunun kendi sırası', () => {
+    expect(mixed('colors').map((e) => e.item)).toEqual(
+      getTopic('colors').items,
+    );
+  });
+
+  it('iki konu TOPICS sırasıyla dönüşümlü, kısa konu başa sarar', () => {
+    const list = mixed('vehicles', 'colors');
+    const colors = getTopic('colors').items;
+    const vehicles = getTopic('vehicles').items;
+    expect(colors.length).toBeLessThan(vehicles.length);
+    expect(list).toHaveLength(2 * vehicles.length);
+    list.forEach((e, i) => {
+      const items = i % 2 === 0 ? colors : vehicles;
+      expect(e.item).toBe(items[Math.floor(i / 2) % items.length]);
+    });
+    expect(alternates(list)).toBe(true);
+  });
+
+  it('üç konu: liste boyu en uzun konu × 3', () => {
+    const list = mixed('animals', 'colors', 'numbers');
+    expect(list.slice(0, 4).map((e) => e.topic)).toEqual([
+      'animals',
+      'colors',
+      'numbers',
+      'animals',
+    ]);
+    expect(list).toHaveLength(
+      3 * Math.max(size('animals'), size('colors'), size('numbers')),
+    );
+    expect(alternates(list)).toBe(true);
+  });
+});
+
+describe('harf seçimi ve karışık sıra', () => {
+  const settings = {
+    ...DEFAULT_SETTINGS,
+    topics: ['colors', 'vehicles'] as TopicId[],
+  };
+  const items = playlist(settings).map((e) => e.item);
+  const catalog = playlist({ ...settings, order: 'byTopic' });
+
+  it('tekrarsız listede her eşleşme bir kez; "sıradaki" ilk yerinden sürer', () => {
+    // Renkler kısa: karışık listede yinelenir.
+    const orange = getTopic('colors').items.find((i) => i.id === 'orange')!;
+    expect(items.filter((i) => i === orange).length).toBeGreaterThan(1);
+
+    const pick = letterPick({ key: 't', code: 'KeyT' }, 'tr', catalog, [], {})!;
+    const matches = catalog.filter(
+      (e) => e.item.letterTr === pick.entry.item.letterTr,
+    );
+    let cursors = {};
+    const seen = matches.map(() => {
+      const r = letterPick(
+        { key: 't', code: 'KeyT' },
+        'tr',
+        catalog,
+        [],
+        cursors,
+      )!;
+      cursors = r.cursors;
+      return r.entry;
+    });
+    expect(seen).toEqual(matches);
+
+    const picked = press(INITIAL_STATE, 0, settings, items, {
+      item: orange,
+      cursors: {},
+    });
+    expect(picked.state.index).toBe(items.indexOf(orange));
+    const next = press(picked.state, 5000, settings, items);
+    expect(next.effect).toMatchObject({
+      item: items[items.indexOf(orange) + 1],
+    });
   });
 });
 

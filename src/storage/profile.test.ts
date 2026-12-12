@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '../domain/settings';
-import { loadSettings, saveSettings } from './profile';
+import {
+  isSetupDone,
+  loadSettings,
+  markSetupDone,
+  saveSettings,
+} from './profile';
 import type { KeyValueStore } from './profile';
 
 function fakeStore() {
@@ -56,5 +61,25 @@ describe('profil deposu', () => {
       createdAt: 7,
       settings: { language: 'en' },
     });
+  });
+
+  it('setupDone yoksa kurulum gerekir; işaretlenince kalır', async () => {
+    const { store } = fakeStore();
+    await loadSettings(store, 7);
+    expect(await isSetupDone(store)).toBe(false);
+    await markSetupDone(store);
+    await loadSettings(store, 8);
+    expect(await isSetupDone(store)).toBe(true);
+  });
+
+  it('eski app kaydı işaretlenirken korunur', async () => {
+    const { data, store } = fakeStore();
+    const old = {
+      activeProfileId: 'default',
+      parentLock: { corner: true, secretCombo: 'x' },
+    };
+    data.set('app/app', old);
+    await markSetupDone(store);
+    expect(data.get('app/app')).toEqual({ ...old, setupDone: true });
   });
 });
