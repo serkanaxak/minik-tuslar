@@ -133,3 +133,71 @@ describe('holdUntil (D-021)', () => {
     expect(press(held, 500, s, items).effect.type).toBe('showItem');
   });
 });
+
+describe('renk dönüşümü (D-025)', () => {
+  const red = { ...mk('red'), hex: '#ff0000', altImage: 'red-object.svg' };
+  const blue = { ...mk('blue'), hex: '#0000ff', altImage: 'blue-object.svg' };
+  const two = [red, blue];
+
+  it('1. geliş daire, 2. geliş nesne, 3. geliş yine daire; renk başına', () => {
+    let st = INITIAL_STATE;
+    const seen: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      const r = press(st, i * 2000, s, two);
+      st = r.state;
+      if (r.effect.type === 'showItem') {
+        seen.push(`${r.effect.item.id}:${r.effect.alt ? 'alt' : 'image'}`);
+      }
+    }
+    expect(seen).toEqual([
+      'red:image',
+      'blue:image',
+      'red:alt',
+      'blue:alt',
+      'red:image',
+      'blue:image',
+    ]);
+  });
+
+  it('harfle seçilen geliş de aynı sayacı kullanır', () => {
+    const first = press(INITIAL_STATE, 0, s, two).state;
+    const r = press(first, 2000, s, two, { item: red, cursors: { K: 1 } });
+    expect(r.effect).toEqual({ type: 'showItem', item: red, alt: true });
+  });
+
+  it('baloncuk sayacı ilerletmez', () => {
+    const first = press(INITIAL_STATE, 0, s, two).state;
+    const bubble = press(first, 500, s, two, { item: red, cursors: { K: 1 } });
+    expect(bubble.state).toBe(first);
+  });
+});
+
+describe('harfle seçilen öğe', () => {
+  const at = (item: Item) => ({ item, cursors: { A: 1 } });
+
+  it('seçilen gösterilir, "sıradaki" ondan devam eder', () => {
+    const r = press(INITIAL_STATE, 0, s, items, at(items[1]!));
+    expect(r.effect).toEqual({ type: 'showItem', item: items[1] });
+    expect(r.state.cursors).toEqual({ A: 1 });
+    const next = press(r.state, 2000, s, items);
+    expect(next.effect).toEqual({ type: 'showItem', item: items[2] });
+    expect(next.state.cursors).toEqual({ A: 1 });
+  });
+
+  it('listede olmayan öğe (rakam) sırayı değiştirmez', () => {
+    const first = press(INITIAL_STATE, 0, s, items).state;
+    const r = press(first, 2000, s, items, at(mk('three')));
+    expect(r.state.index).toBe(0);
+    expect(press(r.state, 4000, s, items).effect).toEqual({
+      type: 'showItem',
+      item: items[1],
+    });
+  });
+
+  it('bekleme kuralı aynı', () => {
+    const first = press(INITIAL_STATE, 0, s, items).state;
+    expect(press(first, 100, s, items, at(items[2]!)).effect.type).toBe(
+      'bubble',
+    );
+  });
+});

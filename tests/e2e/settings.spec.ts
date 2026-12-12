@@ -36,6 +36,29 @@ async function choose(page: Page, role: 'checkbox' | 'radio', name: string) {
   await page.keyboard.press('Space');
 }
 
+/** Cihazda saklanan ayar (yazma eşzamansız: yenilemeden önce beklenir). */
+function storedSettings(page: Page) {
+  return page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const open = indexedDB.open('minik-tuslar');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const get = db
+            .transaction('profiles')
+            .objectStore('profiles')
+            .get('default');
+          get.onerror = () => reject(get.error);
+          get.onsuccess = () => {
+            db.close();
+            resolve((get.result as { settings?: unknown })?.settings);
+          };
+        };
+      }),
+  );
+}
+
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
@@ -59,6 +82,9 @@ test('üç ayar klavyeyle değişir ve yenilemeden sonra korunur', async ({
   await choose(page, 'radio', 'Harfe göre');
   await choose(page, 'radio', 'İkisi');
 
+  await expect
+    .poll(() => storedSettings(page))
+    .toMatchObject({ topics: ['colors'], mode: 'letter', language: 'both' });
   await page.reload();
   await start(page);
   // İlk öğe saklanan konudan gelir.

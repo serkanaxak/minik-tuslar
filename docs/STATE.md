@@ -3,10 +3,10 @@
 
 ## Şimdi
 - Aktif faz: F2 — plan `docs/plans/F2/` (onaylı)
-- Sıradaki iş: F2-C (doğal sesler) → F2-D → F2-S1
-- F2-B bitti (1 geçici ses hariç, aşağıda); harf modu F2-D'ye kadar "sıradaki" gibi.
+- Sıradaki iş: F2-C (doğal sesler, PR #17 dinleme bekliyor) → F2-S1
+- F2-B bitti (1 geçici ses hariç, aşağıda); F2-D (harf modu, renk tonu, sayma, ok ile yürüme) bitti.
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F2-B
+- Açık PR: F2-C (#17), F2-D
 
 ## Bekleyen işler
 - GEÇİCİ SES (yarın, Gemini kotası açılınca; küçük ayrı PR): `public/assets/audio/en/vehicles/ambulance.mp3` TR kaydının kopyası. Dosyayı sil → `pnpm gen:audio` → `assets/LICENSES.md` satırındaki GEÇİCİ notunu "kelime sesi (D-018)" yap.

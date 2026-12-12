@@ -367,7 +367,7 @@
       "id": "F2-D",
       "phase": "F2",
       "title": "Harfe göre mod ve konuya özel tuş işlevleri (renk tonu, sayma, ok ile yürüme)",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F2-B",
