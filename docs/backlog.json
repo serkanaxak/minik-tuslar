@@ -14,7 +14,7 @@
     {
       "id": "F1",
       "title": "İlk oynanabilir sürüm",
-      "status": "active",
+      "status": "done",
       "goal": "Çocuk tam ekranda hayvanlar konusunu 'sıradaki' modunda TR sesle sakin şekilde oynayabiliyor",
       "exit": [
         "herhangi bir tuş/dokunuş sıradaki hayvanı görsel+TR ses ile gösteriyor (e2e)",
@@ -268,7 +268,7 @@
       "id": "F1-S2",
       "phase": "F1",
       "title": "Mac ve telefonda deneme (kontrol listesi, SW dahil)",
-      "status": "todo",
+      "status": "done",
       "owner": "serkan",
       "deps": [
         "F1-D",

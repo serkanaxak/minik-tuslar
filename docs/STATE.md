@@ -2,17 +2,19 @@
 <!-- ≤40 satır. Ayrıntı backlog.json, plans/ ve decisions.md'de. -->
 
 ## Şimdi
-- Aktif faz: F1 — İlk oynanabilir sürüm (plan hazır)
-- Sıradaki iş: F1-S2 yeniden (Türkçe telaffuz ve köşe ipucu dahil). F1-E birleşti; F1-F PR'da: çıkış ipucu + köşe işareti
+- Aktif faz: F2 — plan yazılmadı; yeni oturumda /devam
+- Sıradaki iş: F2 faz planı
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F1-F
+- Açık PR: yok
 
 ## Bekleyen Serkan işleri
-- F1-S1 — Gemini anahtarı `minik-tuslar-tts` (FaturaKontrol, ücretli) oluşturuldu; Serkan yerel .env'e `GEMINI_API_KEY=` olarak girecek. Anahtar oturum kaydına düştü: silip yenisini açması önerildi.
+- Gemini anahtarı `minik-tuslar-tts` oturum kaydına düşmüştü: silip yenisini açması ve yerel anahtar dosyasını güncellemesi önerildi (F2-B ses üretiminden önce).
 
 ## Engeller
 - yok
 
 ## Handoff (son oturum)
-- F0 kapandı: F0-A (#3) iskelet + CI, F0-B (#4) `_headers` ile CSP. Üretimde CSP ve `/manifest.webmanifest` 200 doğrulandı; CI e2e (Node 22) yeşil.
-- Doğrulanmadı: uygulama içi tarayıcıda SW kaydı "unknown error" verdi (sw.js 200, application/javascript); CI Chromium'da konsol hatası yok. Gerçek Chrome/telefonda F1'de bakılmalı.
+- F1 kapandı: içerik + 10 hayvan (#6), oyun ekranı (#7), Gemini TTS + çalıcı (#8), başlat/tam ekran/köşe kilidi (#9), Türkçe telaffuz (#11), çıkış ipucu (#12). `check.sh --full` yeşil.
+- F1-S2: Serkan güncel sürüm için "hepsi tamam" dedi (2026-12-12); ilk turda Mac Chrome, SW ve Safari'yi ayrıca onaylamıştı.
+- TR ses ayarı: Vindemiatrix, `language: tr-TR`, Türkçe stil talimatı (D-020). F2-B aynı ayarı kullanmalı.
+- Telefonda yakınlaştırma kapalı (`user-scalable=no`), bilinçli tercih.
