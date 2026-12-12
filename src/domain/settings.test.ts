@@ -106,10 +106,10 @@ describe('preloadPlan', () => {
       mode: 'next',
       language: 'tr',
     });
-    expect(plan.items).toEqual(getTopic('colors').items);
+    expect(plan.entries.map((e) => e.item)).toEqual(getTopic('colors').items);
     expect(plan.images).toContain('assets/img/colors/red.svg');
     expect(plan.images).toContain('assets/img/colors/red-object.svg');
-    expect(plan.images).toHaveLength(2 * plan.items.length);
+    expect(plan.images).toHaveLength(2 * plan.entries.length);
     expect(plan.languages).toEqual(['tr']);
   });
 
@@ -119,7 +119,7 @@ describe('preloadPlan', () => {
       mode: 'letter',
       language: 'both',
     });
-    expect(plan.items).toEqual([
+    expect(plan.entries.map((e) => e.item)).toEqual([
       ...getTopic('animals').items,
       ...getTopic('numbers').items,
     ]);
@@ -132,7 +132,7 @@ describe('preloadPlan', () => {
       mode: 'letter',
       language: 'en',
     });
-    expect(plan.items).toEqual(getTopic('numbers').items);
+    expect(plan.entries.map((e) => e.item)).toEqual(getTopic('numbers').items);
     expect(plan.languages).toEqual(['en']);
   });
 });

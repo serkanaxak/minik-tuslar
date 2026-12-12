@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   MAX_CALLS,
   buildRequest,
+  encodeArgs,
   extractAudioBase64,
+  gainDb,
+  measureArgs,
+  parseLoudness,
   outputPath,
   parseArgs,
   planJobs,
@@ -106,5 +110,38 @@ describe('ses üretim betiği (saf parçalar)', () => {
     expect(parseArgs(['--force']).force).toBe(true);
     expect(() => parseArgs(['--bilinmeyen'])).toThrow();
     expect(() => parseArgs(['--voice'])).toThrow();
+  });
+});
+
+describe('loudness (D-015): kısa dosyada da doğru', () => {
+  const summary = [
+    '[Parsed_ebur128_2] t: 0.1 I: -70.0 LUFS',
+    'Summary:',
+    '  Integrated loudness:',
+    '    I:         -13.9 LUFS',
+    '  True peak:',
+    '    Peak:       -3.2 dBFS',
+  ].join('\n');
+
+  it('ölçüm: dosya döngüyle uzatılır (400 ms altı ölçülemez)', () => {
+    const af = measureArgs('a.wav').join(' ');
+    expect(af).toContain('aloop=loop=-1');
+    expect(af).toContain('atrim=duration=6');
+    expect(af).toContain('ebur128=peak=true');
+  });
+  it('özet okunur; okunamazsa hata', () => {
+    expect(parseLoudness(summary)).toEqual({ lufs: -13.9, peakDb: -3.2 });
+    expect(() => parseLoudness('bos')).toThrow();
+  });
+  it('yüksek ses -20 LUFS düzeyine kısılır', () => {
+    expect(gainDb({ lufs: -13.9, peakDb: -3.2 })).toBeCloseTo(-6.1);
+  });
+  it('kısık ses hedefe yükseltilir', () => {
+    expect(gainDb({ lufs: -22.3, peakDb: -2.6 })).toBeCloseTo(2.3);
+  });
+  it('kodlama: sabit kazanç, ardından tepe sınırlayıcı (-4 dBFS)', () => {
+    expect(encodeArgs('a.wav', 'b.mp3', -6.1).join(' ')).toContain(
+      'volume=-6.10dB,alimiter=limit=0.631:level=false',
+    );
   });
 });

@@ -82,7 +82,6 @@ export function preloadPlan(
   settings: Pick<ProfileSettings, 'topics' | 'mode' | 'language'>,
 ): {
   entries: PlaylistEntry[];
-  items: Item[];
   images: string[];
   languages: ('tr' | 'en')[];
 } {
@@ -94,7 +93,6 @@ export function preloadPlan(
   const items = entries.map((e) => e.item);
   return {
     entries,
-    items,
     images: items.flatMap((it) =>
       'altImage' in it ? [it.image, it.altImage as string] : [it.image],
     ),

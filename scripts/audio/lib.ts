@@ -129,26 +129,81 @@ export function planJobs(
   );
 }
 
-/** WAV -> MP3 mono: baş/son sessizlik kırpılır, 10 ms fade-in, loudness normalize (D-015). */
-export function ffmpegArgs(input: string, output: string): string[] {
+/** Loudness hedefi ve tepe sınırı (D-015). */
+const TARGET_LUFS = -20;
+/** -4 dBFS: -3 dBTP sınırının altında pay (MP3 kodlama tepeyi yükseltebilir). */
+const PEAK_LIMIT = 0.631;
+
+const FFMPEG_BASE = ['-hide_banner', '-nostats'];
+
+/** WAV -> kırpılmış mono WAV: baş/son sessizlik kırpılır, 10 ms fade-in. */
+export function trimArgs(input: string, output: string): string[] {
   const trim =
     'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02';
-  const filter = [
-    trim,
-    'areverse',
-    trim,
-    'areverse',
-    'afade=t=in:d=0.01',
-    'loudnorm=I=-20:TP=-3:LRA=7',
-  ].join(',');
+  const filter = [trim, 'areverse', trim, 'areverse', 'afade=t=in:d=0.01'];
   return [
+    ...FFMPEG_BASE,
     '-y',
-    '-loglevel',
-    'error',
     '-i',
     input,
     '-af',
-    filter,
+    filter.join(','),
+    '-ac',
+    '1',
+    output,
+  ];
+}
+
+/**
+ * Loudness ölçümü. 400 ms'den kısa ses ölçülemediği için dosya döngüyle
+ * 6 sn'ye uzatılır (loudnorm bu dosyalarda hedefi tutturamıyordu).
+ */
+export function measureArgs(input: string): string[] {
+  return [
+    ...FFMPEG_BASE,
+    '-i',
+    input,
+    '-af',
+    'aloop=loop=-1:size=2000000,atrim=duration=6,ebur128=peak=true',
+    '-f',
+    'null',
+    '-',
+  ];
+}
+
+export interface Loudness {
+  lufs: number;
+  peakDb: number;
+}
+
+/** ffmpeg ebur128 özetinden (stderr) toplam loudness ve gerçek tepe. */
+export function parseLoudness(stderr: string): Loudness {
+  const summary = stderr.slice(stderr.lastIndexOf('Summary:'));
+  const lufs = /I:\s+(-?[\d.]+) LUFS/.exec(summary)?.[1];
+  const peakDb = /Peak:\s+(-?[\d.]+) dBFS/.exec(summary)?.[1];
+  if (lufs === undefined || peakDb === undefined)
+    throw new Error('Loudness ölçülemedi.');
+  return { lufs: Number(lufs), peakDb: Number(peakDb) };
+}
+
+/** Hedefe götüren sabit kazanç; tepeyi kodlamadaki sınırlayıcı tutar. */
+export function gainDb({ lufs }: Loudness): number {
+  return TARGET_LUFS - lufs;
+}
+
+/** Kazanç uygulanmış MP3 mono (D-015). */
+export function encodeArgs(
+  input: string,
+  output: string,
+  gain: number,
+): string[] {
+  return [
+    ...FFMPEG_BASE,
+    '-y',
+    '-i',
+    input,
+    '-af',
+    `volume=${gain.toFixed(2)}dB,alimiter=limit=${PEAK_LIMIT}:level=false`,
     '-ac',
     '1',
     '-ar',

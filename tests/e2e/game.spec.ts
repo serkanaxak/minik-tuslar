@@ -52,6 +52,16 @@ test('dil "ikisi": TR ve EN sesi aynı origin’den istenir', async ({ page }) =
   page.on('request', (r) => {
     if (r.url().endsWith('.mp3')) reqs.push(new URL(r.url()).pathname);
   });
+  // Çalınan her parçanın süresi ve başlangıcı kaydedilir.
+  await page.addInitScript(() => {
+    const log: { duration: number; when: number }[] = [];
+    Object.assign(window, { played: log });
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (when = 0) {
+      log.push({ duration: this.buffer!.duration, when });
+      start.call(this, when);
+    };
+  });
   await page.reload();
   await page.getByTestId('start-button').click();
   const vp = page.viewportSize()!;
@@ -69,8 +79,35 @@ test('dil "ikisi": TR ve EN sesi aynı origin’den istenir', async ({ page }) =
   await page.getByRole('radio', { name: 'İkisi', exact: true }).check();
   await page.getByRole('button', { name: 'Oyuna dön' }).click();
 
+  // Köşeye basmak da öğe gösterip ses çalar: yalnız tuşun dizisi ölçülsün.
+  await page.evaluate(() => {
+    (window as unknown as { played: unknown[] }).played.length = 0;
+  });
   await page.keyboard.press('a');
   await expect(page.getByTestId('item')).toHaveAttribute('data-item-id', 'cow');
   await expect.poll(() => reqs).toContain('/assets/audio/tr/animals/cow.mp3');
   await expect.poll(() => reqs).toContain('/assets/audio/en/animals/cow.mp3');
+
+  const played = () =>
+    page.evaluate(
+      () =>
+        (window as unknown as { played: { duration: number; when: number }[] })
+          .played,
+    );
+  await expect.poll(async () => (await played()).length).toBe(2);
+  const [first, second] = await played();
+  // Sıra TR, EN: süreler dosyalarla eşleşir ve EN, TR bitince 300 ms sonra.
+  const [trSec, enSec] = await page.evaluate(async () => {
+    const ctx = new AudioContext();
+    return Promise.all(
+      ['tr', 'en'].map(async (lang) => {
+        const res = await fetch(`/assets/audio/${lang}/animals/cow.mp3`);
+        return (await ctx.decodeAudioData(await res.arrayBuffer())).duration;
+      }),
+    );
+  });
+  expect(trSec).not.toBeCloseTo(enSec!, 2);
+  expect(first!.duration).toBeCloseTo(trSec!, 2);
+  expect(second!.duration).toBeCloseTo(enSec!, 2);
+  expect(second!.when - first!.when).toBeCloseTo(first!.duration + 0.3, 2);
 });

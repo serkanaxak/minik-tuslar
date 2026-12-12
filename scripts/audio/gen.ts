@@ -17,7 +17,11 @@ import {
   MODEL,
   buildRequest,
   extractAudioBase64,
-  ffmpegArgs,
+  encodeArgs,
+  gainDb,
+  measureArgs,
+  parseLoudness,
+  trimArgs,
   MAX_CALLS,
   parseArgs,
   planJobs,
@@ -83,13 +87,22 @@ async function synth(
   return Buffer.from(b64, 'base64');
 }
 
+function ffmpeg(args: string[]): string {
+  const r = spawnSync('ffmpeg', args, { encoding: 'utf8' });
+  if (r.status !== 0) fail(`ffmpeg başarısız: ${r.stderr}`);
+  return r.stderr;
+}
+
 function toMp3(wav: Buffer, dest: string): void {
   mkdirSync(dirname(dest), { recursive: true });
-  const tmp = `${dest}.tmp.wav`;
-  writeFileSync(tmp, wav);
-  const r = spawnSync('ffmpeg', ffmpegArgs(tmp, dest), { encoding: 'utf8' });
-  rmSync(tmp, { force: true });
-  if (r.status !== 0) fail(`ffmpeg başarısız: ${r.stderr}`);
+  const raw = `${dest}.raw.wav`;
+  const trimmed = `${dest}.tmp.wav`;
+  writeFileSync(raw, wav);
+  ffmpeg(trimArgs(raw, trimmed));
+  const gain = gainDb(parseLoudness(ffmpeg(measureArgs(trimmed))));
+  ffmpeg(encodeArgs(trimmed, dest, gain));
+  rmSync(raw, { force: true });
+  rmSync(trimmed, { force: true });
 }
 
 function loadItems(): Map<string, { topic: string; item: ContentItem }> {
