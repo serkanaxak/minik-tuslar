@@ -3,13 +3,15 @@
 
 ## Şimdi
 - Aktif faz: F2 — plan `docs/plans/F2/` (onaylı)
-- Sıradaki iş: F2-B (TR+EN sesler), sonra F2-C → F2-D → F2-S1
-- F2-E notu: harf modu F2-D'ye kadar "sıradaki" gibi; F2-B'ye kadar EN ve hayvan dışı konular sessiz.
+- Sıradaki iş: F2-C (doğal sesler) → F2-D → F2-S1
+- F2-B bitti (1 geçici ses hariç, aşağıda); harf modu F2-D'ye kadar "sıradaki" gibi.
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F2-E
+- Açık PR: F2-B
 
-## Bekleyen Serkan işleri
-- Gemini anahtarı `minik-tuslar-tts` oturum kaydına düşmüştü: silip yenisini açması ve yerel anahtar dosyasını güncellemesi önerildi (F2-B ses üretiminden önce).
+## Bekleyen işler
+- GEÇİCİ SES (yarın, Gemini kotası açılınca; küçük ayrı PR): `public/assets/audio/en/vehicles/ambulance.mp3` TR kaydının kopyası. Dosyayı sil → `pnpm gen:audio` → `assets/LICENSES.md` satırındaki GEÇİCİ notunu "kelime sesi (D-018)" yap.
+- F2-S1 (Serkan): yeni sesleri dinlemek.
+- Gemini anahtarı: mevcut anahtarla devam onaylandı; yenilemek isteğe bağlı, öneri sürüyor. Yedek anahtar ayrı Google Cloud projesinden olmalı (D-027).
 
 ## Engeller
 - yok

@@ -324,7 +324,7 @@
       "id": "F2-B",
       "phase": "F2",
       "title": "TR+EN kelime sesleri ve dil dizisi (tr/en/ikisi), öğe ses bitene dek kalır",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F2-A",
