@@ -1,6 +1,6 @@
-import { TOPICS } from '../content';
-import type { Item } from '../content';
-import type { Language } from '../domain/settings';
+import type { Item, TopicId } from '../content';
+import { scheduleSequence, soundPlan } from '../domain/sequence';
+import type { PlaylistEntry, Language } from '../domain/settings';
 import type { AudioPort } from './port';
 
 /** Ana kazanç tavanı (D-015): hiçbir ses bundan yüksek çalmaz. */
@@ -18,18 +18,23 @@ interface GainLike {
   gain: { value: number };
   connect(dest: unknown): void;
 }
+interface BufferLike {
+  /** saniye */
+  duration: number;
+}
 interface SourceLike {
   buffer: unknown;
   connect(dest: unknown): void;
-  start(): void;
+  start(when?: number): void;
   stop(): void;
   onended: (() => void) | null;
 }
 export interface AudioContextLike {
   state: string;
+  currentTime: number;
   destination: unknown;
   resume(): Promise<void>;
-  decodeAudioData(data: ArrayBuffer): Promise<unknown>;
+  decodeAudioData(data: ArrayBuffer): Promise<BufferLike>;
   createGain(): GainLike;
   createBufferSource(): SourceLike;
 }
@@ -43,15 +48,15 @@ export interface PlayerDeps {
 }
 
 export function createPlayer(deps: PlayerDeps): AudioPort & {
-  preload(items: readonly Item[], lang: 'tr' | 'en'): Promise<void>;
+  preload(entries: readonly PlaylistEntry[], lang: 'tr' | 'en'): Promise<void>;
   /** Kullanıcı dokunuşunda ses bağlamını açar. */
   unlock(): void;
 } {
   let ctx: AudioContextLike | null = null;
   let master: GainLike | null = null;
-  let current: SourceLike | null = null;
+  let current: SourceLike[] = [];
   let playToken = 0;
-  const buffers = new Map<string, unknown>();
+  const buffers = new Map<string, BufferLike>();
 
   function ensure(): AudioContextLike | null {
     if (ctx) return ctx;
@@ -70,12 +75,7 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     return ctx;
   }
 
-  function pathOf(item: Item, lang: 'tr' | 'en'): string {
-    const topic = TOPICS.find((t) => t.items.includes(item))?.id ?? '';
-    return wordAudioPath(lang, topic, item.id);
-  }
-
-  async function load(path: string): Promise<unknown> {
+  async function load(path: string): Promise<BufferLike | null> {
     const hit = buffers.get(path);
     if (hit) return hit;
     const c = ensure();
@@ -93,17 +93,42 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
 
   function stop() {
     playToken++;
-    try {
-      current?.stop();
-    } catch {
-      /* zaten bitmiş */
+    for (const src of current) {
+      try {
+        src.stop();
+      } catch {
+        /* zaten bitmiş */
+      }
     }
-    current = null;
+    current = [];
+  }
+
+  /** Parçaları ses saatine dizer; aralar domain kuralından gelir. */
+  function startSequence(
+    c: AudioContextLike,
+    out: GainLike,
+    parts: readonly BufferLike[],
+  ): number | null {
+    const plan = scheduleSequence(parts.map((b) => b.duration * 1000));
+    const t0 = c.currentTime;
+    parts.forEach((buf, i) => {
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      src.connect(out);
+      src.onended = () => {
+        current = current.filter((s) => s !== src);
+      };
+      current.push(src);
+      src.start(t0 + plan.startsMs[i]! / 1000);
+    });
+    return plan.totalMs;
   }
 
   return {
-    async preload(items, lang) {
-      await Promise.all(items.map((it) => load(pathOf(it, lang))));
+    async preload(entries, lang) {
+      await Promise.all(
+        entries.map((e) => load(wordAudioPath(lang, e.topic, e.item.id))),
+      );
     },
     unlock() {
       try {
@@ -114,30 +139,33 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
         /* yok say */
       }
     },
-    playWord(item: Item, lang: Language) {
-      const l = lang === 'en' ? 'en' : 'tr';
+    async playItem(item: Item, topic: TopicId, language: Language) {
       try {
+        // Yeni öğe eski diziyi hemen keser.
+        stop();
+        const token = playToken;
         const c = ensure();
-        if (!c) return;
-        const token = ++playToken;
+        if (!c) return null;
         void c.resume().catch(() => {});
-        void load(pathOf(item, l))
-          .then((buf) => {
-            // Daha yeni bir basış olduysa eski yükleme sesi kesmez/değiştirmez.
-            if (token !== playToken || !buf || !master) return;
-            stop();
-            const src = c.createBufferSource();
-            src.buffer = buf;
-            src.connect(master);
-            src.onended = () => {
-              if (current === src) current = null;
-            };
-            current = src;
-            src.start();
-          })
-          .catch(() => {});
+        const loaded = await Promise.all(
+          soundPlan(item, language).map((part) =>
+            load(
+              part.kind === 'word'
+                ? wordAudioPath(part.lang, topic, item.id)
+                : part.path,
+            ),
+          ),
+        );
+        // Daha yeni bir basış olduysa eski yükleme çalınmaz.
+        if (token !== playToken || !master) return null;
+        return startSequence(
+          c,
+          master,
+          loaded.filter((b) => b !== null),
+        );
       } catch {
         /* ses hatası görseli bozmaz */
+        return null;
       }
     },
     stop,

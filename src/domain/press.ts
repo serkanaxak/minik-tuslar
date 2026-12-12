@@ -7,6 +7,8 @@ export interface GameState {
   index: number | null;
   /** Son öğenin gösterildiği an (ms); saat dışarıdan gelir. */
   shownAt: number | null;
+  /** Ses dizisinin biteceği an (D-021); süre bilinmiyorsa yok. */
+  holdUntil?: number;
 }
 
 export type PressEffect = { type: 'showItem'; item: Item } | { type: 'bubble' };
@@ -26,11 +28,16 @@ export function press(
 ): { state: GameState; effect: PressEffect } {
   if (items.length === 0) return { state, effect: { type: 'bubble' } };
 
+  // Öğe max(bekleme, dizi bitişi) kadar kalır; everyKeyNew ikisini de yok sayar.
   const cooling =
     !settings.everyKeyNew &&
     state.shownAt !== null &&
     now >= state.shownAt &&
-    now - state.shownAt < clampCooldown(settings.cooldownMs);
+    now <
+      Math.max(
+        state.shownAt + clampCooldown(settings.cooldownMs),
+        state.holdUntil ?? 0,
+      );
   if (cooling) return { state, effect: { type: 'bubble' } };
 
   const index = state.index === null ? 0 : (state.index + 1) % items.length;

@@ -1,14 +1,21 @@
-import type { Item } from '../content';
+import type { Item, TopicId } from '../content';
 import type { Language } from '../domain/settings';
 
 export interface AudioPort {
-  playWord(item: Item, lang: Language): void;
+  /**
+   * Öğenin ses dizisini çalar. Dizi başlayınca toplam süresini (ms) döndürür;
+   * çalınamadıysa ya da yeni bir çağrıyla kesildiyse null.
+   */
+  playItem(
+    item: Item,
+    topic: TopicId,
+    language: Language,
+  ): Promise<number | null>;
   stop(): void;
   unlock?(): void;
 }
 
-/** Gerçek çalıcı F1-C'de gelir. */
 export const noopAudio: AudioPort = {
-  playWord() {},
+  playItem: () => Promise.resolve(null),
   stop() {},
 };

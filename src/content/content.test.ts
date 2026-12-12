@@ -52,6 +52,21 @@ describe('içerik', () => {
     });
   }
 
+  it('her öğenin TR ve EN kelime sesi var, ≤ 40 KB', () => {
+    for (const lang of ['tr', 'en']) {
+      for (const topic of TOPICS) {
+        for (const i of topic.items) {
+          const f = join(
+            root,
+            `public/assets/audio/${lang}/${topic.id}/${i.id}.mp3`,
+          );
+          expect(existsSync(f), f).toBe(true);
+          expect(statSync(f).size, f).toBeLessThanOrEqual(40 * 1024);
+        }
+      }
+    }
+  });
+
   it('renklerde hex ve nesne görseli', () => {
     for (const i of COLORS) {
       expect(i.hex).toMatch(/^#[0-9a-f]{6}$/);

@@ -46,3 +46,31 @@ test('öğe gösteriminde doğru ses dosyası aynı origin’den istenir', async
   await expect(page.getByTestId('item')).toHaveAttribute('data-item-id', 'cow');
   await expect.poll(() => reqs).toContain('/assets/audio/tr/animals/cow.mp3');
 });
+
+test('dil "ikisi": TR ve EN sesi aynı origin’den istenir', async ({ page }) => {
+  const reqs: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith('.mp3')) reqs.push(new URL(r.url()).pathname);
+  });
+  await page.reload();
+  await page.getByTestId('start-button').click();
+  const vp = page.viewportSize()!;
+  await page.mouse.move(vp.width - 20, 20);
+  await page.mouse.down();
+  await page.clock.runFor(3000);
+  await page.mouse.up();
+  const label = await page
+    .getByTestId('lock-dialog')
+    .locator('label')
+    .innerText();
+  const m = /(\d+) \+ (\d+)/.exec(label)!;
+  await page.getByTestId('lock-answer').fill(String(+m[1]! + +m[2]!));
+  await page.keyboard.press('Enter');
+  await page.getByRole('radio', { name: 'İkisi', exact: true }).check();
+  await page.getByRole('button', { name: 'Oyuna dön' }).click();
+
+  await page.keyboard.press('a');
+  await expect(page.getByTestId('item')).toHaveAttribute('data-item-id', 'cow');
+  await expect.poll(() => reqs).toContain('/assets/audio/tr/animals/cow.mp3');
+  await expect.poll(() => reqs).toContain('/assets/audio/en/animals/cow.mp3');
+});

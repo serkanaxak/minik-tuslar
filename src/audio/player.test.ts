@@ -10,14 +10,18 @@ function fakeCtx() {
   }[] = [];
   const gain = { gain: { value: 1 }, connect: vi.fn() };
   const ctx: AudioContextLike = {
+    currentTime: 10,
     state: 'suspended',
     destination: {},
     resume: vi.fn(async () => {}),
-    decodeAudioData: vi.fn(async () => ({})),
+    // Süre dosya boyundan: fakeFetch TR için 8, EN için 16 bayt döner.
+    decodeAudioData: vi.fn(async (data: ArrayBuffer) => ({
+      duration: data.byteLength / 8,
+    })),
     createGain: () => gain,
     createBufferSource: () => {
       const s = {
-        buffer: null,
+        buffer: null as unknown,
         connect: vi.fn(),
         start: vi.fn(),
         stop: vi.fn(),
@@ -49,7 +53,7 @@ describe('ses çalıcı', () => {
       createContext: () => f.ctx,
       fetchFn,
       baseUrl: '/',
-    }).playWord(cow, 'tr');
+    }).playItem(cow, 'animals', 'tr');
     await flush();
     expect(f.gain.gain.value).toBe(MAX_GAIN);
     expect(fetchFn).toHaveBeenCalledWith('/assets/audio/tr/animals/cow.mp3');
@@ -62,9 +66,9 @@ describe('ses çalıcı', () => {
       fetchFn: ok,
       baseUrl: '/',
     });
-    p.playWord(cow, 'tr');
+    p.playItem(cow, 'animals', 'tr');
     await flush();
-    p.playWord(cow, 'tr');
+    p.playItem(cow, 'animals', 'tr');
     await flush();
     expect(f.sources).toHaveLength(2);
     expect(f.sources[0]!.stop).toHaveBeenCalled();
@@ -80,7 +84,7 @@ describe('ses çalıcı', () => {
       fetchFn: ok,
       baseUrl: '/',
     });
-    expect(() => p.playWord(cow, 'tr')).not.toThrow();
+    expect(() => p.playItem(cow, 'animals', 'tr')).not.toThrow();
     await flush();
     expect(f.sources).toHaveLength(0);
     const p2 = createPlayer({
@@ -90,7 +94,7 @@ describe('ses çalıcı', () => {
       },
       baseUrl: '/',
     });
-    expect(() => p2.playWord(cow, 'tr')).not.toThrow();
+    expect(() => p2.playItem(cow, 'animals', 'tr')).not.toThrow();
     await flush();
   });
   it('eski yükleme yeni basışı ezmez', async () => {
@@ -107,11 +111,73 @@ describe('ses çalıcı', () => {
       fetchFn,
       baseUrl: '/',
     });
-    p.playWord(cow, 'tr');
-    p.playWord(second, 'tr');
+    p.playItem(cow, 'animals', 'tr');
+    p.playItem(second, 'animals', 'tr');
     await flush();
     release();
     await flush();
     expect(f.sources).toHaveLength(1);
+  });
+});
+
+const byLang = async (url: string) => ({
+  ok: true,
+  arrayBuffer: async () => new ArrayBuffer(url.includes('/en/') ? 16 : 8),
+});
+const player = (f: ReturnType<typeof fakeCtx>, fetchFn = byLang) =>
+  createPlayer({ createContext: () => f.ctx, fetchFn, baseUrl: '/' });
+
+describe('ses dizisi (D-021)', () => {
+  it('ikisi: TR sonra EN, 300 ms arayla; toplam süre döner', async () => {
+    const f = fakeCtx();
+    const fetchFn = vi.fn(byLang);
+    const ms = await player(f, fetchFn).playItem(cow, 'animals', 'both');
+    expect(fetchFn.mock.calls.map((c) => c[0])).toEqual([
+      '/assets/audio/tr/animals/cow.mp3',
+      '/assets/audio/en/animals/cow.mp3',
+    ]);
+    expect(f.sources.map((s) => s.start.mock.calls[0]![0])).toEqual([10, 11.3]);
+    expect(ms).toBe(3300);
+  });
+
+  it('yeni öğe eski dizinin bütün parçalarını hemen keser', async () => {
+    const f = fakeCtx();
+    const p = player(f);
+    await p.playItem(cow, 'animals', 'both');
+    const next = p.playItem(cow, 'animals', 'tr');
+    expect(f.sources[0]!.stop).toHaveBeenCalled();
+    expect(f.sources[1]!.stop).toHaveBeenCalled();
+    expect(await next).toBe(1000);
+  });
+
+  it('kesilen çağrı süre bildirmez', async () => {
+    const f = fakeCtx();
+    const p = player(f);
+    const first = p.playItem(cow, 'animals', 'tr');
+    const second = p.playItem(cow, 'animals', 'en');
+    expect(await first).toBeNull();
+    expect(await second).toBe(2000);
+    expect(f.sources).toHaveLength(1);
+  });
+
+  it('bir parça yüklenemezse diğeri çalar', async () => {
+    const f = fakeCtx();
+    const ms = await player(f, async (url) => ({
+      ...(await byLang(url)),
+      ok: !url.includes('/tr/'),
+    })).playItem(cow, 'animals', 'both');
+    expect(f.sources).toHaveLength(1);
+    expect(f.sources[0]!.start).toHaveBeenCalledWith(10);
+    expect(ms).toBe(2000);
+  });
+
+  it('hiçbir parça yüklenemezse süre bilinmiyor', async () => {
+    const f = fakeCtx();
+    const ms = await player(f, async (url) => ({
+      ...(await byLang(url)),
+      ok: false,
+    })).playItem(cow, 'animals', 'both');
+    expect(ms).toBeNull();
+    expect(f.sources).toHaveLength(0);
   });
 });
