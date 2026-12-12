@@ -68,6 +68,22 @@ test('harf modu: A harfli taşıt, 3 tuşu sayar (üç yuvarlak)', async ({
   await expect.poll(() => reqs).toContain('/assets/audio/en/numbers/three.mp3');
 });
 
+test('harf modu, iki konu karışık: eşleşmeler konu konu döner', async ({
+  page,
+}) => {
+  await setup(page, [
+    ['checkbox', 'Taşıtlar'],
+    ['radio', 'Harfe göre'],
+  ]);
+  const item = page.getByTestId('item');
+  // Karışık listede A sırası "car" ile başlardı; harf araması konu konudur.
+  for (const id of ['horse', 'lion', 'bee', 'car']) {
+    await page.keyboard.press('a');
+    await expect(item).toHaveAttribute('data-item-id', id);
+    await page.clock.runFor(AFTER_SEQUENCE_MS);
+  }
+});
+
 test('renk: ekran açık tona döner, ikinci gelişte nesne', async ({ page }) => {
   await setup(page, [
     ['checkbox', 'Renkler'],

@@ -81,7 +81,7 @@ test('ayarlar: kilit sorusu → form → konu konu → Bitti → oyna', async ({
 
   const settings = page.getByTestId('settings-button');
   const box = (await settings.boundingBox())!;
-  expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48);
+  expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(64);
 
   // Yanlış cevap: form açılmaz.
   await settings.click();

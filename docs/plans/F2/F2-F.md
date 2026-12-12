@@ -9,7 +9,7 @@ F2-S1 geri bildirimi (D-028): ilk açılışta ayar bulunmuyor, çoklu konu kar�
 - Harf modu sıradan etkilenmez: `letterPick` tekrarsız (konu konu) listeyle çalışır; "sıradaki" seçilen öğenin sıralı listedeki ilk yerinden sürer.
 - Kurulum bayrağı: `app` kaydında `setupDone: boolean`. Yok ya da false ise kurulum gösterilir (bugünkü cihazlar da bir kez görür, saklı ayarlar seçili gelir). IndexedDB sürümü değişmez.
 - Kurulum (ebeveyn için, kilitsiz): Konu (çoklu) → Mod → Dil → Oyna; İleri/Geri, seçim hemen saklanır. Bayrak yalnız Oyna'da yazılır; aynı basış oyunu başlatır (tam ekran + ses açma). Sıra seçimi kurulumda yok.
-- Başlat ekranı: büyük oynat + köşede küçük ayarlar düğmesi (dişli, ≥ 48 px, sakin). Basınca mevcut kilit sorusu (`LockDialog`), doğruysa ayar formu; "Bitti" başlat ekranına döner.
+- Başlat ekranı: büyük oynat + köşede küçük ayarlar düğmesi (dişli, ≥ 64 px, sakin). Basınca mevcut kilit sorusu (`LockDialog`), doğruysa ayar formu; "Bitti" başlat ekranına döner.
 - Ayar formu tek bileşen (oyun içi ebeveyn ekranı da kullanır). Yeni "Sıra" (karışık / konu konu) yalnız ≥ 2 konuda görünür.
 - Metinler `tr.ts`/`en.ts`; `docs/data-model.md` `order` ve `setupDone` ile güncellenir.
 
