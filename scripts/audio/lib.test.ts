@@ -35,8 +35,9 @@ describe('ses üretim betiği (saf parçalar)', () => {
     const c = b.input[0]!.content[0]!;
     expect(b.generation_config.speech_config[0]!.language).toBe('tr-TR');
     expect(c.text).toBe('İnek');
-    expect(c.annotations[0]!.style).toMatch(/native Turkish/i);
-    expect(c.annotations[0]!.style).toMatch(/slowly/);
+    expect(c.annotations[0]!.style).toBe(
+      'Ana dili Türkçe olan, İstanbul Türkçesi konuşan sıcak bir anne sesi; tek kelime, yavaş ve net',
+    );
   });
   it('en isteği: en-US, Türkçe talimat yok', () => {
     const b = buildRequest('Cow', 'Vindemiatrix', 'en');

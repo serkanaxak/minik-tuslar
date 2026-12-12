@@ -3,9 +3,9 @@
 
 ## Şimdi
 - Aktif faz: F1 — İlk oynanabilir sürüm (plan hazır)
-- Sıradaki iş: F1-S2 (Serkan). F1-D PR'da: başlat ekranı, tam ekran, tuş yakalama, köşe kilidi
+- Sıradaki iş: F1-F (çıkış ipucu), sonra F1-S2 yeniden. F1-E PR'da: TR sesler Türkçe telaffuzla yenilendi
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F1-D
+- Açık PR: F1-E
 
 ## Bekleyen Serkan işleri
 - F1-S1 — Gemini anahtarı `minik-tuslar-tts` (FaturaKontrol, ücretli) oluşturuldu; Serkan yerel .env'e `GEMINI_API_KEY=` olarak girecek. Anahtar oturum kaydına düştü: silip yenisini açması önerildi.

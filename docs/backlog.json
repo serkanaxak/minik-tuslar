@@ -229,7 +229,7 @@
       "id": "F1-E",
       "phase": "F1",
       "title": "Hata: TR kelime sesleri İngilizce aksanlı — Türkçe telaffuzla yeniden üretim (önce regresyon testi)",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F1-C"

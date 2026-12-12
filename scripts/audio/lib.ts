@@ -9,7 +9,7 @@ const STYLE_BASE =
   'a single word, spoken slowly, warmly and gently, as to a two-year-old child';
 
 export const STYLES = {
-  tr: `${STYLE_BASE}, pronounced as a native Turkish speaker would, with authentic Turkish pronunciation and no English accent`,
+  tr: 'Ana dili Türkçe olan, İstanbul Türkçesi konuşan sıcak bir anne sesi; tek kelime, yavaş ve net',
   en: STYLE_BASE,
 } as const;
 
@@ -49,7 +49,10 @@ export function buildRequest(
   text: string,
   voice: string,
   lang: Lang,
-  opts: { model?: string; languageCode?: string } = {},
+  opts: {
+    model?: string;
+    languageCode?: string;
+  } = {},
 ) {
   return {
     model: opts.model ?? MODEL,
