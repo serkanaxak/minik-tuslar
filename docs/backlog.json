@@ -282,7 +282,7 @@
       "id": "F2-A",
       "phase": "F2",
       "title": "4 konunun öğeleri ve görselleri (hayvan 20, renk 8, taşıt 12, sayı 1-10)",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F1-A"
