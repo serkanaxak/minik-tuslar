@@ -1,0 +1,82 @@
+[
+  {
+    "id": "red",
+    "tr": "kırmızı",
+    "en": "red",
+    "letterTr": "K",
+    "letterEn": "R",
+    "image": "assets/img/colors/red.svg",
+    "hex": "#e53935",
+    "altImage": "assets/img/colors/red-object.svg"
+  },
+  {
+    "id": "orange",
+    "tr": "turuncu",
+    "en": "orange",
+    "letterTr": "T",
+    "letterEn": "O",
+    "image": "assets/img/colors/orange.svg",
+    "hex": "#fb8c00",
+    "altImage": "assets/img/colors/orange-object.svg"
+  },
+  {
+    "id": "yellow",
+    "tr": "sarı",
+    "en": "yellow",
+    "letterTr": "S",
+    "letterEn": "Y",
+    "image": "assets/img/colors/yellow.svg",
+    "hex": "#fdd835",
+    "altImage": "assets/img/colors/yellow-object.svg"
+  },
+  {
+    "id": "green",
+    "tr": "yeşil",
+    "en": "green",
+    "letterTr": "Y",
+    "letterEn": "G",
+    "image": "assets/img/colors/green.svg",
+    "hex": "#43a047",
+    "altImage": "assets/img/colors/green-object.svg"
+  },
+  {
+    "id": "blue",
+    "tr": "mavi",
+    "en": "blue",
+    "letterTr": "M",
+    "letterEn": "B",
+    "image": "assets/img/colors/blue.svg",
+    "hex": "#1e88e5",
+    "altImage": "assets/img/colors/blue-object.svg"
+  },
+  {
+    "id": "purple",
+    "tr": "mor",
+    "en": "purple",
+    "letterTr": "M",
+    "letterEn": "P",
+    "image": "assets/img/colors/purple.svg",
+    "hex": "#8e24aa",
+    "altImage": "assets/img/colors/purple-object.svg"
+  },
+  {
+    "id": "pink",
+    "tr": "pembe",
+    "en": "pink",
+    "letterTr": "P",
+    "letterEn": "P",
+    "image": "assets/img/colors/pink.svg",
+    "hex": "#f06292",
+    "altImage": "assets/img/colors/pink-object.svg"
+  },
+  {
+    "id": "brown",
+    "tr": "kahverengi",
+    "en": "brown",
+    "letterTr": "K",
+    "letterEn": "B",
+    "image": "assets/img/colors/brown.svg",
+    "hex": "#8d6e63",
+    "altImage": "assets/img/colors/brown-object.svg"
+  }
+]

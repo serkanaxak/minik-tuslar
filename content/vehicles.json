@@ -1,0 +1,98 @@
+[
+  {
+    "id": "car",
+    "tr": "araba",
+    "en": "car",
+    "letterTr": "A",
+    "letterEn": "C",
+    "image": "assets/img/vehicles/car.svg"
+  },
+  {
+    "id": "bus",
+    "tr": "otobüs",
+    "en": "bus",
+    "letterTr": "O",
+    "letterEn": "B",
+    "image": "assets/img/vehicles/bus.svg"
+  },
+  {
+    "id": "truck",
+    "tr": "kamyon",
+    "en": "truck",
+    "letterTr": "K",
+    "letterEn": "T",
+    "image": "assets/img/vehicles/truck.svg"
+  },
+  {
+    "id": "train",
+    "tr": "tren",
+    "en": "train",
+    "letterTr": "T",
+    "letterEn": "T",
+    "image": "assets/img/vehicles/train.svg"
+  },
+  {
+    "id": "airplane",
+    "tr": "uçak",
+    "en": "airplane",
+    "letterTr": "U",
+    "letterEn": "A",
+    "image": "assets/img/vehicles/airplane.svg"
+  },
+  {
+    "id": "ship",
+    "tr": "gemi",
+    "en": "ship",
+    "letterTr": "G",
+    "letterEn": "S",
+    "image": "assets/img/vehicles/ship.svg"
+  },
+  {
+    "id": "bicycle",
+    "tr": "bisiklet",
+    "en": "bicycle",
+    "letterTr": "B",
+    "letterEn": "B",
+    "image": "assets/img/vehicles/bicycle.svg"
+  },
+  {
+    "id": "motorcycle",
+    "tr": "motosiklet",
+    "en": "motorcycle",
+    "letterTr": "M",
+    "letterEn": "M",
+    "image": "assets/img/vehicles/motorcycle.svg"
+  },
+  {
+    "id": "helicopter",
+    "tr": "helikopter",
+    "en": "helicopter",
+    "letterTr": "H",
+    "letterEn": "H",
+    "image": "assets/img/vehicles/helicopter.svg"
+  },
+  {
+    "id": "tractor",
+    "tr": "traktör",
+    "en": "tractor",
+    "letterTr": "T",
+    "letterEn": "T",
+    "image": "assets/img/vehicles/tractor.svg"
+  },
+  {
+    "id": "firetruck",
+    "tr": "itfaiye",
+    "en": "firetruck",
+    "letterTr": "İ",
+    "letterEn": "F",
+    "image": "assets/img/vehicles/firetruck.svg"
+  },
+  {
+    "id": "ambulance",
+    "tr": "ambulans",
+    "en": "ambulance",
+    "letterTr": "A",
+    "letterEn": "A",
+    "image": "assets/img/vehicles/ambulance.svg"
+  }
+]

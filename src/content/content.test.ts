@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { TOPICS, getTopic, itemKey } from './index';
+import { COLORS, NUMBERS, TOPICS, getTopic, itemKey } from './index';
 
 const root = join(__dirname, '../..');
 
@@ -12,9 +12,25 @@ function walk(dir: string): string[] {
   });
 }
 
+const MIN_ITEMS = { animals: 20, colors: 8, vehicles: 12, numbers: 10 };
+
+function expectImage(path: string, expected: string) {
+  const f = join(root, 'public', path);
+  expect(path).toBe(expected);
+  expect(existsSync(f), f).toBe(true);
+  expect(statSync(f).size, f).toBeLessThanOrEqual(50 * 1024);
+}
+
 describe('içerik', () => {
+  it('konu sırası', () => {
+    expect(TOPICS.map((t) => t.id)).toEqual(Object.keys(MIN_ITEMS));
+  });
+
   for (const topic of TOPICS) {
     describe(topic.id, () => {
+      it('öğe sayısı alt sınırın üstünde', () => {
+        expect(topic.items.length).toBeGreaterThanOrEqual(MIN_ITEMS[topic.id]);
+      });
       it('id benzersiz ve ASCII', () => {
         const ids = topic.items.map((i) => i.id);
         expect(new Set(ids).size).toBe(ids.length);
@@ -30,18 +46,30 @@ describe('içerik', () => {
       });
       it('görsel dosyası var, ≤ 50 KB', () => {
         for (const i of topic.items) {
-          const f = join(root, 'public', i.image);
-          expect(i.image).toBe(`assets/img/${topic.id}/${i.id}.svg`);
-          expect(existsSync(f), f).toBe(true);
-          expect(statSync(f).size).toBeLessThanOrEqual(50 * 1024);
+          expectImage(i.image, `assets/img/${topic.id}/${i.id}.svg`);
         }
       });
     });
   }
 
+  it('renklerde hex ve nesne görseli', () => {
+    for (const i of COLORS) {
+      expect(i.hex).toMatch(/^#[0-9a-f]{6}$/);
+      expectImage(i.altImage, `assets/img/colors/${i.id}-object.svg`);
+    }
+  });
+
+  it('sayılarda value 1-10, id sırasıyla uyumlu', () => {
+    const items = NUMBERS;
+    expect(items.map((i) => i.value)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(items.map((i) => i.id).join(' ')).toBe(
+      'one two three four five six seven eight nine ten',
+    );
+  });
+
   it('itemKey ve getTopic', () => {
     expect(itemKey('animals', 'cow')).toBe('animals.cow');
-    expect(getTopic('animals').items.length).toBeGreaterThanOrEqual(10);
+    expect(getTopic('vehicles').id).toBe('vehicles');
   });
 });
 
