@@ -10,3 +10,6 @@ playwright-report/
 
 # Ses örnekleri (F1-C), commit edilmez
 scripts/audio/samples/
+
+# Doğal ses ham dosyaları (F2-C), commit edilmez
+scripts/sfx/raw/

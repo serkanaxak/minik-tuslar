@@ -40,3 +40,26 @@
   outline: 3px solid #1d4e89;
   outline-offset: 3px;
 }
+
+.credits {
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.credits summary {
+  min-height: 44px;
+  line-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.credits summary:focus-visible {
+  outline: 3px solid #1d4e89;
+  outline-offset: 3px;
+}
+
+.credits ul {
+  padding-left: 20px;
+  font-size: 0.8rem;
+}

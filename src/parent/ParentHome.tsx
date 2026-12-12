@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { TOPICS } from '../content';
+import credits from '../content/sfx-credits.json';
 import type { TopicId } from '../content';
 import type { ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
@@ -78,6 +79,7 @@ export function ParentHome({
           ]}
           onSelect={(language) => onChange({ ...settings, language })}
         />
+        <Credits />
         {storageFailed ? <p role="status">{tr.storageFailed}</p> : null}
         <div className="dialog-actions">
           <button
@@ -94,6 +96,23 @@ export function ParentHome({
         </div>
       </section>
     </div>
+  );
+}
+
+/** Doğal seslerin atıfları (CC-BY/SA, D-022). Bağlantı değil düz metin. */
+function Credits() {
+  return (
+    <details className="credits">
+      <summary>{tr.licensesTitle}</summary>
+      <p>{tr.licensesNote}</p>
+      <ul>
+        {credits.map((c) => (
+          <li key={c.key}>
+            “{c.title}” — {c.author} — {c.license} ({c.licenseUrl}) — {c.page}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 

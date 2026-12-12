@@ -164,3 +164,30 @@
 | `public/assets/audio/en/vehicles/tractor.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/en/vehicles/firetruck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/en/vehicles/ambulance.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | GEÇİCİ: TR ambulance kaydının kopyası; EN sesi üretilince değiştirilecek |
+| `public/assets/sfx/animals/cow.mp3` | https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg | CC-BY-SA | Secretlondon; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/cat.mp3` | https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav | CC0 | freemaster2; CC0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/dog.mp3` | https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg | CC-BY-SA | Amada44; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/duck.mp3` | https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg | CC-BY-SA | Jonathon Jongsma; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/chicken.mp3` | https://commons.wikimedia.org/wiki/File:Voice_of_Poland_chicken.ogg | CC-BY-SA | Nokia ST; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/sheep.mp3` | https://commons.wikimedia.org/wiki/File:Mudchute_sheep_1.ogg | CC-BY-SA | Secretlondon; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/horse.mp3` | https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga | CC-BY | Lemasson A, Remeuf K, Trabalon M, Cuir F, Hausberger M; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/lion.mp3` | https://commons.wikimedia.org/wiki/File:Lionroar.wav | CC-BY | Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/elephant.mp3` | https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg | CC0 | தகவலுழவன்; CC0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/monkey.mp3` | https://commons.wikimedia.org/wiki/File:Pant-hoot_call_made_by_a_male_chimpanzee.ogg | CC-BY | Pawel Fedurek et al.; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/frog.mp3` | https://commons.wikimedia.org/wiki/File:Hyla_arborea_(HS).ogg | CC-BY-SA | Hsuepfle; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/bird.mp3` | https://commons.wikimedia.org/wiki/File:Bird_chirp_2_(Gravity_Sound).mp3 | CC-BY | Gravity Sound; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/bee.mp3` | https://commons.wikimedia.org/wiki/File:Honeybee-hive.ogg | CC0 | Skinkie; CC0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/donkey.mp3` | https://commons.wikimedia.org/wiki/File:157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav | CC0 | felix-blume; CC0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/rooster.mp3` | https://commons.wikimedia.org/wiki/File:Young_rooster_crowing.ogg | CC-BY-SA | Filo gèn'; CC-BY-SA 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/owl.mp3` | https://commons.wikimedia.org/wiki/File:Strix_aluco_-_Tawny_Owl_XC565861.mp3 | CC-BY-SA | Alvaro Ortiz Troncoso; CC-BY-SA 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/car.mp3` | https://commons.wikimedia.org/wiki/File:Car_Horn.wav | CC0 | 15HPanska_Ruttner_Jan; CC0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/bus.mp3` | https://commons.wikimedia.org/wiki/File:WWS_CityBusMANSG220engine.ogg | CC-BY | Work With Sounds / Technical Museum of Slovenia; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/train.mp3` | https://commons.wikimedia.org/wiki/File:2010_UP844_Whistle.ogg | CC-BY-SA | Rvassar; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/airplane.mp3` | https://commons.wikimedia.org/wiki/File:428086_inspectorj_airplane-boeing-flyby-right-to-left-a.wav | CC-BY | InspectorJ; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/ship.mp3` | https://commons.wikimedia.org/wiki/File:Cruise_ship_Albatros_ship_horn.ogg | CC0 | Tvabutzku1234; CC0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/bicycle.mp3` | https://commons.wikimedia.org/wiki/File:Bicycle-bell-1.wav | CC0 | Soundscape_Leuphana; CC0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/motorcycle.mp3` | https://commons.wikimedia.org/wiki/File:WWS_MotorcycleTOMOSD7.ogg | CC-BY | Work With Sounds / Technical Museum of Slovenia; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/helicopter.mp3` | https://commons.wikimedia.org/wiki/File:Chinook_helicopter_flying_over_Greenwich_in_London.ogg | CC0 | JoBrodie; CC0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/tractor.mp3` | https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg | CC-BY | Work With Sounds / Museum of Municipal Engineering; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/firetruck.mp3` | https://commons.wikimedia.org/wiki/File:WWS_FiretruckFordF600-19588211sirens.ogg | CC-BY | Work With Sounds / Torsten Nilsson; CC-BY 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/vehicles/ambulance.mp3` | https://commons.wikimedia.org/wiki/File:AmbulanceSound1.wav | CC-BY-SA | Demircimehmed; CC-BY-SA 4.0; kırpıldı, normalize edildi |

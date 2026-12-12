@@ -20,6 +20,9 @@ export const tr = {
   languageTr: 'Türkçe',
   languageEn: 'İngilizce',
   languageBoth: 'İkisi',
+  licensesTitle: 'Lisanslar',
+  licensesNote:
+    'Doğal sesler Wikimedia Commons’tan alındı; kırpıldı ve ses düzeyi ayarlandı. CC-BY-SA seslerin değiştirilmiş hali aynı lisansladır.',
   storageFailed: 'Ayarlar bu cihazda saklanamıyor; yalnız bu oturumda geçerli.',
 };
 

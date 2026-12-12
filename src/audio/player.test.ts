@@ -38,7 +38,8 @@ const ok = async () => ({
   arrayBuffer: async () => new ArrayBuffer(8),
 });
 const flush = () => new Promise((r) => setTimeout(r, 0));
-const cow = getTopic('animals').items[0]!;
+// Testler içerikteki doğal sese bağlı kalmasın; gerektiğinde eklenir.
+const cow = { ...getTopic('animals').items[0]!, sound: undefined };
 
 describe('ses çalıcı', () => {
   it('yol biçimi', () => {
@@ -99,7 +100,7 @@ describe('ses çalıcı', () => {
   });
   it('eski yükleme yeni basışı ezmez', async () => {
     const f = fakeCtx();
-    const second = getTopic('animals').items[1]!;
+    const second = { ...getTopic('animals').items[1]!, sound: undefined };
     let release: () => void = () => {};
     const gate = new Promise<void>((r) => (release = r));
     const fetchFn = vi.fn(async (url: string) => {
@@ -138,6 +139,19 @@ describe('ses dizisi (D-021)', () => {
     ]);
     expect(f.sources.map((s) => s.start.mock.calls[0]![0])).toEqual([10, 11.3]);
     expect(ms).toBe(3300);
+  });
+
+  it('doğal ses kelimelerden sonra çalar, önyüklemeye girer', async () => {
+    const f = fakeCtx();
+    const fetchFn = vi.fn(byLang);
+    const p = player(f, fetchFn);
+    const item = { ...cow, sound: 'assets/sfx/animals/cow.mp3' };
+    await p.preload([{ topic: 'animals', item }], 'tr');
+    expect(fetchFn.mock.calls.map((c) => c[0])).toContain(
+      '/assets/sfx/animals/cow.mp3',
+    );
+    expect(await p.playItem(item, 'animals', 'tr')).toBe(2300);
+    expect(f.sources.map((s) => s.start.mock.calls[0]![0])).toEqual([10, 11.3]);
   });
 
   it('yeni öğe eski dizinin bütün parçalarını hemen keser', async () => {

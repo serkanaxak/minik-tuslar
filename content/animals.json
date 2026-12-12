@@ -5,7 +5,8 @@
     "en": "cow",
     "letterTr": "İ",
     "letterEn": "C",
-    "image": "assets/img/animals/cow.svg"
+    "image": "assets/img/animals/cow.svg",
+    "sound": "assets/sfx/animals/cow.mp3"
   },
   {
     "id": "cat",
@@ -13,7 +14,8 @@
     "en": "cat",
     "letterTr": "K",
     "letterEn": "C",
-    "image": "assets/img/animals/cat.svg"
+    "image": "assets/img/animals/cat.svg",
+    "sound": "assets/sfx/animals/cat.mp3"
   },
   {
     "id": "dog",
@@ -21,7 +23,8 @@
     "en": "dog",
     "letterTr": "K",
     "letterEn": "D",
-    "image": "assets/img/animals/dog.svg"
+    "image": "assets/img/animals/dog.svg",
+    "sound": "assets/sfx/animals/dog.mp3"
   },
   {
     "id": "duck",
@@ -29,7 +32,8 @@
     "en": "duck",
     "letterTr": "Ö",
     "letterEn": "D",
-    "image": "assets/img/animals/duck.svg"
+    "image": "assets/img/animals/duck.svg",
+    "sound": "assets/sfx/animals/duck.mp3"
   },
   {
     "id": "chicken",
@@ -37,7 +41,8 @@
     "en": "chicken",
     "letterTr": "T",
     "letterEn": "C",
-    "image": "assets/img/animals/chicken.svg"
+    "image": "assets/img/animals/chicken.svg",
+    "sound": "assets/sfx/animals/chicken.mp3"
   },
   {
     "id": "sheep",
@@ -45,7 +50,8 @@
     "en": "sheep",
     "letterTr": "K",
     "letterEn": "S",
-    "image": "assets/img/animals/sheep.svg"
+    "image": "assets/img/animals/sheep.svg",
+    "sound": "assets/sfx/animals/sheep.mp3"
   },
   {
     "id": "horse",
@@ -53,7 +59,8 @@
     "en": "horse",
     "letterTr": "A",
     "letterEn": "H",
-    "image": "assets/img/animals/horse.svg"
+    "image": "assets/img/animals/horse.svg",
+    "sound": "assets/sfx/animals/horse.mp3"
   },
   {
     "id": "lion",
@@ -61,7 +68,8 @@
     "en": "lion",
     "letterTr": "A",
     "letterEn": "L",
-    "image": "assets/img/animals/lion.svg"
+    "image": "assets/img/animals/lion.svg",
+    "sound": "assets/sfx/animals/lion.mp3"
   },
   {
     "id": "elephant",
@@ -69,7 +77,8 @@
     "en": "elephant",
     "letterTr": "F",
     "letterEn": "E",
-    "image": "assets/img/animals/elephant.svg"
+    "image": "assets/img/animals/elephant.svg",
+    "sound": "assets/sfx/animals/elephant.mp3"
   },
   {
     "id": "fish",
@@ -93,7 +102,8 @@
     "en": "monkey",
     "letterTr": "M",
     "letterEn": "M",
-    "image": "assets/img/animals/monkey.svg"
+    "image": "assets/img/animals/monkey.svg",
+    "sound": "assets/sfx/animals/monkey.mp3"
   },
   {
     "id": "frog",
@@ -101,7 +111,8 @@
     "en": "frog",
     "letterTr": "K",
     "letterEn": "F",
-    "image": "assets/img/animals/frog.svg"
+    "image": "assets/img/animals/frog.svg",
+    "sound": "assets/sfx/animals/frog.mp3"
   },
   {
     "id": "bird",
@@ -109,7 +120,8 @@
     "en": "bird",
     "letterTr": "K",
     "letterEn": "B",
-    "image": "assets/img/animals/bird.svg"
+    "image": "assets/img/animals/bird.svg",
+    "sound": "assets/sfx/animals/bird.mp3"
   },
   {
     "id": "bee",
@@ -117,7 +129,8 @@
     "en": "bee",
     "letterTr": "A",
     "letterEn": "B",
-    "image": "assets/img/animals/bee.svg"
+    "image": "assets/img/animals/bee.svg",
+    "sound": "assets/sfx/animals/bee.mp3"
   },
   {
     "id": "goat",
@@ -133,7 +146,8 @@
     "en": "donkey",
     "letterTr": "E",
     "letterEn": "D",
-    "image": "assets/img/animals/donkey.svg"
+    "image": "assets/img/animals/donkey.svg",
+    "sound": "assets/sfx/animals/donkey.mp3"
   },
   {
     "id": "rooster",
@@ -141,7 +155,8 @@
     "en": "rooster",
     "letterTr": "H",
     "letterEn": "R",
-    "image": "assets/img/animals/rooster.svg"
+    "image": "assets/img/animals/rooster.svg",
+    "sound": "assets/sfx/animals/rooster.mp3"
   },
   {
     "id": "owl",
@@ -149,7 +164,8 @@
     "en": "owl",
     "letterTr": "B",
     "letterEn": "O",
-    "image": "assets/img/animals/owl.svg"
+    "image": "assets/img/animals/owl.svg",
+    "sound": "assets/sfx/animals/owl.mp3"
   },
   {
     "id": "turtle",

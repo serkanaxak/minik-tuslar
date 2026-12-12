@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COLORS, NUMBERS, TOPICS, getTopic, itemKey } from './index';
+import credits from './sfx-credits.json';
 
 const root = join(__dirname, '../..');
 
@@ -64,6 +65,35 @@ describe('içerik', () => {
           expect(statSync(f).size, f).toBeLessThanOrEqual(40 * 1024);
         }
       }
+    }
+  });
+
+  it('doğal ses yolu sözleşmeye uyar, dosya var, ≤ 60 KB (D-022)', () => {
+    const withSound: string[] = [];
+    for (const topic of TOPICS) {
+      for (const i of topic.items) {
+        if (!i.sound) continue;
+        withSound.push(itemKey(topic.id, i.id));
+        expect(i.sound).toBe(`assets/sfx/${topic.id}/${i.id}.mp3`);
+        const f = join(root, 'public', i.sound);
+        expect(existsSync(f), f).toBe(true);
+        expect(statSync(f).size, f).toBeLessThanOrEqual(60 * 1024);
+      }
+    }
+    // Her doğal sesin atfı var, sahipsiz atıf yok.
+    expect(credits.map((c) => c.key).sort()).toEqual(withSound.sort());
+  });
+
+  it('doğal ses lisans satırı kaynak sayfayı, yazarı ve lisansı taşır', () => {
+    const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
+    for (const c of credits) {
+      const [topic, id] = c.key.split('.');
+      const row = md
+        .split('\n')
+        .find((l) => l.includes(`\`public/assets/sfx/${topic}/${id}.mp3\``));
+      expect(row, c.key).toContain(c.page);
+      expect(row, c.key).toContain(c.author);
+      expect(row, c.key).toContain(c.license.split(' ')[0]);
     }
   });
 
