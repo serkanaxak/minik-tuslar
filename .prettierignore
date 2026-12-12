@@ -2,3 +2,5 @@ docs/
 .claude/
 pnpm-lock.yaml
 dist/
+
+scripts/sfx/raw/

@@ -22,6 +22,9 @@ export const en: Dict = {
   languageTr: 'Turkish',
   languageEn: 'English',
   languageBoth: 'Both',
+  licensesTitle: 'Licences',
+  licensesNote:
+    'Natural sounds come from Wikimedia Commons; they were trimmed and loudness-adjusted. Modified CC-BY-SA sounds remain under the same licence.',
   storageFailed:
     'Settings cannot be saved on this device; they apply to this session only.',
 };

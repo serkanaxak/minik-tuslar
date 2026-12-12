@@ -5,7 +5,8 @@
     "en": "car",
     "letterTr": "A",
     "letterEn": "C",
-    "image": "assets/img/vehicles/car.svg"
+    "image": "assets/img/vehicles/car.svg",
+    "sound": "assets/sfx/vehicles/car.mp3"
   },
   {
     "id": "bus",
@@ -13,7 +14,8 @@
     "en": "bus",
     "letterTr": "O",
     "letterEn": "B",
-    "image": "assets/img/vehicles/bus.svg"
+    "image": "assets/img/vehicles/bus.svg",
+    "sound": "assets/sfx/vehicles/bus.mp3"
   },
   {
     "id": "truck",
@@ -29,7 +31,8 @@
     "en": "train",
     "letterTr": "T",
     "letterEn": "T",
-    "image": "assets/img/vehicles/train.svg"
+    "image": "assets/img/vehicles/train.svg",
+    "sound": "assets/sfx/vehicles/train.mp3"
   },
   {
     "id": "airplane",
@@ -37,7 +40,8 @@
     "en": "airplane",
     "letterTr": "U",
     "letterEn": "A",
-    "image": "assets/img/vehicles/airplane.svg"
+    "image": "assets/img/vehicles/airplane.svg",
+    "sound": "assets/sfx/vehicles/airplane.mp3"
   },
   {
     "id": "ship",
@@ -45,7 +49,8 @@
     "en": "ship",
     "letterTr": "G",
     "letterEn": "S",
-    "image": "assets/img/vehicles/ship.svg"
+    "image": "assets/img/vehicles/ship.svg",
+    "sound": "assets/sfx/vehicles/ship.mp3"
   },
   {
     "id": "bicycle",
@@ -53,7 +58,8 @@
     "en": "bicycle",
     "letterTr": "B",
     "letterEn": "B",
-    "image": "assets/img/vehicles/bicycle.svg"
+    "image": "assets/img/vehicles/bicycle.svg",
+    "sound": "assets/sfx/vehicles/bicycle.mp3"
   },
   {
     "id": "motorcycle",
@@ -61,7 +67,8 @@
     "en": "motorcycle",
     "letterTr": "M",
     "letterEn": "M",
-    "image": "assets/img/vehicles/motorcycle.svg"
+    "image": "assets/img/vehicles/motorcycle.svg",
+    "sound": "assets/sfx/vehicles/motorcycle.mp3"
   },
   {
     "id": "helicopter",
@@ -69,7 +76,8 @@
     "en": "helicopter",
     "letterTr": "H",
     "letterEn": "H",
-    "image": "assets/img/vehicles/helicopter.svg"
+    "image": "assets/img/vehicles/helicopter.svg",
+    "sound": "assets/sfx/vehicles/helicopter.mp3"
   },
   {
     "id": "tractor",
@@ -77,7 +85,8 @@
     "en": "tractor",
     "letterTr": "T",
     "letterEn": "T",
-    "image": "assets/img/vehicles/tractor.svg"
+    "image": "assets/img/vehicles/tractor.svg",
+    "sound": "assets/sfx/vehicles/tractor.mp3"
   },
   {
     "id": "firetruck",
@@ -85,7 +94,8 @@
     "en": "firetruck",
     "letterTr": "İ",
     "letterEn": "F",
-    "image": "assets/img/vehicles/firetruck.svg"
+    "image": "assets/img/vehicles/firetruck.svg",
+    "sound": "assets/sfx/vehicles/firetruck.mp3"
   },
   {
     "id": "ambulance",
@@ -93,6 +103,7 @@
     "en": "ambulance",
     "letterTr": "A",
     "letterEn": "A",
-    "image": "assets/img/vehicles/ambulance.svg"
+    "image": "assets/img/vehicles/ambulance.svg",
+    "sound": "assets/sfx/vehicles/ambulance.mp3"
   }
 ]

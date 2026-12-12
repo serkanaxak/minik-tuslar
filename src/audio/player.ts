@@ -132,7 +132,10 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   return {
     async preload(entries, lang) {
       await Promise.all(
-        entries.map((e) => load(wordAudioPath(lang, e.topic, e.item.id))),
+        entries.flatMap((e) => [
+          load(wordAudioPath(lang, e.topic, e.item.id)),
+          ...(e.item.sound ? [load(e.item.sound)] : []),
+        ]),
       );
     },
     unlock() {

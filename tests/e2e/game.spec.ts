@@ -8,7 +8,10 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByTestId('start-screen')).toHaveCount(0);
 });
 
-test('tuş: 1. öğe, hemen tuş: aynı öğe + baloncuk, 2 sn sonra 2. öğe', async ({
+/** En uzun dizi (kelime + 300 ms + doğal ses) bundan kısa (D-021, D-022). */
+const AFTER_SEQUENCE_MS = 6000;
+
+test('tuş: 1. öğe, hemen tuş: aynı öğe + baloncuk, ses bitince 2. öğe', async ({
   page,
 }) => {
   const item = page.getByTestId('item');
@@ -17,8 +20,12 @@ test('tuş: 1. öğe, hemen tuş: aynı öğe + baloncuk, 2 sn sonra 2. öğe', 
   await page.keyboard.press('b');
   await expect(item).toHaveAttribute('data-item-id', 'cow');
   await expect(page.getByTestId('bubble')).toHaveCount(1);
+  // Bekleme (2 sn) doldu ama inek sesi sürüyor: öğe kalır (D-021).
   await page.clock.runFor(2000);
   await page.keyboard.press('c');
+  await expect(item).toHaveAttribute('data-item-id', 'cow');
+  await page.clock.runFor(AFTER_SEQUENCE_MS);
+  await page.keyboard.press('d');
   await expect(item).toHaveAttribute('data-item-id', 'cat');
 });
 
@@ -28,7 +35,7 @@ test('dokunma (pointer) aynı davranır', async ({ page }) => {
   await expect(item).toHaveAttribute('data-item-id', 'cow');
   await page.mouse.click(120, 120);
   await expect(page.getByTestId('bubble')).toHaveCount(1);
-  await page.clock.runFor(2000);
+  await page.clock.runFor(AFTER_SEQUENCE_MS);
   await page.mouse.click(100, 100);
   await expect(item).toHaveAttribute('data-item-id', 'cat');
 });
@@ -87,6 +94,7 @@ test('dil "ikisi": TR ve EN sesi aynı origin’den istenir', async ({ page }) =
   await expect(page.getByTestId('item')).toHaveAttribute('data-item-id', 'cow');
   await expect.poll(() => reqs).toContain('/assets/audio/tr/animals/cow.mp3');
   await expect.poll(() => reqs).toContain('/assets/audio/en/animals/cow.mp3');
+  await expect.poll(() => reqs).toContain('/assets/sfx/animals/cow.mp3');
 
   const played = () =>
     page.evaluate(
@@ -94,8 +102,8 @@ test('dil "ikisi": TR ve EN sesi aynı origin’den istenir', async ({ page }) =
         (window as unknown as { played: { duration: number; when: number }[] })
           .played,
     );
-  await expect.poll(async () => (await played()).length).toBe(2);
-  const [first, second] = await played();
+  await expect.poll(async () => (await played()).length).toBe(3);
+  const [first, second, third] = await played();
   // Sıra TR, EN: süreler dosyalarla eşleşir ve EN, TR bitince 300 ms sonra.
   const [trSec, enSec] = await page.evaluate(async () => {
     const ctx = new AudioContext();
@@ -110,4 +118,6 @@ test('dil "ikisi": TR ve EN sesi aynı origin’den istenir', async ({ page }) =
   expect(first!.duration).toBeCloseTo(trSec!, 2);
   expect(second!.duration).toBeCloseTo(enSec!, 2);
   expect(second!.when - first!.when).toBeCloseTo(first!.duration + 0.3, 2);
+  // Doğal ses kelimelerden sonra.
+  expect(third!.when - second!.when).toBeCloseTo(second!.duration + 0.3, 2);
 });
