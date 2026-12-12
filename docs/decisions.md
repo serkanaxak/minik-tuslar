@@ -96,3 +96,6 @@
 ### D-027 — Gemini yedek anahtarı (2026-12-12)
 **Karar (Serkan):** `scripts/audio/` isteğe bağlı `GEMINI_API_KEY_FALLBACK` okur; ana anahtarın günlük kotası dolunca (429) aynı öğeden yedekle sürer. Dakika sınırında geçiş yok. D-026'daki 120 çağrı sınırı iki anahtarın toplamıdır. Yedek ayrı bir Google Cloud projesinden olmalı (kota proje başına).
 **Gerekçe:** Tier 1 günlük 100 istek sınırı F2 üretimini bir gün bekletti.
+
+### D-028 — İlk açılış kurulumu ve karışık sıra (2026-12-13)
+**Karar (Serkan):** Cihazdaki ilk açılışta adım adım kurulum (konu → mod → dil → oyna); bir kez bitince saklanır, kendiliğinden bir daha çıkmaz. Sonraki açılışlarda büyük oyna düğmesi ve küçük ayarlar düğmesi. Çoklu konuda varsayılan sıra karışık (her yeni öğede konu değişir); ayardan "konu konu" seçilebilir. D-024'teki "karışık değil" kuralının yerine geçer.

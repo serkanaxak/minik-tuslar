@@ -42,6 +42,10 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 - Birden fazla çocuk profili olabilir. Profilde ad, favori renk, eşlik eden karakter (ayıcık, kedi…), ayarlar ve bölüm ilerlemesi tutulur.
 - Varsayılan "favori renk + karakter" seçimidir. İsteğe bağlı cinsiyet seçeneği yalnızca hitabı ve karakteri etkiler ya da (ayrı bir seçenekle) konu önerilerini değiştirir.
 
+### İlk açılış ve ayarlar
+- Cihazdaki ilk açılışta ebeveyne adım adım kurulum gösterilir: konu, mod, dil, oyna. Sonraki açılışlarda büyük oyna düğmesi ve küçük ayarlar düğmesi vardır (D-028).
+- Birden çok konu seçilirse varsayılan olarak karışık sırayla gelir; ayardan konu konu seçilebilir.
+
 ### Ebeveyn kilidi
 - Varsayılan: sağ üst köşeye 3 sn basılı tutunca basit bir toplama sorusu çıkar ("7+5=?"). Doğru cevapla ebeveyn ekranı açılır.
 - Ebeveyne hatırlatma: başlat ekranında her seferinde tek satır çıkış ipucu; oyun sırasında sağ üst köşede çok soluk, hareketsiz küçük bir işaret (çocuğun ilgisini çekmeyecek kadar).
