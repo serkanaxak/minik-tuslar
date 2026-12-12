@@ -80,14 +80,19 @@ export function playlist(
 /** Oyun başında önyüklenecekler. Harf modunda rakam tuşları için sayılar da. */
 export function preloadPlan(
   settings: Pick<ProfileSettings, 'topics' | 'mode' | 'language'>,
-): { items: Item[]; images: string[]; languages: ('tr' | 'en')[] } {
+): {
+  entries: PlaylistEntry[];
+  images: string[];
+  languages: ('tr' | 'en')[];
+} {
   const topics: TopicId[] =
     settings.mode === 'letter'
       ? [...settings.topics, 'numbers']
       : settings.topics;
-  const items = playlist({ topics }).map((e) => e.item);
+  const entries = playlist({ topics });
+  const items = entries.map((e) => e.item);
   return {
-    items,
+    entries,
     images: items.flatMap((it) =>
       'altImage' in it ? [it.image, it.altImage as string] : [it.image],
     ),

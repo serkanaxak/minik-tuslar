@@ -89,3 +89,47 @@ describe('press', () => {
     expect(press(INITIAL_STATE, 0, s, []).effect.type).toBe('bubble');
   });
 });
+
+describe('holdUntil (D-021)', () => {
+  const shown = press(INITIAL_STATE, 1000, s, items).state;
+
+  it('dizi bekleme süresinden uzunsa bitene kadar baloncuk', () => {
+    const held = { ...shown, holdUntil: 5300 };
+    expect(press(held, 3000, s, items).effect.type).toBe('bubble');
+    expect(press(held, 5299, s, items).effect.type).toBe('bubble');
+    expect(press(held, 5300, s, items).effect.type).toBe('showItem');
+  });
+
+  it('dizi kısaysa bekleme süresi geçerli', () => {
+    const held = { ...shown, holdUntil: 1900 };
+    expect(press(held, 2999, s, items).effect.type).toBe('bubble');
+    expect(press(held, 3000, s, items).effect.type).toBe('showItem');
+  });
+
+  it('süre bilinmiyorsa bekleme süresi geçerli', () => {
+    expect(shown.holdUntil).toBeUndefined();
+    expect(press(shown, 3000, s, items).effect.type).toBe('showItem');
+  });
+
+  it('cooldownMs 0 olsa da dizi beklenir', () => {
+    const o = { ...s, cooldownMs: 0 };
+    const held = { ...shown, holdUntil: 2500 };
+    expect(press(held, 2499, o, items).effect.type).toBe('bubble');
+  });
+
+  it('everyKeyNew diziyi yok sayar', () => {
+    const o = { ...s, everyKeyNew: true };
+    const held = { ...shown, holdUntil: 9000 };
+    expect(press(held, 1001, o, items).effect.type).toBe('showItem');
+  });
+
+  it('yeni öğe eski holdUntil değerini taşımaz', () => {
+    const held = { ...shown, holdUntil: 5000 };
+    expect(press(held, 5000, s, items).state.holdUntil).toBeUndefined();
+  });
+
+  it('saat geri giderse dizi de beklenmez', () => {
+    const held = { ...shown, holdUntil: 5000 };
+    expect(press(held, 500, s, items).effect.type).toBe('showItem');
+  });
+});

@@ -92,3 +92,7 @@
 
 ### D-026 — Doğal ses kaynağı ve Gemini çağrı sınırı (2026-12-12)
 **Karar (Serkan):** Doğal sesler Wikimedia Commons'tan CC0/CC-BY/CC-BY-SA; bulunamayana Gemini TTS ile anne sesiyle yansıma ("möö", lisansı D-018). F2 üretim sınırı 120 çağrı; önce EN örneği ("cow") dinlenir, onaydan sonra tek seferde üretilir.
+
+### D-027 — Gemini yedek anahtarı (2026-12-12)
+**Karar (Serkan):** `scripts/audio/` isteğe bağlı `GEMINI_API_KEY_FALLBACK` okur; ana anahtarın günlük kotası dolunca (429) aynı öğeden yedekle sürer. Dakika sınırında geçiş yok. D-026'daki 120 çağrı sınırı iki anahtarın toplamıdır. Yedek ayrı bir Google Cloud projesinden olmalı (kota proje başına).
+**Gerekçe:** Tier 1 günlük 100 istek sınırı F2 üretimini bir gün bekletti.

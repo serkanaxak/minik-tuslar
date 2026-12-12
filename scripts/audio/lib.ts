@@ -5,12 +5,9 @@ export const ENDPOINT =
   'https://generativelanguage.googleapis.com/v1beta/interactions';
 
 /** Konuşma talimatı sesin içine okunmaz: speech_metadata.style alanında gider (D-019, D-020). */
-const STYLE_BASE =
-  'a single word, spoken slowly, warmly and gently, as to a two-year-old child';
-
 export const STYLES = {
   tr: 'Ana dili Türkçe olan, İstanbul Türkçesi konuşan sıcak bir anne sesi; tek kelime, yavaş ve net',
-  en: STYLE_BASE,
+  en: "A warm mother's voice, a native American English speaker; a single word, slow and clear",
 } as const;
 
 export const LANGUAGE_CODES = { tr: 'tr-TR', en: 'en-US' } as const;
@@ -97,26 +94,116 @@ export function extractAudioBase64(body: unknown): string | null {
   return null;
 }
 
-/** WAV -> MP3 mono: baş/son sessizlik kırpılır, 10 ms fade-in, loudness normalize (D-015). */
-export function ffmpegArgs(input: string, output: string): string[] {
+/** Onaylanan üretim sınırı (D-026). */
+export const MAX_CALLS = 120;
+
+export function withinLimit(calls: number): boolean {
+  return calls <= MAX_CALLS;
+}
+
+export interface Job {
+  lang: Lang;
+  topic: string;
+  item: ContentItem;
+  dest: string;
+}
+
+/** Üretilecek dosyalar: dil dil, var olanlar atlanır. */
+export function planJobs(
+  root: string,
+  items: readonly { topic: string; item: ContentItem }[],
+  opts: { lang: Lang | 'all'; only: string | null; force: boolean },
+  exists: (path: string) => boolean,
+): Job[] {
+  const langs: Lang[] = opts.lang === 'all' ? ['tr', 'en'] : [opts.lang];
+  return langs.flatMap((lang) =>
+    items
+      .filter((e) => !opts.only || opts.only === `${e.topic}.${e.item.id}`)
+      .map(({ topic, item }) => ({
+        lang,
+        topic,
+        item,
+        dest: outputPath(root, lang, topic, item.id),
+      }))
+      .filter((j) => !shouldSkip(exists(j.dest), opts.force)),
+  );
+}
+
+/** Loudness hedefi ve tepe sınırı (D-015). */
+const TARGET_LUFS = -20;
+/** -4 dBFS: -3 dBTP sınırının altında pay (MP3 kodlama tepeyi yükseltebilir). */
+const PEAK_LIMIT = 0.631;
+
+const FFMPEG_BASE = ['-hide_banner', '-nostats'];
+
+/** WAV -> kırpılmış mono WAV: baş/son sessizlik kırpılır, 10 ms fade-in. */
+export function trimArgs(input: string, output: string): string[] {
   const trim =
     'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02';
-  const filter = [
-    trim,
-    'areverse',
-    trim,
-    'areverse',
-    'afade=t=in:d=0.01',
-    'loudnorm=I=-20:TP=-3:LRA=7',
-  ].join(',');
+  const filter = [trim, 'areverse', trim, 'areverse', 'afade=t=in:d=0.01'];
   return [
+    ...FFMPEG_BASE,
     '-y',
-    '-loglevel',
-    'error',
     '-i',
     input,
     '-af',
-    filter,
+    filter.join(','),
+    '-ac',
+    '1',
+    output,
+  ];
+}
+
+/**
+ * Loudness ölçümü. 400 ms'den kısa ses ölçülemediği için dosya döngüyle
+ * 6 sn'ye uzatılır (loudnorm bu dosyalarda hedefi tutturamıyordu).
+ */
+export function measureArgs(input: string): string[] {
+  return [
+    ...FFMPEG_BASE,
+    '-i',
+    input,
+    '-af',
+    'aloop=loop=-1:size=2000000,atrim=duration=6,ebur128=peak=true',
+    '-f',
+    'null',
+    '-',
+  ];
+}
+
+export interface Loudness {
+  lufs: number;
+  peakDb: number;
+}
+
+/** ffmpeg ebur128 özetinden (stderr) toplam loudness ve gerçek tepe. */
+export function parseLoudness(stderr: string): Loudness {
+  const summary = stderr.slice(stderr.lastIndexOf('Summary:'));
+  const lufs = /I:\s+(-?[\d.]+) LUFS/.exec(summary)?.[1];
+  const peakDb = /Peak:\s+(-?[\d.]+) dBFS/.exec(summary)?.[1];
+  if (lufs === undefined || peakDb === undefined)
+    throw new Error('Loudness ölçülemedi.');
+  return { lufs: Number(lufs), peakDb: Number(peakDb) };
+}
+
+/** Hedefe götüren sabit kazanç; tepeyi kodlamadaki sınırlayıcı tutar. */
+export function gainDb({ lufs }: Loudness): number {
+  return TARGET_LUFS - lufs;
+}
+
+/** Kazanç uygulanmış MP3 mono (D-015). */
+export function encodeArgs(
+  input: string,
+  output: string,
+  gain: number,
+): string[] {
+  return [
+    ...FFMPEG_BASE,
+    '-y',
+    '-i',
+    input,
+    '-af',
+    `volume=${gain.toFixed(2)}dB,alimiter=limit=${PEAK_LIMIT}:level=false`,
     '-ac',
     '1',
     '-ar',
@@ -134,6 +221,7 @@ export interface Args {
   sample: string | null;
   out: string | null;
   languageCode: string | null;
+  lang: Lang | 'all';
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -146,6 +234,7 @@ export function parseArgs(argv: readonly string[]): Args {
     sample: null,
     out: null,
     languageCode: null,
+    lang: 'all',
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -160,7 +249,12 @@ export function parseArgs(argv: readonly string[]): Args {
     else if (f === '--sample') a.sample = val(i++, f);
     else if (f === '--out') a.out = val(i++, f);
     else if (f === '--language-code') a.languageCode = val(i++, f);
-    else throw new Error(`Bilinmeyen seçenek: ${f}`);
+    else if (f === '--lang') {
+      const v = val(i++, f);
+      if (v !== 'tr' && v !== 'en' && v !== 'all')
+        throw new Error('--lang tr|en|all olmalı');
+      a.lang = v;
+    } else throw new Error(`Bilinmeyen seçenek: ${f}`);
   }
   return a;
 }

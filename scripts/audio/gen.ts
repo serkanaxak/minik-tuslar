@@ -4,27 +4,35 @@ import { spawnSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import {
   ENDPOINT,
   MODEL,
   buildRequest,
   extractAudioBase64,
-  ffmpegArgs,
-  outputPath,
+  encodeArgs,
+  gainDb,
+  measureArgs,
+  parseLoudness,
+  trimArgs,
+  MAX_CALLS,
   parseArgs,
-  shouldSkip,
+  planJobs,
   spokenText,
+  withinLimit,
 } from './lib.ts';
 import type { ContentItem, Lang } from './lib.ts';
+import { createRequester } from './request.ts';
 
+const REQUEST_GAP_MS = 6500;
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const MAX_CALLS = 60;
 
 function fail(msg: string): never {
   console.error(`HATA: ${msg}`);
@@ -37,49 +45,75 @@ function checkFfmpeg(): void {
     fail('ffmpeg bulunamadı. Kurun (macOS: brew install ffmpeg).');
 }
 
+function webRequester(): (body: string) => Promise<unknown> {
+  try {
+    return createRequester(
+      [process.env['GEMINI_API_KEY'], process.env['GEMINI_API_KEY_FALLBACK']],
+      (key, body) =>
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'x-goog-api-key': key,
+            'Content-Type': 'application/json',
+          },
+          body,
+        }),
+      console.log,
+    );
+  } catch (e) {
+    fail((e as Error).message);
+  }
+}
+
 async function synth(
+  request: (body: string) => Promise<unknown>,
   text: string,
   voice: string,
   lang: Lang,
   languageCode: string | null,
 ): Promise<Buffer> {
-  const key = process.env['GEMINI_API_KEY'];
-  if (!key)
-    fail(
-      'GEMINI_API_KEY tanımlı değil. Yerel anahtar dosyasında tanımlayın (pnpm gen:audio okur).',
+  let reply: unknown;
+  try {
+    reply = await request(
+      JSON.stringify(
+        buildRequest(text, voice, lang, languageCode ? { languageCode } : {}),
+      ),
     );
-  const res = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-    body: JSON.stringify(
-      buildRequest(text, voice, lang, languageCode ? { languageCode } : {}),
-    ),
-  });
-  if (!res.ok) {
-    const body = (await res.text()).slice(0, 300).replaceAll(key, '***');
-    fail(`Gemini isteği başarısız: HTTP ${res.status} ${body}`);
+  } catch (e) {
+    fail((e as Error).message);
   }
-  const b64 = extractAudioBase64(await res.json());
+  const b64 = extractAudioBase64(reply);
   if (!b64) fail('Yanıtta ses verisi bulunamadı.');
   return Buffer.from(b64, 'base64');
 }
 
-function toMp3(wav: Buffer, dest: string): void {
-  mkdirSync(dirname(dest), { recursive: true });
-  const tmp = `${dest}.tmp.wav`;
-  writeFileSync(tmp, wav);
-  const r = spawnSync('ffmpeg', ffmpegArgs(tmp, dest), { encoding: 'utf8' });
-  rmSync(tmp, { force: true });
+function ffmpeg(args: string[]): string {
+  const r = spawnSync('ffmpeg', args, { encoding: 'utf8' });
   if (r.status !== 0) fail(`ffmpeg başarısız: ${r.stderr}`);
+  return r.stderr;
 }
 
-function loadItems(): Map<string, ContentItem> {
-  const map = new Map<string, ContentItem>();
-  for (const topic of ['animals']) {
+function toMp3(wav: Buffer, dest: string): void {
+  mkdirSync(dirname(dest), { recursive: true });
+  const raw = `${dest}.raw.wav`;
+  const trimmed = `${dest}.tmp.wav`;
+  writeFileSync(raw, wav);
+  ffmpeg(trimArgs(raw, trimmed));
+  const gain = gainDb(parseLoudness(ffmpeg(measureArgs(trimmed))));
+  ffmpeg(encodeArgs(trimmed, dest, gain));
+  rmSync(raw, { force: true });
+  rmSync(trimmed, { force: true });
+}
+
+function loadItems(): Map<string, { topic: string; item: ContentItem }> {
+  const map = new Map<string, { topic: string; item: ContentItem }>();
+  for (const file of readdirSync(join(ROOT, 'content')).sort()) {
+    if (!file.endsWith('.json')) continue;
+    const topic = file.slice(0, -'.json'.length);
     const items = JSON.parse(
-      readFileSync(join(ROOT, 'content', `${topic}.json`), 'utf8'),
+      readFileSync(join(ROOT, 'content', file), 'utf8'),
     ) as ContentItem[];
-    for (const it of items) map.set(`${topic}.${it.id}`, it);
+    for (const item of items) map.set(`${topic}.${item.id}`, { topic, item });
   }
   return map;
 }
@@ -88,19 +122,22 @@ async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   checkFfmpeg();
   const items = loadItems();
+  const request = webRequester();
 
   if (args.sample) {
-    const item = items.get(args.sample);
+    const item = items.get(args.sample)?.item;
     if (!item) fail(`Öğe yok: ${args.sample}`);
     const dir = args.out
       ? resolve(args.out)
       : join(ROOT, 'scripts', 'audio', 'samples');
-    const dest = join(dir, `${item.id}-${args.voice}.mp3`);
+    const lang: Lang = args.lang === 'en' ? 'en' : 'tr';
+    const dest = join(dir, `${item.id}-${lang}-${args.voice}.mp3`);
     toMp3(
       await synth(
-        spokenText(item.tr, 'tr'),
+        request,
+        spokenText(item[lang], lang),
         args.voice,
-        'tr',
+        lang,
         args.languageCode,
       ),
       dest,
@@ -109,21 +146,17 @@ async function main(): Promise<void> {
     return;
   }
 
-  const jobs: { lang: Lang; item: ContentItem; dest: string }[] = [];
-  for (const [key, item] of items) {
-    if (args.only && args.only !== key) continue;
-    const topic = key.split('.')[0] ?? '';
-    const dest = outputPath(ROOT, 'tr', topic, item.id);
-    if (shouldSkip(existsSync(dest), args.force)) continue;
-    jobs.push({ lang: 'tr', item, dest });
-  }
-  if (jobs.length > MAX_CALLS)
+  const jobs = planJobs(ROOT, [...items.values()], args, existsSync);
+  if (!withinLimit(jobs.length))
     fail(`${jobs.length} çağrı, sınır ${MAX_CALLS}. Serkan onayı gerekir.`);
   console.log(`Model ${MODEL}, ses ${args.voice}, ${jobs.length} dosya.`);
-  for (const j of jobs) {
+  for (const [i, j] of jobs.entries()) {
+    // Gemini TTS dakikada 10 istek kabul eder (Tier 1).
+    if (i > 0) await setTimeout(REQUEST_GAP_MS);
     toMp3(
       await synth(
-        spokenText(j.item.tr, j.lang),
+        request,
+        spokenText(j.item[j.lang], j.lang),
         args.voice,
         j.lang,
         args.languageCode,

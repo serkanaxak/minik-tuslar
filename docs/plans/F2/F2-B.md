@@ -8,6 +8,7 @@ Dil ayarı (tr/en/ikisi) sesle karşılık bulmalı. Eksik 40 TR ve 50 EN kelime
 - `src/domain/`: ses dizisi planı saf fonksiyon (dil → parça listesi, parça süreleri → bitiş anı) ve `holdUntil`: `press` bekleme kararında `max(shownAt + cooldownMs, holdUntil)` kullanır; `everyKeyNew` bunu yok sayar.
 - `src/audio/`: `playItem(item, topic, lang)` diziyi sırayla çalar, toplam süreyi bildirir (buffer süreleri decode sonrası bilinir; bilinmiyorsa `cooldownMs` geçerli). Yeni öğe eski diziyi keser. Tavan kazanç ve tek ses kuralı aynı (D-015). Çalıcı konu bilgisini öğeden aramak yerine parametre alır.
 - `assets/LICENSES.md`: her yeni ses satırı (D-018).
+- `scripts/audio/request.ts`: günlük kota dolunca yedek anahtara geçiş, 120 sınırı iki anahtarın toplamı (D-027).
 
 ## Kabul ölçütleri
 - 50 öğe × 2 dil ses dosyası; her biri ≤ 40 KB, ≤ 2 sn, D-015 biçimi.

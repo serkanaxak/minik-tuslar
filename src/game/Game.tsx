@@ -50,10 +50,8 @@ export function Game({
   const [shownCount, setShownCount] = useState(0);
   const [bubbles, setBubbles] = useState<readonly Bubble[]>([]);
 
-  const items = useMemo(
-    () => playlist(settings).map((e) => e.item),
-    [settings],
-  );
+  const entries = useMemo(() => playlist(settings), [settings]);
+  const items = useMemo(() => entries.map((e) => e.item), [entries]);
 
   useEffect(() => {
     preloaded.current = preloadPlan(settings).images.map((path) => {
@@ -88,8 +86,16 @@ export function Game({
       if (r.effect.type === 'showItem') {
         setCurrent(r.effect.item);
         setShownCount((n) => n + 1);
+        const shown = r.state;
+        const { topic } = entries[shown.index!]!;
         try {
-          audio.playWord(r.effect.item, settings.language);
+          void audio
+            .playItem(r.effect.item, topic, settings.language)
+            .then((ms) => {
+              // Bu arada yeni öğe geldiyse eski dizinin süresi geçersiz.
+              if (ms === null || stateRef.current !== shown) return;
+              stateRef.current = { ...shown, holdUntil: Date.now() + ms };
+            });
         } catch {
           /* ses hatası görseli engellemez */
         }
@@ -105,7 +111,7 @@ export function Game({
         timers.current.add(t);
       }
     },
-    [audio, settings, items],
+    [audio, settings, entries, items],
   );
 
   // Dinleyici boyamayla aynı anda bağlanmalı: useEffect gecikirse (yüklü

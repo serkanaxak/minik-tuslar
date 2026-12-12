@@ -28,7 +28,7 @@ export function App() {
   useEffect(() => {
     if (!loaded) return;
     const plan = preloadPlan(settings);
-    for (const lang of plan.languages) void audio.preload(plan.items, lang);
+    for (const lang of plan.languages) void audio.preload(plan.entries, lang);
   }, [audio, loaded, settings]);
 
   // Oyun etkinken (kilit açılana dek) sekme/pencere kapatma uyarısı.
