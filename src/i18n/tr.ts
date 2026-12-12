@@ -8,6 +8,19 @@ export const tr = {
   resumeGame: 'Oyuna dön',
   endGame: 'Oyunu bitir',
   exitHint: 'Çıkış: sağ üst köşeye 3 saniye basılı tutun',
+  topicLegend: 'Konu',
+  topicAnimals: 'Hayvanlar',
+  topicColors: 'Renkler',
+  topicVehicles: 'Taşıtlar',
+  topicNumbers: 'Sayılar',
+  modeLegend: 'Mod',
+  modeNext: 'Sıradaki',
+  modeLetter: 'Harfe göre',
+  languageLegend: 'Dil',
+  languageTr: 'Türkçe',
+  languageEn: 'İngilizce',
+  languageBoth: 'İkisi',
+  storageFailed: 'Ayarlar bu cihazda saklanamıyor; yalnız bu oturumda geçerli.',
 };
 
 export type Dict = typeof tr;

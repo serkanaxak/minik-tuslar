@@ -2,31 +2,34 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
-import { getTopic } from '../content';
 import type { Item } from '../content';
 import { noopAudio } from '../audio/port';
 import type { AudioPort } from '../audio/port';
 import { INITIAL_STATE, press } from '../domain/press';
 import type { GameState } from '../domain/press';
-import { DEFAULT_SETTINGS } from '../domain/settings';
+import { DEFAULT_SETTINGS, playlist, preloadPlan } from '../domain/settings';
+import type { ProfileSettings } from '../domain/settings';
 import { addBubble, randomBubblePosition } from './bubbles';
 import type { Bubble } from './bubbles';
 import { HOLD_MS } from '../domain/lock';
 import { tr } from '../i18n/tr';
 
-const ITEMS = getTopic('animals').items;
 const BUBBLE_MS = 1000;
 
 export function Game({
   audio = noopAudio,
+  settings = DEFAULT_SETTINGS,
   active = true,
   onCornerHold,
   onActivity,
 }: {
   audio?: AudioPort;
+  /** Ayar değişince App bileşeni yeniden kurar: sıra baştan başlar. */
+  settings?: ProfileSettings;
   /** Soru ya da ebeveyn ekranı açıkken false: girdiler öğe göstermez. */
   active?: boolean;
   onCornerHold?: () => void;
@@ -47,13 +50,18 @@ export function Game({
   const [shownCount, setShownCount] = useState(0);
   const [bubbles, setBubbles] = useState<readonly Bubble[]>([]);
 
+  const items = useMemo(
+    () => playlist(settings).map((e) => e.item),
+    [settings],
+  );
+
   useEffect(() => {
-    for (const it of ITEMS) {
+    preloaded.current = preloadPlan(settings).images.map((path) => {
       const img = new Image();
-      img.src = `${import.meta.env.BASE_URL}${it.image}`;
-      preloaded.current.push(img);
-    }
-  }, []);
+      img.src = `${import.meta.env.BASE_URL}${path}`;
+      return img;
+    });
+  }, [settings]);
 
   useEffect(() => {
     const pending = timers.current;
@@ -75,13 +83,13 @@ export function Game({
 
   const handle = useCallback(
     (at?: { x: number; y: number }) => {
-      const r = press(stateRef.current, Date.now(), DEFAULT_SETTINGS, ITEMS);
+      const r = press(stateRef.current, Date.now(), settings, items);
       stateRef.current = r.state;
       if (r.effect.type === 'showItem') {
         setCurrent(r.effect.item);
         setShownCount((n) => n + 1);
         try {
-          audio.playWord(r.effect.item, DEFAULT_SETTINGS.language);
+          audio.playWord(r.effect.item, settings.language);
         } catch {
           /* ses hatası görseli engellemez */
         }
@@ -97,7 +105,7 @@ export function Game({
         timers.current.add(t);
       }
     },
-    [audio],
+    [audio, settings, items],
   );
 
   // Dinleyici boyamayla aynı anda bağlanmalı: useEffect gecikirse (yüklü

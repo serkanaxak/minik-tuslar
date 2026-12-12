@@ -10,4 +10,18 @@ export const en: Dict = {
   resumeGame: 'Back to game',
   endGame: 'End game',
   exitHint: 'Exit: press and hold the top-right corner for 3 seconds',
+  topicLegend: 'Topic',
+  topicAnimals: 'Animals',
+  topicColors: 'Colours',
+  topicVehicles: 'Vehicles',
+  topicNumbers: 'Numbers',
+  modeLegend: 'Mode',
+  modeNext: 'Next in order',
+  modeLetter: 'By letter',
+  languageLegend: 'Language',
+  languageTr: 'Turkish',
+  languageEn: 'English',
+  languageBoth: 'Both',
+  storageFailed:
+    'Settings cannot be saved on this device; they apply to this session only.',
 };

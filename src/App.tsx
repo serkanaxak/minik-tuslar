@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { getTopic } from './content';
+import { preloadPlan } from './domain/settings';
+import type { ProfileSettings } from './domain/settings';
+import { useSettings } from './storage/useSettings';
 import { createWebPlayer } from './audio/player';
 import { Game } from './game/Game';
 import { StartScreen } from './game/StartScreen';
@@ -9,6 +11,11 @@ import { ParentHome } from './parent/ParentHome';
 
 type Phase = 'start' | 'playing' | 'question' | 'parent';
 
+/** Ebeveynin seçtikleri değişince oyun baştan kurulur. */
+function gameKey(s: ProfileSettings): string {
+  return `${s.topics.join()}|${s.mode}|${s.language}`;
+}
+
 export function App() {
   const audio = useMemo(() => createWebPlayer(), []);
   const [phase, setPhase] = useState<Phase>('start');
@@ -16,9 +23,13 @@ export function App() {
   const wantFullscreen = useRef(false);
   const lastRetry = useRef(0);
 
+  const { settings, loaded, storageFailed, update } = useSettings();
+
   useEffect(() => {
-    void audio.preload(getTopic('animals').items, 'tr');
-  }, [audio]);
+    if (!loaded) return;
+    const plan = preloadPlan(settings);
+    for (const lang of plan.languages) void audio.preload(plan.items, lang);
+  }, [audio, loaded, settings]);
 
   // Oyun etkinken (kilit açılana dek) sekme/pencere kapatma uyarısı.
   useEffect(() => {
@@ -62,19 +73,30 @@ export function App() {
   return (
     <>
       <Game
+        key={gameKey(settings)}
         audio={audio}
+        settings={settings}
         active={phase === 'playing'}
         onCornerHold={() => setPhase('question')}
         onActivity={onActivity}
       />
-      {phase === 'start' ? <StartScreen onStart={start} /> : null}
+      {/* Saklanan ayar okunmadan başlatılırsa ilk öğe yanlış konudan gelirdi. */}
+      {phase === 'start' && loaded ? <StartScreen onStart={start} /> : null}
       {phase === 'question' ? (
         <LockDialog
           onSuccess={() => setPhase('parent')}
           onCancel={() => setPhase('playing')}
         />
       ) : null}
-      {phase === 'parent' ? <ParentHome onResume={resume} onEnd={end} /> : null}
+      {phase === 'parent' ? (
+        <ParentHome
+          settings={settings}
+          onChange={update}
+          storageFailed={storageFailed}
+          onResume={resume}
+          onEnd={end}
+        />
+      ) : null}
     </>
   );
 }
