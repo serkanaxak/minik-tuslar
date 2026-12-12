@@ -386,7 +386,7 @@
       "id": "F2-F",
       "phase": "F2",
       "title": "İlk açılışta adım adım kurulum (konu → mod → dil → oyna), başlat ekranında ayarlar düğmesi; çoklu konuda karışık sıra varsayılan, ayardan konu konu",
-      "status": "todo",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F2-E",
@@ -394,7 +394,20 @@
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-028. Kurulum cihazda bir kez; bitince saklanır."
+      "note": "D-028, D-029. Kurulum cihazda bir kez (app.setupDone); başlat ekranı ayarları kilit arkasında (varsayım).",
+      "touches": [
+        "src/domain/settings.ts",
+        "src/domain/letter.ts",
+        "src/storage/",
+        "src/App.tsx",
+        "src/game/StartScreen.tsx",
+        "src/game/Game.tsx",
+        "src/parent/",
+        "src/i18n/",
+        "src/style.css",
+        "tests/e2e/",
+        "docs/data-model.md"
+      ]
     },
     {
       "id": "F2-G",
