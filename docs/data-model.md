@@ -54,7 +54,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 - `activeProfileId`, `parentLock`: `{ corner: true, secretCombo: string \| null }`
 
 ## İçerik (repoda, salt okunur)
-`content/<topic>.json`: `{ id, tr, en, letterTr, letterEn, image, sound? }` öğeleri. Ses ve görsel dosyaları `public/assets/` altında, lisansları `assets/LICENSES.md` dosyasında. Yollar sözleşmeyle (D-014): görsel `assets/img/<topic>/<id>.<ext>`, kelime sesi `assets/audio/<lang>/<topic>/<id>.mp3`; öğe anahtarı `<topic>.<id>`.
+`content/<topic>.json`: `{ id, tr, en, letterTr, letterEn, image, sound? }` öğeleri; renkte ayrıca `hex` ve `altImage` (D-025), sayıda `value` (1-10). `sound` = `assets/sfx/<topic>/<id>.mp3` (D-022). Ses ve görsel dosyaları `public/assets/` altında, lisansları `assets/LICENSES.md` dosyasında. Yollar sözleşmeyle (D-014): görsel `assets/img/<topic>/<id>.<ext>`, kelime sesi `assets/audio/<lang>/<topic>/<id>.mp3`; öğe anahtarı `<topic>.<id>`.
 
 ## Erişim kuralları
 - Ebeveyn kilidi açılmadan `profiles`, `customLevels` ve `recordings` için yazma ekranı açılmaz.

@@ -281,67 +281,118 @@
     {
       "id": "F2-A",
       "phase": "F2",
-      "title": "4 konunun tüm öğeleri ve görselleri (hayvan ~20, renk ~8, taşıt ~12, sayı 1-10)",
-      "status": "todo",
+      "title": "4 konunun öğeleri ve görselleri (hayvan 20, renk 8, taşıt 12, sayı 1-10)",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F1-A"
       ],
       "touches": [
         "content/",
-        "public/assets/",
-        "assets/LICENSES.md"
+        "src/content/",
+        "public/assets/img/",
+        "assets/LICENSES.md",
+        "scripts/img/"
       ],
       "risk": "low",
-      "pr": null
+      "pr": null,
+      "note": "D-025: renkte daire (kendi SVG) + Fluent nesnesi (altImage); sayıda Fluent keycap."
+    },
+    {
+      "id": "F2-E",
+      "phase": "F2",
+      "title": "Asgari ayarlar (konu çoklu/mod/dil) ebeveyn ekranında, IndexedDB tek profil, konu konu sıra",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F2-A"
+      ],
+      "touches": [
+        "src/storage/",
+        "src/domain/settings.ts",
+        "src/parent/",
+        "src/i18n/",
+        "src/App.tsx",
+        "src/game/Game.tsx",
+        "tests/e2e/"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-024: varsayılan tek konu; çoklu seçimde konu konu art arda (playlist)."
     },
     {
       "id": "F2-B",
       "phase": "F2",
-      "title": "TR+EN kelime sesleri ve dil ayarı (tr/en/both)",
-      "status": "todo",
+      "title": "TR+EN kelime sesleri ve dil dizisi (tr/en/ikisi), öğe ses bitene dek kalır",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F2-A",
-        "F1-C"
+        "F2-E"
       ],
       "touches": [
+        "scripts/audio/",
         "public/assets/audio/",
-        "src/audio/"
+        "src/audio/",
+        "src/domain/",
+        "src/game/",
+        "assets/LICENSES.md"
       ],
-      "risk": "low",
-      "pr": null
+      "risk": "high",
+      "pr": null,
+      "note": "D-026: sınır 120 çağrı; önce EN 'cow' örneği dinlenir. Gemini anahtarı yenilenmeli."
     },
     {
       "id": "F2-C",
       "phase": "F2",
-      "title": "Açık lisanslı hayvan/taşıt doğal sesleri, eksikleri üret",
-      "status": "todo",
+      "title": "Doğal sesler (hayvan, taşıt), açık lisanslı ya da üretilmiş",
+      "status": "planned",
       "owner": "claude",
       "deps": [
-        "F2-A"
+        "F2-B"
       ],
       "touches": [
+        "scripts/sfx/",
         "public/assets/sfx/",
+        "content/",
+        "src/audio/",
+        "src/parent/",
         "assets/LICENSES.md"
       ],
       "risk": "medium",
-      "pr": null
+      "pr": null,
+      "note": "D-026: Commons CC0/CC-BY/CC-BY-SA, eksiğe Gemini yansıması."
     },
     {
       "id": "F2-D",
       "phase": "F2",
-      "title": "Harfe göre mod ve konuya özel tuş işlevleri (renk ekranı, sayma, ok ile yürüme)",
-      "status": "todo",
+      "title": "Harfe göre mod ve konuya özel tuş işlevleri (renk tonu, sayma, ok ile yürüme)",
+      "status": "planned",
       "owner": "claude",
       "deps": [
-        "F2-A"
+        "F2-B",
+        "F2-E"
       ],
       "touches": [
         "src/domain/",
-        "src/game/"
+        "src/game/",
+        "src/style.css",
+        "tests/e2e/"
       ],
-      "risk": "medium",
+      "risk": "high",
+      "pr": null
+    },
+    {
+      "id": "F2-S1",
+      "phase": "F2",
+      "title": "Yeni seslerin dinlenmesi ve Mac/telefonda 4 konu denemesi",
+      "status": "planned",
+      "owner": "serkan",
+      "deps": [
+        "F2-C",
+        "F2-D"
+      ],
+      "risk": "low",
       "pr": null
     },
     {

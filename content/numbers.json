@@ -1,0 +1,92 @@
+[
+  {
+    "id": "one",
+    "tr": "bir",
+    "en": "one",
+    "letterTr": "B",
+    "letterEn": "O",
+    "image": "assets/img/numbers/one.svg",
+    "value": 1
+  },
+  {
+    "id": "two",
+    "tr": "iki",
+    "en": "two",
+    "letterTr": "İ",
+    "letterEn": "T",
+    "image": "assets/img/numbers/two.svg",
+    "value": 2
+  },
+  {
+    "id": "three",
+    "tr": "üç",
+    "en": "three",
+    "letterTr": "Ü",
+    "letterEn": "T",
+    "image": "assets/img/numbers/three.svg",
+    "value": 3
+  },
+  {
+    "id": "four",
+    "tr": "dört",
+    "en": "four",
+    "letterTr": "D",
+    "letterEn": "F",
+    "image": "assets/img/numbers/four.svg",
+    "value": 4
+  },
+  {
+    "id": "five",
+    "tr": "beş",
+    "en": "five",
+    "letterTr": "B",
+    "letterEn": "F",
+    "image": "assets/img/numbers/five.svg",
+    "value": 5
+  },
+  {
+    "id": "six",
+    "tr": "altı",
+    "en": "six",
+    "letterTr": "A",
+    "letterEn": "S",
+    "image": "assets/img/numbers/six.svg",
+    "value": 6
+  },
+  {
+    "id": "seven",
+    "tr": "yedi",
+    "en": "seven",
+    "letterTr": "Y",
+    "letterEn": "S",
+    "image": "assets/img/numbers/seven.svg",
+    "value": 7
+  },
+  {
+    "id": "eight",
+    "tr": "sekiz",
+    "en": "eight",
+    "letterTr": "S",
+    "letterEn": "E",
+    "image": "assets/img/numbers/eight.svg",
+    "value": 8
+  },
+  {
+    "id": "nine",
+    "tr": "dokuz",
+    "en": "nine",
+    "letterTr": "D",
+    "letterEn": "N",
+    "image": "assets/img/numbers/nine.svg",
+    "value": 9
+  },
+  {
+    "id": "ten",
+    "tr": "on",
+    "en": "ten",
+    "letterTr": "O",
+    "letterEn": "T",
+    "image": "assets/img/numbers/ten.svg",
+    "value": 10
+  }
+]

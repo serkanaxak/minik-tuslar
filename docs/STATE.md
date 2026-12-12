@@ -2,10 +2,10 @@
 <!-- ≤40 satır. Ayrıntı backlog.json, plans/ ve decisions.md'de. -->
 
 ## Şimdi
-- Aktif faz: F2 — plan yazılmadı; yeni oturumda /devam
-- Sıradaki iş: F2 faz planı
+- Aktif faz: F2 — plan `docs/plans/F2/` (onaylı)
+- Sıradaki iş: F2-E (ayarlar), sonra F2-B → F2-C → F2-D → F2-S1
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: yok
+- Açık PR: F2-A
 
 ## Bekleyen Serkan işleri
 - Gemini anahtarı `minik-tuslar-tts` oturum kaydına düşmüştü: silip yenisini açması ve yerel anahtar dosyasını güncellemesi önerildi (F2-B ses üretiminden önce).

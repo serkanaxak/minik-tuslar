@@ -78,5 +78,85 @@
     "letterTr": "B",
     "letterEn": "F",
     "image": "assets/img/animals/fish.svg"
+  },
+  {
+    "id": "rabbit",
+    "tr": "tavşan",
+    "en": "rabbit",
+    "letterTr": "T",
+    "letterEn": "R",
+    "image": "assets/img/animals/rabbit.svg"
+  },
+  {
+    "id": "monkey",
+    "tr": "maymun",
+    "en": "monkey",
+    "letterTr": "M",
+    "letterEn": "M",
+    "image": "assets/img/animals/monkey.svg"
+  },
+  {
+    "id": "frog",
+    "tr": "kurbağa",
+    "en": "frog",
+    "letterTr": "K",
+    "letterEn": "F",
+    "image": "assets/img/animals/frog.svg"
+  },
+  {
+    "id": "bird",
+    "tr": "kuş",
+    "en": "bird",
+    "letterTr": "K",
+    "letterEn": "B",
+    "image": "assets/img/animals/bird.svg"
+  },
+  {
+    "id": "bee",
+    "tr": "arı",
+    "en": "bee",
+    "letterTr": "A",
+    "letterEn": "B",
+    "image": "assets/img/animals/bee.svg"
+  },
+  {
+    "id": "goat",
+    "tr": "keçi",
+    "en": "goat",
+    "letterTr": "K",
+    "letterEn": "G",
+    "image": "assets/img/animals/goat.svg"
+  },
+  {
+    "id": "donkey",
+    "tr": "eşek",
+    "en": "donkey",
+    "letterTr": "E",
+    "letterEn": "D",
+    "image": "assets/img/animals/donkey.svg"
+  },
+  {
+    "id": "rooster",
+    "tr": "horoz",
+    "en": "rooster",
+    "letterTr": "H",
+    "letterEn": "R",
+    "image": "assets/img/animals/rooster.svg"
+  },
+  {
+    "id": "owl",
+    "tr": "baykuş",
+    "en": "owl",
+    "letterTr": "B",
+    "letterEn": "O",
+    "image": "assets/img/animals/owl.svg"
+  },
+  {
+    "id": "turtle",
+    "tr": "kaplumbağa",
+    "en": "turtle",
+    "letterTr": "K",
+    "letterEn": "T",
+    "image": "assets/img/animals/turtle.svg"
   }
 ]
