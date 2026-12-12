@@ -72,3 +72,4 @@
 ### D-020 — F1-S2 geri bildirimi: çıkış ipucu ve Türkçe telaffuz (2026-12-11)
 **Karar (Serkan):** Çıkış köşesi bulunamadı. Başlat ekranında her başlatta kısa çıkış hatırlatması, oyunda çok soluk küçük köşe işareti (ayrı tanıtım akışı yok). TR kelime sesleri İngilizce aksanlı: Türkçe telaffuzla yeniden üretilir (F1-E). Üç iş F1 içinde, F1 kapanmadan; ardından F1-S2 yeniden yapılır.
 **Gerekçe:** İlk oynanabilir sürüm ebeveynin çıkışı bulabileceği ve doğru Türkçe duyulan biçimde bitmeli.
+**F1-E sonucu (Serkan onayı):** TR sesler `language: tr-TR`, ses Vindemiatrix ve Türkçe stil talimatıyla üretilir: "Ana dili Türkçe olan, İstanbul Türkçesi konuşan sıcak bir anne sesi; tek kelime, yavaş ve net". İngilizce talimat ve yalnız `language` yetmedi.

@@ -4,16 +4,16 @@ export const MODEL = 'gemini-3.8-flash-tts';
 export const ENDPOINT =
   'https://generativelanguage.googleapis.com/v1beta/interactions';
 
-/** Örnek için 3 aday ses (Gemini belgesindeki tanımlarıyla). */
-export const SAMPLE_VOICES: readonly { name: string; description: string }[] = [
-  { name: 'Sulafat', description: 'Warm (sıcak)' },
-  { name: 'Achernar', description: 'Soft (yumuşak)' },
-  { name: 'Vindemiatrix', description: 'Gentle (nazik)' },
-];
-
-/** Konuşma talimatı sesin içine okunmaz: speech_metadata.style alanında gider (D-019). */
-export const STYLE =
+/** Konuşma talimatı sesin içine okunmaz: speech_metadata.style alanında gider (D-019, D-020). */
+const STYLE_BASE =
   'a single word, spoken slowly, warmly and gently, as to a two-year-old child';
+
+export const STYLES = {
+  tr: 'Ana dili Türkçe olan, İstanbul Türkçesi konuşan sıcak bir anne sesi; tek kelime, yavaş ve net',
+  en: STYLE_BASE,
+} as const;
+
+export const LANGUAGE_CODES = { tr: 'tr-TR', en: 'en-US' } as const;
 
 export type Lang = 'tr' | 'en';
 
@@ -48,10 +48,14 @@ export function shouldSkip(exists: boolean, force: boolean): boolean {
 export function buildRequest(
   text: string,
   voice: string,
-  model: string = MODEL,
+  lang: Lang,
+  opts: {
+    model?: string;
+    languageCode?: string;
+  } = {},
 ) {
   return {
-    model,
+    model: opts.model ?? MODEL,
     input: [
       {
         type: 'user_input',
@@ -59,13 +63,17 @@ export function buildRequest(
           {
             type: 'text',
             text,
-            annotations: [{ type: 'speech_metadata', style: STYLE }],
+            annotations: [{ type: 'speech_metadata', style: STYLES[lang] }],
           },
         ],
       },
     ],
     response_format: { type: 'audio' },
-    generation_config: { speech_config: [{ voice }] },
+    generation_config: {
+      speech_config: [
+        { voice, language: opts.languageCode ?? LANGUAGE_CODES[lang] },
+      ],
+    },
   };
 }
 
@@ -125,6 +133,7 @@ export interface Args {
   voice: string;
   sample: string | null;
   out: string | null;
+  languageCode: string | null;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -136,6 +145,7 @@ export function parseArgs(argv: readonly string[]): Args {
     voice: DEFAULT_VOICE,
     sample: null,
     out: null,
+    languageCode: null,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -149,6 +159,7 @@ export function parseArgs(argv: readonly string[]): Args {
     else if (f === '--voice') a.voice = val(i++, f);
     else if (f === '--sample') a.sample = val(i++, f);
     else if (f === '--out') a.out = val(i++, f);
+    else if (f === '--language-code') a.languageCode = val(i++, f);
     else throw new Error(`Bilinmeyen seçenek: ${f}`);
   }
   return a;
