@@ -20,7 +20,12 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
    - Ebeveynin kurduğu özel bölüm: aktif tuşları ve geçmek için gereken doğru basış sayısını o seçer.
    - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar. İsteğe bağlı nötr "pıt" sesi açılabilir.
    - Bölüm sonu: sakin bir kutlama (karakter alkışlar, tek yıldız), yanıp sönme yok.
-4. Tuşların işlevi konuya göre değişir. Örneğin renklerde ekran yumuşakça o renge döner, sayılarda rakam kadar nesne belirip tek tek sayılır, hayvan ve taşıtlarda ok tuşları karakteri yürütür.
+4. **Öğrenme modu (D-031):** Anlatıcı ses seçilen konuyu tuşa basıldıkça, her basışta bir adım anlatır. Kurulumda konudan sonra alt konu (örn. renk → sarı) ve yaş seviyesi seçilir.
+   - Bölüm bir girişle başlar ("Şimdi renkleri öğrenmeye başlıyoruz"). 2 yaş örneği: "Bu sarı." "Bu muz." "Muz sarı renklidir. Anlaştık mı?"
+   - Alt konu başına, çocukların tanıdığı en az 5 gerçek hayat örneği (eşya, nesne) verilir.
+   - Alt konu seçilmezse konunun alt konuları karışık anlatılır.
+   - Alt konu bitince bölüm biter; varsayılan olarak sıradaki alt konuya geçilir. Ayardan "bitince oyun bitsin" seçilebilir.
+5. Tuşların işlevi konuya göre değişir. Örneğin renklerde ekran yumuşakça o renge döner, sayılarda rakam kadar nesne birer birer belirir ve yalnız o sayı söylenir (D-030), hayvan ve taşıtlarda ok tuşları karakteri yürütür.
 
 ### Konular (ilk yayın)
 - Hayvanlar (~20) ve sesleri · Renkler (~8) · Taşıtlar (~12) ve sesleri · Sayılar 1-10.

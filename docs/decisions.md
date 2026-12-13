@@ -104,3 +104,9 @@
 ### D-029 — F2-F ayrıntıları: karışık sıra, kurulum bayrağı, ayarlar kilidi (2026-12-13)
 **Karar:** `ProfileSettings.order: "mixed" | "byTopic"`, varsayılan `mixed`. Karışık sıra rastgele değil: konular `TOPICS` sırasıyla dönüşümlü, kısa konu kendi içinde başa sarar (art arda iki öğe hiç aynı konudan değil); harf modu tekrarsız listeyle çalışır. Kurulum bayrağı cihaz düzeyinde `app.setupDone`; bayrağı olmayan mevcut cihazlar kurulumu bir kez görür. İlk kurulum kilitsiz; başlat ekranındaki ayarlar düğmesi mevcut kilit sorusunun arkasında.
 **Gerekçe:** Öngörülebilir ve testli sıra; data-model "kilit açılmadan profil yazma ekranı açılmaz" kuralı. Ayarlar kilidi varsayımdır; Serkan F2-S1'de kilitsiz isterse yeni karar yazılır.
+
+### D-030 — Sayıda yalnız sayının adı (2026-12-13)
+**Karar (Serkan):** Sayı öğesinde birden başlayarak sayılmaz; yalnız o sayı söylenir. D-021'deki "sayma da diziye girer" kuralının yerine geçer. Yuvarlaklar birer birer belirmeye devam eder.
+
+### D-031 — Öğrenme modu (2026-12-13)
+**Karar (Serkan):** Yeni mod, F2'den hemen sonra, bölüm modundan (F3) önce. İlk sürüm: renkler, Türkçe, yalnız 2 yaş (yapı yaş seçimine hazır). Anlatım her basışta bir adım ilerler; anlatıcı konuşurken basış yalnız baloncuk.
