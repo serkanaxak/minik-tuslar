@@ -1,29 +1,34 @@
 # F6-B — Öğrenme modu kuralları ve ayarları (saf)
 
 ## Ne ve neden
-Öğrenme kuralları `src/domain/`'de saf, önce testle (kural 5). Ekran F6-D'de; bu iş arayüzde mod seçeneği açmaz (yarım mod görünmesin).
+Kurallar `src/domain/`'de saf, önce test (kural 5). Arayüzde mod seçeneği açılmaz (F6-D).
 
 ## Kapsam
-- Ayarlar (D-033): `GameMode` + `"learn"`; `ProfileSettings.learn: { subtopic: string | null, age: number, onEnd: "next" | "stop" }`, varsayılan `{ null, 2, "next" }`. `normalizeSettings`: bilinmeyen alt konu → null; olmayan yaş → ilk yaş; bilinmeyen `onEnd` → `next`; anlatımlı konu seçili değilse mod → `next`.
-- `learnTopic(settings)`: seçili konulardan anlatımı olan ilki (`TOPICS` sırası) ya da null.
-- `learnScript(level, settings)`: bölümler ve adımları; rastgelelik yok (D-034). Giriş adımı oyunda bir kez, en başta.
-  - Alt konu seçili: bölüm = o rengin adımları (`color`, sonra örnek çiftleri). `next` → içerik sırasıyla sıradaki renk, sondan başa sarar.
-  - Karışık (alt konu null): tek bölüm, örnekler iç içe. Tur k'de içerik sırasıyla her renkten k. örnek (`name` + `fact` çifti); örneği kalmayan renk o turda atlanır, sarma yok. Rengin ilk örneğinden hemen önce o rengin `color` adımı bir kez. `next` → bölüm baştan (giriş yok, renk adımları yeniden).
-- `learnPress(state, now, settings, script)`: D-021 kuralı. Adım `max(cooldownMs, holdUntil)` kadar kalır, bu sürede `bubble`; `everyKeyNew` yok sayılır. Sonra sıradaki adım (`showStep` + adımın rengi, `hex`). Bölüm sonunda: `next` → sıradaki bölüm; `stop` → kapanış adımı (`outro`), sonra `finished`, ardından her basış `bubble`.
-- `preloadPlan`: öğrenme modunda adım görselleri ve ses yolları oynama sırasıyla; `learnClipPath(lang, topic, age, stepId)` (D-032).
-- `docs/data-model.md`: `learn` alanları.
+- Ayarlar (D-033): `GameMode` + `"learn"`; `learn: { subtopic, age, onEnd }`, varsayılan `{ null, 2, "next" }`. Normalleştirme: bilinmeyen değer → varsayılan; anlatımlı konu seçili değilse mod → `next`.
+- `learnTopic(settings)`: seçili konulardan anlatımı olan ilki ya da null.
+- `learnScript(level, settings)` (D-034, rastgelelik yok). Giriş bir kez.
+  - Alt konu seçili: bölüm = o rengin adımları (`color`, örnekler, soru, `recap`). `next` → sıradaki renk, sondan başa.
+  - Karışık: tek bölüm; tur k'de içerik sırasıyla her renkten k. örnek, örneği kalmayan renk atlanır. Örnek birimi = `name` + `fact` + (varsa) ardındaki `question`. `color` rengin ilk örneğinden önce bir kez; `recap` karışıkta yok. `next` → bölüm baştan, girişsiz.
+- `learnPress(state, now, input, settings, script)`: D-021. Adım `max(cooldownMs, holdUntil)` kalır, bu sürede `bubble`; `everyKeyNew` yok sayılır. Bölüm sonunda `next` → sıradaki bölüm; `stop` → `outro`, sonra `finished`, ardından hep `bubble`.
+- Soru durumu (D-036), girdi `{ kind: "yes" | "no" | "other" }`:
+  - Ses bitene kadar her girdi `bubble`. Sonra `yes`/`no` → `answer` (adımın `yes`/`no` satırı); cevap satırı da D-021 ile kalır, sonraki basış akışı sürdürür.
+  - `other` → `bubble` + `hint` (2 sn'de en çok bir). 3. `other` ya da 15 sn cevapsız (`tick(now)`) → `noAnswer` satırı, soru kapanır. Kendiliğinden yeni adım yok.
+- `answerMode(question, touch)` (D-037): dokunmatikte hep `shapes`, yoksa sorunun `answer` alanı. `inputKind(mode, input)`: `shapes` → evet/hayır şekli; `keys` → Boşluk = yes, Enter = no; gerisi other.
+- Satır sesi: `lineClips(line, nameClip)` → `{ad}` varsa ad parçası (varsa) + satırın adsız sesi (D-036).
+- `preloadPlan`: adım görselleri ve sesleri oynama sırasıyla; `learnClipPath(lang, topic, age, lineId)` (D-032).
+- data-model: `learn` alanları.
 
 ## Kabul ölçütleri
-- Serbest modların davranışı ve testleri değişmez; eski ayar kaydı (`learn` yok) varsayılana normalleşir.
+- Serbest modlar değişmez; eski ayar kaydı normalleşir.
 - Saat dışarıdan gelir; rastgelelik yok.
 
 ## Testler (risk: high, önce test)
-- `normalizeSettings`: `learn` eksik/bozuk; mod `learn` + renk seçili değil → `next`; bilinmeyen alt konu → null.
-- `learnScript`: sarı seçili → giriş, sarı adımları, sonra turuncu…; karışık → ilk adımlar giriş, kırmızı rengi, kırmızı 1. örnek, turuncu rengi, turuncu 1. örnek…; 2. turda renk adımı yok; eşit olmayan örnek sayısında kısa renk atlanır; her örnek bir kez; giriş tek.
-- `learnPress`: ilk basış giriş; ses bitmeden basış baloncuk; `holdUntil` yoksa `cooldownMs`; alt konu sonunda `next`/`stop`; `finished` sonrası hep baloncuk; `everyKeyNew: true` anlatıcıyı kesmez.
-- `preloadPlan` öğrenme: yalnız gerekli görseller ve ses yolları; serbest mod çıktısı değişmedi.
+- Normalleştirme: `learn` eksik/bozuk; renk seçili değil → `next`.
+- `learnScript`: seçili sarı sırası; karışıkta tur sırası, soru örneğiyle birlikte, `recap` yok, giriş tek.
+- `learnPress`: anlatıcı konuşurken baloncuk; evet/hayır ikisi de `answer`; ses bitmeden cevap sayılmaz; `other` → `hint` sınırı; 3 `other` ya da 15 sn → `noAnswer`; `next`/`stop`, `finished`.
+- `answerMode`/`inputKind`: dokunmatikte tuş sorusu şekle döner; şekil sorusunda Boşluk other.
+- `lineClips`: ad parçası var/yok; `{ad}` olmayan satır tek parça.
 
 ## Dur ve sor
-- İç içe sıranın 2 yaş için karışık geldiği anlaşılırsa (F6-S1, D-034).
-- IndexedDB sürümü değişmek zorunda kalırsa.
-- Sakinlik kuralını gevşetmek gerekirse.
+- Cevap yolu kuralı (D-037) içerikle çelişirse.
+- IndexedDB sürümü değişmek zorunda kalırsa; sakinlik kuralı gevşerse.

@@ -623,8 +623,8 @@
       "owner": "claude",
       "deps": [],
       "risk": "medium",
-      "pr": null,
-      "note": "D-031, D-032. Serkan metinleri onaylamadan birleşmez. Sesler F6-C'de.",
+      "pr": 25,
+      "note": "D-032, D-035..D-037. Ton ve 160 çağrı bütçesi onaylandı (D-038). Serkan PR #25 metinlerini onaylamadan birleşmez. Gerçek çocuk adı repoya girmez.",
       "touches": [
         "content/learn-colors.json",
         "src/content/",
@@ -649,7 +649,7 @@
         "src/storage/",
         "docs/data-model.md"
       ],
-      "note": "D-033, D-034 (karışıkta iç içe tur sırası). Arayüzde mod seçeneği açmaz (F6-D)."
+      "note": "D-033, D-034, D-036, D-037 (soru adımı, cevap yolu, {ad} parçası). Arayüzde mod seçeneği açmaz (F6-D)."
     },
     {
       "id": "F6-C",
@@ -668,7 +668,7 @@
         "assets/LICENSES.md",
         "src/content/content.test.ts"
       ],
-      "note": "D-032, D-034. Sınır 120 çağrı (iki anahtar); önce giriş + sarı, Serkan dinler. Serkan dinlemeden birleşmez."
+      "note": "D-032, D-036. Ad bu işte Gemini'ye gitmez. Çağrı sınırı 160 (D-038). Önce giriş + sarı, Serkan dinler; dinlemeden birleşmez."
     },
     {
       "id": "F6-D",
@@ -691,7 +691,32 @@
         "src/style.css",
         "tests/e2e/"
       ],
-      "note": "D-033, D-034 (bitiş: kapanış cümlesi + yavaş kararma). Ses yoksa adım cooldownMs kalır."
+      "note": "D-033, D-034, D-036, D-037 (şekil ya da tuş, dokunmatikte şekil; hedef ≥120px; bitiş). Ses yoksa adım cooldownMs kalır."
+    },
+    {
+      "id": "F6-E",
+      "phase": "F6",
+      "title": "Çocuğun adı: ebeveyn ekranında ad sesi içe aktarma ya da kayıt; Gemini ad modu (repo dışına)",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F6-D"
+      ],
+      "risk": "high",
+      "pr": null,
+      "touches": [
+        "src/parent/",
+        "src/storage/",
+        "src/audio/",
+        "src/game/Learn.tsx",
+        "src/i18n/",
+        "scripts/audio/",
+        ".gitignore",
+        ".env.example",
+        "docs/data-model.md",
+        "tests/e2e/"
+      ],
+      "note": "D-036, D-037. Ad ve ad sesi repoya girmez; betik adı yalnız yerel ortam dosyasından okur, çıktı .private/ (gitignore). Kişisel veri: high."
     },
     {
       "id": "F6-S1",
@@ -701,7 +726,8 @@
       "owner": "serkan",
       "deps": [
         "F6-C",
-        "F6-D"
+        "F6-D",
+        "F6-E"
       ],
       "risk": "low",
       "pr": null

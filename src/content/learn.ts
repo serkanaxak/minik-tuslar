@@ -1,22 +1,33 @@
 import colors from '../../content/learn-colors.json';
 import type { TopicId } from './index';
 
-/** Anlatım adımı (D-032). Ses yolu içerikte yok, sözleşmeyle kurulur. */
-export interface LearnLine {
+/**
+ * Anlatım satırı (D-032). Ses yolu içerikte yok, sözleşmeyle kurulur.
+ * Metin "{ad}, " ile başlayabilir; ad içerikte yalnız yer tutucudur (D-036).
+ */
+export interface LearnText {
   id: string;
   text: string;
+}
+
+export interface LearnLine extends LearnText {
   /** public/ altındaki yol */
   image: string;
 }
 
-export interface LearnStep extends LearnLine {
-  /** Bir örnek = aynı görselli name + fact */
-  kind: 'color' | 'name' | 'fact';
-}
+/** Cevap yolu (D-037): ekrandaki iki şekil ya da Boşluk/Enter */
+export type AnswerMode = 'shapes' | 'keys';
+
+export type LearnStep = LearnLine &
+  (
+    | { kind: 'color' | 'name' | 'fact' | 'recap' }
+    | { kind: 'question'; answer: AnswerMode; yes: LearnText; no: LearnText }
+  );
 
 export interface LearnSubtopic {
   /** Konudaki öğe id'si */
   id: string;
+  /** color, örnek çiftleri (name + fact), bir question, sonda recap */
   steps: readonly LearnStep[];
 }
 
@@ -24,9 +35,23 @@ export interface LearnLevel {
   age: number;
   lang: 'tr' | 'en';
   intro: LearnLine;
-  outro?: LearnLine;
+  instructionShapes: LearnText;
+  instructionKeys: LearnText;
+  noAnswer: LearnText;
+  outro: LearnLine;
   subtopics: readonly LearnSubtopic[];
 }
+
+export const ANSWER_IMAGES: Record<AnswerMode, { yes: string; no: string }> = {
+  shapes: {
+    yes: 'assets/img/learn/answer-yes.svg',
+    no: 'assets/img/learn/answer-no.svg',
+  },
+  keys: {
+    yes: 'assets/img/learn/key-space.svg',
+    no: 'assets/img/learn/key-enter.svg',
+  },
+};
 
 export const LEARN: Partial<Record<TopicId, readonly LearnLevel[]>> = {
   colors: colors.levels as LearnLevel[],

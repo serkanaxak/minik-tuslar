@@ -224,3 +224,7 @@
 | `public/assets/img/learn/monkey.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Monkey/Color | MIT | Fluent Emoji Color: Monkey |
 | `public/assets/img/learn/chair.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chair/Color | MIT | Fluent Emoji Color: Chair |
 | `public/assets/img/learn/hedgehog.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hedgehog/Color | MIT | Fluent Emoji Color: Hedgehog; boyut için yol ondalıkları yuvarlandı |
+| `public/assets/img/learn/answer-yes.svg` | kendi üretimimiz | MIT | evet şekli: yeşil yuvarlak (D-037) |
+| `public/assets/img/learn/answer-no.svg` | kendi üretimimiz | MIT | hayır şekli: mavi kare (D-037) |
+| `public/assets/img/learn/key-space.svg` | kendi üretimimiz | MIT | Boşluk tuşu çizimi |
+| `public/assets/img/learn/key-enter.svg` | kendi üretimimiz | MIT | Enter tuşu çizimi |
