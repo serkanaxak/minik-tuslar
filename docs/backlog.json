@@ -437,7 +437,7 @@
       "id": "F2-H",
       "phase": "F2",
       "title": "Sayıda birden saymak yerine yalnız o sayıyı söyle",
-      "status": "todo",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F2-D"

@@ -28,10 +28,10 @@ async function setup(
   await page.getByRole('button', { name: 'Oyuna dön' }).click();
 }
 
-/** En uzun dizi (10'a kadar sayma dahil) bundan kısa. */
+/** En uzun bekleme (10 yuvarlak dahil) bundan kısa. */
 const AFTER_SEQUENCE_MS = 15000;
 
-test('harf modu: A harfli taşıt, 3 tuşu sayar (üç yuvarlak)', async ({
+test('harf modu: A harfli taşıt, 3 tuşu sayı 3 (üç yuvarlak)', async ({
   page,
 }) => {
   const reqs: string[] = [];
@@ -51,7 +51,7 @@ test('harf modu: A harfli taşıt, 3 tuşu sayar (üç yuvarlak)', async ({
   await page.clock.runFor(AFTER_SEQUENCE_MS);
   await page.keyboard.press('3');
   await expect(item).toHaveAttribute('data-item-id', 'three');
-  // Sayma bitmeden yeni öğe gelmez (bekleme 2 sn'yi aşar).
+  // Yuvarlaklar bitmeden yeni öğe gelmez (bekleme 2 sn'yi aşar).
   await page.clock.runFor(2500);
   await page.keyboard.press('a');
   await expect(page.getByTestId('bubble')).toHaveCount(1);
@@ -60,11 +60,7 @@ test('harf modu: A harfli taşıt, 3 tuşu sayar (üç yuvarlak)', async ({
   await expect(dots).toHaveCount(3);
   await expect(dots.last()).toHaveCSS('opacity', '1');
   await expect(dots.last()).toHaveCSS('animation-delay', '1.8s');
-  for (const id of ['one', 'two', 'three']) {
-    await expect
-      .poll(() => reqs)
-      .toContain(`/assets/audio/tr/numbers/${id}.mp3`);
-  }
+  await expect.poll(() => reqs).toContain('/assets/audio/tr/numbers/three.mp3');
   await expect.poll(() => reqs).toContain('/assets/audio/en/numbers/three.mp3');
 });
 
