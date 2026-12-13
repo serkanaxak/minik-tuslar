@@ -1,0 +1,588 @@
+{
+  "levels": [
+    {
+      "age": 2,
+      "lang": "tr",
+      "intro": {
+        "id": "intro",
+        "text": "Şimdi renkleri öğrenmeye başlıyoruz.",
+        "image": "assets/img/learn/palette.svg"
+      },
+      "outro": {
+        "id": "outro",
+        "text": "Bugünlük bu kadar.",
+        "image": "assets/img/learn/palette.svg"
+      },
+      "subtopics": [
+        {
+          "id": "red",
+          "steps": [
+            {
+              "id": "red-color",
+              "kind": "color",
+              "text": "Bu kırmızı.",
+              "image": "assets/img/colors/red.svg"
+            },
+            {
+              "id": "red-apple-name",
+              "kind": "name",
+              "text": "Bu elma.",
+              "image": "assets/img/colors/red-object.svg"
+            },
+            {
+              "id": "red-apple-fact",
+              "kind": "fact",
+              "text": "Elma kırmızı renklidir. Anlaştık mı?",
+              "image": "assets/img/colors/red-object.svg"
+            },
+            {
+              "id": "red-strawberry-name",
+              "kind": "name",
+              "text": "Bu çilek.",
+              "image": "assets/img/learn/strawberry.svg"
+            },
+            {
+              "id": "red-strawberry-fact",
+              "kind": "fact",
+              "text": "Çilek kırmızı renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/strawberry.svg"
+            },
+            {
+              "id": "red-tomato-name",
+              "kind": "name",
+              "text": "Bu domates.",
+              "image": "assets/img/learn/tomato.svg"
+            },
+            {
+              "id": "red-tomato-fact",
+              "kind": "fact",
+              "text": "Domates kırmızı renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/tomato.svg"
+            },
+            {
+              "id": "red-cherries-name",
+              "kind": "name",
+              "text": "Bu kiraz.",
+              "image": "assets/img/learn/cherries.svg"
+            },
+            {
+              "id": "red-cherries-fact",
+              "kind": "fact",
+              "text": "Kiraz kırmızı renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/cherries.svg"
+            },
+            {
+              "id": "red-firetruck-name",
+              "kind": "name",
+              "text": "Bu itfaiye arabası.",
+              "image": "assets/img/vehicles/firetruck.svg"
+            },
+            {
+              "id": "red-firetruck-fact",
+              "kind": "fact",
+              "text": "İtfaiye arabası kırmızı renklidir. Anlaştık mı?",
+              "image": "assets/img/vehicles/firetruck.svg"
+            }
+          ]
+        },
+        {
+          "id": "orange",
+          "steps": [
+            {
+              "id": "orange-color",
+              "kind": "color",
+              "text": "Bu turuncu.",
+              "image": "assets/img/colors/orange.svg"
+            },
+            {
+              "id": "orange-tangerine-name",
+              "kind": "name",
+              "text": "Bu mandalina.",
+              "image": "assets/img/colors/orange-object.svg"
+            },
+            {
+              "id": "orange-tangerine-fact",
+              "kind": "fact",
+              "text": "Mandalina turuncu renklidir. Anlaştık mı?",
+              "image": "assets/img/colors/orange-object.svg"
+            },
+            {
+              "id": "orange-carrot-name",
+              "kind": "name",
+              "text": "Bu havuç.",
+              "image": "assets/img/learn/carrot.svg"
+            },
+            {
+              "id": "orange-carrot-fact",
+              "kind": "fact",
+              "text": "Havuç turuncu renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/carrot.svg"
+            },
+            {
+              "id": "orange-basketball-name",
+              "kind": "name",
+              "text": "Bu basketbol topu.",
+              "image": "assets/img/learn/basketball.svg"
+            },
+            {
+              "id": "orange-basketball-fact",
+              "kind": "fact",
+              "text": "Basketbol topu turuncu renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/basketball.svg"
+            },
+            {
+              "id": "orange-fox-name",
+              "kind": "name",
+              "text": "Bu tilki.",
+              "image": "assets/img/learn/fox.svg"
+            },
+            {
+              "id": "orange-fox-fact",
+              "kind": "fact",
+              "text": "Tilki turuncu renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/fox.svg"
+            },
+            {
+              "id": "orange-tiger-name",
+              "kind": "name",
+              "text": "Bu kaplan.",
+              "image": "assets/img/learn/tiger.svg"
+            },
+            {
+              "id": "orange-tiger-fact",
+              "kind": "fact",
+              "text": "Kaplan turuncu renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/tiger.svg"
+            }
+          ]
+        },
+        {
+          "id": "yellow",
+          "steps": [
+            {
+              "id": "yellow-color",
+              "kind": "color",
+              "text": "Bu sarı.",
+              "image": "assets/img/colors/yellow.svg"
+            },
+            {
+              "id": "yellow-banana-name",
+              "kind": "name",
+              "text": "Bu muz.",
+              "image": "assets/img/colors/yellow-object.svg"
+            },
+            {
+              "id": "yellow-banana-fact",
+              "kind": "fact",
+              "text": "Muz sarı renklidir. Anlaştık mı?",
+              "image": "assets/img/colors/yellow-object.svg"
+            },
+            {
+              "id": "yellow-lemon-name",
+              "kind": "name",
+              "text": "Bu limon.",
+              "image": "assets/img/learn/lemon.svg"
+            },
+            {
+              "id": "yellow-lemon-fact",
+              "kind": "fact",
+              "text": "Limon sarı renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/lemon.svg"
+            },
+            {
+              "id": "yellow-sun-name",
+              "kind": "name",
+              "text": "Bu güneş.",
+              "image": "assets/img/learn/sun.svg"
+            },
+            {
+              "id": "yellow-sun-fact",
+              "kind": "fact",
+              "text": "Güneş sarı renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/sun.svg"
+            },
+            {
+              "id": "yellow-chick-name",
+              "kind": "name",
+              "text": "Bu civciv.",
+              "image": "assets/img/learn/chick.svg"
+            },
+            {
+              "id": "yellow-chick-fact",
+              "kind": "fact",
+              "text": "Civciv sarı renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/chick.svg"
+            },
+            {
+              "id": "yellow-star-name",
+              "kind": "name",
+              "text": "Bu yıldız.",
+              "image": "assets/img/learn/star.svg"
+            },
+            {
+              "id": "yellow-star-fact",
+              "kind": "fact",
+              "text": "Yıldız sarı renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/star.svg"
+            }
+          ]
+        },
+        {
+          "id": "green",
+          "steps": [
+            {
+              "id": "green-color",
+              "kind": "color",
+              "text": "Bu yeşil.",
+              "image": "assets/img/colors/green.svg"
+            },
+            {
+              "id": "green-frog-name",
+              "kind": "name",
+              "text": "Bu kurbağa.",
+              "image": "assets/img/colors/green-object.svg"
+            },
+            {
+              "id": "green-frog-fact",
+              "kind": "fact",
+              "text": "Kurbağa yeşil renklidir. Anlaştık mı?",
+              "image": "assets/img/colors/green-object.svg"
+            },
+            {
+              "id": "green-leaf-name",
+              "kind": "name",
+              "text": "Bu yaprak.",
+              "image": "assets/img/learn/leaf.svg"
+            },
+            {
+              "id": "green-leaf-fact",
+              "kind": "fact",
+              "text": "Yaprak yeşil renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/leaf.svg"
+            },
+            {
+              "id": "green-tree-name",
+              "kind": "name",
+              "text": "Bu ağaç.",
+              "image": "assets/img/learn/tree.svg"
+            },
+            {
+              "id": "green-tree-fact",
+              "kind": "fact",
+              "text": "Ağaç yeşil renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/tree.svg"
+            },
+            {
+              "id": "green-cucumber-name",
+              "kind": "name",
+              "text": "Bu salatalık.",
+              "image": "assets/img/learn/cucumber.svg"
+            },
+            {
+              "id": "green-cucumber-fact",
+              "kind": "fact",
+              "text": "Salatalık yeşil renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/cucumber.svg"
+            },
+            {
+              "id": "green-broccoli-name",
+              "kind": "name",
+              "text": "Bu brokoli.",
+              "image": "assets/img/learn/broccoli.svg"
+            },
+            {
+              "id": "green-broccoli-fact",
+              "kind": "fact",
+              "text": "Brokoli yeşil renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/broccoli.svg"
+            }
+          ]
+        },
+        {
+          "id": "blue",
+          "steps": [
+            {
+              "id": "blue-color",
+              "kind": "color",
+              "text": "Bu mavi.",
+              "image": "assets/img/colors/blue.svg"
+            },
+            {
+              "id": "blue-whale-name",
+              "kind": "name",
+              "text": "Bu balina.",
+              "image": "assets/img/colors/blue-object.svg"
+            },
+            {
+              "id": "blue-whale-fact",
+              "kind": "fact",
+              "text": "Balina mavi renklidir. Anlaştık mı?",
+              "image": "assets/img/colors/blue-object.svg"
+            },
+            {
+              "id": "blue-fish-name",
+              "kind": "name",
+              "text": "Bu balık.",
+              "image": "assets/img/animals/fish.svg"
+            },
+            {
+              "id": "blue-fish-fact",
+              "kind": "fact",
+              "text": "Balık mavi renklidir. Anlaştık mı?",
+              "image": "assets/img/animals/fish.svg"
+            },
+            {
+              "id": "blue-dolphin-name",
+              "kind": "name",
+              "text": "Bu yunus.",
+              "image": "assets/img/learn/dolphin.svg"
+            },
+            {
+              "id": "blue-dolphin-fact",
+              "kind": "fact",
+              "text": "Yunus mavi renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/dolphin.svg"
+            },
+            {
+              "id": "blue-droplet-name",
+              "kind": "name",
+              "text": "Bu su damlası.",
+              "image": "assets/img/learn/droplet.svg"
+            },
+            {
+              "id": "blue-droplet-fact",
+              "kind": "fact",
+              "text": "Su damlası mavi renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/droplet.svg"
+            },
+            {
+              "id": "blue-jeans-name",
+              "kind": "name",
+              "text": "Bu pantolon.",
+              "image": "assets/img/learn/jeans.svg"
+            },
+            {
+              "id": "blue-jeans-fact",
+              "kind": "fact",
+              "text": "Pantolon mavi renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/jeans.svg"
+            }
+          ]
+        },
+        {
+          "id": "purple",
+          "steps": [
+            {
+              "id": "purple-color",
+              "kind": "color",
+              "text": "Bu mor.",
+              "image": "assets/img/colors/purple.svg"
+            },
+            {
+              "id": "purple-grapes-name",
+              "kind": "name",
+              "text": "Bu üzüm.",
+              "image": "assets/img/colors/purple-object.svg"
+            },
+            {
+              "id": "purple-grapes-fact",
+              "kind": "fact",
+              "text": "Üzüm mor renklidir. Anlaştık mı?",
+              "image": "assets/img/colors/purple-object.svg"
+            },
+            {
+              "id": "purple-eggplant-name",
+              "kind": "name",
+              "text": "Bu patlıcan.",
+              "image": "assets/img/learn/eggplant.svg"
+            },
+            {
+              "id": "purple-eggplant-fact",
+              "kind": "fact",
+              "text": "Patlıcan mor renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/eggplant.svg"
+            },
+            {
+              "id": "purple-umbrella-name",
+              "kind": "name",
+              "text": "Bu şemsiye.",
+              "image": "assets/img/learn/umbrella.svg"
+            },
+            {
+              "id": "purple-umbrella-fact",
+              "kind": "fact",
+              "text": "Şemsiye mor renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/umbrella.svg"
+            },
+            {
+              "id": "purple-purple-heart-name",
+              "kind": "name",
+              "text": "Bu kalp.",
+              "image": "assets/img/learn/purple-heart.svg"
+            },
+            {
+              "id": "purple-purple-heart-fact",
+              "kind": "fact",
+              "text": "Kalp mor renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/purple-heart.svg"
+            },
+            {
+              "id": "purple-gloves-name",
+              "kind": "name",
+              "text": "Bu eldiven.",
+              "image": "assets/img/learn/gloves.svg"
+            },
+            {
+              "id": "purple-gloves-fact",
+              "kind": "fact",
+              "text": "Eldiven mor renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/gloves.svg"
+            }
+          ]
+        },
+        {
+          "id": "pink",
+          "steps": [
+            {
+              "id": "pink-color",
+              "kind": "color",
+              "text": "Bu pembe.",
+              "image": "assets/img/colors/pink.svg"
+            },
+            {
+              "id": "pink-blossom-name",
+              "kind": "name",
+              "text": "Bu çiçek.",
+              "image": "assets/img/colors/pink-object.svg"
+            },
+            {
+              "id": "pink-blossom-fact",
+              "kind": "fact",
+              "text": "Çiçek pembe renklidir. Anlaştık mı?",
+              "image": "assets/img/colors/pink-object.svg"
+            },
+            {
+              "id": "pink-pig-name",
+              "kind": "name",
+              "text": "Bu domuz.",
+              "image": "assets/img/learn/pig.svg"
+            },
+            {
+              "id": "pink-pig-fact",
+              "kind": "fact",
+              "text": "Domuz pembe renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/pig.svg"
+            },
+            {
+              "id": "pink-flamingo-name",
+              "kind": "name",
+              "text": "Bu flamingo.",
+              "image": "assets/img/learn/flamingo.svg"
+            },
+            {
+              "id": "pink-flamingo-fact",
+              "kind": "fact",
+              "text": "Flamingo pembe renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/flamingo.svg"
+            },
+            {
+              "id": "pink-tulip-name",
+              "kind": "name",
+              "text": "Bu lale.",
+              "image": "assets/img/learn/tulip.svg"
+            },
+            {
+              "id": "pink-tulip-fact",
+              "kind": "fact",
+              "text": "Lale pembe renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/tulip.svg"
+            },
+            {
+              "id": "pink-pink-heart-name",
+              "kind": "name",
+              "text": "Bu kalp.",
+              "image": "assets/img/learn/pink-heart.svg"
+            },
+            {
+              "id": "pink-pink-heart-fact",
+              "kind": "fact",
+              "text": "Kalp pembe renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/pink-heart.svg"
+            }
+          ]
+        },
+        {
+          "id": "brown",
+          "steps": [
+            {
+              "id": "brown-color",
+              "kind": "color",
+              "text": "Bu kahverengi.",
+              "image": "assets/img/colors/brown.svg"
+            },
+            {
+              "id": "brown-teddy-name",
+              "kind": "name",
+              "text": "Bu ayıcık.",
+              "image": "assets/img/colors/brown-object.svg"
+            },
+            {
+              "id": "brown-teddy-fact",
+              "kind": "fact",
+              "text": "Ayıcık kahverengi renklidir. Anlaştık mı?",
+              "image": "assets/img/colors/brown-object.svg"
+            },
+            {
+              "id": "brown-horse-name",
+              "kind": "name",
+              "text": "Bu at.",
+              "image": "assets/img/animals/horse.svg"
+            },
+            {
+              "id": "brown-horse-fact",
+              "kind": "fact",
+              "text": "At kahverengi renklidir. Anlaştık mı?",
+              "image": "assets/img/animals/horse.svg"
+            },
+            {
+              "id": "brown-monkey-name",
+              "kind": "name",
+              "text": "Bu maymun.",
+              "image": "assets/img/animals/monkey.svg"
+            },
+            {
+              "id": "brown-monkey-fact",
+              "kind": "fact",
+              "text": "Maymun kahverengi renklidir. Anlaştık mı?",
+              "image": "assets/img/animals/monkey.svg"
+            },
+            {
+              "id": "brown-bread-name",
+              "kind": "name",
+              "text": "Bu ekmek.",
+              "image": "assets/img/learn/bread.svg"
+            },
+            {
+              "id": "brown-bread-fact",
+              "kind": "fact",
+              "text": "Ekmek kahverengi renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/bread.svg"
+            },
+            {
+              "id": "brown-cookie-name",
+              "kind": "name",
+              "text": "Bu kurabiye.",
+              "image": "assets/img/learn/cookie.svg"
+            },
+            {
+              "id": "brown-cookie-fact",
+              "kind": "fact",
+              "text": "Kurabiye kahverengi renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/cookie.svg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
