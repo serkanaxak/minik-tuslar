@@ -18,7 +18,7 @@ import type { PlaylistEntry, ProfileSettings } from '../domain/settings';
 import { lightTone } from '../domain/color';
 import { letterPick } from '../domain/letter';
 import type { KeyInput } from '../domain/letter';
-import { countDurationMs, countStepMs } from '../domain/sequence';
+import { dotStepMs, dotsDurationMs } from '../domain/sequence';
 import { CENTER, WALK_STEPS, isWalkable, walk } from '../domain/walk';
 import { addBubble, randomBubblePosition } from './bubbles';
 import type { Bubble } from './bubbles';
@@ -133,13 +133,13 @@ export function Game({
         setCurrent(next);
         setPosition(CENTER);
         setShownCount((n) => n + 1);
-        // Sayma bitene kadar öğe kalır, ses çalınamasa da (D-021).
-        const countEnd =
+        // Yuvarlaklar bitene kadar öğe kalır, ses çalınamasa da (D-021, D-030).
+        const dotsEnd =
           'value' in item
             ? Date.now() +
-              countDurationMs(item.value as number, settings.language)
+              dotsDurationMs(item.value as number, settings.language)
             : 0;
-        const shown = countEnd ? { ...r.state, holdUntil: countEnd } : r.state;
+        const shown = dotsEnd ? { ...r.state, holdUntil: dotsEnd } : r.state;
         stateRef.current = shown;
         try {
           void audio.playItem(item, topic, settings.language).then((ms) => {
@@ -147,7 +147,7 @@ export function Game({
             if (ms === null || stateRef.current !== shown) return;
             stateRef.current = {
               ...shown,
-              holdUntil: Math.max(countEnd, Date.now() + ms),
+              holdUntil: Math.max(dotsEnd, Date.now() + ms),
             };
           });
         } catch {
@@ -214,7 +214,7 @@ export function Game({
           shown={current}
           x={position.x / WALK_STEPS}
           y={position.y / WALK_STEPS}
-          stepMs={countStepMs(settings.language)}
+          stepMs={dotStepMs(settings.language)}
         />
       ) : (
         <div className="shape" aria-hidden="true" />

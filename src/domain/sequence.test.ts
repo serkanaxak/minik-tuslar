@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   GAP_MS,
-  countDurationMs,
-  countStepMs,
+  dotStepMs,
+  dotsDurationMs,
   scheduleSequence,
   soundPlan,
 } from './sequence';
@@ -46,67 +46,29 @@ describe('scheduleSequence', () => {
   });
 });
 
-describe('sayma', () => {
-  const three = { value: 3 };
-  const count = (lang: 'tr' | 'en', id: string) => ({
-    kind: 'count',
-    lang,
-    id,
-    slotMs: countStepMs(lang),
-  });
+describe('sayı öğesi (D-030)', () => {
+  const three = { value: 3, sound: undefined };
 
-  it('adım ~800 ms ya da daha yavaş; en uzun sayı kelimesi sığar', () => {
-    expect(countStepMs('tr')).toBe(900);
-    expect(countStepMs('both')).toBe(900);
-    expect(countStepMs('en')).toBe(1200);
-    expect(countDurationMs(3, 'tr')).toBe(2700);
-    expect(countDurationMs(10, 'en')).toBe(12000);
-  });
-
-  it('tek dilde yalnız sayılır', () => {
-    expect(soundPlan(three, 'tr')).toEqual([
-      count('tr', 'one'),
-      count('tr', 'two'),
-      count('tr', 'three'),
-    ]);
-    expect(soundPlan(three, 'en').map((p) => p.kind)).toEqual([
-      'count',
-      'count',
-      'count',
-    ]);
-  });
-
-  it('ikisi: TR sayılır, sonda EN sayı kelimesi', () => {
+  it('yalnız o sayının adı söylenir, birden sayılmaz', () => {
+    expect(soundPlan(three, 'tr')).toEqual([{ kind: 'word', lang: 'tr' }]);
+    expect(soundPlan(three, 'en')).toEqual([{ kind: 'word', lang: 'en' }]);
     expect(soundPlan(three, 'both')).toEqual([
-      count('tr', 'one'),
-      count('tr', 'two'),
-      count('tr', 'three'),
+      { kind: 'word', lang: 'tr' },
       { kind: 'word', lang: 'en' },
     ]);
   });
 
-  it('ikisi: EN kelime son sayıdan 300 ms sonra başlar (D-021)', () => {
-    expect(scheduleSequence([500, 800, 400, 700], [900, 900, 900])).toEqual({
-      startsMs: [0, 900, 1800, 2500],
-      totalMs: 3200,
-    });
+  it('yuvarlaklar aynı hızda belirir; öğe en az o kadar kalır', () => {
+    expect(dotStepMs('tr')).toBe(900);
+    expect(dotStepMs('both')).toBe(900);
+    expect(dotStepMs('en')).toBe(1200);
+    expect(dotsDurationMs(3, 'tr')).toBe(2700);
+    expect(dotsDurationMs(10, 'en')).toBe(12000);
   });
+});
 
-  it('adımlı parçalar sabit aralıkla', () => {
-    expect(scheduleSequence([500, 800, 600, 700], [900, 900, 900])).toEqual({
-      startsMs: [0, 900, 1800, 2700],
-      totalMs: 3400,
-    });
-  });
-
-  it('adımlı parça eksikse sonrakiler kaymaz', () => {
-    expect(scheduleSequence([500, null, 600], [900, 900, 900])).toEqual({
-      startsMs: [0, 900, 1800],
-      totalMs: 2400,
-    });
-  });
-
-  it('adımsız eksik parça atlanır', () => {
+describe('eksik parça', () => {
+  it('atlanır, boşluk bırakmaz', () => {
     expect(scheduleSequence([1000, null, 500])).toEqual({
       startsMs: [0, 1300, 1300],
       totalMs: 1800,

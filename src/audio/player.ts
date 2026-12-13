@@ -108,11 +108,9 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     c: AudioContextLike,
     out: GainLike,
     parts: readonly (BufferLike | null)[],
-    slotsMs: readonly (number | undefined)[],
   ): number | null {
     const plan = scheduleSequence(
       parts.map((b) => (b ? b.duration * 1000 : null)),
-      slotsMs,
     );
     const t0 = c.currentTime;
     parts.forEach((buf, i) => {
@@ -161,22 +159,13 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
             load(
               part.kind === 'natural'
                 ? part.path
-                : wordAudioPath(
-                    part.lang,
-                    topic,
-                    part.kind === 'count' ? part.id : item.id,
-                  ),
+                : wordAudioPath(part.lang, topic, item.id),
             ),
           ),
         );
         // Daha yeni bir basış olduysa eski yükleme çalınmaz.
         if (token !== playToken || !master) return null;
-        return startSequence(
-          c,
-          master,
-          loaded,
-          plan.map((part) => (part.kind === 'count' ? part.slotMs : undefined)),
-        );
+        return startSequence(c, master, loaded);
       } catch {
         /* ses hatası görseli bozmaz */
         return null;
