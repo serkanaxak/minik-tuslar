@@ -27,7 +27,7 @@
     {
       "id": "F2",
       "title": "İçerik ve harf modu",
-      "status": "todo",
+      "status": "done",
       "goal": "4 konu TR+EN kelime sesleri ve doğal seslerle tam, harfe göre mod çalışıyor",
       "exit": [
         "4 konunun bütün öğeleri görsel+TR+EN sesli",
@@ -450,7 +450,7 @@
       "id": "F2-S1",
       "phase": "F2",
       "title": "Yeni seslerin dinlenmesi ve Mac/telefonda 4 konu denemesi",
-      "status": "planned",
+      "status": "done",
       "owner": "serkan",
       "deps": [
         "F2-C",
