@@ -36,6 +36,17 @@
       ]
     },
     {
+      "id": "F6",
+      "title": "Öğrenme modu",
+      "status": "todo",
+      "goal": "Anlatıcı seçilen alt konuyu 2 yaş seviyesinde, her basışta bir adım anlatıyor (ilk sürüm: renkler, Türkçe)",
+      "exit": [
+        "8 rengin her birinde giriş + en az 5 gerçek hayat örneği görsel ve sesli",
+        "alt konu seçilebiliyor, seçilmezse renkler karışık",
+        "alt konu bitince sıradaki renge geçiyor ya da ayara göre oyun bitiyor"
+      ]
+    },
+    {
       "id": "F3",
       "title": "Bölüm modu",
       "status": "todo",
@@ -423,6 +434,19 @@
       "note": "Gemini günlük kotası 11:00 TRT'de açılır; F2 toplam sınırı 120, ~97 harcandı. Serkan dinlemeden birleşmez."
     },
     {
+      "id": "F2-H",
+      "phase": "F2",
+      "title": "Sayıda birden saymak yerine yalnız o sayıyı söyle",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F2-D"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-030. Yuvarlaklar birer birer belirmeye devam eder (sessiz); dil 'ikisi'nde TR sonra EN o sayı."
+    },
+    {
       "id": "F2-S1",
       "phase": "F2",
       "title": "Yeni seslerin dinlenmesi ve Mac/telefonda 4 konu denemesi",
@@ -432,7 +456,8 @@
         "F2-C",
         "F2-D",
         "F2-F",
-        "F2-G"
+        "F2-G",
+        "F2-H"
       ],
       "risk": "low",
       "pr": null
@@ -586,6 +611,41 @@
       "owner": "serkan",
       "deps": [
         "F5-B"
+      ],
+      "risk": "low",
+      "pr": null
+    },
+    {
+      "id": "F6-A",
+      "phase": "F6",
+      "title": "Renk anlatım metinleri, örnek görselleri ve sesleri (2 yaş, TR)",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-031. Metinleri Serkan onaylar, sonra ses üretilir (Gemini ~100 çağrı/gün)."
+    },
+    {
+      "id": "F6-B",
+      "phase": "F6",
+      "title": "Öğrenme modu akışı: konu → alt konu → yaş, adım adım anlatım, bölüm sonu davranışı",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F6-A"
+      ],
+      "risk": "high",
+      "pr": null
+    },
+    {
+      "id": "F6-S1",
+      "phase": "F6",
+      "title": "Öğrenme modunun dinlenmesi ve cihaz denemesi",
+      "status": "todo",
+      "owner": "serkan",
+      "deps": [
+        "F6-B"
       ],
       "risk": "low",
       "pr": null

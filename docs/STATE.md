@@ -3,12 +3,12 @@
 
 ## Şimdi
 - Aktif faz: F2 — plan `docs/plans/F2/` (onaylı)
-- Sıradaki iş: F2-S1 (Serkan)
+- Sıradaki iş: F2-H (yalnız sayının adı) → F2-S1 → F2 kapanışı → F6 (öğrenme modu)
 - F2-F bitti: ilk açılış kurulumu, başlat ekranında kilitli ayarlar, karışık sıra (D-028, D-029). F2-S1'de bakılacak: ayar kilidi, başlat düğmesinin düzelen boyutu.
 - F2-G bitti (PR açık, Serkan dinleyince birleşir): EN ambulance gerçek kayıt; keçi "meee" ve kamyon "düüt" yansıması (D-026). Balık, tavşan, kaplumbağada ses beklenmiyor.
 - F2-B bitti; F2-D (harf modu, renk tonu, sayma, ok ile yürüme) bitti.
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F2-G
+- Açık PR: yok
 
 ## Bekleyen işler
 - F2-S1 (Serkan): yeni sesleri dinlemek (keçi, kamyon, EN ambulance dahil).
