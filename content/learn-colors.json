@@ -427,16 +427,16 @@
               "image": "assets/img/learn/purple-heart.svg"
             },
             {
-              "id": "purple-gloves-name",
+              "id": "purple-comb-name",
               "kind": "name",
-              "text": "Bu eldiven.",
-              "image": "assets/img/learn/gloves.svg"
+              "text": "Bu tarak.",
+              "image": "assets/img/learn/comb.svg"
             },
             {
-              "id": "purple-gloves-fact",
+              "id": "purple-comb-fact",
               "kind": "fact",
-              "text": "Eldiven mor renklidir. Anlaştık mı?",
-              "image": "assets/img/learn/gloves.svg"
+              "text": "Tarak mor renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/comb.svg"
             }
           ]
         },
@@ -498,16 +498,16 @@
               "image": "assets/img/learn/tulip.svg"
             },
             {
-              "id": "pink-pink-heart-name",
+              "id": "pink-tshirt-name",
               "kind": "name",
-              "text": "Bu kalp.",
-              "image": "assets/img/learn/pink-heart.svg"
+              "text": "Bu tişört.",
+              "image": "assets/img/learn/tshirt.svg"
             },
             {
-              "id": "pink-pink-heart-fact",
+              "id": "pink-tshirt-fact",
               "kind": "fact",
-              "text": "Kalp pembe renklidir. Anlaştık mı?",
-              "image": "assets/img/learn/pink-heart.svg"
+              "text": "Tişört pembe renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/tshirt.svg"
             }
           ]
         },
@@ -521,16 +521,16 @@
               "image": "assets/img/colors/brown.svg"
             },
             {
-              "id": "brown-teddy-name",
+              "id": "brown-bear-name",
               "kind": "name",
-              "text": "Bu ayıcık.",
-              "image": "assets/img/colors/brown-object.svg"
+              "text": "Bu ayı.",
+              "image": "assets/img/learn/bear.svg"
             },
             {
-              "id": "brown-teddy-fact",
+              "id": "brown-bear-fact",
               "kind": "fact",
-              "text": "Ayıcık kahverengi renklidir. Anlaştık mı?",
-              "image": "assets/img/colors/brown-object.svg"
+              "text": "Ayı kahverengi renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/bear.svg"
             },
             {
               "id": "brown-horse-name",
@@ -548,37 +548,37 @@
               "id": "brown-monkey-name",
               "kind": "name",
               "text": "Bu maymun.",
-              "image": "assets/img/animals/monkey.svg"
+              "image": "assets/img/learn/monkey.svg"
             },
             {
               "id": "brown-monkey-fact",
               "kind": "fact",
               "text": "Maymun kahverengi renklidir. Anlaştık mı?",
-              "image": "assets/img/animals/monkey.svg"
+              "image": "assets/img/learn/monkey.svg"
             },
             {
-              "id": "brown-bread-name",
+              "id": "brown-chair-name",
               "kind": "name",
-              "text": "Bu ekmek.",
-              "image": "assets/img/learn/bread.svg"
+              "text": "Bu sandalye.",
+              "image": "assets/img/learn/chair.svg"
             },
             {
-              "id": "brown-bread-fact",
+              "id": "brown-chair-fact",
               "kind": "fact",
-              "text": "Ekmek kahverengi renklidir. Anlaştık mı?",
-              "image": "assets/img/learn/bread.svg"
+              "text": "Sandalye kahverengi renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/chair.svg"
             },
             {
-              "id": "brown-cookie-name",
+              "id": "brown-hedgehog-name",
               "kind": "name",
-              "text": "Bu kurabiye.",
-              "image": "assets/img/learn/cookie.svg"
+              "text": "Bu kirpi.",
+              "image": "assets/img/learn/hedgehog.svg"
             },
             {
-              "id": "brown-cookie-fact",
+              "id": "brown-hedgehog-fact",
               "kind": "fact",
-              "text": "Kurabiye kahverengi renklidir. Anlaştık mı?",
-              "image": "assets/img/learn/cookie.svg"
+              "text": "Kirpi kahverengi renklidir. Anlaştık mı?",
+              "image": "assets/img/learn/hedgehog.svg"
             }
           ]
         }

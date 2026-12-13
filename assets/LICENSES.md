@@ -213,12 +213,14 @@
 | `public/assets/img/learn/droplet.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Droplet/Color | MIT | Fluent Emoji Color: Droplet |
 | `public/assets/img/learn/jeans.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Jeans/Color | MIT | Fluent Emoji Color: Jeans |
 | `public/assets/img/learn/eggplant.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Eggplant/Color | MIT | Fluent Emoji Color: Eggplant |
-| `public/assets/img/learn/umbrella.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Umbrella/Color | MIT | Fluent Emoji Color: Umbrella |
 | `public/assets/img/learn/purple-heart.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Purple%20heart/Color | MIT | Fluent Emoji Color: Purple heart |
-| `public/assets/img/learn/gloves.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Gloves/Color | MIT | Fluent Emoji Color: Gloves |
 | `public/assets/img/learn/pig.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pig%20face/Color | MIT | Fluent Emoji Color: Pig face |
 | `public/assets/img/learn/flamingo.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Flamingo/Color | MIT | Fluent Emoji Color: Flamingo |
 | `public/assets/img/learn/tulip.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tulip/Color | MIT | Fluent Emoji Color: Tulip |
-| `public/assets/img/learn/pink-heart.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pink%20heart/Color | MIT | Fluent Emoji Color: Pink heart |
-| `public/assets/img/learn/bread.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bread/Color | MIT | Fluent Emoji Color: Bread |
-| `public/assets/img/learn/cookie.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cookie/Color | MIT | Fluent Emoji Color: Cookie |
+| `public/assets/img/learn/tshirt.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Woman%E2%80%99s%20clothes/Color | MIT | Fluent Emoji Color: Woman’s clothes |
+| `public/assets/img/learn/umbrella.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Closed%20umbrella/Color | MIT | Fluent Emoji Color: Closed umbrella |
+| `public/assets/img/learn/comb.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hair%20pick/Color | MIT | Fluent Emoji Color: Hair pick; boyut için yol ondalıkları yuvarlandı |
+| `public/assets/img/learn/bear.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bear/Color | MIT | Fluent Emoji Color: Bear |
+| `public/assets/img/learn/monkey.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Monkey/Color | MIT | Fluent Emoji Color: Monkey |
+| `public/assets/img/learn/chair.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chair/Color | MIT | Fluent Emoji Color: Chair |
+| `public/assets/img/learn/hedgehog.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hedgehog/Color | MIT | Fluent Emoji Color: Hedgehog; boyut için yol ondalıkları yuvarlandı |

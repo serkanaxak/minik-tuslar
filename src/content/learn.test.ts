@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COLORS } from './index';
@@ -52,6 +52,19 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
         expect(fact.image, fact.id).toBe(name.image);
         expect(fact.text, fact.id).toContain(` ${color.tr} `);
       }
+    }
+  });
+
+  it('bir örnek yalnız bir renkte geçer', () => {
+    const names = steps.filter((s) => 'kind' in s && s.kind === 'name');
+    const texts = names.map((s) => s.text);
+    expect(new Set(texts).size).toBe(texts.length);
+  });
+
+  it('kullanılmayan öğrenme görseli yok', () => {
+    const used = new Set(steps.map((s) => s.image));
+    for (const f of readdirSync(join(root, 'public/assets/img/learn'))) {
+      expect(used, f).toContain(`assets/img/learn/${f}`);
     }
   });
 
