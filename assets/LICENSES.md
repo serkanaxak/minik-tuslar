@@ -163,7 +163,7 @@
 | `public/assets/audio/en/vehicles/helicopter.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/en/vehicles/tractor.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/en/vehicles/firetruck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
-| `public/assets/audio/en/vehicles/ambulance.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | GEÇİCİ: TR ambulance kaydının kopyası; EN sesi üretilince değiştirilecek |
+| `public/assets/audio/en/vehicles/ambulance.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/sfx/animals/cow.mp3` | https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg | CC-BY-SA | Secretlondon; CC-BY-SA 3.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/cat.mp3` | https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav | CC0 | freemaster2; CC0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/dog.mp3` | https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg | CC-BY-SA | Amada44; CC-BY-SA 3.0; kırpıldı, normalize edildi |
@@ -191,3 +191,5 @@
 | `public/assets/sfx/vehicles/tractor.mp3` | https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg | CC-BY | Work With Sounds / Museum of Municipal Engineering; CC-BY 4.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/vehicles/firetruck.mp3` | https://commons.wikimedia.org/wiki/File:WWS_FiretruckFordF600-19588211sirens.ogg | CC-BY | Work With Sounds / Torsten Nilsson; CC-BY 4.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/vehicles/ambulance.mp3` | https://commons.wikimedia.org/wiki/File:AmbulanceSound1.wav | CC-BY-SA | Demircimehmed; CC-BY-SA 4.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/goat.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | yansıma "Meee, meee" (D-026) |
+| `public/assets/sfx/vehicles/truck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | yansıma "Düüt, düüt" (D-026) |

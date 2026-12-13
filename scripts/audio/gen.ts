@@ -23,12 +23,14 @@ import {
   parseLoudness,
   trimArgs,
   MAX_CALLS,
+  ONOMATOPOEIA_STYLE,
   parseArgs,
+  planImitations,
   planJobs,
   spokenText,
   withinLimit,
 } from './lib.ts';
-import type { ContentItem, Lang } from './lib.ts';
+import type { ContentItem, Imitation, Lang } from './lib.ts';
 import { createRequester } from './request.ts';
 
 const REQUEST_GAP_MS = 6500;
@@ -71,12 +73,16 @@ async function synth(
   voice: string,
   lang: Lang,
   languageCode: string | null,
+  style?: string,
 ): Promise<Buffer> {
   let reply: unknown;
   try {
     reply = await request(
       JSON.stringify(
-        buildRequest(text, voice, lang, languageCode ? { languageCode } : {}),
+        buildRequest(text, voice, lang, {
+          ...(languageCode ? { languageCode } : {}),
+          ...(style ? { style } : {}),
+        }),
       ),
     );
   } catch (e) {
@@ -93,12 +99,12 @@ function ffmpeg(args: string[]): string {
   return r.stderr;
 }
 
-function toMp3(wav: Buffer, dest: string): void {
+function toMp3(wav: Buffer, dest: string, fadeOut = 0): void {
   mkdirSync(dirname(dest), { recursive: true });
   const raw = `${dest}.raw.wav`;
   const trimmed = `${dest}.tmp.wav`;
   writeFileSync(raw, wav);
-  ffmpeg(trimArgs(raw, trimmed));
+  ffmpeg(trimArgs(raw, trimmed, fadeOut));
   const gain = gainDb(parseLoudness(ffmpeg(measureArgs(trimmed))));
   ffmpeg(encodeArgs(trimmed, dest, gain));
   rmSync(raw, { force: true });
@@ -143,6 +149,30 @@ async function main(): Promise<void> {
       dest,
     );
     console.log(`${args.voice}: ${dest}`);
+    return;
+  }
+
+  if (args.sfx) {
+    const list = JSON.parse(
+      readFileSync(join(ROOT, 'src', 'content', 'sfx-imitations.json'), 'utf8'),
+    ) as Imitation[];
+    const jobs = planImitations(ROOT, list, args, existsSync);
+    console.log(
+      `Model ${MODEL}, ses ${args.voice}, ${jobs.length} yansıma dosyası.`,
+    );
+    for (const [i, j] of jobs.entries()) {
+      if (i > 0) await setTimeout(REQUEST_GAP_MS);
+      const wav = await synth(
+        request,
+        j.text,
+        args.voice,
+        'tr',
+        null,
+        ONOMATOPOEIA_STYLE,
+      );
+      toMp3(wav, j.dest, 0.15);
+      console.log(`yazıldı: ${j.dest}`);
+    }
     return;
   }
 

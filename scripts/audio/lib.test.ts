@@ -9,6 +9,7 @@ import {
   parseLoudness,
   outputPath,
   parseArgs,
+  planImitations,
   planJobs,
   shouldSkip,
   spokenText,
@@ -143,5 +144,25 @@ describe('loudness (D-015): kısa dosyada da doğru', () => {
     expect(encodeArgs('a.wav', 'b.mp3', -6.1).join(' ')).toContain(
       'volume=-6.10dB,alimiter=limit=0.631:level=false',
     );
+  });
+});
+
+describe('yansıma planı (D-026)', () => {
+  const list = [
+    { key: 'animals.goat', text: 'Meee' },
+    { key: 'vehicles.truck', text: 'Düüt' },
+  ];
+  it('sfx yoluna yazar, var olanı atlar', () => {
+    const jobs = planImitations('/r', list, { only: null, force: false }, (p) =>
+      p.includes('goat'),
+    );
+    expect(jobs).toEqual([
+      { text: 'Düüt', dest: '/r/public/assets/sfx/vehicles/truck.mp3' },
+    ]);
+  });
+  it('--only ve --sfx', () => {
+    const opts = { only: 'animals.goat', force: false };
+    expect(planImitations('/r', list, opts, () => false)).toHaveLength(1);
+    expect(parseArgs(['--sfx']).sfx).toBe(true);
   });
 });
