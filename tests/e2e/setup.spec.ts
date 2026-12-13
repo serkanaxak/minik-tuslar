@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { passSetup, start } from './helpers';
+import { passSetup, start, storedSettings, storedSetupDone } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
@@ -45,6 +45,7 @@ test('yeni cihaz: kurulum klavyeyle tamamlanır, yenileyince yok', async ({
   await page.keyboard.press('a');
   await expect(page.getByTestId('item')).toHaveAttribute('data-item-id', 'cow');
 
+  await expect.poll(() => storedSetupDone(page)).toBe(true);
   await page.reload();
   await expect(page.getByTestId('start-button')).toBeVisible();
   await expect(page.getByTestId('settings-button')).toBeVisible();
@@ -56,6 +57,9 @@ test('Oyna’ya basılmadan yenilenirse kurulum yine çıkar, seçim kalır', as
 }) => {
   const colors = page.getByRole('checkbox', { name: 'Renkler' });
   await colors.check();
+  await expect
+    .poll(() => storedSettings(page))
+    .toMatchObject({ topics: ['animals', 'colors'] });
   await page.reload();
   await expect(page.getByTestId('setup')).toBeVisible();
   await expect(colors).toBeChecked();
