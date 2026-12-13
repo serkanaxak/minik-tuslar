@@ -2,13 +2,13 @@
 <!-- ≤40 satır. Ayrıntı backlog.json, plans/ ve decisions.md'de. -->
 
 ## Şimdi
-- Aktif faz: F6 (öğrenme modu) — plan yazılmadı; yeni oturumda /devam
-- Sıradaki iş: F6 faz planı (D-031, spec "Öğrenme modu"), sonra F6-A
+- Aktif faz: F6 (öğrenme modu) — plan: docs/plans/F6/ (D-032..D-034)
+- Sıradaki iş: F6-A PR birleşince F6-B → F6-D; F6-C paralel
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: yok
+- Açık PR: F6-A (Serkan metin onayı bekliyor)
 
 ## Bekleyen Serkan işleri
-- yok (Gemini anahtarını yenilemek isteğe bağlı; yedek anahtar ayrı Google Cloud projesinden olmalı, D-027)
+- F6-A PR'ındaki anlatım metinlerini onayla (onaysız birleşmez; F6-C sesleri bu metinlerden)
 
 ## Engeller
 - yok
