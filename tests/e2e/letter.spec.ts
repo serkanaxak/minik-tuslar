@@ -9,6 +9,8 @@ async function setup(
 ) {
   await page.clock.install({ time: 0 });
   await page.goto('/');
+  // Saati durdur: süreler yalnız runFor ile aksın, makine yükü etkilemesin.
+  await page.clock.pauseAt(60_000);
   await passSetup(page);
   const vp = page.viewportSize()!;
   await page.mouse.move(vp.width - 20, 20);
@@ -108,6 +110,7 @@ test('ok: hayvan sağa yürür, yeni öğe gelmez, ekranda kalır', async ({
 }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
+  await page.clock.pauseAt(60_000);
   await passSetup(page);
   const item = page.getByTestId('item');
 

@@ -15,8 +15,29 @@ test('tuş: 1. öğe, hemen tuş: aynı öğe + baloncuk, ses bitince 2. öğe',
   page,
 }) => {
   const item = page.getByTestId('item');
+  // Saati durdur: süreler yalnız runFor ile aksın, makine yükü etkilemesin.
+  await page.clock.pauseAt(60_000);
+  // Ses gerçek zamanda çözülür: dizi başlayınca kalma süresi de bellidir.
+  await page.evaluate(() => {
+    const log = { started: 0 };
+    Object.assign(window, { sounds: log });
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (when = 0) {
+      log.started++;
+      start.call(this, when);
+    };
+  });
   await page.keyboard.press('a');
   await expect(item).toHaveAttribute('data-item-id', 'cow');
+  // Kelime ve doğal ses.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as { sounds: { started: number } }).sounds.started,
+      ),
+    )
+    .toBe(2);
   await page.keyboard.press('b');
   await expect(item).toHaveAttribute('data-item-id', 'cow');
   await expect(page.getByTestId('bubble')).toHaveCount(1);
@@ -31,6 +52,7 @@ test('tuş: 1. öğe, hemen tuş: aynı öğe + baloncuk, ses bitince 2. öğe',
 
 test('dokunma (pointer) aynı davranır', async ({ page }) => {
   const item = page.getByTestId('item');
+  await page.clock.pauseAt(60_000);
   await page.mouse.click(100, 100);
   await expect(item).toHaveAttribute('data-item-id', 'cow');
   await page.mouse.click(120, 120);
