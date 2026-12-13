@@ -3,17 +3,15 @@
 
 ## Şimdi
 - Aktif faz: F2 — plan `docs/plans/F2/` (onaylı)
-- Sıradaki iş: F2-G (eksik sesler) → F2-S1
+- Sıradaki iş: F2-S1 (Serkan)
 - F2-F bitti: ilk açılış kurulumu, başlat ekranında kilitli ayarlar, karışık sıra (D-028, D-029). F2-S1'de bakılacak: ayar kilidi, başlat düğmesinin düzelen boyutu.
-- F2-C birleşti (#17). Sesi olmayan: keçi, kamyon (F2-G). Balık, tavşan, kaplumbağada ses beklenmiyor.
-- F2-B bitti (1 geçici ses hariç, aşağıda); F2-D (harf modu, renk tonu, sayma, ok ile yürüme) bitti.
+- F2-G bitti (PR açık, Serkan dinleyince birleşir): EN ambulance gerçek kayıt; keçi "meee" ve kamyon "düüt" yansıması (D-026). Balık, tavşan, kaplumbağada ses beklenmiyor.
+- F2-B bitti; F2-D (harf modu, renk tonu, sayma, ok ile yürüme) bitti.
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F2-F
+- Açık PR: F2-G
 
 ## Bekleyen işler
-- GEÇİCİ SES (yarın, Gemini kotası açılınca; küçük ayrı PR): `public/assets/audio/en/vehicles/ambulance.mp3` TR kaydının kopyası. Dosyayı sil → `pnpm gen:audio` → `assets/LICENSES.md` satırındaki GEÇİCİ notunu "kelime sesi (D-018)" yap.
-- F2-S1 (Serkan): yeni sesleri dinlemek.
-- Keçi ve kamyon doğal sesi: açık lisanslı kaynak bulunamadı (D-026 yansıma ya da yeni kaynak).
+- F2-S1 (Serkan): yeni sesleri dinlemek (keçi, kamyon, EN ambulance dahil).
 - Gemini anahtarı: mevcut anahtarla devam onaylandı; yenilemek isteğe bağlı, öneri sürüyor. Yedek anahtar ayrı Google Cloud projesinden olmalı (D-027).
 
 ## Engeller
