@@ -413,7 +413,7 @@
       "id": "F2-G",
       "phase": "F2",
       "title": "Eksik sesler: EN ambulance (geçici TR kopyasının yerine), keçi ve kamyon doğal sesi",
-      "status": "todo",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F2-C"

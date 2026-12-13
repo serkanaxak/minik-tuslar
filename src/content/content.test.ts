@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COLORS, NUMBERS, TOPICS, getTopic, itemKey } from './index';
+import imitations from './sfx-imitations.json';
 import credits from './sfx-credits.json';
 
 const root = join(__dirname, '../..');
@@ -80,8 +81,9 @@ describe('içerik', () => {
         expect(statSync(f).size, f).toBeLessThanOrEqual(60 * 1024);
       }
     }
-    // Her doğal sesin atfı var, sahipsiz atıf yok.
-    expect(credits.map((c) => c.key).sort()).toEqual(withSound.sort());
+    // Her doğal sesin atfı ya da kendi yansımamız kaydı var, sahipsiz kayıt yok.
+    const sources = [...credits, ...imitations].map((c) => c.key);
+    expect(sources.sort()).toEqual(withSound.sort());
   });
 
   it('doğal ses lisans satırı kaynak sayfayı, yazarı ve lisansı taşır', () => {
@@ -94,6 +96,16 @@ describe('içerik', () => {
       expect(row, c.key).toContain(c.page);
       expect(row, c.key).toContain(c.author);
       expect(row, c.key).toContain(c.license.split(' ')[0]);
+    }
+  });
+
+  it('yansıma lisans satırı kendi üretimimizi belirtir (D-018, D-026)', () => {
+    const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
+    for (const c of imitations) {
+      const path = `\`public/assets/sfx/${c.key.replace('.', '/')}.mp3\``;
+      const row = md.split('\n').find((l) => l.includes(path));
+      expect(row, c.key).toContain('kendi üretimimiz');
+      expect(row, c.key).toContain('Tüm hakları saklıdır');
     }
   });
 

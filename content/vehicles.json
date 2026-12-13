@@ -23,7 +23,8 @@
     "en": "truck",
     "letterTr": "K",
     "letterEn": "T",
-    "image": "assets/img/vehicles/truck.svg"
+    "image": "assets/img/vehicles/truck.svg",
+    "sound": "assets/sfx/vehicles/truck.mp3"
   },
   {
     "id": "train",

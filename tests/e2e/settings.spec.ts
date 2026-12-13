@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { passSetup, start } from './helpers';
+import { passSetup, start, storedSettings } from './helpers';
 
 function ids(topic: string): string[] {
   const url = new URL(`../../content/${topic}.json`, import.meta.url);
@@ -30,29 +30,6 @@ async function openParent(page: Page) {
 async function choose(page: Page, role: 'checkbox' | 'radio', name: string) {
   await page.getByRole(role, { name, exact: true }).focus();
   await page.keyboard.press('Space');
-}
-
-/** Cihazda saklanan ayar (yazma eşzamansız: yenilemeden önce beklenir). */
-function storedSettings(page: Page) {
-  return page.evaluate(
-    () =>
-      new Promise((resolve, reject) => {
-        const open = indexedDB.open('minik-tuslar');
-        open.onerror = () => reject(open.error);
-        open.onsuccess = () => {
-          const db = open.result;
-          const get = db
-            .transaction('profiles')
-            .objectStore('profiles')
-            .get('default');
-          get.onerror = () => reject(get.error);
-          get.onsuccess = () => {
-            db.close();
-            resolve((get.result as { settings?: unknown })?.settings);
-          };
-        };
-      }),
-  );
 }
 
 test.beforeEach(async ({ page }) => {

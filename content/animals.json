@@ -138,7 +138,8 @@
     "en": "goat",
     "letterTr": "K",
     "letterEn": "G",
-    "image": "assets/img/animals/goat.svg"
+    "image": "assets/img/animals/goat.svg",
+    "sound": "assets/sfx/animals/goat.mp3"
   },
   {
     "id": "donkey",

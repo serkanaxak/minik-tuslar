@@ -10,6 +10,10 @@ export const STYLES = {
   en: "A warm mother's voice, a native American English speaker; a single word, slow and clear",
 } as const;
 
+/** Doğal sesi bulunamayan öğe için anne sesiyle yansıma (D-026). */
+export const ONOMATOPOEIA_STYLE =
+  'Küçük çocuğuna hayvan ve araç sesi taklidi yapan sıcak bir Türk anne; yumuşak ve sakin, bağırmadan, kısa';
+
 export const LANGUAGE_CODES = { tr: 'tr-TR', en: 'en-US' } as const;
 
 export type Lang = 'tr' | 'en';
@@ -49,6 +53,7 @@ export function buildRequest(
   opts: {
     model?: string;
     languageCode?: string;
+    style?: string;
   } = {},
 ) {
   return {
@@ -60,7 +65,9 @@ export function buildRequest(
           {
             type: 'text',
             text,
-            annotations: [{ type: 'speech_metadata', style: STYLES[lang] }],
+            annotations: [
+              { type: 'speech_metadata', style: opts.style ?? STYLES[lang] },
+            ],
           },
         ],
       },
@@ -129,6 +136,28 @@ export function planJobs(
   );
 }
 
+export interface Imitation {
+  /** konu.id */
+  key: string;
+  text: string;
+}
+
+/** Üretilecek yansımalar: public/assets/sfx/<topic>/<id>.mp3, var olanlar atlanır. */
+export function planImitations(
+  root: string,
+  list: readonly Imitation[],
+  opts: { only: string | null; force: boolean },
+  exists: (path: string) => boolean,
+): { text: string; dest: string }[] {
+  return list
+    .filter((e) => !opts.only || opts.only === e.key)
+    .map((e) => ({
+      text: e.text,
+      dest: `${root}/public/assets/sfx/${e.key.replace('.', '/')}.mp3`,
+    }))
+    .filter((j) => !shouldSkip(exists(j.dest), opts.force));
+}
+
 /** Loudness hedefi ve tepe sınırı (D-015). */
 const TARGET_LUFS = -20;
 /** -4 dBFS: -3 dBTP sınırının altında pay (MP3 kodlama tepeyi yükseltebilir). */
@@ -136,11 +165,22 @@ const PEAK_LIMIT = 0.631;
 
 const FFMPEG_BASE = ['-hide_banner', '-nostats'];
 
-/** WAV -> kırpılmış mono WAV: baş/son sessizlik kırpılır, 10 ms fade-in. */
-export function trimArgs(input: string, output: string): string[] {
+/**
+ * WAV -> kırpılmış mono WAV: baş/son sessizlik kırpılır, 10 ms fade-in.
+ * `fadeOut` > 0 ise sona o süre (sn) fade-out (D-022).
+ */
+export function trimArgs(input: string, output: string, fadeOut = 0): string[] {
   const trim =
     'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02';
-  const filter = [trim, 'areverse', trim, 'areverse', 'afade=t=in:d=0.01'];
+  const end = fadeOut > 0 ? [`afade=t=in:d=${fadeOut}`] : [];
+  const filter = [
+    trim,
+    'areverse',
+    trim,
+    ...end,
+    'areverse',
+    'afade=t=in:d=0.01',
+  ];
   return [
     ...FFMPEG_BASE,
     '-y',
@@ -222,6 +262,8 @@ export interface Args {
   out: string | null;
   languageCode: string | null;
   lang: Lang | 'all';
+  /** kelime yerine src/content/sfx-imitations.json yansımaları */
+  sfx: boolean;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -235,6 +277,7 @@ export function parseArgs(argv: readonly string[]): Args {
     out: null,
     languageCode: null,
     lang: 'all',
+    sfx: false,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -244,6 +287,7 @@ export function parseArgs(argv: readonly string[]): Args {
   for (let i = 0; i < argv.length; i++) {
     const f = argv[i];
     if (f === '--force') a.force = true;
+    else if (f === '--sfx') a.sfx = true;
     else if (f === '--only') a.only = val(i++, f);
     else if (f === '--voice') a.voice = val(i++, f);
     else if (f === '--sample') a.sample = val(i++, f);
