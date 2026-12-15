@@ -8,6 +8,7 @@ import type {
   LearnStep,
   LearnText,
 } from '../content/learn';
+import { MAX_COOLDOWN_MS } from './settings';
 import type { ProfileSettings } from './settings';
 
 /** Öğrenme modu kuralları (D-031..D-037). Saf: saat ve girdi dışarıdan gelir. */
@@ -37,8 +38,6 @@ export interface LearnScript {
 export const HINT_GAP_MS = 2000;
 export const NO_ANSWER_MS = 15000;
 export const MAX_OTHER_PRESSES = 3;
-
-const MAX_COOLDOWN_MS = 3000;
 
 function cooldownOf(ms: number): number {
   if (!Number.isFinite(ms)) return MAX_COOLDOWN_MS;
@@ -225,6 +224,8 @@ export function learnPress(
         effect: { type: 'outro', step: script.outro },
       };
     }
+    // Başa sarılacak adım yoksa (yalnız giriş): crash yerine baloncuk
+    if (script.loopFrom >= script.steps.length) return bubble;
     index = script.loopFrom;
   }
   const step = script.steps[index]!;

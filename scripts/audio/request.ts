@@ -1,5 +1,5 @@
 // Gemini isteği: çağrı sayacı ve yedek anahtara geçiş (D-027). Ağ erişimi dışarıdan verilir.
-import { MAX_CALLS, withinLimit } from './lib.ts';
+import { MAX_CALLS } from './lib.ts';
 
 export interface ResponseLike {
   ok: boolean;
@@ -25,7 +25,8 @@ export function createRequester(
   [primary, fallback]: readonly [string | undefined, string | undefined],
   send: (key: string, body: string) => Promise<ResponseLike>,
   log: (msg: string) => void = () => {},
-): (body: string) => Promise<unknown> {
+  limit: number = MAX_CALLS,
+): ((body: string) => Promise<unknown>) & { readonly calls: () => number } {
   if (!primary)
     throw new Error(
       'GEMINI_API_KEY tanımlı değil. Yerel anahtar dosyasında tanımlayın (pnpm gen:audio okur).',
@@ -35,12 +36,10 @@ export function createRequester(
   let index = 0;
   let calls = 0;
 
-  return async (body) => {
+  const request = async (body: string): Promise<unknown> => {
     for (;;) {
-      if (!withinLimit(calls + 1))
-        throw new Error(
-          `Çağrı sınırı ${MAX_CALLS} doldu. Serkan onayı gerekir.`,
-        );
+      if (calls + 1 > limit)
+        throw new Error(`Çağrı sınırı ${limit} doldu. Serkan onayı gerekir.`);
       calls++;
       let status = 0;
       let detail = '';
@@ -74,4 +73,5 @@ export function createRequester(
       log('Günlük kota doldu, yedek anahtarla devam ediliyor.');
     }
   };
+  return Object.assign(request, { calls: () => calls });
 }

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { learnClipPath } from '../domain/learn';
 import { COLORS } from './index';
 import { ANSWER_IMAGES, getLearnLevel } from './learn';
 import type { LearnStep, LearnText } from './learn';
@@ -150,5 +151,25 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
       expect(statSync(f).size, image).toBeLessThanOrEqual(50 * 1024);
       expect(md, image).toContain(`\`public/${image}\``);
     }
+  });
+
+  it('ses dosyaları: bilinen satır, ≤ 60 KB, öğrenme toplamı ≤ 2,5 MB', () => {
+    const dir = join(
+      root,
+      'public',
+      dirname(learnClipPath('tr', 'colors', 2, 'x')),
+    );
+    const files = existsSync(dir)
+      ? readdirSync(dir).filter((f) => f.endsWith('.mp3'))
+      : [];
+    const known = new Set(lines.map((l) => l.id));
+    let total = 0;
+    for (const f of files) {
+      expect(known.has(f.slice(0, -4)), `${f} içerikte yok`).toBe(true);
+      const size = statSync(join(dir, f)).size;
+      expect(size, f).toBeLessThanOrEqual(60 * 1024);
+      total += size;
+    }
+    expect(total).toBeLessThanOrEqual(2.5 * 1024 * 1024);
   });
 });
