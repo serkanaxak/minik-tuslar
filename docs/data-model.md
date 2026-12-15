@@ -17,7 +17,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 | createdAt | number | |
 
 ### ProfileSettings (profil içinde)
-- `mode`: `"next" \| "letter" \| "levels"`
+- `mode`: `"next" \| "letter" \| "levels" \| "learn"` (`learn` yalnız anlatımı olan bir konu seçiliyse; yoksa `next`ye normalleşir, D-033)
 - `topics`: `("animals"\|"colors"\|"vehicles"\|"numbers")[]`
 - `order`: `"mixed" \| "byTopic"` (varsayılan `"mixed"`; birden çok konuda öğe sırası, D-029)
 - `language`: `"tr" \| "en" \| "both"`
@@ -25,6 +25,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 - `cooldownMs`: 0-3000, varsayılan 2000; `everyKeyNew`: boolean
 - `sessionMinutes`: number \| null (varsayılan 10)
 - `wrongKeySound`: boolean (varsayılan false)
+- `learn`: `{ subtopic: string \| null, age: number, onEnd: "next" \| "stop" }`, varsayılan `{ null, 2, "next" }` (D-033). `subtopic` konudaki öğe id'si (null = karışık); bilinmeyen değer varsayılana normalleşir. Öğrenme ilerlemesi saklanmaz.
 
 ### `progress`
 | alan | tür | not |

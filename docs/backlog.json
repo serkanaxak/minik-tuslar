@@ -636,7 +636,7 @@
       "id": "F6-B",
       "phase": "F6",
       "title": "Öğrenme modu kuralları ve ayarları (saf): learnScript, learnPress, ayar normalleştirme",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F6-A"

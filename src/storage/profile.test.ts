@@ -53,6 +53,16 @@ describe('profil deposu', () => {
     expect(data.get('profiles/default')).toMatchObject({ createdAt: 1 });
   });
 
+  it('öğrenme alanı olmayan eski profil varsayılanla tamamlanır; seçili konu yoksa mod next', async () => {
+    const { data, store } = fakeStore();
+    data.set('profiles/default', {
+      id: 'default',
+      createdAt: 1,
+      settings: { mode: 'learn', topics: ['animals'] },
+    });
+    expect(await loadSettings(store, 7)).toEqual(DEFAULT_SETTINGS);
+  });
+
   it('kaydetme yalnız ayarları değiştirir', async () => {
     const { data, store } = fakeStore();
     await loadSettings(store, 7);

@@ -1,10 +1,21 @@
 import { TOPICS } from '../content';
 import type { Item, TopicId } from '../content';
+import { LEARN, getLearnLevel } from '../content/learn';
+import { learnPreload, learnScript, learnTopic } from './learn';
 
-export type GameMode = 'next' | 'letter' | 'levels';
+export type GameMode = 'next' | 'letter' | 'levels' | 'learn';
 export type Language = 'tr' | 'en' | 'both';
 export type VoiceSource = 'files' | 'tts' | 'parent';
 export type TopicOrder = 'mixed' | 'byTopic';
+
+/** Öğrenme modu ayarları (D-033) */
+export interface LearnSettings {
+  /** Konudaki öğe id'si (ör. renk); null = karışık */
+  subtopic: string | null;
+  age: number;
+  /** Alt konu bitince: sıradaki alt konu ya da oyun biter */
+  onEnd: 'next' | 'stop';
+}
 
 export interface ProfileSettings {
   mode: GameMode;
@@ -17,6 +28,7 @@ export interface ProfileSettings {
   everyKeyNew: boolean;
   sessionMinutes: number | null;
   wrongKeySound: boolean;
+  learn: LearnSettings;
 }
 
 export const MIN_COOLDOWN_MS = 0;
@@ -32,6 +44,7 @@ export const DEFAULT_SETTINGS: ProfileSettings = {
   everyKeyNew: false,
   sessionMinutes: 10,
   wrongKeySound: false,
+  learn: { subtopic: null, age: 2, onEnd: 'next' },
 };
 
 function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
@@ -47,8 +60,16 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
   const wanted: unknown[] = Array.isArray(r.topics) ? r.topics : [];
   const topics = TOPICS.map((t) => t.id).filter((id) => wanted.includes(id));
   const { cooldownMs: cooldown, sessionMinutes: minutes } = r;
+  const learn = normalizeLearn(r.learn, topics);
+  const hasLearn = learnTopic({ topics }) !== null;
+  const mode = oneOf<GameMode>(
+    r.mode,
+    ['next', 'letter', 'levels', 'learn'],
+    d.mode,
+  );
   return {
-    mode: oneOf(r.mode, ['next', 'letter', 'levels'], d.mode),
+    // Anlatımlı konu seçili değilse öğrenme modu kapalı (D-033)
+    mode: mode === 'learn' && !hasLearn ? 'next' : mode,
     topics: topics.length > 0 ? topics : [...d.topics],
     order: oneOf(r.order, ['mixed', 'byTopic'], d.order),
     language: oneOf(r.language, ['tr', 'en', 'both'], d.language),
@@ -64,7 +85,27 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
         ? minutes
         : d.sessionMinutes,
     wrongKeySound: oneOf(r.wrongKeySound, [true, false], d.wrongKeySound),
+    learn,
   };
+}
+
+function normalizeLearn(raw: unknown, topics: TopicId[]): LearnSettings {
+  const d = DEFAULT_SETTINGS.learn;
+  const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Partial<
+    Record<keyof LearnSettings, unknown>
+  >;
+  const ages = Object.values(LEARN).flatMap((levels) =>
+    (levels ?? []).map((l) => l.age),
+  );
+  const age = oneOf(r.age, ages, d.age);
+  const topic = learnTopic({ topics });
+  const level = topic ? getLearnLevel(topic, age) : null;
+  const subtopic =
+    typeof r.subtopic === 'string' &&
+    level?.subtopics.some((s) => s.id === r.subtopic)
+      ? r.subtopic
+      : d.subtopic;
+  return { subtopic, age, onEnd: oneOf(r.onEnd, ['next', 'stop'], d.onEnd) };
 }
 
 export interface PlaylistEntry {
@@ -92,12 +133,28 @@ export function playlist(
 
 /** Oyun başında önyüklenecekler. Harf modunda rakam tuşları için sayılar da. */
 export function preloadPlan(
-  settings: Pick<ProfileSettings, 'topics' | 'mode' | 'language'>,
+  settings: Pick<ProfileSettings, 'topics' | 'mode' | 'language'> &
+    Partial<Pick<ProfileSettings, 'learn'>>,
 ): {
   entries: PlaylistEntry[];
   images: string[];
+  /** Öğrenme modunda oynama sırasıyla ses yolları; serbest modlarda boş */
+  audio: string[];
   languages: ('tr' | 'en')[];
 } {
+  if (settings.mode === 'learn') {
+    const learn = settings.learn ?? DEFAULT_SETTINGS.learn;
+    const topic = learnTopic(settings);
+    const level = topic ? getLearnLevel(topic, learn.age) : null;
+    if (topic && level) {
+      // İlk sürüm TR; dil ayarı yok sayılır (D-033)
+      return {
+        entries: [],
+        ...learnPreload(topic, level, learnScript(level, { learn })),
+        languages: ['tr'],
+      };
+    }
+  }
   const topics: TopicId[] =
     settings.mode === 'letter'
       ? [...settings.topics, 'numbers']
@@ -106,6 +163,7 @@ export function preloadPlan(
   const items = entries.map((e) => e.item);
   return {
     entries,
+    audio: [],
     images: items.flatMap((it) =>
       'altImage' in it ? [it.image, it.altImage as string] : [it.image],
     ),

@@ -78,6 +78,54 @@ describe('normalizeSettings', () => {
   });
 });
 
+describe('normalizeSettings: öğrenme (D-033)', () => {
+  const learnRaw = (learn: unknown, extra: object = {}) =>
+    normalizeSettings({
+      mode: 'learn',
+      topics: ['colors'],
+      learn,
+      ...extra,
+    });
+
+  it('learn eksik ya da bozuk: varsayılan', () => {
+    for (const learn of [undefined, null, 'x', 5, [], {}, { age: 'a' }]) {
+      expect(learnRaw(learn).learn).toEqual(DEFAULT_SETTINGS.learn);
+    }
+  });
+
+  it('geçerli değerler korunur', () => {
+    expect(
+      learnRaw({ subtopic: 'yellow', age: 2, onEnd: 'stop' }).learn,
+    ).toEqual({ subtopic: 'yellow', age: 2, onEnd: 'stop' });
+    expect(learnRaw({ subtopic: 'yellow' }).mode).toBe('learn');
+  });
+
+  it('bilinmeyen alt konu, yaş ve bitiş varsayılana döner', () => {
+    expect(
+      learnRaw({ subtopic: 'nope', age: 9, onEnd: 'later' }).learn,
+    ).toEqual(DEFAULT_SETTINGS.learn);
+    expect(learnRaw({ subtopic: 3 }).learn.subtopic).toBeNull();
+  });
+
+  it('anlatımlı konu seçili değilse mod next olur', () => {
+    const r = normalizeSettings({
+      mode: 'learn',
+      topics: ['animals'],
+      learn: { subtopic: 'yellow', onEnd: 'stop' },
+    });
+    expect(r.mode).toBe('next');
+    expect(r.learn).toEqual({ subtopic: null, age: 2, onEnd: 'stop' });
+  });
+
+  it('eski kayıt (learn alanı yok) varsayılanla tamamlanır', () => {
+    expect(normalizeSettings({ mode: 'letter', topics: ['colors'] })).toEqual({
+      ...DEFAULT_SETTINGS,
+      mode: 'letter',
+      topics: ['colors'],
+    });
+  });
+});
+
 describe('playlist', () => {
   const colors = getTopic('colors').items;
   const vehicles = getTopic('vehicles').items;
