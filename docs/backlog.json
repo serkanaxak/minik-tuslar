@@ -618,34 +618,116 @@
     {
       "id": "F6-A",
       "phase": "F6",
-      "title": "Renk anlatım metinleri, örnek görselleri ve sesleri (2 yaş, TR)",
-      "status": "todo",
+      "title": "Renk anlatım metinleri ve örnek görselleri (2 yaş, TR)",
+      "status": "done",
       "owner": "claude",
       "deps": [],
       "risk": "medium",
-      "pr": null,
-      "note": "D-031. Metinleri Serkan onaylar, sonra ses üretilir (Gemini ~100 çağrı/gün)."
+      "pr": 25,
+      "note": "D-032, D-035..D-037. Ton ve 160 çağrı bütçesi onaylandı (D-038). Serkan PR #25 metinlerini onaylamadan birleşmez. Gerçek çocuk adı repoya girmez.",
+      "touches": [
+        "content/learn-colors.json",
+        "src/content/",
+        "public/assets/img/learn/",
+        "assets/LICENSES.md"
+      ]
     },
     {
       "id": "F6-B",
       "phase": "F6",
-      "title": "Öğrenme modu akışı: konu → alt konu → yaş, adım adım anlatım, bölüm sonu davranışı",
-      "status": "todo",
+      "title": "Öğrenme modu kuralları ve ayarları (saf): learnScript, learnPress, ayar normalleştirme",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F6-A"
       ],
       "risk": "high",
-      "pr": null
+      "pr": null,
+      "touches": [
+        "src/domain/settings.ts",
+        "src/domain/learn.ts",
+        "src/storage/",
+        "docs/data-model.md"
+      ],
+      "note": "D-033, D-034, D-036, D-037 (soru adımı, cevap yolu, {ad} parçası). Arayüzde mod seçeneği açmaz (F6-D)."
+    },
+    {
+      "id": "F6-C",
+      "phase": "F6",
+      "title": "Anlatım sesleri (Gemini TTS, TR cümle): önce sarı örneği, sonra kalanlar",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F6-A"
+      ],
+      "risk": "medium",
+      "pr": null,
+      "touches": [
+        "scripts/audio/",
+        "public/assets/audio/tr/learn/",
+        "assets/LICENSES.md",
+        "src/content/content.test.ts"
+      ],
+      "note": "D-032, D-036. Ad bu işte Gemini'ye gitmez. Çağrı sınırı 160 (D-038). Önce giriş + sarı, Serkan dinler; dinlemeden birleşmez."
+    },
+    {
+      "id": "F6-D",
+      "phase": "F6",
+      "title": "Öğrenme ekranı, kurulum ve ayar formunda öğrenme modu",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F6-B"
+      ],
+      "risk": "high",
+      "pr": null,
+      "touches": [
+        "src/game/Learn.tsx",
+        "src/game/Game.tsx",
+        "src/App.tsx",
+        "src/audio/",
+        "src/parent/",
+        "src/i18n/",
+        "src/style.css",
+        "tests/e2e/"
+      ],
+      "note": "D-033, D-034, D-036, D-037 (şekil ya da tuş, dokunmatikte şekil; hedef ≥120px; bitiş). Ses yoksa adım cooldownMs kalır."
+    },
+    {
+      "id": "F6-E",
+      "phase": "F6",
+      "title": "Çocuğun adı: ebeveyn ekranında ad sesi içe aktarma ya da kayıt; Gemini ad modu (repo dışına)",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F6-D"
+      ],
+      "risk": "high",
+      "pr": null,
+      "touches": [
+        "src/parent/",
+        "src/storage/",
+        "src/audio/",
+        "src/game/Learn.tsx",
+        "src/i18n/",
+        "scripts/audio/",
+        ".gitignore",
+        ".env.example",
+        "docs/data-model.md",
+        "tests/e2e/"
+      ],
+      "note": "D-036, D-037. Ad ve ad sesi repoya girmez; betik adı yalnız yerel ortam dosyasından okur, çıktı .private/ (gitignore). Kişisel veri: high."
     },
     {
       "id": "F6-S1",
       "phase": "F6",
       "title": "Öğrenme modunun dinlenmesi ve cihaz denemesi",
-      "status": "todo",
+      "status": "planned",
       "owner": "serkan",
       "deps": [
-        "F6-B"
+        "F6-C",
+        "F6-D",
+        "F6-E"
       ],
       "risk": "low",
       "pr": null

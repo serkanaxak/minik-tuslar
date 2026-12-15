@@ -193,3 +193,38 @@
 | `public/assets/sfx/vehicles/ambulance.mp3` | https://commons.wikimedia.org/wiki/File:AmbulanceSound1.wav | CC-BY-SA | Demircimehmed; CC-BY-SA 4.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/goat.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | yansıma "Meee, meee" (D-026) |
 | `public/assets/sfx/vehicles/truck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | yansıma "Düüt, düüt" (D-026) |
+| `public/assets/img/learn/palette.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Artist%20palette/Color | MIT | Fluent Emoji Color: Artist palette |
+| `public/assets/img/learn/strawberry.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Strawberry/Color | MIT | Fluent Emoji Color: Strawberry |
+| `public/assets/img/learn/tomato.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tomato/Color | MIT | Fluent Emoji Color: Tomato |
+| `public/assets/img/learn/cherries.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cherries/Color | MIT | Fluent Emoji Color: Cherries |
+| `public/assets/img/learn/carrot.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Carrot/Color | MIT | Fluent Emoji Color: Carrot |
+| `public/assets/img/learn/basketball.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Basketball/Color | MIT | Fluent Emoji Color: Basketball |
+| `public/assets/img/learn/fox.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fox/Color | MIT | Fluent Emoji Color: Fox |
+| `public/assets/img/learn/tiger.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tiger%20face/Color | MIT | Fluent Emoji Color: Tiger face |
+| `public/assets/img/learn/lemon.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Lemon/Color | MIT | Fluent Emoji Color: Lemon |
+| `public/assets/img/learn/sun.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Sun/Color | MIT | Fluent Emoji Color: Sun |
+| `public/assets/img/learn/chick.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Front-facing%20baby%20chick/Color | MIT | Fluent Emoji Color: Front-facing baby chick |
+| `public/assets/img/learn/star.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Star/Color | MIT | Fluent Emoji Color: Star |
+| `public/assets/img/learn/leaf.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Leaf%20fluttering%20in%20wind/Color | MIT | Fluent Emoji Color: Leaf fluttering in wind |
+| `public/assets/img/learn/tree.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Deciduous%20tree/Color | MIT | Fluent Emoji Color: Deciduous tree |
+| `public/assets/img/learn/cucumber.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cucumber/Color | MIT | Fluent Emoji Color: Cucumber |
+| `public/assets/img/learn/broccoli.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Broccoli/Color | MIT | Fluent Emoji Color: Broccoli |
+| `public/assets/img/learn/dolphin.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Dolphin/Color | MIT | Fluent Emoji Color: Dolphin |
+| `public/assets/img/learn/droplet.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Droplet/Color | MIT | Fluent Emoji Color: Droplet |
+| `public/assets/img/learn/jeans.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Jeans/Color | MIT | Fluent Emoji Color: Jeans |
+| `public/assets/img/learn/eggplant.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Eggplant/Color | MIT | Fluent Emoji Color: Eggplant |
+| `public/assets/img/learn/purple-heart.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Purple%20heart/Color | MIT | Fluent Emoji Color: Purple heart |
+| `public/assets/img/learn/pig.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pig%20face/Color | MIT | Fluent Emoji Color: Pig face |
+| `public/assets/img/learn/flamingo.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Flamingo/Color | MIT | Fluent Emoji Color: Flamingo |
+| `public/assets/img/learn/tulip.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tulip/Color | MIT | Fluent Emoji Color: Tulip |
+| `public/assets/img/learn/tshirt.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Woman%E2%80%99s%20clothes/Color | MIT | Fluent Emoji Color: Woman’s clothes |
+| `public/assets/img/learn/umbrella.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Closed%20umbrella/Color | MIT | Fluent Emoji Color: Closed umbrella |
+| `public/assets/img/learn/comb.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hair%20pick/Color | MIT | Fluent Emoji Color: Hair pick; boyut için yol ondalıkları yuvarlandı |
+| `public/assets/img/learn/bear.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bear/Color | MIT | Fluent Emoji Color: Bear |
+| `public/assets/img/learn/monkey.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Monkey/Color | MIT | Fluent Emoji Color: Monkey |
+| `public/assets/img/learn/chair.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chair/Color | MIT | Fluent Emoji Color: Chair |
+| `public/assets/img/learn/hedgehog.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hedgehog/Color | MIT | Fluent Emoji Color: Hedgehog; boyut için yol ondalıkları yuvarlandı |
+| `public/assets/img/learn/answer-yes.svg` | kendi üretimimiz | MIT | evet şekli: yeşil yuvarlak (D-037) |
+| `public/assets/img/learn/answer-no.svg` | kendi üretimimiz | MIT | hayır şekli: mavi kare (D-037) |
+| `public/assets/img/learn/key-space.svg` | kendi üretimimiz | MIT | Boşluk tuşu çizimi |
+| `public/assets/img/learn/key-enter.svg` | kendi üretimimiz | MIT | Enter tuşu çizimi |

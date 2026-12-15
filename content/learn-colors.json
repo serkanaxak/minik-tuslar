@@ -1,0 +1,768 @@
+{
+  "levels": [
+    {
+      "age": 2,
+      "lang": "tr",
+      "intro": {
+        "id": "intro",
+        "text": "{ad}, şimdi renkleri öğrenmeye başlıyoruz.",
+        "image": "assets/img/learn/palette.svg"
+      },
+      "instructionShapes": {
+        "id": "instruction-shapes",
+        "text": "Evet dersen yeşil yuvarlağa, hayır dersen mavi kareye dokun."
+      },
+      "instructionKeys": {
+        "id": "instruction-keys",
+        "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas."
+      },
+      "noAnswer": {
+        "id": "no-answer",
+        "text": "Hadi devam edelim."
+      },
+      "outro": {
+        "id": "outro",
+        "text": "Bugünlük bu kadar.",
+        "image": "assets/img/learn/palette.svg"
+      },
+      "subtopics": [
+        {
+          "id": "red",
+          "steps": [
+            {
+              "id": "red-color",
+              "kind": "color",
+              "text": "{ad}, bak! Bu kırmızı.",
+              "image": "assets/img/colors/red.svg"
+            },
+            {
+              "id": "red-apple-name",
+              "kind": "name",
+              "text": "Bu elma.",
+              "image": "assets/img/colors/red-object.svg"
+            },
+            {
+              "id": "red-apple-fact",
+              "kind": "fact",
+              "text": "Elma kırmızı. Kıtır kıtır yeriz, değil mi?",
+              "image": "assets/img/colors/red-object.svg"
+            },
+            {
+              "id": "red-strawberry-name",
+              "kind": "name",
+              "text": "Bu çilek.",
+              "image": "assets/img/learn/strawberry.svg"
+            },
+            {
+              "id": "red-strawberry-fact",
+              "kind": "fact",
+              "text": "Çilek de kırmızı. Tatlı mı tatlı!",
+              "image": "assets/img/learn/strawberry.svg"
+            },
+            {
+              "id": "red-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, çilek sever misin?",
+              "image": "assets/img/learn/strawberry.svg",
+              "yes": {
+                "id": "red-question-yes",
+                "text": "Ne güzel! Kırmızı çilek mis gibi."
+              },
+              "no": {
+                "id": "red-question-no",
+                "text": "Tamam. Çileğe bakalım, ne güzel kırmızı!"
+              }
+            },
+            {
+              "id": "red-tomato-name",
+              "kind": "name",
+              "text": "Peki bu ne? Bu domates!",
+              "image": "assets/img/learn/tomato.svg"
+            },
+            {
+              "id": "red-tomato-fact",
+              "kind": "fact",
+              "text": "Domates de kırmızı. Yusyuvarlak, görüyor musun?",
+              "image": "assets/img/learn/tomato.svg"
+            },
+            {
+              "id": "red-cherries-name",
+              "kind": "name",
+              "text": "Bu kiraz.",
+              "image": "assets/img/learn/cherries.svg"
+            },
+            {
+              "id": "red-cherries-fact",
+              "kind": "fact",
+              "text": "Kiraz da kırmızı. Bir, iki. İki tane!",
+              "image": "assets/img/learn/cherries.svg"
+            },
+            {
+              "id": "red-firetruck-name",
+              "kind": "name",
+              "text": "Bu itfaiye arabası.",
+              "image": "assets/img/vehicles/firetruck.svg"
+            },
+            {
+              "id": "red-firetruck-fact",
+              "kind": "fact",
+              "text": "İtfaiye arabası da kırmızı. Nino nino, duydun mu?",
+              "image": "assets/img/vehicles/firetruck.svg"
+            },
+            {
+              "id": "red-recap",
+              "kind": "recap",
+              "text": "{ad}, kırmızıyı öğrendik! Elma, çilek, domates, kiraz, itfaiye arabası; hepsi kırmızı.",
+              "image": "assets/img/colors/red.svg"
+            }
+          ]
+        },
+        {
+          "id": "orange",
+          "steps": [
+            {
+              "id": "orange-color",
+              "kind": "color",
+              "text": "{ad}, sıra turuncuda. Bu turuncu.",
+              "image": "assets/img/colors/orange.svg"
+            },
+            {
+              "id": "orange-tangerine-name",
+              "kind": "name",
+              "text": "Bu mandalina.",
+              "image": "assets/img/colors/orange-object.svg"
+            },
+            {
+              "id": "orange-tangerine-fact",
+              "kind": "fact",
+              "text": "Mandalina turuncu. Soyunca mis gibi kokuyor!",
+              "image": "assets/img/colors/orange-object.svg"
+            },
+            {
+              "id": "orange-carrot-name",
+              "kind": "name",
+              "text": "Bu havuç.",
+              "image": "assets/img/learn/carrot.svg"
+            },
+            {
+              "id": "orange-carrot-fact",
+              "kind": "fact",
+              "text": "Havuç da turuncu. Tavşan bayılır, değil mi?",
+              "image": "assets/img/learn/carrot.svg"
+            },
+            {
+              "id": "orange-basketball-name",
+              "kind": "name",
+              "text": "Bu basketbol topu.",
+              "image": "assets/img/learn/basketball.svg"
+            },
+            {
+              "id": "orange-basketball-fact",
+              "kind": "fact",
+              "text": "Basketbol topu da turuncu. Zıp zıp zıplıyor!",
+              "image": "assets/img/learn/basketball.svg"
+            },
+            {
+              "id": "orange-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, top oynamayı sever misin?",
+              "image": "assets/img/learn/basketball.svg",
+              "yes": {
+                "id": "orange-question-yes",
+                "text": "Yaşasın! Top oynamak çok eğlenceli."
+              },
+              "no": {
+                "id": "orange-question-no",
+                "text": "Tamam. Topu seyretmek de güzel."
+              }
+            },
+            {
+              "id": "orange-fox-name",
+              "kind": "name",
+              "text": "Bu tilki.",
+              "image": "assets/img/learn/fox.svg"
+            },
+            {
+              "id": "orange-fox-fact",
+              "kind": "fact",
+              "text": "Tilki de turuncu. Kulakları sivri, görüyor musun?",
+              "image": "assets/img/learn/fox.svg"
+            },
+            {
+              "id": "orange-tiger-name",
+              "kind": "name",
+              "text": "Bu kaplan.",
+              "image": "assets/img/learn/tiger.svg"
+            },
+            {
+              "id": "orange-tiger-fact",
+              "kind": "fact",
+              "text": "Kaplan da turuncu. Çizgileri var, ne güzel!",
+              "image": "assets/img/learn/tiger.svg"
+            },
+            {
+              "id": "orange-recap",
+              "kind": "recap",
+              "text": "{ad}, turuncuyu öğrendik! Mandalina, havuç, basketbol topu, tilki, kaplan; hepsi turuncu.",
+              "image": "assets/img/colors/orange.svg"
+            }
+          ]
+        },
+        {
+          "id": "yellow",
+          "steps": [
+            {
+              "id": "yellow-color",
+              "kind": "color",
+              "text": "{ad}, bak! Bu sarı.",
+              "image": "assets/img/colors/yellow.svg"
+            },
+            {
+              "id": "yellow-banana-name",
+              "kind": "name",
+              "text": "Bu muz.",
+              "image": "assets/img/colors/yellow-object.svg"
+            },
+            {
+              "id": "yellow-banana-fact",
+              "kind": "fact",
+              "text": "Muz sarı. Muzu çok severiz, değil mi?",
+              "image": "assets/img/colors/yellow-object.svg"
+            },
+            {
+              "id": "yellow-lemon-name",
+              "kind": "name",
+              "text": "Bu limon.",
+              "image": "assets/img/learn/lemon.svg"
+            },
+            {
+              "id": "yellow-lemon-fact",
+              "kind": "fact",
+              "text": "Limon da sarı. Ekşi mi ekşi, değil mi?",
+              "image": "assets/img/learn/lemon.svg"
+            },
+            {
+              "id": "yellow-sun-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu güneş!",
+              "image": "assets/img/learn/sun.svg"
+            },
+            {
+              "id": "yellow-sun-fact",
+              "kind": "fact",
+              "text": "Güneş sarı. Gökyüzünde parlıyor, görüyor musun?",
+              "image": "assets/img/learn/sun.svg"
+            },
+            {
+              "id": "yellow-chick-name",
+              "kind": "name",
+              "text": "Bu civciv.",
+              "image": "assets/img/learn/chick.svg"
+            },
+            {
+              "id": "yellow-chick-fact",
+              "kind": "fact",
+              "text": "Civciv de sarı. Cik cik diyor, duydun mu?",
+              "image": "assets/img/learn/chick.svg"
+            },
+            {
+              "id": "yellow-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, civcivi sevdin mi?",
+              "image": "assets/img/learn/chick.svg",
+              "yes": {
+                "id": "yellow-question-yes",
+                "text": "Ben de çok sevdim! Minicik bir civciv."
+              },
+              "no": {
+                "id": "yellow-question-no",
+                "text": "Tamam, söylediğin için teşekkürler. Civciv sarı, unutmayalım."
+              }
+            },
+            {
+              "id": "yellow-star-name",
+              "kind": "name",
+              "text": "Bu yıldız.",
+              "image": "assets/img/learn/star.svg"
+            },
+            {
+              "id": "yellow-star-fact",
+              "kind": "fact",
+              "text": "Yıldız da sarı. Geceleri parlıyor, ne güzel!",
+              "image": "assets/img/learn/star.svg"
+            },
+            {
+              "id": "yellow-recap",
+              "kind": "recap",
+              "text": "{ad}, sarıyı öğrendik! Muz, limon, güneş, civciv, yıldız; hepsi sarı.",
+              "image": "assets/img/colors/yellow.svg"
+            }
+          ]
+        },
+        {
+          "id": "green",
+          "steps": [
+            {
+              "id": "green-color",
+              "kind": "color",
+              "text": "Bak, yeni bir renk! Bu yeşil.",
+              "image": "assets/img/colors/green.svg"
+            },
+            {
+              "id": "green-frog-name",
+              "kind": "name",
+              "text": "Bu kurbağa.",
+              "image": "assets/img/colors/green-object.svg"
+            },
+            {
+              "id": "green-frog-fact",
+              "kind": "fact",
+              "text": "Kurbağa yeşil. Vırak vırak diyor, duydun mu?",
+              "image": "assets/img/colors/green-object.svg"
+            },
+            {
+              "id": "green-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, kurbağa gibi zıplar mısın?",
+              "image": "assets/img/colors/green-object.svg",
+              "yes": {
+                "id": "green-question-yes",
+                "text": "Haydi, hop hop! Ne güzel zıplıyorsun."
+              },
+              "no": {
+                "id": "green-question-no",
+                "text": "Olur. Kurbağa zıplasın, biz seyredelim."
+              }
+            },
+            {
+              "id": "green-leaf-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu yaprak!",
+              "image": "assets/img/learn/leaf.svg"
+            },
+            {
+              "id": "green-leaf-fact",
+              "kind": "fact",
+              "text": "Yaprak da yeşil. Rüzgârda hışır hışır sallanıyor!",
+              "image": "assets/img/learn/leaf.svg"
+            },
+            {
+              "id": "green-tree-name",
+              "kind": "name",
+              "text": "Bu ağaç.",
+              "image": "assets/img/learn/tree.svg"
+            },
+            {
+              "id": "green-tree-fact",
+              "kind": "fact",
+              "text": "Ağaç da yeşil. Kocaman, değil mi?",
+              "image": "assets/img/learn/tree.svg"
+            },
+            {
+              "id": "green-cucumber-name",
+              "kind": "name",
+              "text": "Bu salatalık.",
+              "image": "assets/img/learn/cucumber.svg"
+            },
+            {
+              "id": "green-cucumber-fact",
+              "kind": "fact",
+              "text": "Salatalık da yeşil. Kütür kütür, ne güzel!",
+              "image": "assets/img/learn/cucumber.svg"
+            },
+            {
+              "id": "green-broccoli-name",
+              "kind": "name",
+              "text": "Bu brokoli.",
+              "image": "assets/img/learn/broccoli.svg"
+            },
+            {
+              "id": "green-broccoli-fact",
+              "kind": "fact",
+              "text": "Brokoli de yeşil. Minik bir ağaca benziyor!",
+              "image": "assets/img/learn/broccoli.svg"
+            },
+            {
+              "id": "green-recap",
+              "kind": "recap",
+              "text": "{ad}, yeşili öğrendik! Kurbağa, yaprak, ağaç, salatalık, brokoli; hepsi yeşil.",
+              "image": "assets/img/colors/green.svg"
+            }
+          ]
+        },
+        {
+          "id": "blue",
+          "steps": [
+            {
+              "id": "blue-color",
+              "kind": "color",
+              "text": "{ad}, gel bakalım! Bu mavi.",
+              "image": "assets/img/colors/blue.svg"
+            },
+            {
+              "id": "blue-whale-name",
+              "kind": "name",
+              "text": "Bu balina.",
+              "image": "assets/img/colors/blue-object.svg"
+            },
+            {
+              "id": "blue-whale-fact",
+              "kind": "fact",
+              "text": "Balina mavi. Kocaman mı kocaman!",
+              "image": "assets/img/colors/blue-object.svg"
+            },
+            {
+              "id": "blue-fish-name",
+              "kind": "name",
+              "text": "Bu balık.",
+              "image": "assets/img/animals/fish.svg"
+            },
+            {
+              "id": "blue-fish-fact",
+              "kind": "fact",
+              "text": "Balık da mavi. Suda yüzüyor, görüyor musun?",
+              "image": "assets/img/animals/fish.svg"
+            },
+            {
+              "id": "blue-dolphin-name",
+              "kind": "name",
+              "text": "Bu yunus.",
+              "image": "assets/img/learn/dolphin.svg"
+            },
+            {
+              "id": "blue-dolphin-fact",
+              "kind": "fact",
+              "text": "Yunus da mavi. Hop diye atlıyor, ne güzel!",
+              "image": "assets/img/learn/dolphin.svg"
+            },
+            {
+              "id": "blue-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, suda oynamayı sever misin?",
+              "image": "assets/img/learn/dolphin.svg",
+              "yes": {
+                "id": "blue-question-yes",
+                "text": "Şıpır şıpır! Suda oynamak çok keyifli."
+              },
+              "no": {
+                "id": "blue-question-no",
+                "text": "Tamam. Yunus suda oynasın, biz bakalım."
+              }
+            },
+            {
+              "id": "blue-droplet-name",
+              "kind": "name",
+              "text": "Bu su damlası.",
+              "image": "assets/img/learn/droplet.svg"
+            },
+            {
+              "id": "blue-droplet-fact",
+              "kind": "fact",
+              "text": "Su damlası da mavi. Şıp şıp, duydun mu?",
+              "image": "assets/img/learn/droplet.svg"
+            },
+            {
+              "id": "blue-jeans-name",
+              "kind": "name",
+              "text": "Bu pantolon.",
+              "image": "assets/img/learn/jeans.svg"
+            },
+            {
+              "id": "blue-jeans-fact",
+              "kind": "fact",
+              "text": "Pantolon da mavi. Bacaklarımıza giyeriz, değil mi?",
+              "image": "assets/img/learn/jeans.svg"
+            },
+            {
+              "id": "blue-recap",
+              "kind": "recap",
+              "text": "{ad}, maviyi öğrendik! Balina, balık, yunus, su damlası, pantolon; hepsi mavi.",
+              "image": "assets/img/colors/blue.svg"
+            }
+          ]
+        },
+        {
+          "id": "purple",
+          "steps": [
+            {
+              "id": "purple-color",
+              "kind": "color",
+              "text": "{ad}, sırada mor var. Bu mor.",
+              "image": "assets/img/colors/purple.svg"
+            },
+            {
+              "id": "purple-grapes-name",
+              "kind": "name",
+              "text": "Bu üzüm.",
+              "image": "assets/img/colors/purple-object.svg"
+            },
+            {
+              "id": "purple-grapes-fact",
+              "kind": "fact",
+              "text": "Üzüm mor. Tane tane, görüyor musun?",
+              "image": "assets/img/colors/purple-object.svg"
+            },
+            {
+              "id": "purple-eggplant-name",
+              "kind": "name",
+              "text": "Bu patlıcan.",
+              "image": "assets/img/learn/eggplant.svg"
+            },
+            {
+              "id": "purple-eggplant-fact",
+              "kind": "fact",
+              "text": "Patlıcan da mor. Uzun mu uzun!",
+              "image": "assets/img/learn/eggplant.svg"
+            },
+            {
+              "id": "purple-umbrella-name",
+              "kind": "name",
+              "text": "Bu şemsiye.",
+              "image": "assets/img/learn/umbrella.svg"
+            },
+            {
+              "id": "purple-umbrella-fact",
+              "kind": "fact",
+              "text": "Şemsiye de mor. Yağmurda açarız, değil mi?",
+              "image": "assets/img/learn/umbrella.svg"
+            },
+            {
+              "id": "purple-purple-heart-name",
+              "kind": "name",
+              "text": "Bu kalp.",
+              "image": "assets/img/learn/purple-heart.svg"
+            },
+            {
+              "id": "purple-purple-heart-fact",
+              "kind": "fact",
+              "text": "Kalp de mor. Sana kocaman bir kalp!",
+              "image": "assets/img/learn/purple-heart.svg"
+            },
+            {
+              "id": "purple-comb-name",
+              "kind": "name",
+              "text": "Bu tarak.",
+              "image": "assets/img/learn/comb.svg"
+            },
+            {
+              "id": "purple-comb-fact",
+              "kind": "fact",
+              "text": "Tarak da mor. Saçımızı tarıyoruz, tara tara!",
+              "image": "assets/img/learn/comb.svg"
+            },
+            {
+              "id": "purple-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, saçını taramayı sever misin?",
+              "image": "assets/img/learn/comb.svg",
+              "yes": {
+                "id": "purple-question-yes",
+                "text": "Ne güzel! Tara tara, pırıl pırıl saçlar."
+              },
+              "no": {
+                "id": "purple-question-no",
+                "text": "Olur. Tarak da dinlensin, mosmor tarak."
+              }
+            },
+            {
+              "id": "purple-recap",
+              "kind": "recap",
+              "text": "{ad}, moru öğrendik! Üzüm, patlıcan, şemsiye, kalp, tarak; hepsi mor.",
+              "image": "assets/img/colors/purple.svg"
+            }
+          ]
+        },
+        {
+          "id": "pink",
+          "steps": [
+            {
+              "id": "pink-color",
+              "kind": "color",
+              "text": "Şimdi pembeye bakalım. Bu pembe.",
+              "image": "assets/img/colors/pink.svg"
+            },
+            {
+              "id": "pink-blossom-name",
+              "kind": "name",
+              "text": "Bu çiçek.",
+              "image": "assets/img/colors/pink-object.svg"
+            },
+            {
+              "id": "pink-blossom-fact",
+              "kind": "fact",
+              "text": "Çiçek pembe. Mis gibi kokuyor, değil mi?",
+              "image": "assets/img/colors/pink-object.svg"
+            },
+            {
+              "id": "pink-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, çiçek koklamak ister misin?",
+              "image": "assets/img/colors/pink-object.svg",
+              "yes": {
+                "id": "pink-question-yes",
+                "text": "Hımm, mis gibi! Pembe çiçeği kokladık."
+              },
+              "no": {
+                "id": "pink-question-no",
+                "text": "Tamam. Çiçeğe bakmak da çok güzel."
+              }
+            },
+            {
+              "id": "pink-pig-name",
+              "kind": "name",
+              "text": "Bu domuz.",
+              "image": "assets/img/learn/pig.svg"
+            },
+            {
+              "id": "pink-pig-fact",
+              "kind": "fact",
+              "text": "Domuz da pembe. Burnu yuvarlacık, görüyor musun?",
+              "image": "assets/img/learn/pig.svg"
+            },
+            {
+              "id": "pink-flamingo-name",
+              "kind": "name",
+              "text": "{ad}, bak kim gelmiş! Bu flamingo.",
+              "image": "assets/img/learn/flamingo.svg"
+            },
+            {
+              "id": "pink-flamingo-fact",
+              "kind": "fact",
+              "text": "Flamingo da pembe. Tek ayağının üstünde duruyor!",
+              "image": "assets/img/learn/flamingo.svg"
+            },
+            {
+              "id": "pink-tulip-name",
+              "kind": "name",
+              "text": "Bu lale.",
+              "image": "assets/img/learn/tulip.svg"
+            },
+            {
+              "id": "pink-tulip-fact",
+              "kind": "fact",
+              "text": "Lale de pembe. Baharda açıyor, ne güzel!",
+              "image": "assets/img/learn/tulip.svg"
+            },
+            {
+              "id": "pink-tshirt-name",
+              "kind": "name",
+              "text": "Bu tişört.",
+              "image": "assets/img/learn/tshirt.svg"
+            },
+            {
+              "id": "pink-tshirt-fact",
+              "kind": "fact",
+              "text": "Tişört de pembe. Başımızdan geçirip giyeriz, hop!",
+              "image": "assets/img/learn/tshirt.svg"
+            },
+            {
+              "id": "pink-recap",
+              "kind": "recap",
+              "text": "{ad}, pembeyi öğrendik! Çiçek, domuz, flamingo, lale, tişört; hepsi pembe.",
+              "image": "assets/img/colors/pink.svg"
+            }
+          ]
+        },
+        {
+          "id": "brown",
+          "steps": [
+            {
+              "id": "brown-color",
+              "kind": "color",
+              "text": "{ad}, yeni renge bak! Bu kahverengi.",
+              "image": "assets/img/colors/brown.svg"
+            },
+            {
+              "id": "brown-bear-name",
+              "kind": "name",
+              "text": "Bu ayı.",
+              "image": "assets/img/learn/bear.svg"
+            },
+            {
+              "id": "brown-bear-fact",
+              "kind": "fact",
+              "text": "Ayı kahverengi. Yumuşacık, değil mi?",
+              "image": "assets/img/learn/bear.svg"
+            },
+            {
+              "id": "brown-horse-name",
+              "kind": "name",
+              "text": "Bu at.",
+              "image": "assets/img/animals/horse.svg"
+            },
+            {
+              "id": "brown-horse-fact",
+              "kind": "fact",
+              "text": "At da kahverengi. Dıgıdık dıgıdık koşuyor!",
+              "image": "assets/img/animals/horse.svg"
+            },
+            {
+              "id": "brown-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, ata binmek ister misin?",
+              "image": "assets/img/animals/horse.svg",
+              "yes": {
+                "id": "brown-question-yes",
+                "text": "Dıgıdık dıgıdık! Haydi ata binelim."
+              },
+              "no": {
+                "id": "brown-question-no",
+                "text": "Tamam. At koşsun, biz el sallayalım."
+              }
+            },
+            {
+              "id": "brown-monkey-name",
+              "kind": "name",
+              "text": "Bu maymun.",
+              "image": "assets/img/learn/monkey.svg"
+            },
+            {
+              "id": "brown-monkey-fact",
+              "kind": "fact",
+              "text": "Maymun da kahverengi. Kuyruğu uzun, görüyor musun?",
+              "image": "assets/img/learn/monkey.svg"
+            },
+            {
+              "id": "brown-chair-name",
+              "kind": "name",
+              "text": "Bu sandalye.",
+              "image": "assets/img/learn/chair.svg"
+            },
+            {
+              "id": "brown-chair-fact",
+              "kind": "fact",
+              "text": "Sandalye de kahverengi. Yorulunca otururuz, oh!",
+              "image": "assets/img/learn/chair.svg"
+            },
+            {
+              "id": "brown-hedgehog-name",
+              "kind": "name",
+              "text": "Bu kirpi.",
+              "image": "assets/img/learn/hedgehog.svg"
+            },
+            {
+              "id": "brown-hedgehog-fact",
+              "kind": "fact",
+              "text": "Kirpi de kahverengi. Minik dikenleri var!",
+              "image": "assets/img/learn/hedgehog.svg"
+            },
+            {
+              "id": "brown-recap",
+              "kind": "recap",
+              "text": "{ad}, kahverengiyi öğrendik! Ayı, at, maymun, sandalye, kirpi; hepsi kahverengi.",
+              "image": "assets/img/colors/brown.svg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

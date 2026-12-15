@@ -1,0 +1,154 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { COLORS } from './index';
+import { ANSWER_IMAGES, getLearnLevel } from './learn';
+import type { LearnStep, LearnText } from './learn';
+
+const root = join(__dirname, '../..');
+const level = getLearnLevel('colors', 2)!;
+const steps = level.subtopics.flatMap((s) => s.steps);
+const questions = (list: readonly LearnStep[]) =>
+  list.flatMap((s) => (s.kind === 'question' ? [s] : []));
+const shared = [
+  level.intro,
+  level.instructionShapes,
+  level.instructionKeys,
+  level.noAnswer,
+  level.outro,
+];
+const linesOf = (list: readonly LearnStep[]): LearnText[] => [
+  ...list,
+  ...questions(list).flatMap((q) => [q.yes, q.no]),
+];
+const lines = [...shared, ...linesOf(steps)];
+const images = [
+  level.intro.image,
+  level.outro.image,
+  ...steps.map((s) => s.image),
+  ...Object.values(ANSWER_IMAGES).flatMap((a) => [a.yes, a.no]),
+];
+const words = (text: string) => text.replace('{ad}, ', '').split(/\s+/).length;
+
+describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
+  it('seviye ve ortak satırlar', () => {
+    expect(level.lang).toBe('tr');
+    expect(shared.map((l) => l.id)).toEqual([
+      'intro',
+      'instruction-shapes',
+      'instruction-keys',
+      'no-answer',
+      'outro',
+    ]);
+  });
+
+  it('anlatımı olmayan konu ya da yaş null', () => {
+    expect(getLearnLevel('animals', 2)).toBeNull();
+    expect(getLearnLevel('colors', 3)).toBeNull();
+  });
+
+  it('alt konular colors.json ile aynı id ve sırada', () => {
+    expect(level.subtopics.map((s) => s.id)).toEqual(COLORS.map((c) => c.id));
+  });
+
+  it('satır id benzersiz ve ASCII', () => {
+    const ids = lines.map((l) => l.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id).toMatch(/^[a-z][a-z0-9-]*$/);
+  });
+
+  it('her renk: color, ≥ 5 name/fact çifti, bir soru, sonda recap', () => {
+    for (const sub of level.subtopics) {
+      const color = COLORS.find((c) => c.id === sub.id)!;
+      const [first, ...rest] = sub.steps;
+      const last = rest.pop()!;
+      expect(first, sub.id).toMatchObject({
+        kind: 'color',
+        image: color.image,
+      });
+      expect(last, sub.id).toMatchObject({
+        kind: 'recap',
+        image: color.image,
+      });
+      expect(questions(rest), sub.id).toHaveLength(1);
+      const pairs = rest.filter((s) => s.kind !== 'question');
+      expect(pairs.length, sub.id).toBeGreaterThanOrEqual(10);
+      for (let i = 0; i < pairs.length; i += 2) {
+        const name = pairs[i]!;
+        const fact = pairs[i + 1]!;
+        expect(name.kind, name.id).toBe('name');
+        expect(fact.kind, fact.id).toBe('fact');
+        expect(fact.image, fact.id).toBe(name.image);
+      }
+      const facts = pairs.filter((s) => s.kind === 'fact').map((s) => s.text);
+      expect(new Set(facts).size, sub.id).toBe(facts.length);
+    }
+  });
+
+  it('soru, ait olduğu örneğin bilgisinden hemen sonra gelir', () => {
+    for (const q of questions(steps)) {
+      expect(steps[steps.indexOf(q) - 1], q.id).toMatchObject({
+        kind: 'fact',
+        image: q.image,
+      });
+    }
+  });
+
+  it('cevap yolu şekille başlar ve renkten renge değişir', () => {
+    expect(questions(steps).map((q) => q.answer)).toEqual(
+      COLORS.map((_, i) => (i % 2 ? 'keys' : 'shapes')),
+    );
+  });
+
+  it('{ad} yalnız satır başında "{ad}, "; başka yer tutucu yok', () => {
+    for (const l of lines) {
+      const bare = l.text.replace(/^\{ad\}, /, '');
+      expect(bare, l.id).not.toMatch(/[{}]/);
+      expect(bare.trim(), l.id).toBe(bare);
+      expect(bare[0]?.toLocaleUpperCase('tr'), l.id).toMatch(/\p{Lu}/u);
+    }
+  });
+
+  it('adla seslenme renk başına 2-4 satır (onaylı sarı örneği 4)', () => {
+    for (const sub of level.subtopics) {
+      const n = linesOf(sub.steps).filter((l) =>
+        l.text.startsWith('{ad}'),
+      ).length;
+      expect(n, sub.id).toBeGreaterThanOrEqual(2);
+      expect(n, sub.id).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('satırlar kısa: en çok 10 kelime, özet 14', () => {
+    const recaps = new Set(
+      steps.filter((s) => s.kind === 'recap').map((s) => s.id),
+    );
+    for (const l of lines) {
+      expect(words(l.text), l.id).toBeLessThanOrEqual(
+        recaps.has(l.id) ? 14 : 10,
+      );
+    }
+  });
+
+  it('bir örnek yalnız bir renkte geçer', () => {
+    const names = steps.filter((s) => s.kind === 'name');
+    const used = names.map((s) => s.image);
+    expect(new Set(used).size).toBe(used.length);
+  });
+
+  it('kullanılmayan öğrenme görseli yok', () => {
+    for (const f of readdirSync(join(root, 'public/assets/img/learn'))) {
+      expect(images, f).toContain(`assets/img/learn/${f}`);
+    }
+  });
+
+  it('görsel var, ≤ 50 KB, lisans listesinde', () => {
+    const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
+    for (const image of images) {
+      const f = join(root, 'public', image);
+      expect(existsSync(f), image).toBe(true);
+      expect(statSync(f).size, image).toBeLessThanOrEqual(50 * 1024);
+      expect(md, image).toContain(`\`public/${image}\``);
+    }
+  });
+});

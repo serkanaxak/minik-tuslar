@@ -45,3 +45,31 @@
 
 ### D-031 — Öğrenme modu (2026-12-13)
 **Karar (Serkan):** Yeni mod, F2'den hemen sonra, bölüm modundan (F3) önce. İlk sürüm: renkler, Türkçe, yalnız 2 yaş (yapı yaş seçimine hazır). Anlatım her basışta bir adım ilerler; anlatıcı konuşurken basış yalnız baloncuk.
+
+### D-032 — Öğrenme içeriği modeli ve yolları (2026-12-13)
+**Karar:** Anlatım `content/learn-<topic>.json`'da: seviye (`age`, `lang`), `intro`, isteğe bağlı `outro`, alt konular (`id` = konudaki öğe id'si). Alt konu adımları sırayla `{ id, kind: color|name|fact, text, image }`; bir örnek = aynı görselli `name` + `fact`. Adım id'si seviye içinde benzersiz, ASCII. Ses yolu sözleşmeyle (içerikte yok): `assets/audio/<lang>/learn/<topic>/age<age>/<stepId>.mp3`; örnek görseli `assets/img/learn/<id>.svg` ya da var olan konu görseli. Cümle sesi ≤ 5 sn, D-015 loudness ve tavan.
+**Gerekçe:** Metin içerikte (kural 6), yol D-014 gibi sözleşmeyle; yeni yaş/dil = yeni seviye.
+
+### D-033 — Öğrenme ayarları ve kurulumdaki yeri (2026-12-13)
+**Karar:** `GameMode` + `"learn"`; `ProfileSettings.learn: { subtopic: string | null, age, onEnd: "next" | "stop" }`, varsayılan `{ null, 2, "next" }`. Öğrenme konusu seçili konulardan anlatımı olan ilki (`TOPICS` sırası); yoksa mod seçeneği kapalı, saklı `learn` `next`'e normalleşir. Kurulum D-028 sırasını korur: konu → mod → (öğrenme) alt konu + yaş → oyna; serbest modda dil. Öğrenmede dil ayarı (ilk sürüm TR) ve `everyKeyNew` uygulanmaz; ilerleme saklanmaz (F4).
+**Gerekçe:** Spec "konudan sonra alt konu ve yaş"; tek doğruluk kaynağı seçili konular; anlatıcı kesilmez (D-031).
+
+### D-034 — F6 cevapları: ses sınırı, karışık sıra, bitiş (2026-12-14)
+**Karar (Serkan):** Gemini sınırı 120 çağrı (iki anahtar toplamı); önce giriş + sarı üretilir, dinlenir. Alt konu seçilmezse örnekler iç içe: tek bölüm, tur k'de içerik sırasıyla her renkten k. örnek (örneği kalmayan renk atlanır, rastgelelik yok); rengin `color` adımı ilk örneğinden önce bir kez; `next` bölümü giriş olmadan baştan başlatır. "Oyun bitsin": "Bugünlük bu kadar.", ekran yavaşça kararır, basış yalnız baloncuk, ebeveyn köşeden çıkar.
+**Gerekçe:** Serkan karışıkta renklerin iç içe gelmesini istedi; tur kuralı saf ve testli (D-029 gibi).
+
+### D-035 — Öğrenme anlatımı: çeşitlilik, adla hitap, evet/hayır sorusu (2026-12-14)
+**Karar (Serkan):** Örnekler hep "Anlaştık mı?" ile bitmez; nesneye özgü soru ya da pekiştirmeyle çeşitlenir. Anlatıcı çocuğa adıyla seslenir; şimdilik tek ad, sonra ebeveyn ayarlardan girer. Ara ara "evet diyorsan şuna bas, hayır diyorsan şuna dokun" türü etkileşim olur.
+**Gerekçe:** Tek kalıp robotik; ad ve soru çocuğu anlatıma katar.
+
+### D-036 — Ad yer tutucusu ve soru adımı kuralları (2026-12-14)
+**Karar:** Çocuğun adı repoya, PR/commit metnine ve Gemini'ye girmez; içerikte yalnız satır başında `"{ad}, "`. Ad ayrı ses parçası olarak cümleden önce çalar; ad sesi yoksa satır adsız çalar; sesler adsız metinden üretilir. Soru adımı: ses bitene kadar basış baloncuk; evet ve hayır ikisi de olumlu cevap satırı; başka basış baloncuk + tek yumuşak parlama; 3 başka basış ya da 15 sn → "Hadi devam edelim.", kendiliğinden ilerleme yok. Hedefler ≥ 120 px. Ad sesinin kaynağı Serkan'a soruldu.
+**Gerekçe:** Repo ve site herkese açık; kişisel veri cihazdan çıkmaz (dur-ve-sor). Kural 7: olumsuz geri bildirim yok.
+
+### D-037 — Ad sesi kaynağı, cevap yolu, soru sıklığı (2026-12-14)
+**Karar (Serkan):** Bizim çocuğun ad sesi Serkan'ın makinesinde Gemini ile üretilir (adın Google'a bir kez gitmesine onay verdi); ad ve dosya repoya, commit/PR metnine girmez, ses cihazda ebeveyn ekranından içe aktarılır. Başka ad için ebeveyn kendi sesiyle kaydeder. Bir soruda evet ve hayır aynı yolla: ya ekrandaki iki şekil (biçim ve renk farklı: yeşil yuvarlak, mavi kare) ya iki tuş (Boşluk, Enter); yol sorudan soruya değişir, dokunmatikte hep şekil. Renk başına 1 soru.
+**Gerekçe:** Serkan'ın cevabı; "aynı anda değil" = tek soruda iki yol karışmaz. D-036'daki açık ad kaynağını tamamlar.
+
+### D-038 — Anlatım tonu ve ses bütçesi onayı (2026-12-14)
+**Karar (Serkan):** `docs/plans/F6/ornek-sari.md` örneğinin tonu onaylandı. F6-C Gemini çağrı sınırı 160 (iki anahtar toplamı); D-034'teki 120 sınırının yerine geçer.
+**Gerekçe:** Cevap ve özet satırlarıyla satır sayısı 120'yi aştı (125).

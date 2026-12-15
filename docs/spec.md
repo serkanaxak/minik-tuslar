@@ -21,10 +21,13 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
    - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar. İsteğe bağlı nötr "pıt" sesi açılabilir.
    - Bölüm sonu: sakin bir kutlama (karakter alkışlar, tek yıldız), yanıp sönme yok.
 4. **Öğrenme modu (D-031):** Anlatıcı ses seçilen konuyu tuşa basıldıkça, her basışta bir adım anlatır. Kurulumda konudan sonra alt konu (örn. renk → sarı) ve yaş seviyesi seçilir.
-   - Bölüm bir girişle başlar ("Şimdi renkleri öğrenmeye başlıyoruz"). 2 yaş örneği: "Bu sarı." "Bu muz." "Muz sarı renklidir. Anlaştık mı?"
+   - Bölüm bir girişle başlar ("Şimdi renkleri öğrenmeye başlıyoruz"). 2 yaş örneği: "Bu sarı." "Bu muz." "Muz sarı. Muzu çok severiz, değil mi?"
    - Alt konu başına, çocukların tanıdığı en az 5 gerçek hayat örneği (eşya, nesne) verilir.
    - Alt konu seçilmezse konunun alt konuları karışık anlatılır.
    - Alt konu bitince bölüm biter; varsayılan olarak sıradaki alt konuya geçilir. Ayardan "bitince oyun bitsin" seçilebilir.
+   - Cümleler çeşitlidir; her örnek nesneye özgü bir soru ya da pekiştirmeyle biter, aynı kalıp ("Anlaştık mı?") tekrarlanmaz (D-035).
+   - Anlatıcı çocuğa adıyla seslenir. Ad kişisel veridir: yalnız cihazda tutulur, içerikte yer tutucudur; ad sesi ebeveyn ekranından içe aktarılır ya da ebeveyn sesiyle kaydedilir; yoksa cümle adsız söylenir (D-036, D-037).
+   - Alt konu başına bir evet/hayır sorusu sorulur. Bir soruda iki cevap aynı yolla verilir: ekrandaki iki şekil (biçim ve renk farklı) ya da iki tuş; yol sorudan soruya değişir, dokunmatikte hep şekil (D-037). İki cevap da sıcak, olumlu karşılık alır; cevap verilmezse akış nazikçe sürer.
 5. Tuşların işlevi konuya göre değişir. Örneğin renklerde ekran yumuşakça o renge döner, sayılarda rakam kadar nesne birer birer belirir ve yalnız o sayı söylenir (D-030), hayvan ve taşıtlarda ok tuşları karakteri yürütür.
 
 ### Konular (ilk yayın)
