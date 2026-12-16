@@ -1,6 +1,7 @@
 import type { Item, TopicId } from '../content';
 import { scheduleSequence, soundPlan } from '../domain/sequence';
 import type { PlaylistEntry, Language } from '../domain/settings';
+import { LOCAL_PREFIX, prepareNameSamples } from './nameClip';
 import type { AudioPort } from './port';
 
 /** Ana kazanç tavanı (D-015): hiçbir ses bundan yüksek çalmaz. */
@@ -24,6 +25,9 @@ interface GainLike {
 interface BufferLike {
   /** saniye */
   duration: number;
+  sampleRate: number;
+  numberOfChannels: number;
+  getChannelData(channel: number): Float32Array;
 }
 interface SourceLike {
   buffer: unknown;
@@ -38,6 +42,11 @@ export interface AudioContextLike {
   destination: unknown;
   resume(): Promise<void>;
   decodeAudioData(data: ArrayBuffer): Promise<BufferLike>;
+  createBuffer(
+    channels: number,
+    length: number,
+    sampleRate: number,
+  ): BufferLike;
   createGain(): GainLike;
   createBufferSource(): SourceLike;
 }
@@ -83,6 +92,8 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   async function load(path: string): Promise<BufferLike | null> {
     const hit = buffers.get(path);
     if (hit) return hit;
+    // Cihaz kaydı yalnız setClip ile gelir; asla istek atılmaz.
+    if (path.startsWith(LOCAL_PREFIX)) return null;
     const c = ensure();
     if (!c) return null;
     try {
@@ -93,6 +104,35 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
       return buf;
     } catch {
       return null;
+    }
+  }
+
+  /** Anahtar başına son çağrı kazanır (eski çözme yeni silmeyi ezmesin). */
+  const clipTokens = new Map<string, number>();
+
+  async function setClip(key: string, blob: Blob | null): Promise<boolean> {
+    const mine = (clipTokens.get(key) ?? 0) + 1;
+    clipTokens.set(key, mine);
+    buffers.delete(key);
+    const c = blob ? ensure() : null;
+    if (!blob || !c) return false;
+    try {
+      const raw = await c.decodeAudioData(await blob.arrayBuffer());
+      const mono = new Float32Array(raw.getChannelData(0));
+      for (let ch = 1; ch < raw.numberOfChannels; ch++) {
+        raw.getChannelData(ch).forEach((v, i) => (mono[i]! += v));
+      }
+      const samples = prepareNameSamples(
+        mono.map((v) => v / raw.numberOfChannels),
+        raw.sampleRate,
+      );
+      if (!samples || clipTokens.get(key) !== mine) return false;
+      const buf = c.createBuffer(1, samples.length, raw.sampleRate);
+      buf.getChannelData(0).set(samples);
+      buffers.set(key, buf);
+      return true;
+    } catch {
+      return false;
     }
   }
 
@@ -183,6 +223,7 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     },
     playClips,
     stop,
+    setClip,
   };
 }
 

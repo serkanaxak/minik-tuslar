@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { fakeStore } from './fakeStore';
 import { DEFAULT_SETTINGS } from '../domain/settings';
 import {
   isSetupDone,
@@ -6,21 +7,6 @@ import {
   markSetupDone,
   saveSettings,
 } from './profile';
-import type { KeyValueStore } from './profile';
-
-function fakeStore() {
-  const data = new Map<string, unknown>();
-  const store: KeyValueStore = {
-    async get(name, key) {
-      return data.get(`${name}/${key}`);
-    },
-    async put(name, value, key) {
-      const k = key ?? (value as { id: string }).id;
-      data.set(`${name}/${k}`, value);
-    },
-  };
-  return { data, store };
-}
 
 describe('profil deposu', () => {
   it('ilk açılışta varsayılan profil ve app kaydı kurulur', async () => {

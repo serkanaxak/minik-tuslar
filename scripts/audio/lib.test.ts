@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getLearnLevel } from '../../src/content/learn';
 import { learnClipPath } from '../../src/domain/learn';
@@ -20,6 +21,7 @@ import {
   planImitations,
   planJobs,
   planLearn,
+  planName,
   shouldSkip,
   spokenText,
   withinLearnLimit,
@@ -281,5 +283,37 @@ describe('anlatım sesi planı (F6-C)', () => {
     expect(a).toMatchObject({ learn: 'colors', subtopic: 'yellow', age: 2 });
     expect(parseArgs(['--learn', 'colors', '--age', '3']).age).toBe(3);
     expect(() => parseArgs(['--age', 'x'])).toThrow();
+  });
+});
+
+describe('ad modu (F6-E)', () => {
+  const none = () => false;
+  const vars = { CHILD_NAME: 'Deniz' };
+  it('ad yalnız ortamdan gelir; --name değer almaz, mesaj adı yazmaz', () => {
+    expect(parseArgs(['--name']).name).toBe(true);
+    expect(() => parseArgs(['--name', 'Deniz'])).toThrow('değer almaz');
+    expect(() => parseArgs(['--name', 'Deniz'])).not.toThrow('Deniz');
+    expect(
+      planName('/r', { CHILD_NAME: ' deniz ' }, { force: false }, none)!.text,
+    ).toBe('Deniz');
+  });
+  it('çıktı public/ dışında, git dışı .private/ altında, adsız dosya adıyla', () => {
+    expect(planName('/r', vars, { force: false }, none)!.dest).toBe(
+      '/r/.private/learn-name.mp3',
+    );
+    expect(readFileSync('.gitignore', 'utf8').split('\n')).toContain(
+      '.private/',
+    );
+  });
+  it('ad yoksa çalışmaz', () => {
+    for (const bad of [{}, { CHILD_NAME: '  ' }, { CHILD_NAME: '{ad}' }]) {
+      expect(() => planName('/r', bad, { force: false }, none)).toThrow(
+        'CHILD_NAME',
+      );
+    }
+  });
+  it('var olan dosya --force olmadan yeniden üretilmez', () => {
+    expect(planName('/r', vars, { force: false }, () => true)).toBeNull();
+    expect(planName('/r', vars, { force: true }, () => true)).not.toBeNull();
   });
 });

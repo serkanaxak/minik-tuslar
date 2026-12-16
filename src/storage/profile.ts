@@ -5,9 +5,11 @@ export type StoreName =
   'profiles' | 'progress' | 'customLevels' | 'recordings' | 'app';
 
 export interface KeyValueStore {
-  get(store: StoreName, key: string): Promise<unknown>;
+  /** Dizi anahtar: bileşik anahtarlı depolar (`recordings`). */
+  get(store: StoreName, key: string | string[]): Promise<unknown>;
   /** `key` yalnız anahtarı kayıt dışında olan `app` deposunda verilir. */
   put(store: StoreName, value: unknown, key?: string): Promise<void>;
+  delete(store: StoreName, key: string | string[]): Promise<void>;
 }
 
 /** F4'e kadar tek profil. */
@@ -59,15 +61,45 @@ export async function loadSettings(
   return normalizeSettings(profile?.settings);
 }
 
-export async function saveSettings(
+/** Profil yazmaları sırayla: oku-değiştir-yaz birbirini ezmesin. */
+let profileWrites: Promise<unknown> = Promise.resolve();
+
+function patchProfile(
+  store: KeyValueStore,
+  patch: object,
+  now: number,
+): Promise<void> {
+  const next = profileWrites.then(async () => {
+    const profile = (await store.get('profiles', PROFILE_ID)) as
+      object | undefined;
+    await store.put('profiles', {
+      ...(profile ?? defaultProfile(now)),
+      ...patch,
+    });
+  });
+  profileWrites = next.catch(() => {});
+  return next;
+}
+
+export function saveSettings(
   store: KeyValueStore,
   settings: ProfileSettings,
   now: number,
 ): Promise<void> {
+  return patchProfile(store, { settings }, now);
+}
+
+/** Çocuğun adı yalnız cihazda, yalnız ekranda gösterilir. */
+export function saveName(
+  store: KeyValueStore,
+  name: string,
+  now: number,
+): Promise<void> {
+  return patchProfile(store, { name }, now);
+}
+
+export async function loadName(store: KeyValueStore): Promise<string> {
   const profile = (await store.get('profiles', PROFILE_ID)) as
-    object | undefined;
-  await store.put('profiles', {
-    ...(profile ?? defaultProfile(now)),
-    settings,
-  });
+    { name?: unknown } | undefined;
+  return typeof profile?.name === 'string' ? profile.name : '';
 }

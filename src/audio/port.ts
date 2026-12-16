@@ -18,6 +18,11 @@ export interface AudioPort {
   playClips(paths: readonly string[]): Promise<number | null>;
   stop(): void;
   unlock?(): void;
+  /**
+   * Cihazdaki kaydı `key` ile çalınabilir yapar; `null` kaldırır. Çözülemeyen
+   * ya da duyulur ses içermeyen kayıtta false.
+   */
+  setClip?(key: string, blob: Blob | null): Promise<boolean>;
 }
 
 export const noopAudio: AudioPort = {

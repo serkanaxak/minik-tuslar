@@ -269,6 +269,8 @@ export interface Args {
   /** anlatım: yalnız ortak satırlar + bu alt konu (ilk parti) */
   subtopic: string | null;
   age: number;
+  /** çocuğun adı (F6-E): CHILD_NAME ortamdan, çıktı .private/ altına */
+  name: boolean;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -286,6 +288,7 @@ export function parseArgs(argv: readonly string[]): Args {
     learn: null,
     subtopic: null,
     age: 2,
+    name: false,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -296,7 +299,15 @@ export function parseArgs(argv: readonly string[]): Args {
     const f = argv[i];
     if (f === '--force') a.force = true;
     else if (f === '--sfx') a.sfx = true;
-    else if (f === '--learn') a.learn = val(i++, f);
+    else if (f === '--name') {
+      // Değer mesaja yazılmaz: ad loglara girmesin.
+      const v = argv[i + 1];
+      if (v && !v.startsWith('--'))
+        throw new Error(
+          '--name değer almaz; ad yerel ortam dosyasındaki CHILD_NAME’den okunur',
+        );
+      a.name = true;
+    } else if (f === '--learn') a.learn = val(i++, f);
     else if (f === '--subtopic') a.subtopic = val(i++, f);
     else if (f === '--age') {
       const n = Number(val(i++, f));
@@ -447,4 +458,40 @@ export function planLearn(
 /** Önceden üretilmiş dosyalar da sayılır: sınır toplamdır (D-038). */
 export function withinLearnLimit(existing: number, jobs: number): boolean {
   return existing + jobs <= LEARN_MAX_CALLS;
+}
+
+// --- Çocuğun adı (F6-E, D-037): kişisel veri, repoya ve loga girmez ---
+
+export const NAME_STYLE =
+  'Ana dili Türkçe olan, İstanbul Türkçesi konuşan sıcak bir anne, 2 yaşındaki çocuğuna adıyla sesleniyor; yumuşak, sakin ve net, bağırmadan';
+
+/** Bir ad üretimi için çağrı tavanı (yedek anahtara geçiş dahil). */
+export const NAME_MAX_CALLS = 3;
+
+/** .gitignore'daki .private/ altında; dosya adı adı içermez. */
+export function nameOutputPath(root: string): string {
+  return `${root}/.private/learn-name.mp3`;
+}
+
+export interface NameJob {
+  text: string;
+  style: string;
+  dest: string;
+}
+
+/** Ad yalnız ortamdan gelir; yoksa çalışmaz. Dosya varsa null (--force üretir). */
+export function planName(
+  root: string,
+  vars: { CHILD_NAME?: string },
+  opts: { force: boolean },
+  exists: (path: string) => boolean,
+): NameJob | null {
+  const name = vars.CHILD_NAME?.trim() ?? '';
+  if (!name)
+    throw new Error('CHILD_NAME boş. Yerel ortam dosyasında tanımlayın.');
+  if (name.length > 40 || /[\n\r{}]/.test(name))
+    throw new Error('CHILD_NAME tek satır, en çok 40 karakter olmalı.');
+  const dest = nameOutputPath(root);
+  if (shouldSkip(exists(dest), opts.force)) return null;
+  return { text: spokenText(name, 'tr'), style: NAME_STYLE, dest };
 }

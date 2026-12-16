@@ -50,3 +50,33 @@ describe('öğrenme yürütücüsü: ara verme', () => {
     expect(audio.playClips).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('öğrenme yürütücüsü: ad sesi', () => {
+  it('varsa {ad} satırında önce ad parçası, yoksa yalnız satır', () => {
+    const level = getLearnLevel('colors', 2)!;
+    const intro = 'assets/audio/tr/learn/colors/age2/intro.mp3';
+    for (const name of [null, 'local:learn.name']) {
+      const audio = {
+        playItem: vi.fn(async () => null),
+        playClips: vi.fn(async () => 5000),
+        stop: vi.fn(),
+      };
+      const runner = createLearnRunner({
+        topic: 'colors',
+        level,
+        script: learnScript(level, DEFAULT_SETTINGS),
+        cooldownMs: 2000,
+        audio,
+        isTouch: () => false,
+        onView: () => {},
+        onBubble: () => {},
+      });
+      runner.setNameClip(name);
+      runner.press({ source: 'other' });
+      expect(audio.playClips).toHaveBeenCalledWith(
+        name ? [name, intro] : [intro],
+      );
+      runner.dispose();
+    }
+  });
+});

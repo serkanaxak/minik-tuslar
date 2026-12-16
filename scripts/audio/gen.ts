@@ -24,17 +24,19 @@ import {
   trimArgs,
   LEARN_MAX_CALLS,
   MAX_CALLS,
+  NAME_MAX_CALLS,
   ONOMATOPOEIA_STYLE,
   parseArgs,
   planImitations,
   planJobs,
   planLearn,
+  planName,
   spokenText,
   withinLearnLimit,
   withinLimit,
 } from './lib.ts';
 import type { ContentItem, Imitation, Lang, LearnLevelLike } from './lib.ts';
-import { createRequester } from './request.ts';
+import { createRequester, redact } from './request.ts';
 
 const REQUEST_GAP_MS = 6500;
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -78,6 +80,7 @@ async function synth(
   lang: Lang,
   languageCode: string | null,
   style?: string,
+  secrets: readonly string[] = [],
 ): Promise<Buffer> {
   let reply: unknown;
   try {
@@ -90,7 +93,8 @@ async function synth(
       ),
     );
   } catch (e) {
-    fail((e as Error).message);
+    // API hata gövdesi istek metnini geri yazabilir (ad kişisel veri).
+    fail(redact((e as Error).message, secrets));
   }
   const b64 = extractAudioBase64(reply);
   if (!b64) fail('Yanıtta ses verisi bulunamadı.');
@@ -186,6 +190,40 @@ async function generateLearn(
     console.warn(`UYARI: süre sınırını aşan satırlar: ${over.join(', ')}`);
 }
 
+/** Çocuğun ad sesi (F6-E): ad ne loga ne dosya adına girer. */
+async function generateName(args: ReturnType<typeof parseArgs>): Promise<void> {
+  const name = process.env['CHILD_NAME']?.trim() ?? '';
+  let job;
+  try {
+    job = planName(ROOT, { CHILD_NAME: name }, args, existsSync);
+  } catch (e) {
+    fail((e as Error).message);
+  }
+  if (!job) {
+    console.log(
+      '.private/learn-name.mp3 zaten var (yeniden üretmek için --force).',
+    );
+    return;
+  }
+  const request = webRequester(NAME_MAX_CALLS);
+  const wav = await synth(
+    request,
+    job.text,
+    args.voice,
+    'tr',
+    args.languageCode,
+    job.style,
+    [job.text, name],
+  );
+  toMp3(wav, job.dest);
+  console.log(
+    `yazıldı: ${job.dest} (${durationSec(job.dest).toFixed(1)} sn), çağrı: ${request.calls()}.`,
+  );
+  console.log(
+    'Cihazda içe aktarın: Ebeveyn ekranı > Çocuğun adı > Ses dosyası seç.',
+  );
+}
+
 function loadItems(): Map<string, { topic: string; item: ContentItem }> {
   const map = new Map<string, { topic: string; item: ContentItem }>();
   for (const file of readdirSync(join(ROOT, 'content')).sort()) {
@@ -202,6 +240,7 @@ function loadItems(): Map<string, { topic: string; item: ContentItem }> {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   checkFfmpeg();
+  if (args.name) return generateName(args);
   if (args.learn) return generateLearn(args);
   const items = loadItems();
   const request = webRequester();

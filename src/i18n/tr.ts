@@ -42,6 +42,22 @@ export const tr = {
   licensesTitle: 'Lisanslar',
   licensesNote:
     'Doğal sesler Wikimedia Commons’tan alındı; kırpıldı ve ses düzeyi ayarlandı. CC-BY-SA seslerin değiştirilmiş hali aynı lisansladır.',
+  nameLegend: 'Çocuğun adı',
+  nameLabel: 'Ad',
+  nameHint:
+    'Ad ve ses yalnız bu cihazda durur. Ad sesi yoksa anlatım adsız çalar.',
+  nameImport: 'Ses dosyası seç',
+  nameRecord: 'Sesinle kaydet (en çok 2 saniye)',
+  nameRecordStop: 'Kaydı bitir',
+  nameRecording: 'Kaydediliyor…',
+  nameSaved: 'Ad sesi kayıtlı.',
+  nameEmpty: 'Ad sesi yok.',
+  nameListen: 'Dinle',
+  nameDelete: 'Sil',
+  nameBadFile: 'Bu kayıtta ses duyulamadı. Başka bir kayıt deneyin.',
+  nameMicFailed:
+    'Mikrofon kullanılamadı. Sorun değil: ses dosyası seçebilirsiniz; oyun aynen çalışır.',
+  nameStoreFailed: 'Bu cihazda saklanamadı.',
   storageFailed: 'Ayarlar bu cihazda saklanamıyor; yalnız bu oturumda geçerli.',
 };
 

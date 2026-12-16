@@ -44,6 +44,22 @@ export const en: Dict = {
   licensesTitle: 'Licences',
   licensesNote:
     'Natural sounds come from Wikimedia Commons; they were trimmed and loudness-adjusted. Modified CC-BY-SA sounds remain under the same licence.',
+  nameLegend: "Child's name",
+  nameLabel: 'Name',
+  nameHint:
+    'The name and its audio stay on this device only. Without name audio the narration plays without it.',
+  nameImport: 'Choose an audio file',
+  nameRecord: 'Record your voice (up to 2 seconds)',
+  nameRecordStop: 'Finish recording',
+  nameRecording: 'Recording…',
+  nameSaved: 'Name audio saved.',
+  nameEmpty: 'No name audio.',
+  nameListen: 'Listen',
+  nameDelete: 'Delete',
+  nameBadFile: 'No sound could be heard in this recording. Try another one.',
+  nameMicFailed:
+    'The microphone could not be used. That is fine: you can choose an audio file; the game works as before.',
+  nameStoreFailed: 'Could not be saved on this device.',
   storageFailed:
     'Settings cannot be saved on this device; they apply to this session only.',
 };

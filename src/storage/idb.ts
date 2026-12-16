@@ -38,5 +38,13 @@ export async function openStore(): Promise<KeyValueStore> {
         tx.objectStore(store).put(value, key);
       });
     },
+    delete(store, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, 'readwrite');
+        tx.oncomplete = () => resolve();
+        tx.onabort = () => reject(tx.error);
+        tx.objectStore(store).delete(key);
+      });
+    },
   };
 }
