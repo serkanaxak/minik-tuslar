@@ -353,3 +353,5 @@
 | `public/assets/audio/tr/learn/colors/age2/red-strawberry-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/colors/age2/red-tomato-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/colors/age2/red-tomato-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/common/look.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | "Bak!" sesi, adsız (D-018, D-041) |
+| `public/assets/audio/en/common/look.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | "Look!" sesi, adsız (D-018, D-041) |

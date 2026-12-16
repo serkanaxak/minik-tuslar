@@ -4,12 +4,14 @@ import type { Language } from '../domain/settings';
 export interface AudioPort {
   /**
    * Öğenin ses dizisini çalar. Dizi başlayınca toplam süresini (ms) döndürür;
-   * çalınamadıysa ya da yeni bir çağrıyla kesildiyse null.
+   * çalınamadıysa ya da yeni bir çağrıyla kesildiyse null. `nameCall`: ad
+   * sesi varsa dizi ad + "Bak!" ile başlar (D-041).
    */
   playItem(
     item: Item,
     topic: TopicId,
     language: Language,
+    nameCall?: boolean,
   ): Promise<number | null>;
   /**
    * Anlatım parçalarını D-021 aralığıyla sırayla çalar. Dönüş `playItem` ile
@@ -18,6 +20,8 @@ export interface AudioPort {
   playClips(paths: readonly string[]): Promise<number | null>;
   stop(): void;
   unlock?(): void;
+  /** Parçaları çalmadan önceden yükler. */
+  preloadClips?(paths: readonly string[]): Promise<void>;
   /**
    * Cihazdaki kaydı `key` ile çalınabilir yapar; `null` kaldırır. Çözülemeyen
    * ya da duyulur ses içermeyen kayıtta false.

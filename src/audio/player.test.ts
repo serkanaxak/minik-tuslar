@@ -272,3 +272,32 @@ describe('cihaz kaydı (setClip)', () => {
     expect(await p.playClips([NAME_CLIP])).toBeNull();
   });
 });
+
+describe('adla hitap (D-041)', () => {
+  const urls = (fetchFn: ReturnType<typeof vi.fn>) =>
+    fetchFn.mock.calls.map((c) => c[0]);
+
+  it('ad parçası en önde, sonra "bak!" ve kelime; tavan aynı', async () => {
+    const f = fakeCtx();
+    const fetchFn = vi.fn(byLang);
+    const p = player(f, fetchFn);
+    await p.setClip!(NAME_CLIP, new Blob([new Uint8Array(8)]));
+    await p.playItem(cow, 'animals', 'tr', true);
+    expect(urls(fetchFn)).toEqual([
+      '/assets/audio/tr/common/look.mp3',
+      '/assets/audio/tr/animals/cow.mp3',
+    ]);
+    const starts = f.sources.map((s) => s.start.mock.calls[0]![0] as number);
+    expect(starts).toHaveLength(3);
+    expect(starts).toEqual([...starts].sort((a, b) => a - b));
+    expect(f.gain.gain.value).toBe(MAX_GAIN);
+  });
+
+  it('ad sesi yoksa hitap yok: "bak!" istenmez', async () => {
+    const f = fakeCtx();
+    const fetchFn = vi.fn(byLang);
+    await player(f, fetchFn).playItem(cow, 'animals', 'tr', true);
+    expect(urls(fetchFn)).toEqual(['/assets/audio/tr/animals/cow.mp3']);
+    expect(f.sources).toHaveLength(1);
+  });
+});

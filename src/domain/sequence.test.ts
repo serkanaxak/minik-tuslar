@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  GAP_MS,
-  dotStepMs,
-  dotsDurationMs,
-  scheduleSequence,
-  soundPlan,
-} from './sequence';
+import { GAP_MS, dotStepMs, dotsDurationMs, scheduleSequence, soundPlan, nameCallDue } from './sequence';
 
 const plain = {};
 const noisy = { sound: 'assets/sfx/animals/cow.mp3' };
@@ -73,5 +67,35 @@ describe('eksik parça', () => {
       startsMs: [0, 1300, 1300],
       totalMs: 1800,
     });
+  });
+});
+
+describe('adla hitap (D-041)', () => {
+  it('her 5. öğede', () => {
+    for (const n of [1, 2, 3, 4, 6]) expect(nameCallDue(n)).toBe(false);
+    for (const n of [5, 10, 15]) expect(nameCallDue(n)).toBe(true);
+  });
+
+  it('dizi ad + "bak!" ile başlar; dil "en" ise "Look!"', () => {
+    const item = { sound: 's.mp3' };
+    expect(soundPlan(item, 'both', true)).toEqual([
+      { kind: 'name' },
+      { kind: 'look', lang: 'tr' },
+      ...soundPlan(item, 'both'),
+    ]);
+    expect(soundPlan(item, 'tr', true)[1]).toEqual({ kind: 'look', lang: 'tr' });
+    expect(soundPlan(item, 'en', true)[1]).toEqual({ kind: 'look', lang: 'en' });
+  });
+
+  it('ad sesi yoksa dizi değişmez', () => {
+    expect(soundPlan({}, 'both', false)).toEqual([
+      { kind: 'word', lang: 'tr' },
+      { kind: 'word', lang: 'en' },
+    ]);
+  });
+
+  it('süre hitapla uzar', () => {
+    expect(scheduleSequence([500, 600, 1000]).totalMs).toBe(2700);
+    expect(scheduleSequence([1000]).totalMs).toBe(1000);
   });
 });
