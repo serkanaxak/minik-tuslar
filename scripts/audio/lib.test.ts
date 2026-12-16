@@ -261,12 +261,12 @@ describe('anlatım sesi planı (F6-C)', () => {
     ).toThrow(/Satır yok/);
   });
 
-  it('stil: soru yumuşak soru tonuyla, özet 9,5 sn, diğerleri 6 sn', () => {
+  it('stil: soru yumuşak soru tonuyla, özet 10,5 sn, diğerleri 6 sn', () => {
     const jobs = planLearn('/r', 'colors', level, opts, none);
     const q = jobs.find((j) => j.id === 'yellow-question')!;
     expect(q.style).toBe(LEARN_QUESTION_STYLE);
     expect(jobs.find((j) => j.id === 'intro')!.style).toBe(LEARN_STYLE);
-    expect(jobs.find((j) => j.id === 'yellow-recap')!.maxSeconds).toBe(9.5);
+    expect(jobs.find((j) => j.id === 'yellow-recap')!.maxSeconds).toBe(10.5);
     expect(jobs.find((j) => j.id === 'yellow-color')!.maxSeconds).toBe(6);
   });
 

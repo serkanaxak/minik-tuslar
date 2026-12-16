@@ -327,9 +327,9 @@ export const LEARN_QUESTION_STYLE = `${LEARN_STYLE}; bu bir soru: sonunda yumuş
 
 /** Anlatım üretiminin çağrı sınırı: iki anahtar toplamı (D-038). */
 export const LEARN_MAX_CALLS = 160;
-/** Süre sınırları, sn (D-039): cümle 6, özet 9,5. */
+/** Süre sınırları, sn (D-039): cümle 6, özet 10,5. */
 export const LEARN_MAX_SECONDS = 6;
-export const LEARN_RECAP_MAX_SECONDS = 9.5;
+export const LEARN_RECAP_MAX_SECONDS = 10.5;
 
 /** İçerik tiplerinin üretim için gereken kısmı (src/content/learn.ts ile uyumlu). */
 interface LearnTextLike {

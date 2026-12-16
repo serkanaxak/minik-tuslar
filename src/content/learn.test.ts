@@ -153,25 +153,26 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     }
   });
 
-  it('ses dosyaları: bilinen satır, ≤ 60 KB (özet 80 KB), öğrenme toplamı ≤ 2,5 MB', () => {
+  it('her satırın sesi var; dosya ve toplam boyut sınırları (D-039)', () => {
     const dir = join(
       root,
       'public',
       dirname(learnClipPath('tr', 'colors', 2, 'x')),
     );
-    const files = existsSync(dir)
-      ? readdirSync(dir).filter((f) => f.endsWith('.mp3'))
-      : [];
-    const known = new Set(lines.map((l) => l.id));
+    const files = readdirSync(dir).filter((f) => f.endsWith('.mp3'));
+    expect(files.sort()).toEqual(lines.map((l) => `${l.id}.mp3`).sort());
+    const recaps = new Set(
+      steps.filter((s) => s.kind === 'recap').map((s) => `${s.id}.mp3`),
+    );
+    const sizeOf = (path: string) => statSync(path).size;
     let total = 0;
     for (const f of files) {
-      expect(known.has(f.slice(0, -4)), `${f} içerikte yok`).toBe(true);
-      const size = statSync(join(dir, f)).size;
-      expect(size, f).toBeLessThanOrEqual(
-        f.endsWith('-recap.mp3') ? 80 * 1024 : 60 * 1024,
-      );
+      const size = sizeOf(join(dir, f));
+      expect(size, f).toBeLessThanOrEqual((recaps.has(f) ? 90 : 60) * 1024);
       total += size;
     }
-    expect(total).toBeLessThanOrEqual(2.5 * 1024 * 1024);
+    const imageDir = join(root, 'public/assets/img/learn');
+    for (const f of readdirSync(imageDir)) total += sizeOf(join(imageDir, f));
+    expect(total).toBeLessThanOrEqual(4 * 1024 * 1024);
   });
 });

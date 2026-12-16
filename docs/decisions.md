@@ -47,7 +47,7 @@
 **Karar (Serkan):** Yeni mod, F2'den hemen sonra, bölüm modundan (F3) önce. İlk sürüm: renkler, Türkçe, yalnız 2 yaş (yapı yaş seçimine hazır). Anlatım her basışta bir adım ilerler; anlatıcı konuşurken basış yalnız baloncuk.
 
 ### D-032 — Öğrenme içeriği modeli ve yolları (2026-12-13)
-**Karar:** Anlatım `content/learn-<topic>.json`'da: seviye (`age`, `lang`), `intro`, isteğe bağlı `outro`, alt konular (`id` = konudaki öğe id'si). Alt konu adımları sırayla `{ id, kind: color|name|fact, text, image }`; bir örnek = aynı görselli `name` + `fact`. Adım id'si seviye içinde benzersiz, ASCII. Ses yolu sözleşmeyle (içerikte yok): `assets/audio/<lang>/learn/<topic>/age<age>/<stepId>.mp3`; örnek görseli `assets/img/learn/<id>.svg` ya da var olan konu görseli. Cümle sesi ≤ 5 sn (D-039: 6 sn, özet 9,5 sn), D-015 loudness ve tavan.
+**Karar:** Anlatım `content/learn-<topic>.json`'da: seviye (`age`, `lang`), `intro`, isteğe bağlı `outro`, alt konular (`id` = konudaki öğe id'si). Alt konu adımları sırayla `{ id, kind: color|name|fact, text, image }`; bir örnek = aynı görselli `name` + `fact`. Adım id'si seviye içinde benzersiz, ASCII. Ses yolu sözleşmeyle (içerikte yok): `assets/audio/<lang>/learn/<topic>/age<age>/<stepId>.mp3`; örnek görseli `assets/img/learn/<id>.svg` ya da var olan konu görseli. Cümle sesi ≤ 5 sn (D-039: 6 sn, özet 10,5 sn), D-015 loudness ve tavan.
 **Gerekçe:** Metin içerikte (kural 6), yol D-014 gibi sözleşmeyle; yeni yaş/dil = yeni seviye.
 
 ### D-033 — Öğrenme ayarları ve kurulumdaki yeri (2026-12-13)
@@ -74,6 +74,6 @@
 **Karar (Serkan):** `docs/plans/F6/ornek-sari.md` örneğinin tonu onaylandı. F6-C Gemini çağrı sınırı 160 (iki anahtar toplamı); D-034'teki 120 sınırının yerine geçer.
 **Gerekçe:** Cevap ve özet satırlarıyla satır sayısı 120'yi aştı (125).
 
-### D-039 — Anlatım sesi süre ve boyut sınırları (2026-12-15)
-**Karar (Serkan, ilk parti dinlendi):** Ton, hız ve aksan olduğu gibi onaylandı. Cümle sesi ≤ 6 sn, özet ≤ 9,5 sn (D-032'deki 5 ve 7 sn'nin yerine). Dosya ≤ 60 KB, özet dosyası ≤ 80 KB; öğrenme toplamı ≤ 2,5 MB değişmedi. Sarı dosyaları yeniden üretilmedi.
-**Gerekçe:** Onaylanan tonda yönerge, "hayır" cevabı ve özet doğal olarak daha uzun sürüyor; hızlandırmak tonu bozardı.
+### D-039 — Anlatım sesi süre ve boyut sınırları (2026-12-16)
+**Karar (Serkan):** İlk parti (sarı) dinlendi; ton, hız ve aksan onaylandı. Cümle sesi ≤ 6 sn, özet ≤ 10,5 sn (D-032'deki 5 ve 7 sn'nin yerine). Dosya ≤ 60 KB, özet dosyası ≤ 90 KB. Öğrenme varlıklarının toplamı (ses + öğrenme görselleri) ≤ 4 MB (önceki 2,5 MB'ın yerine). Yeniden kodlama yok.
+**Gerekçe:** Onaylanan tonda yönerge, "hayır" cevabı ve özet doğal olarak daha uzun; hızlandırmak ya da bit hızını düşürmek sesi bozardı.
