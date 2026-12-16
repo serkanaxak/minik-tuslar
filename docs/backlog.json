@@ -655,7 +655,7 @@
       "id": "F6-C",
       "phase": "F6",
       "title": "Anlatım sesleri (Gemini TTS, TR cümle): önce sarı örneği, sonra kalanlar",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F6-A"

@@ -2,13 +2,13 @@
 <!-- ≤40 satır. Ayrıntı backlog.json, plans/ ve decisions.md'de. -->
 
 ## Şimdi
-- Aktif faz: F6 (öğrenme modu) — plan: docs/plans/F6/ (D-032..D-038)
-- Sıradaki iş: F6-B (kurallar, PR açık) → F6-D → F6-E; F6-C paralel
+- Aktif faz: F6 (öğrenme modu) — plan: docs/plans/F6/ (D-032..D-039)
+- Sıradaki iş: F6-D → F6-E; F6-B birleşti (#26), F6-C PR açık
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F6-B (saf öğrenme kuralları)
+- Açık PR: F6-C (125 anlatım sesi)
 
 ## Bekleyen Serkan işleri
-- F6-A metinleri birleşti (#25); F6-C sesleri bu metinlerden, çağrı sınırı 160
+- F6-C: sarı dışındaki sesleri dinle; dinlemeden PR birleşmez (ses sınırları D-039)
 
 ## Engeller
 - yok

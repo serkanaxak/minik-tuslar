@@ -1,18 +1,28 @@
 import { describe, expect, it } from 'vitest';
+import { getLearnLevel } from '../../src/content/learn';
+import { learnClipPath } from '../../src/domain/learn';
 import {
+  LEARN_MAX_CALLS,
+  LEARN_QUESTION_STYLE,
+  LEARN_STYLE,
   MAX_CALLS,
   buildRequest,
   encodeArgs,
   extractAudioBase64,
   gainDb,
+  learnLines,
+  learnOutputPath,
+  learnSpokenText,
   measureArgs,
   parseLoudness,
   outputPath,
   parseArgs,
   planImitations,
   planJobs,
+  planLearn,
   shouldSkip,
   spokenText,
+  withinLearnLimit,
   withinLimit,
 } from './lib.ts';
 
@@ -164,5 +174,112 @@ describe('yansıma planı (D-026)', () => {
     const opts = { only: 'animals.goat', force: false };
     expect(planImitations('/r', list, opts, () => false)).toHaveLength(1);
     expect(parseArgs(['--sfx']).sfx).toBe(true);
+  });
+});
+
+describe('anlatım sesi planı (F6-C)', () => {
+  const level = getLearnLevel('colors', 2)!;
+  const none = () => false;
+  const opts = { only: null, force: false, subtopic: null };
+
+  it('{ad} öneki çıkar, kalan büyük harfle başlar', () => {
+    expect(learnSpokenText('{ad}, bak! Bu sarı.')).toBe('Bak! Bu sarı.');
+    expect(learnSpokenText('{ad}, ışık yanıyor.')).toBe('Işık yanıyor.');
+    expect(learnSpokenText('{ad}, iyi misin?')).toBe('İyi misin?');
+    expect(learnSpokenText('Bu muz.')).toBe('Bu muz.');
+  });
+
+  it('başka yer tutucu kalırsa gönderilmez', () => {
+    expect(() => learnSpokenText('Bak {ad}, bu sarı.')).toThrow(/Yer tutucu/);
+    expect(() => learnSpokenText('{ad}, {renk} bu.')).toThrow(/Yer tutucu/);
+    expect(() => learnSpokenText('{ad}')).toThrow(/Yer tutucu/);
+  });
+
+  it('bütün satırlardan çıkan metinde ad ve yer tutucu yok', () => {
+    for (const j of planLearn('/r', 'colors', level, opts, none)) {
+      expect(j.text, j.id).not.toMatch(/[{}]/);
+    }
+  });
+
+  it('yol, uygulamanın ses yolu sözleşmesiyle aynı', () => {
+    expect(learnOutputPath('/r', 'tr', 'colors', 2, 'intro')).toBe(
+      `/r/public/${learnClipPath('tr', 'colors', 2, 'intro')}`,
+    );
+    const jobs = planLearn('/r', 'colors', level, opts, none);
+    for (const j of jobs)
+      expect(j.dest).toBe(
+        `/r/public/${learnClipPath('tr', 'colors', 2, j.id)}`,
+      );
+  });
+
+  it('tüm seviye: ortak satırlar + her adım + cevaplar, id benzersiz', () => {
+    const lines = learnLines(level, null);
+    const steps = level.subtopics.flatMap((s) => s.steps);
+    const answers = steps.filter((s) => s.kind === 'question').length * 2;
+    expect(lines).toHaveLength(5 + steps.length + answers);
+    expect(new Set(lines.map((l) => l.id)).size).toBe(lines.length);
+  });
+
+  it('alt konu: ortak satırlar + yalnız o rengin satırları', () => {
+    const ids = learnLines(level, 'yellow').map((l) => l.id);
+    expect(ids.slice(0, 5)).toEqual([
+      'intro',
+      'instruction-shapes',
+      'instruction-keys',
+      'no-answer',
+      'outro',
+    ]);
+    expect(ids.some((i) => i.startsWith('yellow-'))).toBe(true);
+    expect(ids.some((i) => i.startsWith('red-'))).toBe(false);
+    expect(() => learnLines(level, 'nope')).toThrow(/Alt konu/);
+  });
+
+  it('var olan atlanır, --force atlamaz, --only tek satır', () => {
+    const all = planLearn('/r', 'colors', level, opts, none);
+    const skipFirst = planLearn('/r', 'colors', level, opts, (p) =>
+      p.endsWith('/intro.mp3'),
+    );
+    expect(skipFirst).toHaveLength(all.length - 1);
+    const forced = planLearn(
+      '/r',
+      'colors',
+      level,
+      { ...opts, force: true },
+      () => true,
+    );
+    expect(forced).toHaveLength(all.length);
+    const one = planLearn(
+      '/r',
+      'colors',
+      level,
+      { ...opts, only: 'no-answer' },
+      none,
+    );
+    expect(one.map((j) => j.id)).toEqual(['no-answer']);
+    expect(() =>
+      planLearn('/r', 'colors', level, { ...opts, only: 'yok' }, none),
+    ).toThrow(/Satır yok/);
+  });
+
+  it('stil: soru yumuşak soru tonuyla, özet 10,5 sn, diğerleri 6 sn', () => {
+    const jobs = planLearn('/r', 'colors', level, opts, none);
+    const q = jobs.find((j) => j.id === 'yellow-question')!;
+    expect(q.style).toBe(LEARN_QUESTION_STYLE);
+    expect(jobs.find((j) => j.id === 'intro')!.style).toBe(LEARN_STYLE);
+    expect(jobs.find((j) => j.id === 'yellow-recap')!.maxSeconds).toBe(10.5);
+    expect(jobs.find((j) => j.id === 'yellow-color')!.maxSeconds).toBe(6);
+  });
+
+  it('çağrı sınırı 160, var olan dosyalar dahil', () => {
+    expect(LEARN_MAX_CALLS).toBe(160);
+    expect(withinLearnLimit(0, 160)).toBe(true);
+    expect(withinLearnLimit(40, 121)).toBe(false);
+  });
+
+  it('--learn, --subtopic, --age okunur', () => {
+    const a = parseArgs(['--learn', 'colors', '--subtopic', 'yellow']);
+    expect(a).toMatchObject({ learn: 'colors', subtopic: 'yellow', age: 2 });
+    expect(parseArgs(['--learn', 'colors', '--age', '3']).age).toBe(3);
+    expect(() => parseArgs(['--age', 'x'])).toThrow();
   });
 });

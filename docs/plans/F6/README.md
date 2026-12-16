@@ -31,7 +31,7 @@ F6-A (PR #25 revizyonu, Serkan sarı örneğini onaylayınca) → F6-B → F6-D 
 - Basış kuralı D-021 ile aynı: adım `max(cooldownMs, ses bitişi)` kadar kalır, bu sürede basış baloncuk; `everyKeyNew` öğrenme modunda yok sayılır (anlatıcı kesilmez, D-031).
 - Öğrenme modunda tuşun kendisi önemsizdir, soru anı hariç (D-036; bir soruda evet ve hayır aynı yolla, şekil ya da tuş; dokunmatikte hep şekil, D-037); dil ayarı yok sayılır (ilk sürüm TR).
 - Kişisel veri: çocuğun adı repoya, PR/commit metnine, Gemini'ye girmez; içerikte yalnız `{ad}`. Ad sesi yalnız cihazda.
-- Önyükleme oynama sırasıyla: önce ilk ~12 adım, kalanı arka planda (oyun beklemez). Karışıkta ve "sıradaki"de sonunda bütün renkler gerekir; öğrenme varlıklarının toplamı ≤ 2,5 MB (görsel ≤ 50 KB, ses ≤ 60 KB), içerik testi denetler.
+- Önyükleme oynama sırasıyla: önce ilk ~12 adım, kalanı arka planda (oyun beklemez). Karışıkta ve "sıradaki"de sonunda bütün renkler gerekir; öğrenme varlıklarının toplamı ≤ 4 MB (görsel ≤ 50 KB, ses ≤ 60 KB, özet sesi ≤ 90 KB; D-039), içerik testi denetler.
 - İlerleme (hangi renk öğrenildi) saklanmaz; her oyun seçili alt konudan başlar (F4 `progress`).
 
 ## Riskler

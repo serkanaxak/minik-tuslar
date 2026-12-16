@@ -116,4 +116,13 @@ describe('yedek anahtar', () => {
   it('redact boş anahtarı yok sayar', () => {
     expect(redact('abc', ['', 'b'])).toBe('a***c');
   });
+
+  it('çağrı sınırı verilebilir ve çağrı sayısı okunur', async () => {
+    const send = async () => ok();
+    const req = createRequester([PRIMARY, undefined], send, () => {}, 2);
+    await req('a');
+    await req('b');
+    expect(req.calls()).toBe(2);
+    await expect(req('c')).rejects.toThrow(/sınırı 2/);
+  });
 });

@@ -22,15 +22,18 @@ import {
   measureArgs,
   parseLoudness,
   trimArgs,
+  LEARN_MAX_CALLS,
   MAX_CALLS,
   ONOMATOPOEIA_STYLE,
   parseArgs,
   planImitations,
   planJobs,
+  planLearn,
   spokenText,
+  withinLearnLimit,
   withinLimit,
 } from './lib.ts';
-import type { ContentItem, Imitation, Lang } from './lib.ts';
+import type { ContentItem, Imitation, Lang, LearnLevelLike } from './lib.ts';
 import { createRequester } from './request.ts';
 
 const REQUEST_GAP_MS = 6500;
@@ -47,7 +50,7 @@ function checkFfmpeg(): void {
     fail('ffmpeg bulunamadı. Kurun (macOS: brew install ffmpeg).');
 }
 
-function webRequester(): (body: string) => Promise<unknown> {
+function webRequester(limit?: number): ReturnType<typeof createRequester> {
   try {
     return createRequester(
       [process.env['GEMINI_API_KEY'], process.env['GEMINI_API_KEY_FALLBACK']],
@@ -61,6 +64,7 @@ function webRequester(): (body: string) => Promise<unknown> {
           body,
         }),
       console.log,
+      limit,
     );
   } catch (e) {
     fail((e as Error).message);
@@ -111,6 +115,77 @@ function toMp3(wav: Buffer, dest: string, fadeOut = 0): void {
   rmSync(trimmed, { force: true });
 }
 
+function durationSec(file: string): number {
+  const r = spawnSync(
+    'ffprobe',
+    ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file],
+    { encoding: 'utf8' },
+  );
+  return Number(r.stdout.trim());
+}
+
+/** Anlatım satırları (F6-C): çocuğun adı metinden çıkarılmış olarak gider. */
+async function generateLearn(
+  args: ReturnType<typeof parseArgs>,
+): Promise<void> {
+  const topic = args.learn!;
+  const file = join(ROOT, 'content', `learn-${topic}.json`);
+  if (!existsSync(file)) fail(`İçerik yok: ${file}`);
+  const { levels } = JSON.parse(readFileSync(file, 'utf8')) as {
+    levels: LearnLevelLike[];
+  };
+  const level = levels.find((l) => l.age === args.age);
+  if (!level) fail(`Seviye yok: ${topic} yaş ${args.age}`);
+  let jobs;
+  try {
+    jobs = planLearn(ROOT, topic, level, args, existsSync);
+  } catch (e) {
+    fail((e as Error).message);
+  }
+  const dir = join(
+    ROOT,
+    'public/assets/audio',
+    level.lang,
+    'learn',
+    topic,
+    `age${level.age}`,
+  );
+  const existing = existsSync(dir)
+    ? readdirSync(dir).filter((f) => f.endsWith('.mp3')).length
+    : 0;
+  if (!withinLearnLimit(existing, jobs.length))
+    fail(
+      `${existing} var + ${jobs.length} yeni çağrı, sınır ${LEARN_MAX_CALLS}. Serkan onayı gerekir.`,
+    );
+  const request = webRequester(LEARN_MAX_CALLS - existing);
+  console.log(
+    `Model ${MODEL}, ses ${args.voice}, ${jobs.length} anlatım dosyası (var olan ${existing}).`,
+  );
+  const over: string[] = [];
+  const report: string[] = [];
+  for (const [i, j] of jobs.entries()) {
+    if (i > 0) await setTimeout(REQUEST_GAP_MS);
+    toMp3(
+      await synth(
+        request,
+        j.text,
+        args.voice,
+        level.lang,
+        args.languageCode,
+        j.style,
+      ),
+      j.dest,
+    );
+    const sec = durationSec(j.dest);
+    report.push(`${j.id} ${sec.toFixed(1)} sn`);
+    if (sec > j.maxSeconds) over.push(`${j.id} ${sec.toFixed(1)} sn`);
+    console.log(`yazıldı: ${j.dest} (${sec.toFixed(1)} sn)`);
+  }
+  console.log(`Çağrı: ${request.calls()}, dosya: ${jobs.length}.`);
+  if (over.length)
+    console.warn(`UYARI: süre sınırını aşan satırlar: ${over.join(', ')}`);
+}
+
 function loadItems(): Map<string, { topic: string; item: ContentItem }> {
   const map = new Map<string, { topic: string; item: ContentItem }>();
   for (const file of readdirSync(join(ROOT, 'content')).sort()) {
@@ -127,6 +202,7 @@ function loadItems(): Map<string, { topic: string; item: ContentItem }> {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   checkFfmpeg();
+  if (args.learn) return generateLearn(args);
   const items = loadItems();
   const request = webRequester();
 

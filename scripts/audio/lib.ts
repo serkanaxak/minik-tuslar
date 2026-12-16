@@ -264,6 +264,11 @@ export interface Args {
   lang: Lang | 'all';
   /** kelime yerine src/content/sfx-imitations.json yansımaları */
   sfx: boolean;
+  /** kelime yerine content/learn-<konu>.json anlatım satırları (F6-C) */
+  learn: string | null;
+  /** anlatım: yalnız ortak satırlar + bu alt konu (ilk parti) */
+  subtopic: string | null;
+  age: number;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -278,6 +283,9 @@ export function parseArgs(argv: readonly string[]): Args {
     languageCode: null,
     lang: 'all',
     sfx: false,
+    learn: null,
+    subtopic: null,
+    age: 2,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -288,7 +296,14 @@ export function parseArgs(argv: readonly string[]): Args {
     const f = argv[i];
     if (f === '--force') a.force = true;
     else if (f === '--sfx') a.sfx = true;
-    else if (f === '--only') a.only = val(i++, f);
+    else if (f === '--learn') a.learn = val(i++, f);
+    else if (f === '--subtopic') a.subtopic = val(i++, f);
+    else if (f === '--age') {
+      const n = Number(val(i++, f));
+      if (!Number.isInteger(n) || n < 1)
+        throw new Error('--age tam sayı olmalı');
+      a.age = n;
+    } else if (f === '--only') a.only = val(i++, f);
     else if (f === '--voice') a.voice = val(i++, f);
     else if (f === '--sample') a.sample = val(i++, f);
     else if (f === '--out') a.out = val(i++, f);
@@ -301,4 +316,135 @@ export function parseArgs(argv: readonly string[]): Args {
     } else throw new Error(`Bilinmeyen seçenek: ${f}`);
   }
   return a;
+}
+
+// --- Anlatım satırları (F6-C, D-032, D-036, D-038) ---
+
+/** Anlatım cümleleri için ton (D-038: onaylanan sarı örneği). */
+export const LEARN_STYLE =
+  'Ana dili Türkçe olan, İstanbul Türkçesi konuşan, 2 yaşındaki çocuğuyla konuşan sıcak bir anne; yavaş, sakin ve net, cümleler arasında kısa duraksamalarla, bağırmadan';
+export const LEARN_QUESTION_STYLE = `${LEARN_STYLE}; bu bir soru: sonunda yumuşak, meraklı bir soru tonu`;
+
+/** Anlatım üretiminin çağrı sınırı: iki anahtar toplamı (D-038). */
+export const LEARN_MAX_CALLS = 160;
+/** Süre sınırları, sn (D-039): cümle 6, özet 10,5. */
+export const LEARN_MAX_SECONDS = 6;
+export const LEARN_RECAP_MAX_SECONDS = 10.5;
+
+/** İçerik tiplerinin üretim için gereken kısmı (src/content/learn.ts ile uyumlu). */
+interface LearnTextLike {
+  id: string;
+  text: string;
+}
+export interface LearnLevelLike {
+  age: number;
+  lang: Lang;
+  intro: LearnTextLike;
+  instructionShapes: LearnTextLike;
+  instructionKeys: LearnTextLike;
+  noAnswer: LearnTextLike;
+  outro: LearnTextLike;
+  subtopics: readonly {
+    id: string;
+    steps: readonly (LearnTextLike & {
+      kind: string;
+      yes?: LearnTextLike;
+      no?: LearnTextLike;
+    })[];
+  }[];
+}
+
+/**
+ * Gemini'ye giden metin (D-036): satır başındaki "{ad}, " çıkarılır, kalan
+ * büyük harfle başlar. Başka yer tutucu ("{", "}") kalırsa reddedilir.
+ */
+export function learnSpokenText(text: string): string {
+  const bare = text.replace(/^\{ad\},\s*/, '');
+  if (/[{}]/.test(bare))
+    throw new Error(`Yer tutucu kaldı, Gemini'ye gönderilmez: ${text}`);
+  return spokenText(bare.trim(), 'tr');
+}
+
+/** public/assets/audio/<lang>/learn/<topic>/age<age>/<lineId>.mp3 (D-032) */
+export function learnOutputPath(
+  root: string,
+  lang: Lang,
+  topic: string,
+  age: number,
+  lineId: string,
+): string {
+  return `${root}/public/assets/audio/${lang}/learn/${topic}/age${age}/${lineId}.mp3`;
+}
+
+export interface LearnJob {
+  id: string;
+  /** Gemini'ye gidecek, adsız metin */
+  text: string;
+  style: string;
+  maxSeconds: number;
+  dest: string;
+}
+
+/** Seviyenin bütün satırları: önce ortak, sonra alt konu sırasıyla (cevaplar dahil). */
+export function learnLines(
+  level: LearnLevelLike,
+  subtopic: string | null,
+): { id: string; text: string; recap: boolean }[] {
+  const plain = (l: LearnTextLike) => ({
+    id: l.id,
+    text: l.text,
+    recap: false,
+  });
+  const subs = subtopic
+    ? level.subtopics.filter((s) => s.id === subtopic)
+    : level.subtopics;
+  if (subtopic && subs.length === 0)
+    throw new Error(`Alt konu yok: ${subtopic}`);
+  const lines = [
+    level.intro,
+    level.instructionShapes,
+    level.instructionKeys,
+    level.noAnswer,
+    level.outro,
+  ].map(plain);
+  for (const s of subs) {
+    for (const step of s.steps) {
+      lines.push({ ...plain(step), recap: step.kind === 'recap' });
+      if (step.kind === 'question' && step.yes && step.no)
+        lines.push(plain(step.yes), plain(step.no));
+    }
+  }
+  return lines;
+}
+
+/** Üretilecek anlatım dosyaları; var olanlar atlanır (--force ile atlanmaz). */
+export function planLearn(
+  root: string,
+  topic: string,
+  level: LearnLevelLike,
+  opts: { only: string | null; force: boolean; subtopic: string | null },
+  exists: (path: string) => boolean,
+): LearnJob[] {
+  const lines = learnLines(level, opts.subtopic).filter(
+    (l) => !opts.only || opts.only === l.id,
+  );
+  if (opts.only && lines.length === 0)
+    throw new Error(`Satır yok: ${opts.only}`);
+  return lines
+    .map((l) => {
+      const text = learnSpokenText(l.text);
+      return {
+        id: l.id,
+        text,
+        style: text.endsWith('?') ? LEARN_QUESTION_STYLE : LEARN_STYLE,
+        maxSeconds: l.recap ? LEARN_RECAP_MAX_SECONDS : LEARN_MAX_SECONDS,
+        dest: learnOutputPath(root, level.lang, topic, level.age, l.id),
+      };
+    })
+    .filter((j) => !shouldSkip(exists(j.dest), opts.force));
+}
+
+/** Önceden üretilmiş dosyalar da sayılır: sınır toplamdır (D-038). */
+export function withinLearnLimit(existing: number, jobs: number): boolean {
+  return existing + jobs <= LEARN_MAX_CALLS;
 }

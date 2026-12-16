@@ -12,7 +12,7 @@ import {
   lineClips,
 } from './learn';
 import type { LearnEffect, LearnScript, LearnState } from './learn';
-import { DEFAULT_SETTINGS, preloadPlan } from './settings';
+import { DEFAULT_SETTINGS, MAX_COOLDOWN_MS, preloadPlan } from './settings';
 import type { LearnSettings } from './settings';
 
 const level = getLearnLevel('colors', 2)!;
@@ -369,5 +369,50 @@ describe('preloadPlan: öğrenme modu', () => {
   it('anlatımsız konuda öğrenme modu serbest plana düşer', () => {
     const plan = preloadPlan({ ...settings, topics: ['animals'] });
     expect(plan.entries.length).toBeGreaterThan(0);
+  });
+});
+
+describe('learnPress: kenar durumlar (F6-B incelemesi)', () => {
+  const only = (onEnd: 'next' | 'stop'): LearnScript => ({
+    ...learnScript(level, learnOf({ onEnd })),
+    steps: [learnScript(level, learnOf({})).steps[0]!],
+  });
+
+  it('next, yalnız giriş adımı: ikinci basış çökmez, baloncuk', () => {
+    const script = only('next');
+    const a = learnPress(INITIAL_LEARN_STATE, 0, { kind: 'other' }, cd, script);
+    expect(a.effect.type).toBe('showStep');
+    const b = learnPress(a.state, 5000, { kind: 'other' }, cd, script);
+    expect(b.effect.type).toBe('bubble');
+  });
+
+  it('stop, yalnız giriş adımı: outro', () => {
+    const script = only('stop');
+    const a = learnPress(INITIAL_LEARN_STATE, 0, { kind: 'other' }, cd, script);
+    const b = learnPress(a.state, 5000, { kind: 'other' }, cd, script);
+    expect(b.effect.type).toBe('outro');
+  });
+
+  it('cooldown üst sınırı settings ile aynı: aşırı değer 3 sn sayılır', () => {
+    expect(MAX_COOLDOWN_MS).toBe(3000);
+    const script = learnScript(level, learnOf({}));
+    const a = learnPress(INITIAL_LEARN_STATE, 0, { kind: 'other' }, cd, script);
+    const huge = { cooldownMs: 10_000_000 };
+    const held = learnPress(
+      a.state,
+      MAX_COOLDOWN_MS - 1,
+      { kind: 'other' },
+      huge,
+      script,
+    );
+    expect(held.effect.type).toBe('bubble');
+    const next = learnPress(
+      a.state,
+      MAX_COOLDOWN_MS,
+      { kind: 'other' },
+      huge,
+      script,
+    );
+    expect(next.effect.type).toBe('showStep');
   });
 });
