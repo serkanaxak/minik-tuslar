@@ -17,7 +17,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 | createdAt | number | |
 
 ### ProfileSettings (profil içinde)
-- `mode`: `"next" \| "letter" \| "levels" \| "learn"` (`learn` yalnız anlatımı olan bir konu seçiliyse; yoksa `next`ye normalleşir, D-033)
+- `mode`: `"next" \| "letter" \| "levels" \| "learn"`
 - `topics`: `("animals"\|"colors"\|"vehicles"\|"numbers")[]`
 - `order`: `"mixed" \| "byTopic"` (varsayılan `"mixed"`; birden çok konuda öğe sırası, D-029)
 - `language`: `"tr" \| "en" \| "both"`
@@ -25,7 +25,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 - `cooldownMs`: 0-3000, varsayılan 2000; `everyKeyNew`: boolean
 - `sessionMinutes`: number \| null (varsayılan 10)
 - `wrongKeySound`: boolean (varsayılan false)
-- `learn`: `{ subtopic: string \| null, age: number, onEnd: "next" \| "stop" }`, varsayılan `{ null, 2, "next" }` (D-033). `subtopic` konudaki öğe id'si (null = karışık); bilinmeyen değer varsayılana normalleşir. Öğrenme ilerlemesi saklanmaz.
+- `learn`: `{ topic: "colors", subtopic: string \| null, age: number, onEnd: "next" \| "stop" }`, varsayılan `{ "colors", null, 2, "next" }` (D-033, D-040). `topic` öğrenme konusu, `topics`'ten bağımsız (şimdilik yalnız `colors`; eksik/bilinmeyen → `colors`). `subtopic` konudaki öğe id'si (null = karışık); bilinmeyen değer varsayılana normalleşir. Öğrenme ilerlemesi saklanmaz.
 
 ### `progress`
 | alan | tür | not |
@@ -63,5 +63,5 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 `content/<topic>.json`: `{ id, tr, en, letterTr, letterEn, image, sound? }` öğeleri; renkte ayrıca `hex` ve `altImage` (D-025), sayıda `value` (1-10). `sound` = `assets/sfx/<topic>/<id>.mp3` (D-022). Ses ve görsel dosyaları `public/assets/` altında, lisansları `assets/LICENSES.md` dosyasında. Yollar sözleşmeyle (D-014): görsel `assets/img/<topic>/<id>.<ext>`, kelime sesi `assets/audio/<lang>/<topic>/<id>.mp3`; öğe anahtarı `<topic>.<id>`.
 
 ## Erişim kuralları
-- Ebeveyn kilidi açılmadan `profiles`, `customLevels` ve `recordings` için yazma ekranı açılmaz. Tek istisna: ilk açılış kurulumu (`setupDone` yokken) konu, mod ve dili kilitsiz yazar (D-029).
+- Ebeveyn kilidi açılmadan `profiles`, `customLevels` ve `recordings` için yazma ekranı açılmaz. Tek istisna: ilk oyundan önce (`howToSeen` yokken) ayar ekranı kilitsiz açılır (D-040).
 - Dışa aktarma ya da ağ isteği yok. Service worker yalnızca kendi dosyalarını önbelleğe alır.
