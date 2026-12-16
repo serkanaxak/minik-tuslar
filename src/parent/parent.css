@@ -41,6 +41,18 @@
   outline-offset: 3px;
 }
 
+.choices input:disabled,
+.choices label:has(input:disabled) {
+  cursor: default;
+}
+
+.choices-hint {
+  width: 100%;
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: #595959;
+}
+
 .credits {
   width: 100%;
   text-align: left;

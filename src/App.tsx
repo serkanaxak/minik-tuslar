@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { preloadPlan } from './domain/settings';
+import { learnTopic } from './domain/learn';
+import { getLearnLevel } from './content/learn';
 import type { ProfileSettings } from './domain/settings';
 import { useSettings } from './storage/useSettings';
 import { createWebPlayer } from './audio/player';
 import { Game } from './game/Game';
+import { Learn } from './game/Learn';
 import { StartScreen } from './game/StartScreen';
 import { enterFullscreen, exitFullscreen } from './game/fullscreen';
 import { LockDialog } from './parent/LockDialog';
@@ -17,7 +20,8 @@ type Phase =
 
 /** Ebeveynin seçtikleri değişince oyun baştan kurulur. */
 function gameKey(s: ProfileSettings): string {
-  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}`;
+  const { subtopic, age, onEnd } = s.learn;
+  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}|${subtopic}|${age}|${onEnd}`;
 }
 
 export function App() {
@@ -26,6 +30,8 @@ export function App() {
   // Tam ekran istendi mi: Esc ile çıkılırsa sonraki tuş/dokunuşta sessizce yeniden iste.
   const wantFullscreen = useRef(false);
   const lastRetry = useRef(0);
+  // Öğrenmede her oyun baştan başlar: "Oyunu bitir" ekranı yeniden kurar.
+  const [round, setRound] = useState(0);
 
   const { settings, setupDone, loaded, storageFailed, update, finishSetup } =
     useSettings();
@@ -33,6 +39,7 @@ export function App() {
   useEffect(() => {
     if (!loaded) return;
     const plan = preloadPlan(settings);
+    if (plan.audio.length > 0) void audio.preloadClips(plan.audio);
     for (const lang of plan.languages) void audio.preload(plan.entries, lang);
   }, [audio, loaded, settings]);
 
@@ -72,19 +79,32 @@ export function App() {
   const end = useCallback(() => {
     wantFullscreen.current = false;
     void exitFullscreen();
+    setRound((n) => n + 1);
     setPhase('start');
   }, []);
 
+  const topic = settings.mode === 'learn' ? learnTopic(settings) : null;
+  const level = topic ? getLearnLevel(topic, settings.learn.age) : null;
+  const screen = {
+    audio,
+    settings,
+    active: phase === 'playing',
+    onCornerHold: () => setPhase('question'),
+    onActivity,
+  };
+
   return (
     <>
-      <Game
-        key={gameKey(settings)}
-        audio={audio}
-        settings={settings}
-        active={phase === 'playing'}
-        onCornerHold={() => setPhase('question')}
-        onActivity={onActivity}
-      />
+      {topic && level ? (
+        <Learn
+          key={`${gameKey(settings)}|${round}`}
+          topic={topic}
+          level={level}
+          {...screen}
+        />
+      ) : (
+        <Game key={gameKey(settings)} {...screen} />
+      )}
       {/* Saklanan ayar okunmadan başlatılırsa ilk öğe yanlış konudan gelirdi. */}
       {phase === 'start' && loaded ? (
         setupDone ? (

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { getTopic } from '../content';
-import { MAX_GAIN, createPlayer, wordAudioPath } from './player';
+import { EAGER_CLIPS, MAX_GAIN, createPlayer, wordAudioPath } from './player';
 import type { AudioContextLike } from './player';
 
 function fakeCtx() {
@@ -193,5 +193,50 @@ describe('ses dizisi (D-021)', () => {
     })).playItem(cow, 'animals', 'both');
     expect(ms).toBeNull();
     expect(f.sources).toHaveLength(0);
+  });
+});
+
+describe('anlatım parçaları (playClips)', () => {
+  it('sırayla, 300 ms arayla, tavanlı çalar; toplam süreyi döndürür', async () => {
+    const f = fakeCtx();
+    const fetchFn = vi.fn(byLang);
+    const ms = await player(f, fetchFn).playClips(['a.mp3', 'en/b.mp3']);
+    expect(fetchFn.mock.calls.map((c) => c[0])).toEqual([
+      '/a.mp3',
+      '/en/b.mp3',
+    ]);
+    expect(f.sources.map((s) => s.start.mock.calls[0]![0])).toEqual([10, 11.3]);
+    expect(ms).toBe(3300);
+    expect(f.gain.gain.value).toBe(MAX_GAIN);
+  });
+
+  it('yeni çağrı eskisini keser; kesilen süre bildirmez', async () => {
+    const f = fakeCtx();
+    const p = player(f);
+    await p.playClips(['a.mp3']);
+    const cut = p.playClips(['b.mp3']);
+    const last = p.playClips(['c.mp3']);
+    expect(f.sources[0]!.stop).toHaveBeenCalled();
+    expect(await cut).toBeNull();
+    expect(await last).toBe(1000);
+    expect(f.sources).toHaveLength(2);
+  });
+
+  it('önyükleme sırayla: ilk parçalar birlikte, kalanı tek tek', async () => {
+    const f = fakeCtx();
+    const asked: string[] = [];
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const paths = Array.from({ length: EAGER_CLIPS + 2 }, (_, i) => `${i}.mp3`);
+    const done = player(f, async (url) => {
+      asked.push(url);
+      await gate;
+      return byLang(url);
+    }).preloadClips(paths);
+    await flush();
+    expect(asked).toHaveLength(EAGER_CLIPS);
+    release();
+    await done;
+    expect(asked).toEqual(paths.map((x) => `/${x}`));
   });
 });

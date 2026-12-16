@@ -20,12 +20,9 @@ import { letterPick } from '../domain/letter';
 import type { KeyInput } from '../domain/letter';
 import { dotStepMs, dotsDurationMs } from '../domain/sequence';
 import { CENTER, WALK_STEPS, isWalkable, walk } from '../domain/walk';
-import { addBubble, randomBubblePosition } from './bubbles';
-import type { Bubble } from './bubbles';
-import { HOLD_MS } from '../domain/lock';
+import { Bubbles, useBubbles } from './useBubbles';
+import { Corner } from './Corner';
 import { tr } from '../i18n/tr';
-
-const BUBBLE_MS = 1000;
 
 const NUMBER_ENTRIES: readonly PlaylistEntry[] = NUMBERS.map((item) => ({
   topic: 'numbers',
@@ -62,14 +59,12 @@ export function Game({
     activityRef.current = onActivity;
   });
   const stateRef = useRef<GameState>(INITIAL_STATE);
-  const nextId = useRef(0);
+  const { bubbles, pop } = useBubbles();
   const preloaded = useRef<HTMLImageElement[]>([]);
-  const timers = useRef<Set<number>>(new Set());
   const currentRef = useRef<Shown | null>(null);
   const [current, setCurrent] = useState<Shown | null>(null);
   const [position, setPosition] = useState(CENTER);
   const [shownCount, setShownCount] = useState(0);
-  const [bubbles, setBubbles] = useState<readonly Bubble[]>([]);
 
   const entries = useMemo(() => playlist(settings), [settings]);
   const items = useMemo(() => entries.map((e) => e.item), [entries]);
@@ -86,14 +81,6 @@ export function Game({
       return img;
     });
   }, [settings]);
-
-  useEffect(() => {
-    const pending = timers.current;
-    return () => {
-      for (const t of pending) window.clearTimeout(t);
-      pending.clear();
-    };
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -154,18 +141,10 @@ export function Game({
           /* ses hatası görseli engellemez */
         }
       } else {
-        const id = nextId.current++;
-        const pos =
-          at ?? randomBubblePosition(window.innerWidth, window.innerHeight);
-        setBubbles((l) => addBubble(l, { id, ...pos }));
-        const t = window.setTimeout(() => {
-          timers.current.delete(t);
-          setBubbles((l) => l.filter((b) => b.id !== id));
-        }, BUBBLE_MS);
-        timers.current.add(t);
+        pop(at);
       }
     },
-    [audio, settings, entries, items, catalog],
+    [audio, settings, entries, items, catalog, pop],
   );
 
   // Dinleyici boyamayla aynı anda bağlanmalı: useEffect gecikirse (yüklü
@@ -219,14 +198,7 @@ export function Game({
       ) : (
         <div className="shape" aria-hidden="true" />
       )}
-      {bubbles.map((b) => (
-        <span
-          key={b.id}
-          className="bubble"
-          data-testid="bubble"
-          style={{ left: `${b.x}%`, top: `${b.y}%` }}
-        />
-      ))}
+      <Bubbles list={bubbles} />
       {active && onCornerHold ? <Corner onHold={onCornerHold} /> : null}
     </main>
   );
@@ -276,55 +248,6 @@ function Figure({
           ))}
         </div>
       ) : null}
-    </div>
-  );
-}
-
-/** Sağ üst köşe: 3 sn basılı tutunca ebeveyn sorusu. Normal basış yine öğe gösterir. */
-function Corner({ onHold }: { onHold: () => void }) {
-  const timer = useRef<number | undefined>(undefined);
-  const holdRef = useRef(onHold);
-  const [holding, setHolding] = useState(false);
-  useLayoutEffect(() => {
-    holdRef.current = onHold;
-  });
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const end = () => {
-    window.clearTimeout(timer.current);
-    timer.current = undefined;
-    setHolding(false);
-  };
-
-  return (
-    <div
-      className="corner"
-      data-testid="corner"
-      onPointerDown={(e) => {
-        // Dokunmada işaretçi yakalanır; alan dışına çıkışı yakalamak için serbest bırak.
-        try {
-          e.currentTarget.releasePointerCapture(e.pointerId);
-        } catch {
-          /* yok say */
-        }
-        window.clearTimeout(timer.current);
-        setHolding(true);
-        timer.current = window.setTimeout(() => {
-          timer.current = undefined;
-          setHolding(false);
-          holdRef.current();
-        }, HOLD_MS);
-      }}
-      onPointerUp={end}
-      onPointerLeave={end}
-      onPointerCancel={end}
-    >
-      <span
-        className="corner-dot"
-        data-testid="corner-dot"
-        aria-hidden="true"
-      />
-      {holding ? <span className="corner-ring" /> : null}
     </div>
   );
 }
