@@ -1,7 +1,7 @@
 import { TOPICS } from '../content';
 import type { Item, TopicId } from '../content';
 import { LEARN, getLearnLevel } from '../content/learn';
-import { learnPreload, learnScript, learnTopic } from './learn';
+import { learnPreload, learnScript } from './learn';
 
 export type GameMode = 'next' | 'letter' | 'levels' | 'learn';
 export type Language = 'tr' | 'en' | 'both';
@@ -10,6 +10,8 @@ export type TopicOrder = 'mixed' | 'byTopic';
 
 /** Öğrenme modu ayarları (D-033) */
 export interface LearnSettings {
+  /** Öğrenme konusu; serbest modun `topics`'inden bağımsız (D-040) */
+  topic: TopicId;
   /** Konudaki öğe id'si (ör. renk); null = karışık */
   subtopic: string | null;
   age: number;
@@ -44,7 +46,7 @@ export const DEFAULT_SETTINGS: ProfileSettings = {
   everyKeyNew: false,
   sessionMinutes: 10,
   wrongKeySound: false,
-  learn: { subtopic: null, age: 2, onEnd: 'next' },
+  learn: { topic: 'colors', subtopic: null, age: 2, onEnd: 'next' },
 };
 
 function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
@@ -60,16 +62,13 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
   const wanted: unknown[] = Array.isArray(r.topics) ? r.topics : [];
   const topics = TOPICS.map((t) => t.id).filter((id) => wanted.includes(id));
   const { cooldownMs: cooldown, sessionMinutes: minutes } = r;
-  const learn = normalizeLearn(r.learn, topics);
-  const hasLearn = learnTopic({ topics }) !== null;
-  const mode = oneOf<GameMode>(
-    r.mode,
-    ['next', 'letter', 'levels', 'learn'],
-    d.mode,
-  );
+  const learn = normalizeLearn(r.learn);
   return {
-    // Anlatımlı konu seçili değilse öğrenme modu kapalı (D-033)
-    mode: mode === 'learn' && !hasLearn ? 'next' : mode,
+    mode: oneOf<GameMode>(
+      r.mode,
+      ['next', 'letter', 'levels', 'learn'],
+      d.mode,
+    ),
     topics: topics.length > 0 ? topics : [...d.topics],
     order: oneOf(r.order, ['mixed', 'byTopic'], d.order),
     language: oneOf(r.language, ['tr', 'en', 'both'], d.language),
@@ -89,23 +88,27 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
   };
 }
 
-function normalizeLearn(raw: unknown, topics: TopicId[]): LearnSettings {
+function normalizeLearn(raw: unknown): LearnSettings {
   const d = DEFAULT_SETTINGS.learn;
   const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Partial<
     Record<keyof LearnSettings, unknown>
   >;
-  const ages = Object.values(LEARN).flatMap((levels) =>
-    (levels ?? []).map((l) => l.age),
-  );
+  // Anlatımı olan konular
+  const topic = oneOf(r.topic, Object.keys(LEARN) as TopicId[], d.topic);
+  const ages = (LEARN[topic] ?? []).map((l) => l.age);
   const age = oneOf(r.age, ages, d.age);
-  const topic = learnTopic({ topics });
-  const level = topic ? getLearnLevel(topic, age) : null;
+  const level = getLearnLevel(topic, age);
   const subtopic =
     typeof r.subtopic === 'string' &&
     level?.subtopics.some((s) => s.id === r.subtopic)
       ? r.subtopic
       : d.subtopic;
-  return { subtopic, age, onEnd: oneOf(r.onEnd, ['next', 'stop'], d.onEnd) };
+  const onEnd = oneOf<LearnSettings['onEnd']>(
+    r.onEnd,
+    ['next', 'stop'],
+    d.onEnd,
+  );
+  return { topic, subtopic, age, onEnd };
 }
 
 export interface PlaylistEntry {
@@ -144,13 +147,12 @@ export function preloadPlan(
 } {
   if (settings.mode === 'learn') {
     const learn = settings.learn ?? DEFAULT_SETTINGS.learn;
-    const topic = learnTopic(settings);
-    const level = topic ? getLearnLevel(topic, learn.age) : null;
-    if (topic && level) {
+    const level = getLearnLevel(learn.topic, learn.age);
+    if (level) {
       // İlk sürüm TR; dil ayarı yok sayılır (D-033)
       return {
         entries: [],
-        ...learnPreload(topic, level, learnScript(level, { learn })),
+        ...learnPreload(learn.topic, level, learnScript(level, { learn })),
         languages: ['tr'],
       };
     }

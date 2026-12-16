@@ -1,33 +1,15 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { passSetup } from './helpers';
+import { firstPlay } from './helpers';
+import type { Choice } from './helpers';
 
-/** Köşeye 3 sn basıp ebeveyn ekranında seçer ve oyuna döner. */
-async function setup(
-  page: Page,
-  choices: [role: 'checkbox' | 'radio', name: string][],
-) {
+/** Kilitsiz ilk ayarlarda seçer ve oyunu başlatır. */
+async function setup(page: Page, choices: Choice[]) {
   await page.clock.install({ time: 0 });
   await page.goto('/');
   // Saati durdur: süreler yalnız runFor ile aksın, makine yükü etkilemesin.
   await page.clock.pauseAt(60_000);
-  await passSetup(page);
-  const vp = page.viewportSize()!;
-  await page.mouse.move(vp.width - 20, 20);
-  await page.mouse.down();
-  await page.clock.runFor(3000);
-  await page.mouse.up();
-  const label = await page
-    .getByTestId('lock-dialog')
-    .locator('label')
-    .innerText();
-  const m = /(\d+) \+ (\d+)/.exec(label)!;
-  await page.getByTestId('lock-answer').fill(String(+m[1]! + +m[2]!));
-  await page.keyboard.press('Enter');
-  for (const [role, name] of choices) {
-    await page.getByRole(role, { name, exact: true }).click();
-  }
-  await page.getByRole('button', { name: 'Oyuna dön' }).click();
+  await firstPlay(page, choices);
 }
 
 /** En uzun bekleme (10 yuvarlak dahil) bundan kısa. */
@@ -111,7 +93,7 @@ test('ok: hayvan sağa yürür, yeni öğe gelmez, ekranda kalır', async ({
   await page.clock.install({ time: 0 });
   await page.goto('/');
   await page.clock.pauseAt(60_000);
-  await passSetup(page);
+  await firstPlay(page);
   const item = page.getByTestId('item');
 
   // Öğe yokken ok ilk öğeyi getirir.

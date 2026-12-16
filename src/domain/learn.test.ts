@@ -8,7 +8,6 @@ import {
   learnPress,
   learnScript,
   learnTick,
-  learnTopic,
   lineClips,
 } from './learn';
 import type { LearnEffect, LearnScript, LearnState } from './learn';
@@ -22,13 +21,6 @@ const learnOf = (o: Partial<LearnSettings>): { learn: LearnSettings } => ({
 const ids = (s: LearnScript) => s.steps.map((x) => x.id);
 const cd = { cooldownMs: 2000 };
 const yellowSteps = level.subtopics.find((s) => s.id === 'yellow')!.steps;
-
-describe('learnTopic', () => {
-  it('anlatımı olan ilk seçili konu; yoksa null', () => {
-    expect(learnTopic({ topics: ['animals', 'colors'] })).toBe('colors');
-    expect(learnTopic({ topics: ['animals', 'numbers'] })).toBeNull();
-  });
-});
 
 describe('learnScript', () => {
   it('seçili sarı, next: giriş + sarı + sıradaki renkler, sondan başa', () => {
@@ -366,9 +358,9 @@ describe('preloadPlan: öğrenme modu', () => {
     ).toEqual([]);
   });
 
-  it('anlatımsız konuda öğrenme modu serbest plana düşer', () => {
+  it('öğrenme konusu serbest konulardan bağımsız (D-040)', () => {
     const plan = preloadPlan({ ...settings, topics: ['animals'] });
-    expect(plan.entries.length).toBeGreaterThan(0);
+    expect(plan).toEqual(preloadPlan(settings));
   });
 });
 

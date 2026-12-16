@@ -1,8 +1,6 @@
 import { TOPICS } from '../content';
 import type { TopicId } from '../content';
 import { LEARN, getLearnLevel } from '../content/learn';
-import { learnTopic } from '../domain/learn';
-import { normalizeSettings } from '../domain/settings';
 import type { LearnSettings, ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
 
@@ -18,14 +16,10 @@ interface FieldProps {
   onChange: (next: ProfileSettings) => void;
 }
 
-/** Bütün ayarlar. Kurulum aynı alanları adım adım gösterir (sıra hariç). */
+/** Bütün ayarlar tek sayfa: mod en üstte, alanlar moda göre (D-040). */
 export function SettingsForm(props: FieldProps) {
   return (
     <>
-      <TopicField {...props} />
-      {props.settings.topics.length > 1 && props.settings.mode !== 'learn' ? (
-        <OrderField {...props} />
-      ) : null}
       <ModeField {...props} />
       {props.settings.mode === 'learn' ? (
         <>
@@ -33,22 +27,23 @@ export function SettingsForm(props: FieldProps) {
           <OnEndField {...props} />
         </>
       ) : (
-        <LanguageField {...props} />
+        <>
+          <TopicField {...props} />
+          {props.settings.topics.length > 1 ? <OrderField {...props} /> : null}
+          <LanguageField {...props} />
+        </>
       )}
     </>
   );
 }
 
-export function TopicField({ settings, onChange }: FieldProps) {
+function TopicField({ settings, onChange }: FieldProps) {
   const toggle = (id: TopicId) => {
     const topics = TOPICS.map((t) => t.id).filter(
       (t) => settings.topics.includes(t) !== (t === id),
     );
     // En az bir konu seçili kalır.
-    // Anlatımlı konu kalkarsa öğrenme ayarları da düzelir (D-033).
-    if (topics.length > 0) {
-      onChange(normalizeSettings({ ...settings, topics }));
-    }
+    if (topics.length > 0) onChange({ ...settings, topics });
   };
 
   return (
@@ -83,8 +78,7 @@ function OrderField({ settings, onChange }: FieldProps) {
   );
 }
 
-export function ModeField({ settings, onChange }: FieldProps) {
-  const noLearn = learnTopic(settings) === null;
+function ModeField({ settings, onChange }: FieldProps) {
   return (
     <Radios
       legend={tr.modeLegend}
@@ -95,44 +89,51 @@ export function ModeField({ settings, onChange }: FieldProps) {
         ['letter', tr.modeLetter],
         ['learn', tr.modeLearn],
       ]}
-      disabled={noLearn ? 'learn' : undefined}
-      hint={noLearn ? tr.modeLearnHint : undefined}
       onSelect={(mode) => onChange({ ...settings, mode })}
     />
   );
 }
 
-/** Alt konu ve yaş (D-033); yalnız anlatımlı konu seçiliyken gösterilir. */
-export function LearnFields({ settings, onChange }: FieldProps) {
-  const topic = learnTopic(settings);
-  const level = topic ? getLearnLevel(topic, settings.learn.age) : null;
-  if (!topic || !level) return null;
+/** Öğrenme konusu, alt konu ve yaş (D-033, D-040). */
+function LearnFields({ settings, onChange }: FieldProps) {
+  const { topic, age } = settings.learn;
+  const level = getLearnLevel(topic, age);
+  if (!level) return null;
   const items = TOPICS.find((t) => t.id === topic)!.items;
   const set = (learn: Partial<LearnSettings>) =>
     onChange({ ...settings, learn: { ...settings.learn, ...learn } });
   return (
     <>
       <Radios
+        legend={tr.learnTopicLegend}
+        name="learnTopic"
+        value={topic}
+        options={(Object.keys(LEARN) as TopicId[]).map(
+          (id) => [id, TOPIC_LABELS[id]] as const,
+        )}
+        onSelect={(id) => set({ topic: id })}
+      />
+      <Radios
         legend={tr.subtopicLegend}
         name="subtopic"
         value={settings.learn.subtopic ?? ''}
         options={[
+          ['', tr.subtopicMixed] as const,
           ...level.subtopics.map(
             (s) =>
               [s.id, items.find((i) => i.id === s.id)?.tr ?? s.id] as const,
           ),
-          ['', tr.subtopicMixed] as const,
         ]}
         onSelect={(id) => set({ subtopic: id || null })}
       />
       <Radios
         legend={tr.ageLegend}
         name="age"
-        value={String(settings.learn.age)}
+        value={String(age)}
         options={(LEARN[topic] ?? []).map(
           (l) => [String(l.age), `${l.age} ${tr.ageUnit}`] as const,
         )}
-        onSelect={(age) => set({ age: Number(age) })}
+        onSelect={(next) => set({ age: Number(next) })}
       />
     </>
   );
@@ -155,7 +156,7 @@ function OnEndField({ settings, onChange }: FieldProps) {
   );
 }
 
-export function LanguageField({ settings, onChange }: FieldProps) {
+function LanguageField({ settings, onChange }: FieldProps) {
   return (
     <Radios
       legend={tr.languageLegend}
@@ -176,16 +177,12 @@ function Radios<T extends string>({
   name,
   value,
   options,
-  disabled,
-  hint,
   onSelect,
 }: {
   legend: string;
   name: string;
   value: string;
   options: readonly (readonly [T, string])[];
-  disabled?: T;
-  hint?: string;
   onSelect: (value: T) => void;
 }) {
   return (
@@ -197,13 +194,11 @@ function Radios<T extends string>({
             type="radio"
             name={name}
             checked={value === option}
-            disabled={option === disabled}
             onChange={() => onSelect(option)}
           />
           {label}
         </label>
       ))}
-      {hint ? <p className="choices-hint">{hint}</p> : null}
     </fieldset>
   );
 }

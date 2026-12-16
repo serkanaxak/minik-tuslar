@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { storedSetupDone } from './helpers';
+import { firstPlay } from './helpers';
 
 // Sahte mikrofon; istekleri servis çalışanı değil sayfa yapsın (ağ denetimi).
 test.use({
@@ -22,7 +22,7 @@ const FAKE_NAME = fileURLToPath(
 
 type Spy = { starts: number };
 
-/** Kurulum: öğrenme modu. Çalınan ses parçaları sayılır, istekler toplanır. */
+/** Öğrenme modunda ilk oyun. Çalınan ses parçaları sayılır, istekler toplanır. */
 async function setup(page: Page) {
   const urls: string[] = [];
   page.on('request', (r) => urls.push(r.url()));
@@ -36,17 +36,7 @@ async function setup(page: Page) {
     };
   });
   await page.goto('/');
-  const next = page.getByRole('button', { name: 'İleri' });
-  await page.getByRole('checkbox', { name: 'Renkler' }).check();
-  await page.getByRole('checkbox', { name: 'Hayvanlar' }).uncheck();
-  await next.click();
-  await page.getByRole('radio', { name: 'Öğrenme' }).check();
-  await next.click();
-  await next.click();
-  await page.getByRole('button', { name: 'Oyna', exact: true }).click();
-  await expect(page.getByTestId('setup')).toHaveCount(0);
-  // Yenilemeden önce kurulum kaydı yazılmış olmalı.
-  await expect.poll(() => storedSetupDone(page)).toBe(true);
+  await firstPlay(page, [['radio', 'Öğrenme']]);
   return urls;
 }
 
@@ -153,6 +143,8 @@ test('ad kutusu ve dosya düğmesi dar değil; onay kutuları 20 px', async ({
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(size.width);
     }
+    // Onay kutuları yalnız serbest modda (D-040).
+    await page.getByRole('radio', { name: 'Sıradaki', exact: true }).check();
     const toggle = page.getByRole('checkbox').first();
     expect((await toggle.boundingBox())!.width).toBe(20);
     expect(

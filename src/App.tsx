@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { preloadPlan } from './domain/settings';
-import { learnTopic } from './domain/learn';
 import { getLearnLevel } from './content/learn';
 import type { ProfileSettings } from './domain/settings';
 import { useSettings } from './storage/useSettings';
@@ -11,17 +10,27 @@ import { StartScreen } from './game/StartScreen';
 import { enterFullscreen, exitFullscreen } from './game/fullscreen';
 import { LockDialog } from './parent/LockDialog';
 import { ParentHome } from './parent/ParentHome';
-import { Setup } from './parent/Setup';
+import { HowTo } from './parent/HowTo';
 import { tr } from './i18n/tr';
 
-/** `startQuestion` ve `settings`: başlat ekranından açılan kilit ve ayarlar. */
+/**
+ * `startQuestion` ve `settings`: başlat ekranından açılan kilit ve ayarlar.
+ * `firstHowTo` ilk oyundan önce, `howTo` başlat ekranından "Nasıl oynanır".
+ */
 type Phase =
-  'start' | 'startQuestion' | 'settings' | 'playing' | 'question' | 'parent';
+  | 'start'
+  | 'firstHowTo'
+  | 'howTo'
+  | 'startQuestion'
+  | 'settings'
+  | 'playing'
+  | 'question'
+  | 'parent';
 
 /** Ebeveynin seçtikleri değişince oyun baştan kurulur. */
 function gameKey(s: ProfileSettings): string {
-  const { subtopic, age, onEnd } = s.learn;
-  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}|${subtopic}|${age}|${onEnd}`;
+  const { topic, subtopic, age, onEnd } = s.learn;
+  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}|${topic}|${subtopic}|${age}|${onEnd}`;
 }
 
 export function App() {
@@ -33,8 +42,15 @@ export function App() {
   // Öğrenmede her oyun baştan başlar: "Oyunu bitir" ekranı yeniden kurar.
   const [round, setRound] = useState(0);
 
-  const { settings, setupDone, loaded, storageFailed, update, finishSetup } =
-    useSettings();
+  const {
+    settings,
+    howToSeen,
+    settingsLocked,
+    loaded,
+    storageFailed,
+    update,
+    markSeen,
+  } = useSettings();
 
   useEffect(() => {
     if (!loaded) return;
@@ -58,8 +74,9 @@ export function App() {
     audio.unlock();
     wantFullscreen.current = true;
     void enterFullscreen();
+    markSeen();
     setPhase('playing');
-  }, [audio]);
+  }, [audio, markSeen]);
 
   const onActivity = useCallback((e: { key?: string }) => {
     if (e.key === 'Escape') return;
@@ -83,7 +100,7 @@ export function App() {
     setPhase('start');
   }, []);
 
-  const topic = settings.mode === 'learn' ? learnTopic(settings) : null;
+  const topic = settings.mode === 'learn' ? settings.learn.topic : null;
   const level = topic ? getLearnLevel(topic, settings.learn.age) : null;
   const screen = {
     audio,
@@ -107,23 +124,17 @@ export function App() {
       )}
       {/* Saklanan ayar okunmadan başlatılırsa ilk öğe yanlış konudan gelirdi. */}
       {phase === 'start' && loaded ? (
-        setupDone ? (
-          <StartScreen
-            onStart={start}
-            onSettings={() => setPhase('startQuestion')}
-          />
-        ) : (
-          <Setup
-            settings={settings}
-            onChange={update}
-            storageFailed={storageFailed}
-            onPlay={() => {
-              finishSetup();
-              start();
-            }}
-          />
-        )
+        <StartScreen
+          onStart={howToSeen ? start : () => setPhase('firstHowTo')}
+          // Yeni cihazda ilk oyundan önce ayarlar kilitsiz (D-040).
+          onSettings={() =>
+            setPhase(settingsLocked ? 'startQuestion' : 'settings')
+          }
+          onHowTo={() => setPhase('howTo')}
+        />
       ) : null}
+      {phase === 'firstHowTo' ? <HowTo onStart={start} /> : null}
+      {phase === 'howTo' ? <HowTo onClose={() => setPhase('start')} /> : null}
       {phase === 'question' || phase === 'startQuestion' ? (
         <LockDialog
           onSuccess={() =>

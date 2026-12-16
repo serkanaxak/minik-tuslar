@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { passSetup } from './helpers';
+import { firstPlay } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
-  await passSetup(page);
+  await firstPlay(page);
 });
 
 async function holdCorner(page: Page, ms: number) {

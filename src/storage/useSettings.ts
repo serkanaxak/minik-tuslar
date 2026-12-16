@@ -3,9 +3,10 @@ import { DEFAULT_SETTINGS } from '../domain/settings';
 import type { ProfileSettings } from '../domain/settings';
 import { openStore } from './idb';
 import {
-  isSetupDone,
+  isHowToSeen,
+  isSettingsLocked,
   loadSettings,
-  markSetupDone,
+  markHowToSeen,
   saveSettings,
 } from './profile';
 import type { KeyValueStore } from './profile';
@@ -16,7 +17,8 @@ import type { KeyValueStore } from './profile';
  */
 export function useSettings() {
   const [settings, setSettings] = useState<ProfileSettings>(DEFAULT_SETTINGS);
-  const [setupDone, setSetupDone] = useState(false);
+  const [howToSeen, setHowToSeen] = useState(false);
+  const [settingsLocked, setSettingsLocked] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [storageFailed, setStorageFailed] = useState(false);
   const store = useRef<Promise<KeyValueStore> | null>(null);
@@ -29,10 +31,12 @@ export function useSettings() {
     store.current
       .then(async (s) => {
         const value = await loadSettings(s, Date.now());
-        const done = await isSetupDone(s);
+        const seen = await isHowToSeen(s);
+        const locked = await isSettingsLocked(s);
         if (!alive) return;
         setSettings(value);
-        setSetupDone(done);
+        setHowToSeen(seen);
+        setSettingsLocked(locked);
       })
       .catch(() => {
         if (alive) setStorageFailed(true);
@@ -61,17 +65,19 @@ export function useSettings() {
     [write],
   );
 
-  const finishSetup = useCallback(() => {
-    setSetupDone(true);
-    write(markSetupDone);
+  const markSeen = useCallback(() => {
+    setHowToSeen(true);
+    setSettingsLocked(true);
+    write(markHowToSeen);
   }, [write]);
 
   return {
     settings,
-    setupDone,
+    howToSeen,
+    settingsLocked,
     loaded,
     storageFailed,
     update,
-    finishSetup,
+    markSeen,
   };
 }

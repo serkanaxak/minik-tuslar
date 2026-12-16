@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-/** Başlat ekranındaki büyük oynat. */
+/** Başlat ekranındaki "Oyuna başla" (ilk oyundan sonra doğrudan oyun). */
 export async function start(page: Page) {
   await page.getByTestId('start-button').click();
   await expect(page.getByTestId('start-screen')).toHaveCount(0);
@@ -34,18 +34,28 @@ export async function storedSettings(page: Page) {
   return (profile as { settings?: unknown } | undefined)?.settings;
 }
 
-/** Cihazdaki `app.setupDone`. */
-export async function storedSetupDone(page: Page) {
+/** Cihazdaki `app.howToSeen`. */
+export async function storedHowToSeen(page: Page) {
   const app = await stored(page, 'app', 'app');
-  return (app as { setupDone?: boolean } | undefined)?.setupDone === true;
+  return (app as { howToSeen?: boolean } | undefined)?.howToSeen === true;
 }
 
-/** İlk açılış kurulumunu varsayılanlarla geçer; Oyna oyunu başlatır. */
-export async function passSetup(page: Page) {
-  for (let i = 0; i < 3; i++) {
-    await page.getByRole('button', { name: 'İleri' }).click();
+export type Choice = [role: 'checkbox' | 'radio', name: string];
+
+/**
+ * Yeni cihazda: (istenirse) kilitsiz ayarlarda seç ve kapat, sonra
+ * "Oyuna başla" → "Atla". Dönüşte oyun açık, seçimler saklı.
+ */
+export async function firstPlay(page: Page, choices: Choice[] = []) {
+  if (choices.length > 0) {
+    await page.getByTestId('settings-button').click();
+    for (const [role, name] of choices) {
+      await page.getByRole(role, { name, exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Bitti' }).click();
   }
-  await page.getByRole('button', { name: 'Oyna', exact: true }).click();
-  await expect(page.getByTestId('setup')).toHaveCount(0);
-  await expect.poll(() => storedSetupDone(page)).toBe(true);
+  await page.getByTestId('start-button').click();
+  await page.getByRole('button', { name: 'Atla' }).click();
+  await expect(page.getByTestId('how-to')).toHaveCount(0);
+  await expect.poll(() => storedHowToSeen(page)).toBe(true);
 }
