@@ -133,3 +133,34 @@ test('sahte mikrofonla kayıt; öğrenmede ad parçası', async ({ page }) => {
   expect(await playIntro(page)).toBe(2);
   expectSameOrigin(page, urls);
 });
+
+test('ad kutusu ve dosya düğmesi dar değil; onay kutuları 20 px', async ({
+  page,
+}) => {
+  await setup(page);
+  await openSettings(page);
+  const name = page.getByLabel('Ad', { exact: true });
+  await name.fill('Deneme');
+  const file = page.getByLabel('Ses dosyası seç');
+  for (const size of [
+    { width: 375, height: 667 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const input of [name, file]) {
+      const box = (await input.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(input === name ? 160 : 120);
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(size.width);
+    }
+    const toggle = page.getByRole('checkbox').first();
+    expect((await toggle.boundingBox())!.width).toBe(20);
+    expect(
+      await page.evaluate(() =>
+        [...document.querySelectorAll('.parent-scroll, html')].every(
+          (e) => e.scrollWidth <= e.clientWidth,
+        ),
+      ),
+    ).toBe(true);
+  }
+});
