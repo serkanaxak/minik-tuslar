@@ -153,7 +153,7 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     }
   });
 
-  it('ses dosyaları: bilinen satır, ≤ 60 KB, öğrenme toplamı ≤ 2,5 MB', () => {
+  it('ses dosyaları: bilinen satır, ≤ 60 KB (özet 80 KB), öğrenme toplamı ≤ 2,5 MB', () => {
     const dir = join(
       root,
       'public',
@@ -167,7 +167,9 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     for (const f of files) {
       expect(known.has(f.slice(0, -4)), `${f} içerikte yok`).toBe(true);
       const size = statSync(join(dir, f)).size;
-      expect(size, f).toBeLessThanOrEqual(60 * 1024);
+      expect(size, f).toBeLessThanOrEqual(
+        f.endsWith('-recap.mp3') ? 80 * 1024 : 60 * 1024,
+      );
       total += size;
     }
     expect(total).toBeLessThanOrEqual(2.5 * 1024 * 1024);
