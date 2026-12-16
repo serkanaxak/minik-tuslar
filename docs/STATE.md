@@ -3,9 +3,9 @@
 
 ## Şimdi
 - Aktif faz: F6 (öğrenme modu) — plan: docs/plans/F6/ (D-032..D-042)
-- Sıradaki iş: F6-H → F6-S1; F6-A..F6-F birleşti, F6-G (kurulumsuz başlat ekranı) PR'da
+- Sıradaki iş: F6-S1 (cihaz denemesi); F6-A..F6-G birleşti, F6-H (serbest modda adla hitap) PR'da
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F6-G (bağımsız inceleme ve görsel kontrol bekliyor)
+- Açık PR: F6-H (birleştirme bekliyor; otomatik birleştirme kapalı)
 
 ## Bekleyen Serkan işleri
 - Ad sesi (isteğe bağlı): yerel ortam dosyasında CHILD_NAME tanımla, `pnpm gen:audio --name`; `.private/learn-name.mp3` dosyasını cihazda Ebeveyn > Çocuğun adı > Ses dosyası seç ile içe aktar.
