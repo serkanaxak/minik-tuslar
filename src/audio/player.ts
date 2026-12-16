@@ -1,6 +1,7 @@
 import type { Item, TopicId } from '../content';
 import { scheduleSequence, soundPlan } from '../domain/sequence';
 import type { PlaylistEntry, Language } from '../domain/settings';
+import { setAudioSession } from './microphone';
 import { LOCAL_PREFIX, prepareNameSamples } from './nameClip';
 import type { AudioPort } from './port';
 
@@ -79,10 +80,7 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
       master = ctx.createGain();
       master.gain.value = MAX_GAIN;
       master.connect(ctx.destination);
-      const session = (
-        navigator as unknown as { audioSession?: { type: string } }
-      ).audioSession;
-      if (session) session.type = 'playback';
+      setAudioSession('playback');
     } catch {
       ctx = null;
     }

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getLearnLevel } from '../../src/content/learn';
 import { learnClipPath } from '../../src/domain/learn';
@@ -8,6 +8,7 @@ import {
   LEARN_STYLE,
   MAX_CALLS,
   buildRequest,
+  contentItems,
   encodeArgs,
   extractAudioBase64,
   gainDb,
@@ -315,5 +316,15 @@ describe('ad modu (F6-E)', () => {
   it('var olan dosya --force olmadan yeniden üretilmez', () => {
     expect(planName('/r', vars, { force: false }, () => true)).toBeNull();
     expect(planName('/r', vars, { force: true }, () => true)).not.toBeNull();
+  });
+});
+
+describe('kelime öğeleri (gerçek content/)', () => {
+  it('anlatım dosyaları (learn-*.json) öğe listesi sayılmaz', () => {
+    const items = contentItems(readdirSync('content'), (f) =>
+      readFileSync(`content/${f}`, 'utf8'),
+    );
+    expect(items.get('animals.cow')?.item.tr).toBe('inek');
+    expect([...items.keys()].some((k) => k.startsWith('learn-'))).toBe(false);
   });
 });

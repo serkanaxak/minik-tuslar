@@ -16,6 +16,7 @@ import {
   ENDPOINT,
   MODEL,
   buildRequest,
+  contentItems,
   extractAudioBase64,
   encodeArgs,
   gainDb,
@@ -35,7 +36,7 @@ import {
   withinLearnLimit,
   withinLimit,
 } from './lib.ts';
-import type { ContentItem, Imitation, Lang, LearnLevelLike } from './lib.ts';
+import type { Imitation, Lang, LearnLevelLike } from './lib.ts';
 import { createRequester, redact } from './request.ts';
 
 const REQUEST_GAP_MS = 6500;
@@ -224,25 +225,15 @@ async function generateName(args: ReturnType<typeof parseArgs>): Promise<void> {
   );
 }
 
-function loadItems(): Map<string, { topic: string; item: ContentItem }> {
-  const map = new Map<string, { topic: string; item: ContentItem }>();
-  for (const file of readdirSync(join(ROOT, 'content')).sort()) {
-    if (!file.endsWith('.json')) continue;
-    const topic = file.slice(0, -'.json'.length);
-    const items = JSON.parse(
-      readFileSync(join(ROOT, 'content', file), 'utf8'),
-    ) as ContentItem[];
-    for (const item of items) map.set(`${topic}.${item.id}`, { topic, item });
-  }
-  return map;
-}
-
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   checkFfmpeg();
   if (args.name) return generateName(args);
   if (args.learn) return generateLearn(args);
-  const items = loadItems();
+  const dir = join(ROOT, 'content');
+  const items = contentItems(readdirSync(dir), (file) =>
+    readFileSync(join(dir, file), 'utf8'),
+  );
   const request = webRequester();
 
   if (args.sample) {

@@ -57,6 +57,8 @@ export const en: Dict = {
   nameListen: 'Listen',
   nameDelete: 'Delete',
   nameBadFile: 'No sound could be heard in this recording. Try another one.',
+  nameTooBig:
+    'The file is too large (2 MB at most). Choose a short audio file.',
   nameMicFailed:
     'The microphone could not be used. That is fine: you can choose an audio file; the game works as before.',
   nameStoreFailed: 'Could not be saved on this device.',

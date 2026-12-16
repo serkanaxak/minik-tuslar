@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import { openMicrophone } from '../audio/microphone';
 import { NAME_CLIP, NAME_MAX_BYTES, NAME_MAX_SECONDS } from '../audio/nameClip';
 import { createWebPlayer } from '../audio/player';
 import { tr } from '../i18n/tr';
 import {
   changeNameRecording,
   deviceStore,
-  loadName,
-  saveName,
   watchNameRecording,
 } from '../storage/nameClip';
+import { loadName, saveName } from '../storage/profile';
 
 /** Dinleme ve doğrulama için; oyunla aynı ses tavanı. İlk kullanımda kurulur. */
 let preview: ReturnType<typeof createWebPlayer> | null = null;
@@ -25,6 +25,7 @@ export function NameForm() {
   /** Art arda "kaydet" basışında tek mikrofon isteği. */
   const asking = useRef(false);
   const typed = useRef(false);
+  const recordButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     alive.current = true;
@@ -59,10 +60,8 @@ export function NameForm() {
 
   /** Yalnız çözülebilen ve duyulan kayıt saklanır. */
   const accept = async (next: Blob) => {
-    const ok =
-      next.size <= NAME_MAX_BYTES &&
-      (await player().setClip?.(NAME_CLIP, next));
-    if (ok) change(next);
+    if (next.size > NAME_MAX_BYTES) return setError(tr.nameTooBig);
+    if (await player().setClip?.(NAME_CLIP, next)) change(next);
     else setError(tr.nameBadFile);
   };
 
@@ -80,13 +79,13 @@ export function NameForm() {
     asking.current = true;
     setError(null);
     preview?.stop();
-    let stream: MediaStream | null = null;
-    const release = () => stream?.getTracks().forEach((t) => t.stop());
+    let release = () => {};
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mic = await openMicrophone();
+      release = mic.release;
       // İzin gelene dek ekran kapandıysa mikrofon hemen bırakılır.
       if (!alive.current) return release();
-      const recorder = new MediaRecorder(stream);
+      const recorder = new MediaRecorder(mic.stream);
       const chunks: Blob[] = [];
       recorder.ondataavailable = (e) => chunks.push(e.data);
       const timer = setTimeout(
@@ -145,6 +144,7 @@ export function NameForm() {
         />
       </label>
       <button
+        ref={recordButton}
         type="button"
         className="btn"
         onClick={() => (recording ? stopRecording.current?.() : void record())}
@@ -156,7 +156,15 @@ export function NameForm() {
           <button type="button" className="btn" onClick={() => void listen()}>
             {tr.nameListen}
           </button>
-          <button type="button" className="btn" onClick={() => change(null)}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              // Bu düğme kaybolacak: klavye odağı düşmesin.
+              recordButton.current?.focus();
+              change(null);
+            }}
+          >
             {tr.nameDelete}
           </button>
         </>

@@ -3,10 +3,7 @@
  * deposunda. Ağa çıkmaz, dışa aktarılmaz.
  */
 import { openStore } from './idb';
-import { loadName, saveName } from './profile';
 import type { KeyValueStore } from './profile';
-
-export { loadName, saveName };
 
 const ITEM_ID = 'learn.name';
 const KEY = [ITEM_ID, 'tr'];

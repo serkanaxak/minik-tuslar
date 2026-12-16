@@ -100,6 +100,12 @@ test('dosya içe aktarılır, öğrenmede ad parçası çalar; silinince adsız'
   const urls = await setup(page);
   await openSettings(page);
   await page.getByLabel('Ad', { exact: true }).fill('Deniz');
+  await page.getByLabel('Ses dosyası seç').setInputFiles({
+    name: 'buyuk.mp3',
+    mimeType: 'audio/mpeg',
+    buffer: Buffer.alloc(2_000_001),
+  });
+  await expect(page.getByText('Dosya çok büyük')).toBeVisible();
   await page.getByLabel('Ses dosyası seç').setInputFiles(FAKE_NAME);
   await expect(saved(page)).toBeVisible();
   await play(page);
@@ -109,6 +115,9 @@ test('dosya içe aktarılır, öğrenmede ad parçası çalar; silinince adsız'
   await expect(page.getByLabel('Ad', { exact: true })).toHaveValue('Deniz');
   await page.getByRole('button', { name: 'Sil' }).click();
   await expect(page.getByText('Ad sesi yok.')).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: /Sesinle kaydet/ }),
+  ).toBeFocused();
   await play(page);
   expect(await playIntro(page)).toBe(1);
   expectSameOrigin(page, urls);

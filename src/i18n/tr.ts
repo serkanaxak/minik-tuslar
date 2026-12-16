@@ -55,6 +55,7 @@ export const tr = {
   nameListen: 'Dinle',
   nameDelete: 'Sil',
   nameBadFile: 'Bu kayıtta ses duyulamadı. Başka bir kayıt deneyin.',
+  nameTooBig: 'Dosya çok büyük (en çok 2 MB). Kısa bir ses dosyası seçin.',
   nameMicFailed:
     'Mikrofon kullanılamadı. Sorun değil: ses dosyası seçebilirsiniz; oyun aynen çalışır.',
   nameStoreFailed: 'Bu cihazda saklanamadı.',

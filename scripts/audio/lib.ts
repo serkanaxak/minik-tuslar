@@ -495,3 +495,19 @@ export function planName(
   if (shouldSkip(exists(dest), opts.force)) return null;
   return { text: spokenText(name, 'tr'), style: NAME_STYLE, dest };
 }
+
+/** content/ dosyalarından kelime öğeleri, `konu.id` anahtarıyla. */
+export function contentItems(
+  files: readonly string[],
+  read: (file: string) => string,
+): Map<string, { topic: string; item: ContentItem }> {
+  const map = new Map<string, { topic: string; item: ContentItem }>();
+  for (const file of [...files].sort()) {
+    // learn-<konu>.json anlatım içeriğidir (F6-A), öğe listesi değil.
+    if (!file.endsWith('.json') || file.startsWith('learn-')) continue;
+    const topic = file.slice(0, -'.json'.length);
+    const items = JSON.parse(read(file)) as ContentItem[];
+    for (const item of items) map.set(`${topic}.${item.id}`, { topic, item });
+  }
+  return map;
+}

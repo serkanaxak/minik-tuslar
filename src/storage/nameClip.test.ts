@@ -5,12 +5,10 @@ import { DEFAULT_SETTINGS } from '../domain/settings';
 import { fakeStore } from './fakeStore';
 import {
   deleteNameRecording,
-  loadName,
   loadNameRecording,
-  saveName,
   saveNameRecording,
 } from './nameClip';
-import { loadSettings, saveSettings } from './profile';
+import { loadName, loadSettings, saveName, saveSettings } from './profile';
 
 describe('ad sesi deposu', () => {
   it('kaydeder, okur, siler (recordings: learn.name, tr)', async () => {
