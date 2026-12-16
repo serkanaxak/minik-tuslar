@@ -1,0 +1,188 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { TOPICS } from '../content';
+import type { TopicId } from '../content';
+import { ANSWER_IMAGES } from '../content/learn';
+import type { LearnLevel } from '../content/learn';
+import { noopAudio } from '../audio/port';
+import type { AudioPort } from '../audio/port';
+import { lightTone } from '../domain/color';
+import { learnScript } from '../domain/learn';
+import type { RawPress } from '../domain/learn';
+import { preloadPlan } from '../domain/settings';
+import type { ProfileSettings } from '../domain/settings';
+import { tr } from '../i18n/tr';
+import { Bubbles, useBubbles } from './useBubbles';
+import { Corner } from './Corner';
+import { EMPTY_VIEW, createLearnRunner } from './learnRunner';
+import type { View } from './learnRunner';
+
+const TOUCH_QUERY = '(pointer: coarse) and (hover: none)';
+
+/** Öğrenme modu (D-031..D-037): kurallar `domain/learn`, burada yalnız ekran. */
+export function Learn({
+  topic,
+  level,
+  settings,
+  audio = noopAudio,
+  active = true,
+  onCornerHold,
+  onActivity,
+}: {
+  topic: TopicId;
+  level: LearnLevel;
+  /** Ayar değişince App bileşeni yeniden kurar. */
+  settings: ProfileSettings;
+  audio?: AudioPort;
+  active?: boolean;
+  onCornerHold?: () => void;
+  onActivity?: (e: { key?: string }) => void;
+}) {
+  /** Adım id'si → zemin tonu (alt konunun rengi) */
+  const tones = useMemo(() => {
+    const items = TOPICS.find((t) => t.id === topic)!.items;
+    return new Map(
+      level.subtopics.flatMap((sub) => {
+        const item = items.find((i) => i.id === sub.id);
+        if (!item || !('hex' in item)) return [];
+        const tone = lightTone(item.hex as string);
+        return sub.steps.map((s) => [s.id, tone] as const);
+      }),
+    );
+  }, [topic, level]);
+
+  const activeRef = useRef(active);
+  const activityRef = useRef(onActivity);
+  const preloaded = useRef<HTMLImageElement[]>([]);
+  const [view, setView] = useState<View>(EMPTY_VIEW);
+  const { bubbles, pop } = useBubbles();
+  // Ayar değişince bileşen yeniden kurulur: yürütücü bir kez yaratılır.
+  const [runner] = useState(() =>
+    createLearnRunner({
+      topic,
+      level,
+      script: learnScript(level, settings),
+      cooldownMs: settings.cooldownMs,
+      audio,
+      isTouch: () => window.matchMedia(TOUCH_QUERY).matches,
+      onView: setView,
+      onBubble: pop,
+    }),
+  );
+
+  useLayoutEffect(() => {
+    activeRef.current = active;
+    activityRef.current = onActivity;
+    runner.setActive(active);
+  }, [active, onActivity, runner]);
+
+  useEffect(() => {
+    preloaded.current = preloadPlan(settings).images.map((path) => {
+      const img = new Image();
+      img.src = `${import.meta.env.BASE_URL}${path}`;
+      return img;
+    });
+  }, [settings]);
+
+  useEffect(() => () => runner.dispose(), [runner]);
+
+  // Dinleyici boyamayla aynı anda bağlanmalı (ilk tuş kaybolmasın).
+  useLayoutEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!activeRef.current) return;
+      e.preventDefault();
+      activityRef.current?.({ key: e.key });
+      if (e.repeat) return;
+      runner.press({ source: 'key', code: e.code });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [runner]);
+
+  const press = (e: React.PointerEvent, raw: RawPress) => {
+    if (!activeRef.current) return;
+    activityRef.current?.({});
+    runner.press(raw, {
+      x: (e.clientX / window.innerWidth) * 100,
+      y: (e.clientY / window.innerHeight) * 100,
+    });
+  };
+
+  const { step, mode, speaking } = view;
+  const tone = step ? tones.get(step.id) : undefined;
+
+  return (
+    <main
+      className="stage learn"
+      style={tone ? { backgroundColor: tone } : undefined}
+      aria-label={tr.appName}
+      data-line={view.line ?? undefined}
+      data-speaking={speaking}
+      onContextMenu={(e) => e.preventDefault()}
+      onPointerDown={(e) => press(e, { source: 'other' })}
+    >
+      <div className="learn-main">
+        {step ? (
+          <img
+            key={step.id}
+            className="item"
+            data-testid="item"
+            data-step-id={step.id}
+            src={`${import.meta.env.BASE_URL}${step.image}`}
+            alt={step.text.replace('{ad}, ', '')}
+            draggable={false}
+          />
+        ) : (
+          <div className="shape" aria-hidden="true" />
+        )}
+      </div>
+      {mode ? (
+        <div
+          className={`targets${speaking ? ' targets-waiting' : ''}${view.open ? '' : ' targets-closed'}`}
+          data-testid="targets"
+          data-mode={mode}
+        >
+          {(['yes', 'no'] as const).map((answer) => {
+            const content = (
+              <>
+                {view.hints > 0 ? (
+                  <span key={view.hints} className="target-glow" />
+                ) : null}
+                <img
+                  src={`${import.meta.env.BASE_URL}${ANSWER_IMAGES[mode][answer]}`}
+                  alt=""
+                  draggable={false}
+                />
+              </>
+            );
+            // Tuş çizimlerine dokunulmaz (D-037): basış sahneye gider.
+            return mode === 'keys' ? (
+              <span key={answer} className="target">
+                {content}
+              </span>
+            ) : (
+              <button
+                key={answer}
+                type="button"
+                tabIndex={-1}
+                className="target"
+                data-testid={`target-${answer}`}
+                aria-label={answer === 'yes' ? tr.answerYes : tr.answerNo}
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  press(e, { source: 'shape', answer });
+                }}
+              >
+                {content}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+      {step?.kind === 'outro' ? (
+        <div className="learn-dim" data-testid="dim" />
+      ) : null}
+      <Bubbles list={bubbles} />
+      {active && onCornerHold ? <Corner onHold={onCornerHold} /> : null}
+    </main>
+  );
+}

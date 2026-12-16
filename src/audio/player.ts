@@ -6,6 +6,9 @@ import type { AudioPort } from './port';
 /** Ana kazanç tavanı (D-015): hiçbir ses bundan yüksek çalmaz. */
 export const MAX_GAIN = 0.7;
 
+/** Anlatımda beklemeden yüklenen ilk parça sayısı (~12 adım + cevaplar). */
+export const EAGER_CLIPS = 18;
+
 export function wordAudioPath(
   lang: 'tr' | 'en',
   topic: string,
@@ -49,6 +52,8 @@ export interface PlayerDeps {
 
 export function createPlayer(deps: PlayerDeps): AudioPort & {
   preload(entries: readonly PlaylistEntry[], lang: 'tr' | 'en'): Promise<void>;
+  /** Oynama sırasıyla: ilk parçalar birlikte, kalanı arka planda tek tek. */
+  preloadClips(paths: readonly string[]): Promise<void>;
   /** Kullanıcı dokunuşunda ses bağlamını açar. */
   unlock(): void;
 } {
@@ -127,6 +132,24 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     return plan.totalMs;
   }
 
+  async function playClips(paths: readonly string[]) {
+    try {
+      // Yeni çağrı eski diziyi hemen keser.
+      stop();
+      const token = playToken;
+      const c = ensure();
+      if (!c) return null;
+      void c.resume().catch(() => {});
+      const loaded = await Promise.all(paths.map(load));
+      // Daha yeni bir basış olduysa eski yükleme çalınmaz.
+      if (token !== playToken || !master) return null;
+      return startSequence(c, master, loaded);
+    } catch {
+      /* ses hatası görseli bozmaz */
+      return null;
+    }
+  }
+
   return {
     async preload(entries, lang) {
       await Promise.all(
@@ -135,6 +158,10 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
           ...(e.item.sound ? [load(e.item.sound)] : []),
         ]),
       );
+    },
+    async preloadClips(paths) {
+      await Promise.all(paths.slice(0, EAGER_CLIPS).map(load));
+      for (const path of paths.slice(EAGER_CLIPS)) await load(path);
     },
     unlock() {
       try {
@@ -145,32 +172,16 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
         /* yok say */
       }
     },
-    async playItem(item: Item, topic: TopicId, language: Language) {
-      try {
-        // Yeni öğe eski diziyi hemen keser.
-        stop();
-        const token = playToken;
-        const c = ensure();
-        if (!c) return null;
-        void c.resume().catch(() => {});
-        const plan = soundPlan(item, language);
-        const loaded = await Promise.all(
-          plan.map((part) =>
-            load(
-              part.kind === 'natural'
-                ? part.path
-                : wordAudioPath(part.lang, topic, item.id),
-            ),
-          ),
-        );
-        // Daha yeni bir basış olduysa eski yükleme çalınmaz.
-        if (token !== playToken || !master) return null;
-        return startSequence(c, master, loaded);
-      } catch {
-        /* ses hatası görseli bozmaz */
-        return null;
-      }
+    playItem(item: Item, topic: TopicId, language: Language) {
+      return playClips(
+        soundPlan(item, language).map((part) =>
+          part.kind === 'natural'
+            ? part.path
+            : wordAudioPath(part.lang, topic, item.id),
+        ),
+      );
     },
+    playClips,
     stop,
   };
 }

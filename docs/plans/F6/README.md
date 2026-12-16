@@ -6,7 +6,7 @@ Yeni oyun modu "Öğrenme" (D-031): anlatıcı seçilen alt konuyu (bir renk) 2 
 ## Çıkış ölçütleri (doğrulanabilir)
 1. Birim (içerik testi): 8 rengin her biri için anlatımda giriş adımı + en az 5 gerçek hayat örneği; her adımın görseli `public/` altında var ve `assets/LICENSES.md`'de izinli lisansla; her adımın TR sesi var (F6-C sonrası zorunlu).
 2. Birim (`src/domain/learn*`, önce test): adım listesi (giriş, renk, örnekler), alt konu seçili sıra ve karışıkta iç içe örnek sırası (D-034), anlatıcı konuşurken basış = baloncuk, alt konu sonunda "sıradaki renk" ya da "oyun biter", ayar normalleştirme.
-3. E2E: kurulumda konu "renkler" → mod "öğrenme" → alt konu "sarı" → oyna; her basış bir sonraki adımı gösterir (`data-step-id`), ses süresince basış baloncuk; sarı bitince turuncu başlar. "Bitince oyun bitsin" seçiliyken sarı bitince yeni adım gelmez.
+3. E2E: kurulumda konu "renkler" → mod "öğrenme" → alt konu "sarı" → oyna; her basış bir sonraki adımı gösterir (`data-step-id`), ses süresince basış baloncuk; sarı bitince yeşil başlar. "Bitince oyun bitsin" seçiliyken sarı bitince yeni adım gelmez.
 4. E2E: öğrenme modunda istekler yalnız aynı origin'e (`assets/audio/tr/learn/...`, `assets/img/...`).
 5. Birim + e2e: soruda evet ve hayır ikisi de olumlu cevap satırı; başka basış baloncuk; 15 sn cevapsız → "Hadi devam edelim."; hedefler ≥ 120 px, telefonda dokunmayla.
 6. Gerçek çocuk adı repoda yok (yalnız `{ad}`); ad sesi yokken anlatım adsız eksiksiz çalar.

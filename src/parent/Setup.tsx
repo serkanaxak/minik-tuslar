@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
-import { LanguageField, ModeField, TopicField } from './SettingsForm';
+import {
+  LanguageField,
+  LearnFields,
+  ModeField,
+  TopicField,
+} from './SettingsForm';
 import './parent.css';
 
-const STEPS = [TopicField, ModeField, LanguageField];
-
 /**
- * İlk açılış kurulumu (D-028, ebeveyn için, kilitsiz): konu → mod → dil → oyna.
+ * İlk açılış kurulumu (D-028, ebeveyn için, kilitsiz): konu → mod → dil (öğrenmede
+ * alt konu + yaş) → oyna.
  * Seçimler hemen saklanır; bayrağı `onPlay` yazar.
  */
 export function Setup({
@@ -22,7 +26,12 @@ export function Setup({
   onPlay: () => void;
 }) {
   const [step, setStep] = useState(0);
-  const Field = STEPS[step];
+  const steps = [
+    TopicField,
+    ModeField,
+    settings.mode === 'learn' ? LearnFields : LanguageField,
+  ];
+  const Field = steps[step];
   const title = useRef<HTMLHeadingElement>(null);
   const play = useRef<HTMLButtonElement>(null);
   // Adım değişince odak başa (ya da Oyna'ya): klavyeyle akış kopmaz.
@@ -32,7 +41,7 @@ export function Setup({
     <div className="overlay overlay-solid parent-scroll" data-testid="setup">
       <section className="parent" aria-labelledby="setup-title">
         <h1 id="setup-title" ref={title} tabIndex={-1}>
-          {tr.setupTitle} {step + 1}/{STEPS.length + 1}
+          {tr.setupTitle} {step + 1}/{steps.length + 1}
         </h1>
         {Field ? (
           <Field settings={settings} onChange={onChange} />
