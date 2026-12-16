@@ -35,16 +35,16 @@ function defaultApp() {
   };
 }
 
-/** İlk açılış kurulumu bu cihazda tamamlandı mı (D-029). */
-export async function isSetupDone(store: KeyValueStore): Promise<boolean> {
+/** İlk oyun bu cihazda başladı mı ("Nasıl oynanır" görüldü, D-040). */
+export async function isHowToSeen(store: KeyValueStore): Promise<boolean> {
   const app = (await store.get('app', 'app')) as
-    { setupDone?: unknown } | undefined;
-  return app?.setupDone === true;
+    { howToSeen?: unknown } | undefined;
+  return app?.howToSeen === true;
 }
 
-export async function markSetupDone(store: KeyValueStore): Promise<void> {
+export async function markHowToSeen(store: KeyValueStore): Promise<void> {
   const app = (await store.get('app', 'app')) as object | undefined;
-  await store.put('app', { ...(app ?? defaultApp()), setupDone: true }, 'app');
+  await store.put('app', { ...(app ?? defaultApp()), howToSeen: true }, 'app');
 }
 
 /** Profil ve app kaydı yoksa kurar; saklanan ayarı normalleştirip döner. */

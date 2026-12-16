@@ -45,11 +45,6 @@
   outline-offset: 3px;
 }
 
-.choices input:disabled,
-.choices label:has(input:disabled) {
-  cursor: default;
-}
-
 .choices-hint {
   width: 100%;
   margin: 0 0 4px;
@@ -117,4 +112,27 @@
 .name-status {
   width: 100%;
   margin: 0;
+}
+
+/* "Nasıl oynanır": telefonda kaydırmasız sığacak kadar sıkı. */
+.parent.howto {
+  gap: 12px;
+  max-width: 32em;
+  margin: auto;
+  padding: 20px;
+}
+
+.howto h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.howto ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.4;
+}
+
+.howto li + li {
+  margin-top: 8px;
 }

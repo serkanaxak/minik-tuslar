@@ -8,7 +8,7 @@ import './parent.css';
 
 /**
  * Ebeveyn ayar ekranı (oyun içi ve başlat ekranı). Profiller ve diğer ayarlar
- * F4'te. İlk eylem birincildir ve odağı alır.
+ * F4'te. Tek sayfa (D-040): mod en üstte; odak başlıkta, Tab moda gider.
  */
 export function ParentHome({
   settings,
@@ -21,8 +21,8 @@ export function ParentHome({
   storageFailed: boolean;
   actions: readonly { label: string; onClick: () => void }[];
 }) {
-  const first = useRef<HTMLButtonElement>(null);
-  useEffect(() => first.current?.focus(), []);
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => title.current?.focus(), []);
 
   return (
     <div
@@ -30,7 +30,9 @@ export function ParentHome({
       data-testid="parent-home"
     >
       <section className="parent" aria-labelledby="parent-title">
-        <h1 id="parent-title">{tr.parentTitle}</h1>
+        <h1 id="parent-title" ref={title} tabIndex={-1}>
+          {tr.parentTitle}
+        </h1>
         <SettingsForm settings={settings} onChange={onChange} />
         <NameForm />
         <Credits />
@@ -39,7 +41,6 @@ export function ParentHome({
           {actions.map((action, i) => (
             <button
               key={action.label}
-              ref={i === 0 ? first : undefined}
               type="button"
               className={i === 0 ? 'btn btn-primary' : 'btn'}
               onClick={action.onClick}

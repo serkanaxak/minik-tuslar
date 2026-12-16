@@ -78,7 +78,7 @@ describe('normalizeSettings', () => {
   });
 });
 
-describe('normalizeSettings: öğrenme (D-033)', () => {
+describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
   const learnRaw = (learn: unknown, extra: object = {}) =>
     normalizeSettings({
       mode: 'learn',
@@ -96,7 +96,7 @@ describe('normalizeSettings: öğrenme (D-033)', () => {
   it('geçerli değerler korunur', () => {
     expect(
       learnRaw({ subtopic: 'yellow', age: 2, onEnd: 'stop' }).learn,
-    ).toEqual({ subtopic: 'yellow', age: 2, onEnd: 'stop' });
+    ).toEqual({ topic: 'colors', subtopic: 'yellow', age: 2, onEnd: 'stop' });
     expect(learnRaw({ subtopic: 'yellow' }).mode).toBe('learn');
   });
 
@@ -107,14 +107,26 @@ describe('normalizeSettings: öğrenme (D-033)', () => {
     expect(learnRaw({ subtopic: 3 }).learn.subtopic).toBeNull();
   });
 
-  it('anlatımlı konu seçili değilse mod next olur', () => {
+  it('learn.topic eksik ya da bilinmeyen: colors (D-040)', () => {
+    for (const topic of [undefined, null, 3, 'animals', 'fruits']) {
+      expect(learnRaw({ topic }).learn.topic).toBe('colors');
+    }
+  });
+
+  it('öğrenme modu serbest modun konularından bağımsız korunur (D-040)', () => {
     const r = normalizeSettings({
       mode: 'learn',
       topics: ['animals'],
       learn: { subtopic: 'yellow', onEnd: 'stop' },
     });
-    expect(r.mode).toBe('next');
-    expect(r.learn).toEqual({ subtopic: null, age: 2, onEnd: 'stop' });
+    expect(r.mode).toBe('learn');
+    expect(r.topics).toEqual(['animals']);
+    expect(r.learn).toEqual({
+      topic: 'colors',
+      subtopic: 'yellow',
+      age: 2,
+      onEnd: 'stop',
+    });
   });
 
   it('eski kayıt (learn alanı yok) varsayılanla tamamlanır', () => {

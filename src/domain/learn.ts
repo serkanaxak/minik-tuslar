@@ -1,6 +1,5 @@
-import { TOPICS } from '../content';
 import type { TopicId } from '../content';
-import { ANSWER_IMAGES, LEARN } from '../content/learn';
+import { ANSWER_IMAGES } from '../content/learn';
 import type {
   AnswerMode,
   LearnLevel,
@@ -42,16 +41,6 @@ export const MAX_OTHER_PRESSES = 3;
 function cooldownOf(ms: number): number {
   if (!Number.isFinite(ms)) return MAX_COOLDOWN_MS;
   return Math.min(MAX_COOLDOWN_MS, Math.max(0, ms));
-}
-
-/** Seçili konulardan anlatımı olan ilki (TOPICS sırası); yoksa null (D-033). */
-export function learnTopic(
-  settings: Pick<ProfileSettings, 'topics'>,
-): TopicId | null {
-  return (
-    TOPICS.find((t) => settings.topics.includes(t.id) && LEARN[t.id])?.id ??
-    null
-  );
 }
 
 /** Bir alt konu: örnekten önceki adımlar + örnek birimleri (name, fact, varsa soru). */

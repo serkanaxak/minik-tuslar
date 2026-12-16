@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { fakeStore } from './fakeStore';
 import { DEFAULT_SETTINGS } from '../domain/settings';
 import {
-  isSetupDone,
+  isHowToSeen,
   loadSettings,
-  markSetupDone,
+  markHowToSeen,
   saveSettings,
 } from './profile';
 
@@ -39,14 +39,17 @@ describe('profil deposu', () => {
     expect(data.get('profiles/default')).toMatchObject({ createdAt: 1 });
   });
 
-  it('öğrenme alanı olmayan eski profil varsayılanla tamamlanır; seçili konu yoksa mod next', async () => {
+  it('öğrenme alanı olmayan eski profil tamamlanır; mod konulardan bağımsız', async () => {
     const { data, store } = fakeStore();
     data.set('profiles/default', {
       id: 'default',
       createdAt: 1,
       settings: { mode: 'learn', topics: ['animals'] },
     });
-    expect(await loadSettings(store, 7)).toEqual(DEFAULT_SETTINGS);
+    expect(await loadSettings(store, 7)).toEqual({
+      ...DEFAULT_SETTINGS,
+      mode: 'learn',
+    });
   });
 
   it('kaydetme yalnız ayarları değiştirir', async () => {
@@ -59,23 +62,25 @@ describe('profil deposu', () => {
     });
   });
 
-  it('setupDone yoksa kurulum gerekir; işaretlenince kalır', async () => {
+  it('howToSeen yoksa false; yazılınca kalır', async () => {
     const { store } = fakeStore();
     await loadSettings(store, 7);
-    expect(await isSetupDone(store)).toBe(false);
-    await markSetupDone(store);
+    expect(await isHowToSeen(store)).toBe(false);
+    await markHowToSeen(store);
     await loadSettings(store, 8);
-    expect(await isSetupDone(store)).toBe(true);
+    expect(await isHowToSeen(store)).toBe(true);
   });
 
-  it('eski app kaydı işaretlenirken korunur', async () => {
+  it('eski app kaydı (setupDone dahil) işaretlenirken korunur', async () => {
     const { data, store } = fakeStore();
     const old = {
       activeProfileId: 'default',
       parentLock: { corner: true, secretCombo: 'x' },
+      setupDone: true,
     };
     data.set('app/app', old);
-    await markSetupDone(store);
-    expect(data.get('app/app')).toEqual({ ...old, setupDone: true });
+    expect(await isHowToSeen(store)).toBe(false);
+    await markHowToSeen(store);
+    expect(data.get('app/app')).toEqual({ ...old, howToSeen: true });
   });
 });

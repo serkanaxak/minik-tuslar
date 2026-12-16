@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { passSetup, start } from './helpers';
+import { firstPlay, start } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
   await expect(page.locator('main')).toBeVisible();
-  await passSetup(page);
+  await firstPlay(page);
 });
 
 /** En uzun dizi (kelime + 300 ms + doğal ses) bundan kısa (D-021, D-022). */

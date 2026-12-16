@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { devices, expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { storedSettings } from './helpers';
+import { firstPlay, storedSettings } from './helpers';
 
 interface Sub {
   id: string;
@@ -28,24 +28,17 @@ test.beforeEach(async ({ page }) => {
 const stage = (page: Page) => page.getByRole('main');
 const item = (page: Page) => page.getByTestId('item');
 
-/** Kurulum: Renkler → Öğrenme → alt konu → Oyna. */
+/** Ayarlar: Öğrenme → alt konu → Bitti; sonra ilk oyun. */
 async function setupLearn(page: Page, subtopic: string) {
   await page.goto('/');
-  const next = page.getByRole('button', { name: 'İleri' });
-  // Renkler seçili değilken mod kapalı (D-033).
-  await next.click();
-  await expect(page.getByRole('radio', { name: 'Öğrenme' })).toBeDisabled();
-  await page.getByRole('button', { name: 'Geri' }).click();
-  await page.getByRole('checkbox', { name: 'Renkler' }).check();
-  await page.getByRole('checkbox', { name: 'Hayvanlar' }).uncheck();
-  await next.click();
-  await page.getByRole('radio', { name: 'Öğrenme' }).check();
-  await next.click();
-  await page.getByRole('radio', { name: subtopic, exact: true }).check();
-  await expect(page.getByRole('radio', { name: '2 yaş' })).toBeChecked();
-  await next.click();
-  await page.getByRole('button', { name: 'Oyna', exact: true }).click();
-  await expect(page.getByTestId('setup')).toHaveCount(0);
+  await firstPlay(page, [
+    ['radio', 'Öğrenme'],
+    ['radio', subtopic],
+  ]);
+  expect(await storedSettings(page)).toMatchObject({
+    mode: 'learn',
+    learn: { topic: 'colors', age: 2 },
+  });
 }
 
 /** Saati, anlatıcı susana dek ilerletir (ses çözme gerçek zamanda sürer). */
