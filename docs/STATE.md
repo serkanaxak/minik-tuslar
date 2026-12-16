@@ -3,12 +3,12 @@
 
 ## Şimdi
 - Aktif faz: F6 (öğrenme modu) — plan: docs/plans/F6/ (D-032..D-039)
-- Sıradaki iş: F6-D → F6-E; F6-B birleşti (#26), F6-C PR açık
+- Sıradaki iş: F6-E; F6-B (#26) ve F6-C (#27) birleşti, F6-D PR açık (bağımsız inceleme bekliyor)
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F6-C (125 anlatım sesi)
+- Açık PR: F6-D (öğrenme ekranı)
 
 ## Bekleyen Serkan işleri
-- F6-C: sarı dışındaki sesleri dinle; dinlemeden PR birleşmez (ses sınırları D-039)
+- Sıra notu: sarıdan sonra içerik sırasıyla yeşil gelir (F6 ölçüt 3 "turuncu" diyor); F6-S1'de karar ver
 
 ## Engeller
 - yok
