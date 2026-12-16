@@ -8,6 +8,7 @@
 }
 
 .choices {
+  min-inline-size: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
@@ -29,9 +30,12 @@
   cursor: pointer;
 }
 
-.choices input {
+.choices input:is([type='checkbox'], [type='radio']) {
   width: 20px;
   height: 20px;
+}
+
+.choices input {
   margin: 0;
   accent-color: #1d4e89;
 }
@@ -90,6 +94,19 @@
   max-width: 100%;
   box-sizing: border-box;
   font: inherit;
+}
+
+/* Dosya girdisi doğal boyutunda; dar ekranda paneli genişletmez. */
+.name-field input[type='file'] {
+  width: 100%;
+  min-width: 0;
+  max-width: max-content;
+}
+
+/* Ad kutusu satırın kalanını alır; dar ekranda alt satıra geçer. */
+.name-field input[type='text'] {
+  flex: 1 1 12em;
+  min-width: 0;
 }
 
 .name-field input:focus-visible {

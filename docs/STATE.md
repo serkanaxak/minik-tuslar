@@ -2,10 +2,10 @@
 <!-- ≤40 satır. Ayrıntı backlog.json, plans/ ve decisions.md'de. -->
 
 ## Şimdi
-- Aktif faz: F6 (öğrenme modu) — plan: docs/plans/F6/ (D-032..D-039)
-- Sıradaki iş: F6-S1 (F6-E birleşince); F6-B (#26), F6-C (#27), F6-D (#28) birleşti, F6-E PR açık (bağımsız inceleme bekliyor)
+- Aktif faz: F6 (öğrenme modu) — plan: docs/plans/F6/ (D-032..D-042)
+- Sıradaki iş: F6-G → F6-H → F6-S1; F6-A..F6-E birleşti, F6-F (ad kutusu hatası) PR'da
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: F6-E (çocuğun ad sesi)
+- Açık PR: F6-F
 
 ## Bekleyen Serkan işleri
 - Ad sesi (isteğe bağlı): yerel ortam dosyasında CHILD_NAME tanımla, `pnpm gen:audio --name`; `.private/learn-name.mp3` dosyasını cihazda Ebeveyn > Çocuğun adı > Ses dosyası seç ile içe aktar.

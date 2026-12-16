@@ -56,7 +56,8 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 
 ### `app` (tek kayıt)
 - `activeProfileId`, `parentLock`: `{ corner: true, secretCombo: string \| null }`
-- `setupDone`: boolean, isteğe bağlı; yok ya da false ise ilk açılış kurulumu gösterilir (D-029)
+- `howToSeen`: boolean, isteğe bağlı; yok ya da false ise ilk "Oyuna başla" "Nasıl oynanır"ı gösterir ve başlat ekranındaki ayarlar kilitsiz açılır (D-040, F6-G)
+- `setupDone`: eski kurulum bayrağı (D-029); F6-G'den sonra okunmaz, kayıtta kalabilir
 
 ## İçerik (repoda, salt okunur)
 `content/<topic>.json`: `{ id, tr, en, letterTr, letterEn, image, sound? }` öğeleri; renkte ayrıca `hex` ve `altImage` (D-025), sayıda `value` (1-10). `sound` = `assets/sfx/<topic>/<id>.mp3` (D-022). Ses ve görsel dosyaları `public/assets/` altında, lisansları `assets/LICENSES.md` dosyasında. Yollar sözleşmeyle (D-014): görsel `assets/img/<topic>/<id>.<ext>`, kelime sesi `assets/audio/<lang>/<topic>/<id>.mp3`; öğe anahtarı `<topic>.<id>`.
