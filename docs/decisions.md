@@ -35,10 +35,12 @@
 
 ### D-028 — İlk açılış kurulumu ve karışık sıra (2026-12-13)
 **Karar (Serkan):** Cihazdaki ilk açılışta adım adım kurulum (konu → mod → dil → oyna); bir kez bitince saklanır, kendiliğinden bir daha çıkmaz. Sonraki açılışlarda büyük oyna düğmesi ve küçük ayarlar düğmesi. Çoklu konuda varsayılan sıra karışık (her yeni öğede konu değişir); ayardan "konu konu" seçilebilir. D-024'teki "karışık değil" kuralının yerine geçer.
+**Yerini aldı: D-040** (yalnız ilk açılış kurulumu ve başlat ekranı; karışık sıra geçerli).
 
 ### D-029 — F2-F ayrıntıları: karışık sıra, kurulum bayrağı, ayarlar kilidi (2026-12-13)
 **Karar:** `ProfileSettings.order: "mixed" | "byTopic"`, varsayılan `mixed`. Karışık sıra rastgele değil: konular `TOPICS` sırasıyla dönüşümlü, kısa konu kendi içinde başa sarar (art arda iki öğe hiç aynı konudan değil); harf modu tekrarsız listeyle çalışır. Kurulum bayrağı cihaz düzeyinde `app.setupDone`; bayrağı olmayan mevcut cihazlar kurulumu bir kez görür. İlk kurulum kilitsiz; başlat ekranındaki ayarlar düğmesi mevcut kilit sorusunun arkasında.
 **Gerekçe:** Öngörülebilir ve testli sıra; data-model "kilit açılmadan profil yazma ekranı açılmaz" kuralı. Ayarlar kilidi varsayımdır; Serkan F2-S1'de kilitsiz isterse yeni karar yazılır.
+**Yerini aldı: D-040** (kurulum bayrağı ve ilk kurulum kilidi; sıra kuralı geçerli).
 
 ### D-030 — Sayıda yalnız sayının adı (2026-12-13)
 **Karar (Serkan):** Sayı öğesinde birden başlayarak sayılmaz; yalnız o sayı söylenir. D-021'deki "sayma da diziye girer" kuralının yerine geçer. Yuvarlaklar birer birer belirmeye devam eder.
@@ -53,6 +55,7 @@
 ### D-033 — Öğrenme ayarları ve kurulumdaki yeri (2026-12-13)
 **Karar:** `GameMode` + `"learn"`; `ProfileSettings.learn: { subtopic: string | null, age, onEnd: "next" | "stop" }`, varsayılan `{ null, 2, "next" }`. Öğrenme konusu seçili konulardan anlatımı olan ilki (`TOPICS` sırası); yoksa mod seçeneği kapalı, saklı `learn` `next`'e normalleşir. Kurulum D-028 sırasını korur: konu → mod → (öğrenme) alt konu + yaş → oyna; serbest modda dil. Öğrenmede dil ayarı (ilk sürüm TR) ve `everyKeyNew` uygulanmaz; ilerleme saklanmaz (F4).
 **Gerekçe:** Spec "konudan sonra alt konu ve yaş"; tek doğruluk kaynağı seçili konular; anlatıcı kesilmez (D-031).
+**Yerini aldı: D-040** (öğrenme konusunun seçimi ve kurulumdaki yeri; `learn` alanları ve kalan kurallar geçerli).
 
 ### D-034 — F6 cevapları: ses sınırı, karışık sıra, bitiş (2026-12-14)
 **Karar (Serkan):** Gemini sınırı 120 çağrı (iki anahtar toplamı); önce giriş + sarı üretilir, dinlenir. Alt konu seçilmezse örnekler iç içe: tek bölüm, tur k'de içerik sırasıyla her renkten k. örnek (örneği kalmayan renk atlanır, rastgelelik yok); rengin `color` adımı ilk örneğinden önce bir kez; `next` bölümü giriş olmadan baştan başlatır. "Oyun bitsin": "Bugünlük bu kadar.", ekran yavaşça kararır, basış yalnız baloncuk, ebeveyn köşeden çıkar.
@@ -77,3 +80,15 @@
 ### D-039 — Anlatım sesi süre ve boyut sınırları (2026-12-16)
 **Karar (Serkan):** İlk parti (sarı) dinlendi; ton, hız ve aksan onaylandı. Cümle sesi ≤ 6 sn, özet ≤ 10,5 sn (D-032'deki 5 ve 7 sn'nin yerine). Dosya ≤ 60 KB, özet dosyası ≤ 90 KB. Öğrenme varlıklarının toplamı (ses + öğrenme görselleri) ≤ 4 MB (önceki 2,5 MB'ın yerine). Yeniden kodlama yok.
 **Gerekçe:** Onaylanan tonda yönerge, "hayır" cevabı ve özet doğal olarak daha uzun; hızlandırmak ya da bit hızını düşürmek sesi bozardı.
+
+### D-040 — Kurulumsuz başlat ekranı ve tek sayfa ayarlar (2026-12-16)
+**Karar (Serkan):** Kurulum sihirbazı yok. Tek, kaydırmasız başlat ekranı: üstte yuvarlak oynat düğmesi ve "Oyuna başla", altında "Ayarlar" ve "Nasıl oynanır". İlk "Oyuna başla" "Nasıl oynanır"ı "Atla" ile gösterir, sonra doğrudan başlar (`app.howToSeen`). Ayarlar tek sayfa, mod en üstte; öğrenmeye ek seçim gerekmeden geçilir: `learn.topic` (varsayılan `colors`) serbest konulardan bağımsız. İlk oyundan önce ayarlar kilitsiz, sonra kilit sorusu (Serkan'a söylenen varsayım).
+**Gerekçe:** F6-S1: öğrenme modunu denemek çok adım istedi. D-028/D-029 kurulum kısmının ve D-033 konu seçiminin yerine.
+
+### D-041 — Serbest modlarda adla hitap (2026-12-16)
+**Karar (Serkan):** Sıradaki ve harfe göre modda, ad sesi varsa gösterilen her 5. öğede dizi ad + "Bak!" (dil `en`: "Look!") ile başlar; görsel değişmez. Ad sesi yoksa hiçbir şey değişmez. "Bak!"/"Look!" `assets/audio/<lang>/common/look.mp3`, anlatıcı sesiyle (2 çağrı, D-038 bütçesi).
+**Gerekçe:** Çocuğu oyuna adıyla katmak; seyrek ve deterministik olunca sakinlik korunur.
+
+### D-042 — Ertelenenler: hazır ad paketi, diğer konularda öğrenme (2026-12-16)
+**Karar (Serkan):** Hazır ad paketi seçildi ama üretimi ertelendi: yaygın Türkçe adlar anlatıcı sesiyle önceden üretilir, paket bütünüyle indirilir, seçilen ad cihazdan çıkmaz; listede olmayan ad için ebeveyn kaydı. Hayvanlar, taşıtlar ve sayılar için öğrenme modu F6-F..H'den sonra ayrı fazda (F7), metinleri Serkan onaylar.
+**Gerekçe:** Önce cihaz denemesindeki hata ve akış sorunları.

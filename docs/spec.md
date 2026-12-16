@@ -28,7 +28,8 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
    - Cümleler çeşitlidir; her örnek nesneye özgü bir soru ya da pekiştirmeyle biter, aynı kalıp ("Anlaştık mı?") tekrarlanmaz (D-035).
    - Anlatıcı çocuğa adıyla seslenir. Ad kişisel veridir: yalnız cihazda tutulur, içerikte yer tutucudur; ad sesi ebeveyn ekranından içe aktarılır ya da ebeveyn sesiyle kaydedilir; yoksa cümle adsız söylenir (D-036, D-037).
    - Alt konu başına bir evet/hayır sorusu sorulur. Bir soruda iki cevap aynı yolla verilir: ekrandaki iki şekil (biçim ve renk farklı) ya da iki tuş; yol sorudan soruya değişir, dokunmatikte hep şekil (D-037). İki cevap da sıcak, olumlu karşılık alır; cevap verilmezse akış nazikçe sürer.
-5. Tuşların işlevi konuya göre değişir. Örneğin renklerde ekran yumuşakça o renge döner, sayılarda rakam kadar nesne birer birer belirir ve yalnız o sayı söylenir (D-030), hayvan ve taşıtlarda ok tuşları karakteri yürütür.
+5. Serbest modlarda (1, 2) çocuğun ad sesi varsa her 5. öğede anlatıcı "Ad, bak!" der; ad sesi yoksa hiçbir şey değişmez (D-041).
+6. Tuşların işlevi konuya göre değişir. Örneğin renklerde ekran yumuşakça o renge döner, sayılarda rakam kadar nesne birer birer belirir ve yalnız o sayı söylenir (D-030), hayvan ve taşıtlarda ok tuşları karakteri yürütür.
 
 ### Konular (ilk yayın)
 - Hayvanlar (~20) ve sesleri · Renkler (~8) · Taşıtlar (~12) ve sesleri · Sayılar 1-10.
@@ -48,10 +49,13 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 
 ### Kişiselleştirme ve profiller
 - Birden fazla çocuk profili olabilir. Profilde ad, favori renk, eşlik eden karakter (ayıcık, kedi…), ayarlar ve bölüm ilerlemesi tutulur.
+- Çocuğun ad sesi: ebeveyn içe aktarır ya da kendi sesiyle kaydeder (D-037). İleride: yaygın Türkçe adlardan hazır ad paketi, bütünüyle indirilir, seçilen ad cihazdan çıkmaz (D-042, ertelendi).
 - Varsayılan "favori renk + karakter" seçimidir. İsteğe bağlı cinsiyet seçeneği yalnızca hitabı ve karakteri etkiler ya da (ayrı bir seçenekle) konu önerilerini değiştirir.
 
 ### İlk açılış ve ayarlar
-- Cihazdaki ilk açılışta ebeveyne adım adım kurulum gösterilir: konu, mod, dil, oyna. Sonraki açılışlarda büyük oyna düğmesi ve küçük ayarlar düğmesi vardır (D-028).
+- Kurulum sihirbazı yoktur (D-040). Başlat ekranı tek ve kaydırmasızdır: üstte büyük yuvarlak oynat düğmesi ve "Oyuna başla", altında "Ayarlar" ve "Nasıl oynanır".
+- İlk "Oyuna başla"da "Nasıl oynanır" kendiliğinden açılır ("Atla" ile geçilir); sonraki açılışlarda oyun doğrudan başlar.
+- Ayarlar tek sayfadır; mod en üsttedir ve öğrenme modu ek seçim istemeden makul varsayılanlarla oynanır. İlk oyundan önce ayarlar kilitsiz açılır, sonra kilit sorusunun arkasındadır.
 - Birden çok konu seçilirse varsayılan olarak karışık sırayla gelir; ayardan konu konu seçilebilir.
 
 ### Ebeveyn kilidi
