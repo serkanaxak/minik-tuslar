@@ -1,8 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import { getTopic } from '../content';
+import { NAME_CLIP } from './nameClip';
 import { EAGER_CLIPS, MAX_GAIN, createPlayer, wordAudioPath } from './player';
 import type { AudioContextLike } from './player';
 
+const buffer = (samples: Float32Array, sampleRate: number) => ({
+  duration: samples.length / sampleRate,
+  sampleRate,
+  numberOfChannels: 1,
+  getChannelData: () => samples,
+});
 function fakeCtx() {
   const sources: {
     start: ReturnType<typeof vi.fn>;
@@ -15,9 +22,11 @@ function fakeCtx() {
     destination: {},
     resume: vi.fn(async () => {}),
     // Süre dosya boyundan: fakeFetch TR için 8, EN için 16 bayt döner.
-    decodeAudioData: vi.fn(async (data: ArrayBuffer) => ({
-      duration: data.byteLength / 8,
-    })),
+    decodeAudioData: vi.fn(async (data: ArrayBuffer) =>
+      buffer(new Float32Array(data.byteLength).fill(0.3), 8),
+    ),
+    createBuffer: (_ch: number, length: number, rate: number) =>
+      buffer(new Float32Array(length), rate),
     createGain: () => gain,
     createBufferSource: () => {
       const s = {
@@ -238,5 +247,28 @@ describe('anlatım parçaları (playClips)', () => {
     release();
     await done;
     expect(asked).toEqual(paths.map((x) => `/${x}`));
+  });
+});
+
+describe('cihaz kaydı (setClip)', () => {
+  const recording = () => new Blob([new Uint8Array(8)]);
+  it('istek atmadan çalar; silinince parça atlanır', async () => {
+    const f = fakeCtx();
+    const fetchFn = vi.fn(byLang);
+    const p = player(f, fetchFn);
+    expect(await p.setClip!(NAME_CLIP, recording())).toBe(true);
+    await p.playClips([NAME_CLIP, 'a.mp3']);
+    expect(f.sources).toHaveLength(2);
+    expect(await p.setClip!(NAME_CLIP, null)).toBe(false);
+    expect(await p.playClips([NAME_CLIP, 'a.mp3'])).toBe(1000);
+    expect(fetchFn.mock.calls.map((c) => c[0])).toEqual(['/a.mp3']);
+  });
+  it('çözme sürerken silinen kayıt geri gelmez', async () => {
+    const f = fakeCtx();
+    const p = player(f);
+    const slow = p.setClip!(NAME_CLIP, recording());
+    await p.setClip!(NAME_CLIP, null);
+    expect(await slow).toBe(false);
+    expect(await p.playClips([NAME_CLIP])).toBeNull();
   });
 });

@@ -8,7 +8,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 | alan | tür | not |
 |---|---|---|
 | id | string (uuid) | anahtar |
-| name | string | yalnızca ekranda gösterilir |
+| name | string | çocuğun adı; kişisel veri, yalnızca ekranda (ebeveyn ekranı) gösterilir, en çok 40 karakter |
 | color | string | favori renk (token adı) |
 | companion | string | karakter kimliği |
 | gender | `null \| "girl" \| "boy"` | isteğe bağlı, varsayılan null |
@@ -51,6 +51,8 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 | itemId | string | anahtar parçası (ör. `animals.cow`) |
 | lang | `"tr" \| "en"` | anahtar parçası |
 | blob | Blob | ebeveyn ses kaydı |
+
+Çocuğun ad sesi (F6-E, D-037): `itemId: "learn.name"`, `lang: "tr"`; içe aktarılan dosya ya da mikrofon kaydı, özgün haliyle (≤ 2 MB). Çalarken sessizlik kırpılır, en çok 2 sn çalınır, ses tavanı uygulanır. Kayıt yoksa `{ad}` satırları adsız çalar. Kişisel veridir: dışa aktarılmaz.
 
 ### `app` (tek kayıt)
 - `activeProfileId`, `parentLock`: `{ corner: true, secretCombo: string \| null }`

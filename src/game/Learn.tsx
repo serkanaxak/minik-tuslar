@@ -3,6 +3,7 @@ import { TOPICS } from '../content';
 import type { TopicId } from '../content';
 import { ANSWER_IMAGES } from '../content/learn';
 import type { LearnLevel } from '../content/learn';
+import { NAME_CLIP } from '../audio/nameClip';
 import { noopAudio } from '../audio/port';
 import type { AudioPort } from '../audio/port';
 import { lightTone } from '../domain/color';
@@ -11,6 +12,7 @@ import type { RawPress } from '../domain/learn';
 import { preloadPlan } from '../domain/settings';
 import type { ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
+import { watchNameRecording } from '../storage/nameClip';
 import { Bubbles, useBubbles } from './useBubbles';
 import { Corner } from './Corner';
 import { EMPTY_VIEW, createLearnRunner } from './learnRunner';
@@ -84,6 +86,17 @@ export function Learn({
   }, [settings]);
 
   useEffect(() => () => runner.dispose(), [runner]);
+
+  useEffect(
+    () =>
+      watchNameRecording((blob) => {
+        runner.setNameClip(null);
+        void audio.setClip?.(NAME_CLIP, blob).then((ok) => {
+          if (ok) runner.setNameClip(NAME_CLIP);
+        });
+      }),
+    [audio, runner],
+  );
 
   // Dinleyici boyamayla aynı anda bağlanmalı (ilk tuş kaybolmasın).
   useLayoutEffect(() => {

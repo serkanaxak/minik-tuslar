@@ -77,6 +77,8 @@ export function createLearnRunner({
   /** Yeni satır söylenince eskisinin süresi geçersiz. */
   let token = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  /** Cihazdaki ad sesi; yoksa satır adsız çalar (D-036). */
+  let nameClip: string | null = null;
   /** Son söylenen satır: ara verilirse dönüşte baştan söylenir. */
   let last: { line: string; lines: readonly LearnText[] } | null = null;
   let interrupted = false;
@@ -110,7 +112,7 @@ export function createLearnRunner({
           text: l.text,
           clip: learnClipPath(level.lang, topic, level.age, l.id),
         },
-        null, // ad sesi F6-E'de
+        nameClip,
       ),
     );
     state = { ...state, holdUntil: Date.now() + LOADING_CAP_MS };
@@ -160,6 +162,9 @@ export function createLearnRunner({
   }
 
   return {
+    setNameClip(key: string | null) {
+      nameClip = key;
+    },
     press(raw: RawPress, at?: Point) {
       const r = learnPress(
         state,

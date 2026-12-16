@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import credits from '../content/sfx-credits.json';
 import type { ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
+import { NameForm } from './NameForm';
 import { SettingsForm } from './SettingsForm';
 import './parent.css';
 
@@ -31,6 +32,7 @@ export function ParentHome({
       <section className="parent" aria-labelledby="parent-title">
         <h1 id="parent-title">{tr.parentTitle}</h1>
         <SettingsForm settings={settings} onChange={onChange} />
+        <NameForm />
         <Credits />
         {storageFailed ? <p role="status">{tr.storageFailed}</p> : null}
         <div className="dialog-actions">
