@@ -4,6 +4,7 @@ import type { ProfileSettings } from '../domain/settings';
 import { openStore } from './idb';
 import {
   isHowToSeen,
+  isSettingsLocked,
   loadSettings,
   markHowToSeen,
   saveSettings,
@@ -17,6 +18,7 @@ import type { KeyValueStore } from './profile';
 export function useSettings() {
   const [settings, setSettings] = useState<ProfileSettings>(DEFAULT_SETTINGS);
   const [howToSeen, setHowToSeen] = useState(false);
+  const [settingsLocked, setSettingsLocked] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [storageFailed, setStorageFailed] = useState(false);
   const store = useRef<Promise<KeyValueStore> | null>(null);
@@ -30,9 +32,11 @@ export function useSettings() {
       .then(async (s) => {
         const value = await loadSettings(s, Date.now());
         const seen = await isHowToSeen(s);
+        const locked = await isSettingsLocked(s);
         if (!alive) return;
         setSettings(value);
         setHowToSeen(seen);
+        setSettingsLocked(locked);
       })
       .catch(() => {
         if (alive) setStorageFailed(true);
@@ -63,12 +67,14 @@ export function useSettings() {
 
   const markSeen = useCallback(() => {
     setHowToSeen(true);
+    setSettingsLocked(true);
     write(markHowToSeen);
   }, [write]);
 
   return {
     settings,
     howToSeen,
+    settingsLocked,
     loaded,
     storageFailed,
     update,

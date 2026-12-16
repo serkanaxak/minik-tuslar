@@ -135,6 +135,36 @@ test('ayarlar: ilk oyundan önce kilitsiz, sonra kilit sorusu', async ({
   await expect(item).toHaveAttribute('data-item-id', 'cat');
 });
 
+test('eski kurulumlu cihaz (setupDone): ayarlar kilitli, Nasıl oynanır yine çıkar', async ({
+  page,
+}) => {
+  await expect(page.getByTestId('start-screen')).toBeVisible();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('minik-tuslar');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction('app', 'readwrite');
+          tx.objectStore('app').put({ setupDone: true }, 'app');
+          tx.onabort = () => reject(tx.error);
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+        };
+      }),
+  );
+  await page.reload();
+  await page.getByTestId('settings-button').click();
+  await expect(page.getByTestId('lock-dialog')).toBeVisible();
+  await expect(page.getByTestId('parent-home')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Vazgeç' }).click();
+  await page.getByTestId('start-button').click();
+  await expect(page.getByTestId('how-to')).toBeVisible();
+});
+
 test('ayarlarda "Öğrenme" tek tık: Bitti → oyna → öğrenme girişi', async ({
   page,
 }) => {

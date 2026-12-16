@@ -3,6 +3,7 @@ import { fakeStore } from './fakeStore';
 import { DEFAULT_SETTINGS } from '../domain/settings';
 import {
   isHowToSeen,
+  isSettingsLocked,
   loadSettings,
   markHowToSeen,
   saveSettings,
@@ -82,5 +83,16 @@ describe('profil deposu', () => {
     expect(await isHowToSeen(store)).toBe(false);
     await markHowToSeen(store);
     expect(data.get('app/app')).toEqual({ ...old, howToSeen: true });
+  });
+
+  it('ayar kilidi: yeni cihazda kapalı; ilk oyundan ya da eski kurulumdan sonra açık', async () => {
+    const { data, store } = fakeStore();
+    await loadSettings(store, 7);
+    expect(await isSettingsLocked(store)).toBe(false);
+    await markHowToSeen(store);
+    expect(await isSettingsLocked(store)).toBe(true);
+    data.set('app/app', { setupDone: true });
+    expect(await isSettingsLocked(store)).toBe(true);
+    expect(await isHowToSeen(store)).toBe(false);
   });
 });

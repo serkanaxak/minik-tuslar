@@ -6,8 +6,8 @@ Serkan öğrenme modunu denemek için çok fazla gereksiz adımdan geçti. Kurul
 ## Kapsam
 - Başlat ekranı, kaydırmasız (375×667 ve 1280×800): üstte var olan yuvarlak oynat düğmesi, yanında/altında "Oyuna başla" yazısı (tek düğme, ≥ 96 px); altında "Ayarlar" ve "Nasıl oynanır" (≥ 64 px yükseklik); en altta tek satır çıkış ipucu (D-020).
 - "Nasıl oynanır" (`HowTo`, ebeveyn için, tek sayfa, kaydırmasız hedef): oynama (her tuş/dokunuş bir öğe), modlar bir cümle, çıkış (sağ üst köşe 3 sn + soru), ayarlar. İlk "Oyuna başla"da kendiliğinden açılır, "Atla" ve "Başla" düğmeleri oyunu başlatır (tam ekran + ses açma aynı basışta). Başlat ekranından açılınca "Kapat" geri döner.
-- Bayrak: `app.howToSeen` (ilk oyun başlayınca yazılır). `setupDone` artık okunmaz; kayıtta kalır. IndexedDB sürümü değişmez.
-- Ayarlar kilidi: `howToSeen` yokken başlat ekranındaki "Ayarlar" kilit sorusu olmadan açılır; sonra hep kilitli. Oyun içi köşe kilidi değişmez.
+- Bayrak: `app.howToSeen` (ilk oyun başlayınca yazılır). `setupDone` yalnız ayarlar kilidi için okunur (aşağıda); kayıtta kalır. IndexedDB sürümü değişmez.
+- Ayarlar kilidi: `howToSeen` yokken başlat ekranındaki "Ayarlar" kilit sorusu olmadan açılır; sonra hep kilitli. Eski kurulumu bitirmiş cihaz (`setupDone: true`) kilit için oynanmış sayılır: kayıtlı ad sesi kilitsiz silinemesin (inceleme bulgusu). Oyun içi köşe kilidi değişmez.
 - Ayarlar tek sayfa (`ParentHome`), sıra: Mod (Sıradaki / Harfe göre / Öğrenme) → serbest modda Konular, Sıra (≥ 2 konu), Dil; öğrenmede Öğrenme konusu (tek seçim, şimdilik yalnız Renkler), Alt konu (Karışık + 8 renk), Yaş (2), Bitince → Çocuğun adı → Lisanslar → "Bitti".
 - `learn.topic` (D-040): öğrenme konusu serbest modun konularından bağımsız; varsayılan ve tek geçerli değer şimdilik `colors`. "Öğrenme"yi seçmek başka hiçbir seçim istemez; "Bitti" ile oynanabilir. D-033'teki "renk seçili değilse kapalı" ve `next`'e normalleşme kalkar.
 - `Setup.tsx`, kurulum metinleri ve testleri silinir; e2e yardımcısı `passSetup` yerine ayarları açıp seçen yardımcı.

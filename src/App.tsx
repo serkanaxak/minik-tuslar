@@ -42,8 +42,15 @@ export function App() {
   // Öğrenmede her oyun baştan başlar: "Oyunu bitir" ekranı yeniden kurar.
   const [round, setRound] = useState(0);
 
-  const { settings, howToSeen, loaded, storageFailed, update, markSeen } =
-    useSettings();
+  const {
+    settings,
+    howToSeen,
+    settingsLocked,
+    loaded,
+    storageFailed,
+    update,
+    markSeen,
+  } = useSettings();
 
   useEffect(() => {
     if (!loaded) return;
@@ -119,8 +126,10 @@ export function App() {
       {phase === 'start' && loaded ? (
         <StartScreen
           onStart={howToSeen ? start : () => setPhase('firstHowTo')}
-          // İlk oyundan önce ayarlar kilitsiz (D-040).
-          onSettings={() => setPhase(howToSeen ? 'startQuestion' : 'settings')}
+          // Yeni cihazda ilk oyundan önce ayarlar kilitsiz (D-040).
+          onSettings={() =>
+            setPhase(settingsLocked ? 'startQuestion' : 'settings')
+          }
           onHowTo={() => setPhase('howTo')}
         />
       ) : null}
