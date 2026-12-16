@@ -38,7 +38,7 @@
     {
       "id": "F6",
       "title": "Öğrenme modu",
-      "status": "todo",
+      "status": "done",
       "goal": "Anlatıcı seçilen alt konuyu 2 yaş seviyesinde, her basışta bir adım anlatıyor (ilk sürüm: renkler, Türkçe)",
       "exit": [
         "8 rengin her birinde giriş + en az 5 gerçek hayat örneği görsel ve sesli",
@@ -795,7 +795,7 @@
       "id": "F6-S1",
       "phase": "F6",
       "title": "Öğrenme modunun dinlenmesi ve cihaz denemesi",
-      "status": "planned",
+      "status": "done",
       "owner": "serkan",
       "deps": [
         "F6-C",
