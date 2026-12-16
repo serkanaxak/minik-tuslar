@@ -697,7 +697,7 @@
       "id": "F6-E",
       "phase": "F6",
       "title": "Çocuğun adı: ebeveyn ekranında ad sesi içe aktarma ya da kayıt; Gemini ad modu (repo dışına)",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F6-D"
