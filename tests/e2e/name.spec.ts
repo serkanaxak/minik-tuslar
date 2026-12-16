@@ -22,10 +22,8 @@ const FAKE_NAME = fileURLToPath(
 
 type Spy = { starts: number };
 
-/** Öğrenme modunda ilk oyun. Çalınan ses parçaları sayılır, istekler toplanır. */
-async function setup(page: Page) {
-  const urls: string[] = [];
-  page.on('request', (r) => urls.push(r.url()));
+/** Başlayan ses parçalarını sayar. */
+async function spyStarts(page: Page) {
   await page.addInitScript(() => {
     const spy = window as unknown as { starts: number };
     spy.starts = 0;
@@ -35,6 +33,13 @@ async function setup(page: Page) {
       return start.apply(this, args);
     };
   });
+}
+
+/** Öğrenme modunda ilk oyun. Çalınan ses parçaları sayılır, istekler toplanır. */
+async function setup(page: Page) {
+  const urls: string[] = [];
+  page.on('request', (r) => urls.push(r.url()));
+  await spyStarts(page);
   await page.goto('/');
   await firstPlay(page, [['radio', 'Öğrenme']]);
   return urls;
@@ -155,4 +160,50 @@ test('ad kutusu ve dosya düğmesi dar değil; onay kutuları 20 px', async ({
       ),
     ).toBe(true);
   }
+});
+
+test('serbest modda her 5. öğede ad + "bak!"; ad sesi yokken yok', async ({
+  page,
+}) => {
+  const urls: string[] = [];
+  page.on('request', (r) => urls.push(r.url()));
+  await spyStarts(page);
+  await page.clock.install();
+  await page.goto('/');
+  await firstPlay(page);
+
+  /** Beş öğede başlayan ses parçası sayıları. */
+  const fiveItems = async () => {
+    const counts: number[] = [];
+    for (let i = 0; i < 5; i++) {
+      await page.clock.fastForward(20000);
+      const before = await starts(page);
+      await page.keyboard.press('a');
+      await expect.poll(async () => (await starts(page)) - before).not.toBe(0);
+      counts.push((await starts(page)) - before);
+    }
+    return counts;
+  };
+  const looks = () => urls.filter((u) => u.endsWith('/common/look.mp3'));
+
+  await page.reload();
+  await page.getByTestId('start-button').click();
+  const plain = await fiveItems();
+  expect(looks()).toEqual([]);
+
+  await openSettings(page);
+  await page.getByLabel('Ses dosyası seç').setInputFiles(FAKE_NAME);
+  await expect(saved(page)).toBeVisible();
+  // Önyükleme sayfa açılınca: oyun başlat ekranının altında kuruludur.
+  const preloaded = page.waitForResponse((r) =>
+    r.url().endsWith('/tr/common/look.mp3'),
+  );
+  await page.reload();
+  await page.getByTestId('start-button').click();
+  await (await preloaded).finished();
+  // Ad ve "bak!" yalnız 5. öğede öne eklenir.
+  expect(await fiveItems()).toEqual(
+    plain.map((n, i) => (i === 4 ? n + 2 : n)),
+  );
+  expectSameOrigin(page, urls);
 });

@@ -24,6 +24,7 @@ import {
   parseLoudness,
   trimArgs,
   LEARN_MAX_CALLS,
+  LOOK_MAX_CALLS,
   MAX_CALLS,
   NAME_MAX_CALLS,
   ONOMATOPOEIA_STYLE,
@@ -31,6 +32,7 @@ import {
   planImitations,
   planJobs,
   planLearn,
+  planLook,
   planName,
   spokenText,
   withinLearnLimit,
@@ -191,6 +193,27 @@ async function generateLearn(
     console.warn(`UYARI: süre sınırını aşan satırlar: ${over.join(', ')}`);
 }
 
+/** "Bak!" / "Look!" (D-041): ad Gemini'ye gitmez. */
+async function generateLook(args: ReturnType<typeof parseArgs>): Promise<void> {
+  const request = webRequester(LOOK_MAX_CALLS);
+  for (const [i, j] of planLook(ROOT, args, existsSync).entries()) {
+    if (i > 0) await setTimeout(REQUEST_GAP_MS);
+    toMp3(
+      await synth(
+        request,
+        j.text,
+        args.voice,
+        j.lang,
+        args.languageCode,
+        j.style,
+      ),
+      j.dest,
+    );
+    console.log(`yazıldı: ${j.dest} (${durationSec(j.dest).toFixed(1)} sn)`);
+  }
+  console.log(`Çağrı: ${request.calls()}.`);
+}
+
 /** Çocuğun ad sesi (F6-E): ad ne loga ne dosya adına girer. */
 async function generateName(args: ReturnType<typeof parseArgs>): Promise<void> {
   const name = process.env['CHILD_NAME']?.trim() ?? '';
@@ -230,6 +253,7 @@ async function main(): Promise<void> {
   checkFfmpeg();
   if (args.name) return generateName(args);
   if (args.learn) return generateLearn(args);
+  if (args.look) return generateLook(args);
   const dir = join(ROOT, 'content');
   const items = contentItems(readdirSync(dir), (file) =>
     readFileSync(join(dir, file), 'utf8'),

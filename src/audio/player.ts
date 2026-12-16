@@ -2,7 +2,7 @@ import type { Item, TopicId } from '../content';
 import { scheduleSequence, soundPlan } from '../domain/sequence';
 import type { PlaylistEntry, Language } from '../domain/settings';
 import { setAudioSession } from './microphone';
-import { LOCAL_PREFIX, prepareNameSamples } from './nameClip';
+import { LOCAL_PREFIX, NAME_CLIP, prepareNameSamples } from './nameClip';
 import type { AudioPort } from './port';
 
 /** Ana kazanç tavanı (D-015): hiçbir ses bundan yüksek çalmaz. */
@@ -17,6 +17,10 @@ export function wordAudioPath(
   id: string,
 ): string {
   return `assets/audio/${lang}/${topic}/${id}.mp3`;
+}
+
+export function lookAudioPath(lang: 'tr' | 'en'): string {
+  return `assets/audio/${lang}/common/look.mp3`;
 }
 
 interface GainLike {
@@ -210,13 +214,27 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
         /* yok say */
       }
     },
-    playItem(item: Item, topic: TopicId, language: Language) {
+    playItem(
+      item: Item,
+      topic: TopicId,
+      language: Language,
+      nameCall = false,
+    ) {
+      // Ad sesi yoksa hitap yok sayılır: dizi olağan hâliyle çalar (D-041).
+      const call = nameCall && buffers.has(NAME_CLIP);
       return playClips(
-        soundPlan(item, language).map((part) =>
-          part.kind === 'natural'
-            ? part.path
-            : wordAudioPath(part.lang, topic, item.id),
-        ),
+        soundPlan(item, language, call).map((part) => {
+          switch (part.kind) {
+            case 'name':
+              return NAME_CLIP;
+            case 'look':
+              return lookAudioPath(part.lang);
+            case 'natural':
+              return part.path;
+            case 'word':
+              return wordAudioPath(part.lang, topic, item.id);
+          }
+        }),
       );
     },
     playClips,

@@ -16,20 +16,37 @@ export function dotsDurationMs(value: number, language: Language): number {
 }
 
 export type SoundPart =
-  { kind: 'word'; lang: 'tr' | 'en' } | { kind: 'natural'; path: string };
+  | { kind: 'name' }
+  | { kind: 'look'; lang: 'tr' | 'en' }
+  | { kind: 'word'; lang: 'tr' | 'en' }
+  | { kind: 'natural'; path: string };
+
+/** Serbest modda adla hitap sıklığı (D-041). */
+export const NAME_CALL_EVERY = 5;
+
+/** Oyunda gösterilen `shownCount`. öğede hitap sırası mı (1'den sayılır). */
+export function nameCallDue(shownCount: number): boolean {
+  return shownCount % NAME_CALL_EVERY === 0;
+}
 
 /**
  * Bir öğede sırayla çalınacaklar: TR, EN (dil "ikisi"), doğal ses (D-021).
- * Sayıda da yalnız o sayının adı söylenir (D-030).
+ * Sayıda da yalnız o sayının adı söylenir (D-030). `nameCall`: başa çocuğun
+ * adı ve "Bak!" (dil "en": "Look!") eklenir (D-041).
  */
 export function soundPlan(
   item: { sound?: string },
   language: Language,
+  nameCall = false,
 ): SoundPart[] {
   const langs: ('tr' | 'en')[] =
     language === 'both' ? ['tr', 'en'] : [language];
   const parts: SoundPart[] = langs.map((lang) => ({ kind: 'word', lang }));
   if (item.sound) parts.push({ kind: 'natural', path: item.sound });
+  if (nameCall) {
+    const lang = language === 'en' ? 'en' : 'tr';
+    parts.unshift({ kind: 'name' }, { kind: 'look', lang });
+  }
   return parts;
 }
 

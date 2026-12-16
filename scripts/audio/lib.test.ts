@@ -22,6 +22,7 @@ import {
   planImitations,
   planJobs,
   planLearn,
+  planLook,
   planName,
   shouldSkip,
   spokenText,
@@ -326,5 +327,17 @@ describe('kelime öğeleri (gerçek content/)', () => {
     );
     expect(items.get('animals.cow')?.item.tr).toBe('inek');
     expect([...items.keys()].some((k) => k.startsWith('learn-'))).toBe(false);
+  });
+});
+
+describe('"Bak!" / "Look!" (D-041)', () => {
+  it('iki dosya, adsız metin; var olan atlanır', () => {
+    const jobs = planLook('/r', { force: false }, () => false);
+    expect(jobs.map((j) => [j.lang, j.text, j.dest])).toEqual([
+      ['tr', 'Bak!', '/r/public/assets/audio/tr/common/look.mp3'],
+      ['en', 'Look!', '/r/public/assets/audio/en/common/look.mp3'],
+    ]);
+    expect(planLook('/r', { force: false }, () => true)).toEqual([]);
+    expect(parseArgs(['--look']).look).toBe(true);
   });
 });

@@ -9,6 +9,8 @@ import {
 import type { CSSProperties } from 'react';
 import { NUMBERS } from '../content';
 import type { Item, TopicId } from '../content';
+import { NAME_CLIP } from '../audio/nameClip';
+import { lookAudioPath } from '../audio/player';
 import { noopAudio } from '../audio/port';
 import type { AudioPort } from '../audio/port';
 import { INITIAL_STATE, press } from '../domain/press';
@@ -18,11 +20,12 @@ import type { PlaylistEntry, ProfileSettings } from '../domain/settings';
 import { lightTone } from '../domain/color';
 import { letterPick } from '../domain/letter';
 import type { KeyInput } from '../domain/letter';
-import { dotStepMs, dotsDurationMs } from '../domain/sequence';
+import { dotStepMs, dotsDurationMs, nameCallDue } from '../domain/sequence';
 import { CENTER, WALK_STEPS, isWalkable, walk } from '../domain/walk';
 import { Bubbles, useBubbles } from './useBubbles';
 import { Corner } from './Corner';
 import { tr } from '../i18n/tr';
+import { watchNameRecording } from '../storage/nameClip';
 
 const NUMBER_ENTRIES: readonly PlaylistEntry[] = NUMBERS.map((item) => ({
   topic: 'numbers',
@@ -65,6 +68,7 @@ export function Game({
   const [current, setCurrent] = useState<Shown | null>(null);
   const [position, setPosition] = useState(CENTER);
   const [shownCount, setShownCount] = useState(0);
+  const shownRef = useRef(0);
 
   const entries = useMemo(() => playlist(settings), [settings]);
   const items = useMemo(() => entries.map((e) => e.item), [entries]);
@@ -81,6 +85,21 @@ export function Game({
       return img;
     });
   }, [settings]);
+
+  // Ad sesi varsa o ve "Bak!" sesleri baştan yüklenir; yoksa istek atılmaz.
+  useEffect(
+    () =>
+      watchNameRecording((blob) => {
+        void audio.setClip?.(NAME_CLIP, blob).then((ok) => {
+          if (ok)
+            void audio.preloadClips?.([
+              lookAudioPath('tr'),
+              lookAudioPath('en'),
+            ]);
+        });
+      }),
+    [audio],
+  );
 
   useEffect(() => {
     return () => {
@@ -119,7 +138,8 @@ export function Game({
         currentRef.current = next;
         setCurrent(next);
         setPosition(CENTER);
-        setShownCount((n) => n + 1);
+        const count = ++shownRef.current;
+        setShownCount(count);
         // Yuvarlaklar bitene kadar öğe kalır, ses çalınamasa da (D-021, D-030).
         const dotsEnd =
           'value' in item
@@ -129,14 +149,16 @@ export function Game({
         const shown = dotsEnd ? { ...r.state, holdUntil: dotsEnd } : r.state;
         stateRef.current = shown;
         try {
-          void audio.playItem(item, topic, settings.language).then((ms) => {
-            // Bu arada yeni öğe geldiyse eski dizinin süresi geçersiz.
-            if (ms === null || stateRef.current !== shown) return;
-            stateRef.current = {
-              ...shown,
-              holdUntil: Math.max(dotsEnd, Date.now() + ms),
-            };
-          });
+          void audio
+            .playItem(item, topic, settings.language, nameCallDue(count))
+            .then((ms) => {
+              // Bu arada yeni öğe geldiyse eski dizinin süresi geçersiz.
+              if (ms === null || stateRef.current !== shown) return;
+              stateRef.current = {
+                ...shown,
+                holdUntil: Math.max(dotsEnd, Date.now() + ms),
+              };
+            });
         } catch {
           /* ses hatası görseli engellemez */
         }

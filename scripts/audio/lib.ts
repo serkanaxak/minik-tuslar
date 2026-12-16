@@ -271,6 +271,8 @@ export interface Args {
   age: number;
   /** çocuğun adı (F6-E): CHILD_NAME ortamdan, çıktı .private/ altına */
   name: boolean;
+  /** yalnız "Bak!" / "Look!" (D-041) */
+  look: boolean;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -289,6 +291,7 @@ export function parseArgs(argv: readonly string[]): Args {
     subtopic: null,
     age: 2,
     name: false,
+    look: false,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -299,6 +302,7 @@ export function parseArgs(argv: readonly string[]): Args {
     const f = argv[i];
     if (f === '--force') a.force = true;
     else if (f === '--sfx') a.sfx = true;
+    else if (f === '--look') a.look = true;
     else if (f === '--name') {
       // Değer mesaja yazılmaz: ad loglara girmesin.
       const v = argv[i + 1];
@@ -458,6 +462,33 @@ export function planLearn(
 /** Önceden üretilmiş dosyalar da sayılır: sınır toplamdır (D-038). */
 export function withinLearnLimit(existing: number, jobs: number): boolean {
   return existing + jobs <= LEARN_MAX_CALLS;
+}
+
+// --- Adla hitabın "Bak!" / "Look!" sesi (D-041) ---
+
+export const LOOK_STYLE_EN =
+  "A warm mother's voice, a native American English speaker, talking to her 2-year-old child; slow, calm and clear, not shouting";
+
+/** İki dosya, iki çağrı (D-038 bütçesinden). */
+export const LOOK_MAX_CALLS = 2;
+
+/** public/assets/audio/<lang>/common/look.mp3; var olanlar atlanır. */
+export function planLook(
+  root: string,
+  opts: { force: boolean },
+  exists: (path: string) => boolean,
+): { lang: Lang; text: string; style: string; dest: string }[] {
+  return (
+    [
+      { lang: 'tr', text: 'Bak!', style: LEARN_STYLE },
+      { lang: 'en', text: 'Look!', style: LOOK_STYLE_EN },
+    ] as const
+  )
+    .map((l) => ({
+      ...l,
+      dest: `${root}/public/assets/audio/${l.lang}/common/look.mp3`,
+    }))
+    .filter((j) => !shouldSkip(exists(j.dest), opts.force));
 }
 
 // --- Çocuğun adı (F6-E, D-037): kişisel veri, repoya ve loga girmez ---
