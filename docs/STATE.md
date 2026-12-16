@@ -8,7 +8,7 @@
 - Açık PR: F6-D (öğrenme ekranı)
 
 ## Bekleyen Serkan işleri
-- Sıra notu: sarıdan sonra içerik sırasıyla yeşil gelir (F6 ölçüt 3 "turuncu" diyor); F6-S1'de karar ver
+- yok
 
 ## Engeller
 - yok

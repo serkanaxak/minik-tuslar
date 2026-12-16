@@ -32,7 +32,10 @@ const item = (page: Page) => page.getByTestId('item');
 async function setupLearn(page: Page, subtopic: string) {
   await page.goto('/');
   const next = page.getByRole('button', { name: 'İleri' });
-  await expect(page.getByRole('radio', { name: 'Öğrenme' })).toHaveCount(0);
+  // Renkler seçili değilken mod kapalı (D-033).
+  await next.click();
+  await expect(page.getByRole('radio', { name: 'Öğrenme' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Geri' }).click();
   await page.getByRole('checkbox', { name: 'Renkler' }).check();
   await page.getByRole('checkbox', { name: 'Hayvanlar' }).uncheck();
   await next.click();

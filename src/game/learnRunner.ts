@@ -77,6 +77,9 @@ export function createLearnRunner({
   /** Yeni satır söylenince eskisinin süresi geçersiz. */
   let token = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  /** Son söylenen satır: ara verilirse dönüşte baştan söylenir. */
+  let last: { line: string; lines: readonly LearnText[] } | null = null;
+  let interrupted = false;
 
   function show(patch: Partial<View>) {
     view = { ...view, ...patch };
@@ -99,6 +102,7 @@ export function createLearnRunner({
   }
 
   function say(line: string, lines: readonly LearnText[]) {
+    last = { line, lines };
     const mine = ++token;
     const clips = lines.flatMap((l) =>
       lineClips(
@@ -167,10 +171,26 @@ export function createLearnRunner({
       state = r.state;
       apply(r.effect, at);
     },
-    /** Ebeveyn ekranındayken cevap süresi işlemez; dönüşte baştan sayılır. */
+    /**
+     * Kilit/ebeveyn ekranında anlatıcı susar, cevap süresi işlemez. Dönüşte
+     * yarım kalan satır baştan söylenir; bitmişse cevap süresi baştan sayılır.
+     */
     setActive(next: boolean) {
+      if (next === active) return;
       active = next;
-      if (!next) return;
+      if (!next) {
+        interrupted = view.speaking;
+        token++;
+        clearTimeout(timer);
+        audio.stop();
+        show({ speaking: false });
+        return;
+      }
+      if (interrupted && last) {
+        interrupted = false;
+        say(last.line, last.lines);
+        return;
+      }
       if (state.question) {
         state = {
           ...state,

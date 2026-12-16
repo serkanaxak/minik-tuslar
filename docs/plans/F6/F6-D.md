@@ -19,7 +19,7 @@ F6-B kurallarını çocuk ekranına ve ebeveyn ayarlarına bağlar; mod seçene�
 
 ## Testler (risk: high)
 - Birim: `playClips` (sahte ses bağlamı): sıra, süre, kesme, tavan.
-- E2E (`page.clock`): kurulum → öğrenme → sarı → adımlar; anlatıcı konuşurken baloncuk; tuş sorusunda Boşluk → evet, Enter → hayır; şekil sorusunda kare → hayır; mobil boyutta tuş sorusu şekille gelir; hiçbir şey → 15 sn sonra `noAnswer`; sarı bitince turuncu; "oyun bitsin"; mobil boyutta hedefler ≥ 120 px; yalnız aynı origin istekleri.
+- E2E (`page.clock`): kurulum → öğrenme → sarı → adımlar; anlatıcı konuşurken baloncuk; tuş sorusunda Boşluk → evet, Enter → hayır; şekil sorusunda kare → hayır; mobil boyutta tuş sorusu şekille gelir; hiçbir şey → 15 sn sonra `noAnswer`; sarı bitince yeşil; "oyun bitsin"; mobil boyutta hedefler ≥ 120 px; yalnız aynı origin istekleri.
 
 ## Dur ve sor
 - Hedefler küçük ekranda ana görselle çakışırsa.
