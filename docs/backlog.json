@@ -810,26 +810,123 @@
       "note": "İlk deneme 2026-12-16: F6-F..H doğdu; onlar bitince yeniden."
     },
     {
-      "id": "F7-A",
+      "id": "F7-C",
       "phase": "F7",
-      "title": "Hayvanlar, taşıtlar ve sayılar için öğrenme anlatımı (metin, görsel, ses)",
-      "status": "todo",
-      "owner": "claude",
-      "deps": [],
-      "risk": "medium",
-      "pr": null,
-      "note": "D-042. Faz planı F6 bitince; metinleri Serkan onaylar; Gemini bütçesi yeniden sorulur."
-    },
-    {
-      "id": "F7-B",
-      "phase": "F7",
-      "title": "Hazır ad paketi: yaygın Türkçe adlar anlatıcı sesiyle, paket bütünüyle indirilir",
-      "status": "todo",
+      "title": "Öğrenme içerik modelini genelle: konu adımı (subject), sayım (count), doğal ses, grup etiketi",
+      "status": "planned",
       "owner": "claude",
       "deps": [],
       "risk": "high",
       "pr": null,
-      "note": "D-042, Serkan erteledi. Ad listesi, paket boyutu ve çağrı bütçesi Serkan'a sorulur. Listede olmayan ad: ebeveyn kaydı."
+      "touches": [
+        "src/content/learn.ts",
+        "src/domain/learn.ts",
+        "src/game/learnRunner.ts",
+        "src/game/Learn.tsx",
+        "src/parent/SettingsForm.tsx",
+        "content/learn-colors.json",
+        "src/content/learn.test.ts",
+        "src/domain/",
+        "tests/e2e/",
+        "docs/data-model.md"
+      ],
+      "note": "D-044, D-045. Renkler birebir aynı kalır."
+    },
+    {
+      "id": "F7-A",
+      "phase": "F7",
+      "title": "Hayvanlar, taşıtlar ve sayılar için öğrenme anlatımı: metin ve görsel",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F7-C"
+      ],
+      "risk": "medium",
+      "pr": null,
+      "touches": [
+        "content/learn-animals.json",
+        "content/learn-vehicles.json",
+        "content/learn-numbers.json",
+        "src/content/learn.ts",
+        "public/assets/img/learn/",
+        "assets/LICENSES.md",
+        "src/content/learn.test.ts"
+      ],
+      "note": "D-042, D-044, D-045. Ton docs/plans/F7/ornek.md onaylı; Serkan tüm metinleri PR'da onaylamadan birleşmez. Sesler F7-D."
+    },
+    {
+      "id": "F7-D",
+      "phase": "F7",
+      "title": "Üç konunun anlatım sesleri (Gemini TTS, TR): önce örnek alt konular, sonra kalanlar",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F7-A"
+      ],
+      "risk": "medium",
+      "pr": null,
+      "touches": [
+        "scripts/audio/",
+        "public/assets/audio/tr/learn/",
+        "assets/LICENSES.md",
+        "src/content/learn.test.ts"
+      ],
+      "note": "D-045: 240 çağrı, konu başına boyut sınırı içeriği kısıtlamaz. Ortak satırlar kopyalanır. Birkaç güne yayılır; Serkan dinlemeden birleşmez."
+    },
+    {
+      "id": "F7-B",
+      "phase": "F7",
+      "title": "Hazır ad paketi: ad listesi, anlatıcı sesiyle üretim, tek dosya paket",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [],
+      "risk": "medium",
+      "pr": null,
+      "touches": [
+        "content/names-tr.json",
+        "scripts/audio/",
+        "public/assets/names/tr/",
+        "vite.config.ts",
+        "assets/LICENSES.md",
+        ".gitignore"
+      ],
+      "note": "D-042, D-043, D-045: ~100 kız + 100 erkek, 230 çağrı; liste Serkan onayından sonra üretilir. Gemini kotası F7-D ile paylaşılır."
+    },
+    {
+      "id": "F7-E",
+      "phase": "F7",
+      "title": "Ebeveyn ekranında hazır ad sesi: cihazda eşleşme, paketi bütünüyle indirme, cihaza kaydetme",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F7-B"
+      ],
+      "risk": "high",
+      "pr": null,
+      "touches": [
+        "src/parent/NameForm.tsx",
+        "src/audio/",
+        "src/storage/",
+        "src/domain/",
+        "src/i18n/",
+        "tests/e2e/",
+        "docs/data-model.md"
+      ],
+      "note": "D-043. Kişisel veri: istek addan bağımsız, Range yok."
+    },
+    {
+      "id": "F7-S1",
+      "phase": "F7",
+      "title": "Üç konunun ve ad paketinin dinlenmesi, cihaz denemesi",
+      "status": "planned",
+      "owner": "serkan",
+      "deps": [
+        "F7-D",
+        "F7-E"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "Kontrol listesi docs/plans/F7/F7-S1.md."
     }
   ]
 }

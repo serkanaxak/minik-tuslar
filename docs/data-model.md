@@ -25,7 +25,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 - `cooldownMs`: 0-3000, varsayılan 2000; `everyKeyNew`: boolean
 - `sessionMinutes`: number \| null (varsayılan 10)
 - `wrongKeySound`: boolean (varsayılan false)
-- `learn`: `{ topic: "colors", subtopic: string \| null, age: number, onEnd: "next" \| "stop" }`, varsayılan `{ "colors", null, 2, "next" }` (D-033, D-040). `topic` öğrenme konusu, `topics`'ten bağımsız (şimdilik yalnız `colors`; eksik/bilinmeyen → `colors`). `subtopic` konudaki öğe id'si (null = karışık); bilinmeyen değer varsayılana normalleşir. Öğrenme ilerlemesi saklanmaz.
+- `learn`: `{ topic: "colors", subtopic: string \| null, age: number, onEnd: "next" \| "stop" }`, varsayılan `{ "colors", null, 2, "next" }` (D-033, D-040). `topic` öğrenme konusu, `topics`'ten bağımsız (`LEARN`deki konular; eksik/bilinmeyen → `colors`). `subtopic` konudaki öğe id'si ya da içerikteki grup id'si (null = karışık); bilinmeyen değer varsayılana normalleşir. Öğrenme ilerlemesi saklanmaz.
 
 ### `progress`
 | alan | tür | not |
