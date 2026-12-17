@@ -2,38 +2,50 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { learnClipPath } from '../domain/learn';
-import { COLORS, getTopic } from './index';
+import { COLORS, NUMBERS, getTopic } from './index';
 import type { TopicId } from './index';
 import { ANSWER_IMAGES, LEARN, getLearnLevel } from './learn';
 import type { LearnStep, LearnText } from './learn';
 
 const root = join(__dirname, '../..');
-const topic: TopicId = 'colors';
-const level = getLearnLevel(topic, 2)!;
-const steps = level.subtopics.flatMap((s) => s.steps);
+const topics: TopicId[] = ['colors', 'animals', 'vehicles', 'numbers'];
+/** Ses dosyaları üretilmiş konular (yenileri F7-D'de gelir). */
+const withAudio: TopicId[] = ['colors'];
+
 const questions = (list: readonly LearnStep[]) =>
   list.flatMap((s) => (s.kind === 'question' ? [s] : []));
-const shared = [
-  level.intro,
-  level.instructionShapes,
-  level.instructionKeys,
-  level.noAnswer,
-  level.outro,
-];
 const linesOf = (list: readonly LearnStep[]): LearnText[] => [
   ...list,
   ...questions(list).flatMap((q) => [q.yes, q.no]),
 ];
-const lines = [...shared, ...linesOf(steps)];
-const images = [
-  level.intro.image,
-  level.outro.image,
-  ...steps.map((s) => s.image),
-  ...Object.values(ANSWER_IMAGES).flatMap((a) => [a.yes, a.no]),
-];
 const words = (text: string) => text.replace('{ad}, ', '').split(/\s+/).length;
+const allImages = (id: TopicId) => {
+  const level = getLearnLevel(id, 2)!;
+  return [
+    level.intro.image,
+    level.outro.image,
+    ...level.subtopics.flatMap((s) => s.steps.map((x) => x.image)),
+  ];
+};
 
-describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
+describe.each(topics)('öğrenme içeriği: %s, 2 yaş, TR', (topic) => {
+  const level = getLearnLevel(topic, 2)!;
+  const steps = level.subtopics.flatMap((s) => s.steps);
+  const shared = [
+    level.intro,
+    level.instructionShapes,
+    level.instructionKeys,
+    level.noAnswer,
+    level.outro,
+  ];
+  const lines = [...shared, ...linesOf(steps)];
+  const images = [
+    ...allImages(topic),
+    ...Object.values(ANSWER_IMAGES).flatMap((a) => [a.yes, a.no]),
+  ];
+  const items = getTopic(topic).items;
+  const isGroup = (id: string) => !items.some((i) => i.id === id);
+
   it('seviye ve ortak satırlar', () => {
     expect(level.lang).toBe('tr');
     expect(shared.map((l) => l.id)).toEqual([
@@ -45,13 +57,18 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     ]);
   });
 
-  it('anlatımı olmayan konu ya da yaş null', () => {
-    expect(getLearnLevel('animals', 2)).toBeNull();
-    expect(getLearnLevel('colors', 3)).toBeNull();
-  });
-
-  it('alt konular colors.json ile aynı id ve sırada', () => {
-    expect(level.subtopics.map((s) => s.id)).toEqual(COLORS.map((c) => c.id));
+  it('alt konular: renk ve sayıda öğe sırasıyla; grupta etiketli', () => {
+    const ids = level.subtopics.map((s) => s.id);
+    if (topic === 'colors') expect(ids).toEqual(COLORS.map((c) => c.id));
+    else if (topic === 'numbers') {
+      expect(ids).toEqual(NUMBERS.filter((n) => n.value <= 5).map((n) => n.id));
+    } else {
+      expect(ids.length).toBeGreaterThanOrEqual(4);
+      for (const sub of level.subtopics) {
+        expect(isGroup(sub.id), sub.id).toBe(true);
+        expect(sub.label?.trim(), sub.id).toBeTruthy();
+      }
+    }
   });
 
   it('satır id benzersiz ve ASCII', () => {
@@ -60,19 +77,19 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z][a-z0-9-]*$/);
   });
 
-  it('her renk: color, ≥ 5 name/fact çifti, bir soru, sonda recap', () => {
+  it('her alt konu: subject, ≥ 5 name/fact çifti, bir soru, sonda recap', () => {
     for (const sub of level.subtopics) {
-      const color = COLORS.find((c) => c.id === sub.id)!;
       const [first, ...rest] = sub.steps;
       const last = rest.pop()!;
-      expect(first, sub.id).toMatchObject({
-        kind: 'subject',
-        image: color.image,
-      });
+      expect(first, sub.id).toMatchObject({ kind: 'subject' });
       expect(last, sub.id).toMatchObject({
         kind: 'recap',
-        image: color.image,
+        image: first!.image,
       });
+      const item = items.find((i) => i.id === sub.id);
+      if (topic === 'colors' || topic === 'numbers') {
+        expect(first!.image, sub.id).toBe(item!.image);
+      }
       expect(questions(rest), sub.id).toHaveLength(1);
       const pairs = rest.filter((s) => s.kind !== 'question');
       expect(pairs.length, sub.id).toBeGreaterThanOrEqual(10);
@@ -97,9 +114,9 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     }
   });
 
-  it('cevap yolu şekille başlar ve renkten renge değişir', () => {
+  it('cevap yolu şekille başlar ve alt konudan alt konuya değişir', () => {
     expect(questions(steps).map((q) => q.answer)).toEqual(
-      COLORS.map((_, i) => (i % 2 ? 'keys' : 'shapes')),
+      level.subtopics.map((_, i) => (i % 2 ? 'keys' : 'shapes')),
     );
   });
 
@@ -112,7 +129,7 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     }
   });
 
-  it('adla seslenme renk başına 2-4 satır (onaylı sarı örneği 4)', () => {
+  it('adla seslenme alt konu başına 2-4 satır', () => {
     for (const sub of level.subtopics) {
       const n = linesOf(sub.steps).filter((l) =>
         l.text.startsWith('{ad}'),
@@ -133,48 +150,30 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     }
   });
 
-  it('bir örnek yalnız bir renkte geçer', () => {
+  it('bir örnek yalnız bir alt konuda geçer', () => {
     const names = steps.filter((s) => s.kind === 'name');
     const used = names.map((s) => s.image);
     expect(new Set(used).size).toBe(used.length);
   });
 
-  it('kullanılmayan öğrenme görseli yok (bütün konuların birleşimi)', () => {
-    const all = new Set(
-      Object.values(LEARN).flatMap((levels) =>
-        (levels ?? []).flatMap((l) => [
-          l.intro.image,
-          l.outro.image,
-          ...l.subtopics.flatMap((s) => s.steps.map((x) => x.image)),
-        ]),
-      ),
-    );
-    for (const f of readdirSync(join(root, 'public/assets/img/learn'))) {
-      const path = `assets/img/learn/${f}`;
-      expect(all.has(path) || images.includes(path), f).toBe(true);
+  it('count 1-10, sound için item ve doğal ses var (D-044, D-045)', () => {
+    for (const s of steps) {
+      if (s.count !== undefined) {
+        expect(Number.isInteger(s.count), s.id).toBe(true);
+        expect(s.count, s.id).toBeGreaterThanOrEqual(1);
+        expect(s.count, s.id).toBeLessThanOrEqual(10);
+      }
+      if (s.sound) {
+        expect(s.kind, s.id).toBe('fact');
+        expect(items.find((i) => i.id === s.item)?.sound, s.id).toBeTruthy();
+      }
     }
   });
 
-  it('count 1-10, sound için item ve doğal ses var; grup id çakışmaz (D-044, D-045)', () => {
-    for (const [id, levels] of Object.entries(LEARN)) {
-      const items = getTopic(id as TopicId).items;
-      for (const l of levels ?? []) {
-        for (const sub of l.subtopics) {
-          const group = !items.some((i) => i.id === sub.id);
-          if (group) expect(sub.id, sub.id).toMatch(/^[a-z][a-z0-9-]*$/);
-          for (const s of sub.steps) {
-            if (s.count !== undefined) {
-              expect(Number.isInteger(s.count), s.id).toBe(true);
-              expect(s.count, s.id).toBeGreaterThanOrEqual(1);
-              expect(s.count, s.id).toBeLessThanOrEqual(10);
-            }
-            if (s.sound) {
-              const item = items.find((i) => i.id === s.item);
-              expect(item?.sound, s.id).toBeTruthy();
-            }
-          }
-        }
-      }
+  it('sesli bilgi satırı yalnız doğal sesi olan öğede; ses olan öğe sesini alır', () => {
+    for (const s of steps) {
+      if (s.kind === 'fact' && s.item) expect(s.sound, s.id).toBe(true);
+      if (s.kind !== 'fact') expect(s.sound, s.id).toBeUndefined();
     }
   });
 
@@ -188,26 +187,81 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     }
   });
 
-  it('her satırın sesi var; dosya ve toplam boyut sınırları (D-039)', () => {
-    const dir = join(
-      root,
-      'public',
-      dirname(learnClipPath('tr', 'colors', 2, 'x')),
-    );
-    const files = readdirSync(dir).filter((f) => f.endsWith('.mp3'));
-    expect(files.sort()).toEqual(lines.map((l) => `${l.id}.mp3`).sort());
-    const recaps = new Set(
-      steps.filter((s) => s.kind === 'recap').map((s) => `${s.id}.mp3`),
-    );
-    const sizeOf = (path: string) => statSync(path).size;
-    let total = 0;
-    for (const f of files) {
-      const size = sizeOf(join(dir, f));
-      expect(size, f).toBeLessThanOrEqual((recaps.has(f) ? 90 : 60) * 1024);
-      total += size;
+  it.runIf(withAudio.includes(topic))(
+    'her satırın sesi var; dosya ve toplam boyut sınırları (D-039)',
+    () => {
+      const dir = join(
+        root,
+        'public',
+        dirname(learnClipPath('tr', topic, 2, 'x')),
+      );
+      const files = readdirSync(dir).filter((f) => f.endsWith('.mp3'));
+      expect(files.sort()).toEqual(lines.map((l) => `${l.id}.mp3`).sort());
+      const recaps = new Set(
+        steps.filter((s) => s.kind === 'recap').map((s) => `${s.id}.mp3`),
+      );
+      let total = 0;
+      for (const f of files) {
+        const size = statSync(join(dir, f)).size;
+        expect(size, f).toBeLessThanOrEqual((recaps.has(f) ? 90 : 60) * 1024);
+        total += size;
+      }
+      // Konu başına sınır (D-045): konunun sesleri + kendi görselleri
+      for (const image of new Set(images)) {
+        total += statSync(join(root, 'public', image)).size;
+      }
+      expect(total).toBeLessThanOrEqual(4 * 1024 * 1024);
+    },
+  );
+});
+
+describe('öğrenme içeriği: konular arası', () => {
+  it('anlatımı olmayan yaş ya da bilinmeyen konu null', () => {
+    expect(getLearnLevel('colors', 3)).toBeNull();
+    expect(getLearnLevel('animals', 3)).toBeNull();
+    expect(getLearnLevel('nope' as TopicId, 2)).toBeNull();
+  });
+
+  it('üç yeni konu kayıtlı', () => {
+    expect(Object.keys(LEARN).sort()).toEqual([
+      'animals',
+      'colors',
+      'numbers',
+      'vehicles',
+    ]);
+  });
+
+  it('sayılar: her örneğin count değeri alt konunun sayısına eşit, rakam görseli', () => {
+    const level = getLearnLevel('numbers', 2)!;
+    for (const sub of level.subtopics) {
+      const value = NUMBERS.find((n) => n.id === sub.id)!.value;
+      const examples = sub.steps.filter(
+        (s) => s.kind === 'name' || s.kind === 'fact' || s.kind === 'question',
+      );
+      expect(examples.length, sub.id).toBeGreaterThan(0);
+      for (const s of examples) expect(s.count, s.id).toBe(value);
+      for (const s of sub.steps.filter(
+        (x) => x.kind === 'subject' || x.kind === 'recap',
+      )) {
+        expect(s.count, s.id).toBeUndefined();
+      }
     }
-    const imageDir = join(root, 'public/assets/img/learn');
-    for (const f of readdirSync(imageDir)) total += sizeOf(join(imageDir, f));
-    expect(total).toBeLessThanOrEqual(4 * 1024 * 1024);
+  });
+
+  it('kullanılmayan öğrenme görseli yok (bütün konuların birleşimi)', () => {
+    const all = new Set(
+      Object.values(LEARN).flatMap((levels) =>
+        (levels ?? []).flatMap((l) => [
+          l.intro.image,
+          l.outro.image,
+          ...l.subtopics.flatMap((s) => s.steps.map((x) => x.image)),
+        ]),
+      ),
+    );
+    const own = Object.values(ANSWER_IMAGES).flatMap((a) => [a.yes, a.no]);
+    for (const f of readdirSync(join(root, 'public/assets/img/learn'))) {
+      const path = `assets/img/learn/${f}`;
+      expect(all.has(path) || own.includes(path), f).toBe(true);
+    }
   });
 });

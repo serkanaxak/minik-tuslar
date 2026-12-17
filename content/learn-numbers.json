@@ -1,0 +1,547 @@
+{
+  "levels": [
+    {
+      "age": 2,
+      "lang": "tr",
+      "intro": {
+        "id": "intro",
+        "text": "{ad}, şimdi sayıları öğrenmeye başlıyoruz.",
+        "image": "assets/img/numbers/three.svg"
+      },
+      "instructionShapes": {
+        "id": "instruction-shapes",
+        "text": "Evet dersen yeşil yuvarlağa, hayır dersen mavi kareye dokun."
+      },
+      "instructionKeys": {
+        "id": "instruction-keys",
+        "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas."
+      },
+      "noAnswer": {
+        "id": "no-answer",
+        "text": "Hadi devam edelim."
+      },
+      "outro": {
+        "id": "outro",
+        "text": "Bugünlük bu kadar.",
+        "image": "assets/img/numbers/three.svg"
+      },
+      "subtopics": [
+        {
+          "id": "one",
+          "steps": [
+            {
+              "id": "one-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bu bir.",
+              "image": "assets/img/numbers/one.svg"
+            },
+            {
+              "id": "one-sun-name",
+              "kind": "name",
+              "text": "Bu güneş.",
+              "image": "assets/img/learn/sun.svg",
+              "count": 1
+            },
+            {
+              "id": "one-sun-fact",
+              "kind": "fact",
+              "text": "Bir güneş var. Gökyüzünde parlıyor!",
+              "image": "assets/img/learn/sun.svg",
+              "count": 1
+            },
+            {
+              "id": "one-tree-name",
+              "kind": "name",
+              "text": "Bu ağaç.",
+              "image": "assets/img/learn/tree.svg",
+              "count": 1
+            },
+            {
+              "id": "one-tree-fact",
+              "kind": "fact",
+              "text": "Bir ağaç var. Yaprakları yeşil!",
+              "image": "assets/img/learn/tree.svg",
+              "count": 1
+            },
+            {
+              "id": "one-tulip-name",
+              "kind": "name",
+              "text": "Bu lale.",
+              "image": "assets/img/learn/tulip.svg",
+              "count": 1
+            },
+            {
+              "id": "one-tulip-fact",
+              "kind": "fact",
+              "text": "Bir lale var. Ne güzel kokuyor!",
+              "image": "assets/img/learn/tulip.svg",
+              "count": 1
+            },
+            {
+              "id": "one-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, lale sever misin?",
+              "image": "assets/img/learn/tulip.svg",
+              "count": 1,
+              "yes": {
+                "id": "one-question-yes",
+                "text": "Ne güzel! Bir lale sana gülüyor."
+              },
+              "no": {
+                "id": "one-question-no",
+                "text": "Olsun. Laleye bakalım, bir tane var!"
+              }
+            },
+            {
+              "id": "one-chair-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu sandalye!",
+              "image": "assets/img/learn/chair.svg",
+              "count": 1
+            },
+            {
+              "id": "one-chair-fact",
+              "kind": "fact",
+              "text": "Bir sandalye var. Hadi oturalım!",
+              "image": "assets/img/learn/chair.svg",
+              "count": 1
+            },
+            {
+              "id": "one-umbrella-name",
+              "kind": "name",
+              "text": "Bu şemsiye.",
+              "image": "assets/img/learn/umbrella.svg",
+              "count": 1
+            },
+            {
+              "id": "one-umbrella-fact",
+              "kind": "fact",
+              "text": "Bir şemsiye var. Yağmurda açarız!",
+              "image": "assets/img/learn/umbrella.svg",
+              "count": 1
+            },
+            {
+              "id": "one-recap",
+              "kind": "recap",
+              "text": "{ad}, biri öğrendik! Bir güneş, bir ağaç, bir lale, bir sandalye, bir şemsiye.",
+              "image": "assets/img/numbers/one.svg"
+            }
+          ]
+        },
+        {
+          "id": "two",
+          "steps": [
+            {
+              "id": "two-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bu iki.",
+              "image": "assets/img/numbers/two.svg"
+            },
+            {
+              "id": "two-eye-name",
+              "kind": "name",
+              "text": "Bunlar gözler.",
+              "image": "assets/img/learn/eye.svg",
+              "count": 2
+            },
+            {
+              "id": "two-eye-fact",
+              "kind": "fact",
+              "text": "Bir, iki. İki göz! Kırp kırp yaparız.",
+              "image": "assets/img/learn/eye.svg",
+              "count": 2
+            },
+            {
+              "id": "two-ear-name",
+              "kind": "name",
+              "text": "Bunlar kulaklar.",
+              "image": "assets/img/learn/ear.svg",
+              "count": 2
+            },
+            {
+              "id": "two-ear-fact",
+              "kind": "fact",
+              "text": "Bir, iki. İki kulak! Onlarla dinleriz.",
+              "image": "assets/img/learn/ear.svg",
+              "count": 2
+            },
+            {
+              "id": "two-hand-name",
+              "kind": "name",
+              "text": "Bunlar eller.",
+              "image": "assets/img/learn/hand.svg",
+              "count": 2
+            },
+            {
+              "id": "two-hand-fact",
+              "kind": "fact",
+              "text": "Bir, iki. İki el! Alkış yapalım mı?",
+              "image": "assets/img/learn/hand.svg",
+              "count": 2
+            },
+            {
+              "id": "two-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, alkış yapmayı sever misin?",
+              "image": "assets/img/learn/hand.svg",
+              "count": 2,
+              "yes": {
+                "id": "two-question-yes",
+                "text": "Ne güzel! Bir, iki, alkış!"
+              },
+              "no": {
+                "id": "two-question-no",
+                "text": "Olsun. Elimizi sallayalım: bir, iki!"
+              }
+            },
+            {
+              "id": "two-shoe-name",
+              "kind": "name",
+              "text": "{ad}, bunlar ne? Ayakkabılar!",
+              "image": "assets/img/learn/shoe.svg",
+              "count": 2
+            },
+            {
+              "id": "two-shoe-fact",
+              "kind": "fact",
+              "text": "Bir, iki. İki ayakkabı! Ayağımıza giyeriz.",
+              "image": "assets/img/learn/shoe.svg",
+              "count": 2
+            },
+            {
+              "id": "two-apple-name",
+              "kind": "name",
+              "text": "Bunlar elmalar.",
+              "image": "assets/img/colors/red-object.svg",
+              "count": 2
+            },
+            {
+              "id": "two-apple-fact",
+              "kind": "fact",
+              "text": "Bir, iki. İki elma! Biri sana, biri bana.",
+              "image": "assets/img/colors/red-object.svg",
+              "count": 2
+            },
+            {
+              "id": "two-recap",
+              "kind": "recap",
+              "text": "{ad}, ikiyi öğrendik! İki göz, iki kulak, iki el, iki ayakkabı, iki elma.",
+              "image": "assets/img/numbers/two.svg"
+            }
+          ]
+        },
+        {
+          "id": "three",
+          "steps": [
+            {
+              "id": "three-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bu üç.",
+              "image": "assets/img/numbers/three.svg"
+            },
+            {
+              "id": "three-strawberry-name",
+              "kind": "name",
+              "text": "Bunlar çilekler.",
+              "image": "assets/img/learn/strawberry.svg",
+              "count": 3
+            },
+            {
+              "id": "three-strawberry-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç. Üç çilek! Mis gibi kokuyor.",
+              "image": "assets/img/learn/strawberry.svg",
+              "count": 3
+            },
+            {
+              "id": "three-carrot-name",
+              "kind": "name",
+              "text": "Bunlar havuçlar.",
+              "image": "assets/img/learn/carrot.svg",
+              "count": 3
+            },
+            {
+              "id": "three-carrot-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç. Üç havuç! Tavşan çok sever.",
+              "image": "assets/img/learn/carrot.svg",
+              "count": 3
+            },
+            {
+              "id": "three-chick-name",
+              "kind": "name",
+              "text": "Bunlar civcivler.",
+              "image": "assets/img/learn/chick.svg",
+              "count": 3
+            },
+            {
+              "id": "three-chick-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç. Üç civciv! Cik cik cik.",
+              "image": "assets/img/learn/chick.svg",
+              "count": 3
+            },
+            {
+              "id": "three-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, civciv sever misin?",
+              "image": "assets/img/learn/chick.svg",
+              "count": 3,
+              "yes": {
+                "id": "three-question-yes",
+                "text": "Ne güzel! Üç civciv cik cik diyor."
+              },
+              "no": {
+                "id": "three-question-no",
+                "text": "Olsun. Civcivlere bakalım: bir, iki, üç!"
+              }
+            },
+            {
+              "id": "three-star-name",
+              "kind": "name",
+              "text": "{ad}, bunlar ne? Yıldızlar!",
+              "image": "assets/img/learn/star.svg",
+              "count": 3
+            },
+            {
+              "id": "three-star-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç. Üç yıldız! Göz kırpıyorlar.",
+              "image": "assets/img/learn/star.svg",
+              "count": 3
+            },
+            {
+              "id": "three-lemon-name",
+              "kind": "name",
+              "text": "Bunlar limonlar.",
+              "image": "assets/img/learn/lemon.svg",
+              "count": 3
+            },
+            {
+              "id": "three-lemon-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç. Üç limon! Sapsarı.",
+              "image": "assets/img/learn/lemon.svg",
+              "count": 3
+            },
+            {
+              "id": "three-recap",
+              "kind": "recap",
+              "text": "{ad}, üçü öğrendik! Üç çilek, üç havuç, üç civciv, üç yıldız, üç limon.",
+              "image": "assets/img/numbers/three.svg"
+            }
+          ]
+        },
+        {
+          "id": "four",
+          "steps": [
+            {
+              "id": "four-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bu dört.",
+              "image": "assets/img/numbers/four.svg"
+            },
+            {
+              "id": "four-tomato-name",
+              "kind": "name",
+              "text": "Bunlar domatesler.",
+              "image": "assets/img/learn/tomato.svg",
+              "count": 4
+            },
+            {
+              "id": "four-tomato-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört. Dört domates!",
+              "image": "assets/img/learn/tomato.svg",
+              "count": 4
+            },
+            {
+              "id": "four-cucumber-name",
+              "kind": "name",
+              "text": "Bunlar salatalıklar.",
+              "image": "assets/img/learn/cucumber.svg",
+              "count": 4
+            },
+            {
+              "id": "four-cucumber-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört. Dört salatalık!",
+              "image": "assets/img/learn/cucumber.svg",
+              "count": 4
+            },
+            {
+              "id": "four-leaf-name",
+              "kind": "name",
+              "text": "Bunlar yapraklar.",
+              "image": "assets/img/learn/leaf.svg",
+              "count": 4
+            },
+            {
+              "id": "four-leaf-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört. Dört yaprak! Rüzgârla dans ediyorlar.",
+              "image": "assets/img/learn/leaf.svg",
+              "count": 4
+            },
+            {
+              "id": "four-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, yaprakları sever misin?",
+              "image": "assets/img/learn/leaf.svg",
+              "count": 4,
+              "yes": {
+                "id": "four-question-yes",
+                "text": "Ne güzel! Yapraklar hışır hışır."
+              },
+              "no": {
+                "id": "four-question-no",
+                "text": "Olsun. Yapraklara bakalım: bir, iki, üç, dört!"
+              }
+            },
+            {
+              "id": "four-broccoli-name",
+              "kind": "name",
+              "text": "{ad}, bunlar ne? Brokoliler!",
+              "image": "assets/img/learn/broccoli.svg",
+              "count": 4
+            },
+            {
+              "id": "four-broccoli-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört. Dört brokoli!",
+              "image": "assets/img/learn/broccoli.svg",
+              "count": 4
+            },
+            {
+              "id": "four-droplet-name",
+              "kind": "name",
+              "text": "Bunlar damlalar.",
+              "image": "assets/img/learn/droplet.svg",
+              "count": 4
+            },
+            {
+              "id": "four-droplet-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört. Dört damla! Pıt pıt pıt pıt.",
+              "image": "assets/img/learn/droplet.svg",
+              "count": 4
+            },
+            {
+              "id": "four-recap",
+              "kind": "recap",
+              "text": "{ad}, dördü öğrendik! Dört domates, dört salatalık, dört yaprak, dört brokoli, dört damla.",
+              "image": "assets/img/numbers/four.svg"
+            }
+          ]
+        },
+        {
+          "id": "five",
+          "steps": [
+            {
+              "id": "five-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bu beş.",
+              "image": "assets/img/numbers/five.svg"
+            },
+            {
+              "id": "five-ball-name",
+              "kind": "name",
+              "text": "Bunlar toplar.",
+              "image": "assets/img/learn/basketball.svg",
+              "count": 5
+            },
+            {
+              "id": "five-ball-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört, beş. Beş top!",
+              "image": "assets/img/learn/basketball.svg",
+              "count": 5
+            },
+            {
+              "id": "five-eggplant-name",
+              "kind": "name",
+              "text": "Bunlar patlıcanlar.",
+              "image": "assets/img/learn/eggplant.svg",
+              "count": 5
+            },
+            {
+              "id": "five-eggplant-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört, beş. Beş patlıcan!",
+              "image": "assets/img/learn/eggplant.svg",
+              "count": 5
+            },
+            {
+              "id": "five-duck-name",
+              "kind": "name",
+              "text": "Bunlar ördekler.",
+              "image": "assets/img/animals/duck.svg",
+              "count": 5
+            },
+            {
+              "id": "five-duck-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört, beş. Beş ördek! Vak vak.",
+              "image": "assets/img/animals/duck.svg",
+              "count": 5
+            },
+            {
+              "id": "five-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, ördek sever misin?",
+              "image": "assets/img/animals/duck.svg",
+              "count": 5,
+              "yes": {
+                "id": "five-question-yes",
+                "text": "Ne güzel! Beş ördek vak vak diyor."
+              },
+              "no": {
+                "id": "five-question-no",
+                "text": "Olsun. Ördeklere bakalım: bir, iki, üç, dört, beş!"
+              }
+            },
+            {
+              "id": "five-hedgehog-name",
+              "kind": "name",
+              "text": "{ad}, bunlar ne? Kirpiler!",
+              "image": "assets/img/learn/hedgehog.svg",
+              "count": 5
+            },
+            {
+              "id": "five-hedgehog-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört, beş. Beş kirpi!",
+              "image": "assets/img/learn/hedgehog.svg",
+              "count": 5
+            },
+            {
+              "id": "five-heart-name",
+              "kind": "name",
+              "text": "Bunlar kalpler.",
+              "image": "assets/img/learn/purple-heart.svg",
+              "count": 5
+            },
+            {
+              "id": "five-heart-fact",
+              "kind": "fact",
+              "text": "Bir, iki, üç, dört, beş. Beş kalp! Parmaklarımız da beş.",
+              "image": "assets/img/learn/purple-heart.svg",
+              "count": 5
+            },
+            {
+              "id": "five-recap",
+              "kind": "recap",
+              "text": "{ad}, beşi öğrendik! Beş top, beş patlıcan, beş ördek, beş kirpi, beş kalp.",
+              "image": "assets/img/numbers/five.svg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

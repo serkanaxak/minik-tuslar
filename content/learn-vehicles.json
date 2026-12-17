@@ -1,0 +1,422 @@
+{
+  "levels": [
+    {
+      "age": 2,
+      "lang": "tr",
+      "intro": {
+        "id": "intro",
+        "text": "{ad}, şimdi taşıtları öğrenmeye başlıyoruz.",
+        "image": "assets/img/vehicles/car.svg"
+      },
+      "instructionShapes": {
+        "id": "instruction-shapes",
+        "text": "Evet dersen yeşil yuvarlağa, hayır dersen mavi kareye dokun."
+      },
+      "instructionKeys": {
+        "id": "instruction-keys",
+        "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas."
+      },
+      "noAnswer": {
+        "id": "no-answer",
+        "text": "Hadi devam edelim."
+      },
+      "outro": {
+        "id": "outro",
+        "text": "Bugünlük bu kadar.",
+        "image": "assets/img/vehicles/car.svg"
+      },
+      "subtopics": [
+        {
+          "id": "road",
+          "label": "Yolda gidenler",
+          "steps": [
+            {
+              "id": "road-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar yolda gider.",
+              "image": "assets/img/vehicles/car.svg"
+            },
+            {
+              "id": "road-bus-name",
+              "kind": "name",
+              "text": "Bu otobüs.",
+              "image": "assets/img/vehicles/bus.svg"
+            },
+            {
+              "id": "road-bus-fact",
+              "kind": "fact",
+              "text": "Otobüs kocaman. İçinde çok insan var!",
+              "image": "assets/img/vehicles/bus.svg",
+              "item": "bus",
+              "sound": true
+            },
+            {
+              "id": "road-truck-name",
+              "kind": "name",
+              "text": "Bu kamyon.",
+              "image": "assets/img/vehicles/truck.svg"
+            },
+            {
+              "id": "road-truck-fact",
+              "kind": "fact",
+              "text": "Kamyon yük taşır. Ağır mı ağır!",
+              "image": "assets/img/vehicles/truck.svg",
+              "item": "truck",
+              "sound": true
+            },
+            {
+              "id": "road-car-name",
+              "kind": "name",
+              "text": "Bu araba.",
+              "image": "assets/img/vehicles/car.svg"
+            },
+            {
+              "id": "road-car-fact",
+              "kind": "fact",
+              "text": "Araba düt düt der. Kemerimizi takarız, değil mi?",
+              "image": "assets/img/vehicles/car.svg",
+              "item": "car",
+              "sound": true
+            },
+            {
+              "id": "road-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, arabaya binmeyi sever misin?",
+              "image": "assets/img/vehicles/car.svg",
+              "yes": {
+                "id": "road-question-yes",
+                "text": "Ne güzel! Arabada camdan dışarı bakarız."
+              },
+              "no": {
+                "id": "road-question-no",
+                "text": "Olsun. Yürümek de çok güzel!"
+              }
+            },
+            {
+              "id": "road-bicycle-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu bisiklet!",
+              "image": "assets/img/vehicles/bicycle.svg"
+            },
+            {
+              "id": "road-bicycle-fact",
+              "kind": "fact",
+              "text": "Bisikletin iki tekerleği var. Pedal çevir, çevir!",
+              "image": "assets/img/vehicles/bicycle.svg",
+              "item": "bicycle",
+              "sound": true
+            },
+            {
+              "id": "road-motorcycle-name",
+              "kind": "name",
+              "text": "Bu motosiklet.",
+              "image": "assets/img/vehicles/motorcycle.svg"
+            },
+            {
+              "id": "road-motorcycle-fact",
+              "kind": "fact",
+              "text": "Motosiklet brım brım der. Kask takarız!",
+              "image": "assets/img/vehicles/motorcycle.svg",
+              "item": "motorcycle",
+              "sound": true
+            },
+            {
+              "id": "road-recap",
+              "kind": "recap",
+              "text": "{ad}, yolda gidenleri öğrendik! Otobüs, kamyon, araba, bisiklet, motosiklet.",
+              "image": "assets/img/vehicles/car.svg"
+            }
+          ]
+        },
+        {
+          "id": "rail",
+          "label": "Raylarda gidenler",
+          "steps": [
+            {
+              "id": "rail-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar raylarda gider.",
+              "image": "assets/img/vehicles/train.svg"
+            },
+            {
+              "id": "rail-tram-name",
+              "kind": "name",
+              "text": "Bu tramvay.",
+              "image": "assets/img/learn/tram.svg"
+            },
+            {
+              "id": "rail-tram-fact",
+              "kind": "fact",
+              "text": "Tramvay caddede gider. Ding ding, çan çalar!",
+              "image": "assets/img/learn/tram.svg"
+            },
+            {
+              "id": "rail-metro-name",
+              "kind": "name",
+              "text": "Bu metro.",
+              "image": "assets/img/learn/metro.svg"
+            },
+            {
+              "id": "rail-metro-fact",
+              "kind": "fact",
+              "text": "Metro çok hızlı. Vız vız gider!",
+              "image": "assets/img/learn/metro.svg"
+            },
+            {
+              "id": "rail-train-name",
+              "kind": "name",
+              "text": "Bu tren.",
+              "image": "assets/img/vehicles/train.svg"
+            },
+            {
+              "id": "rail-train-fact",
+              "kind": "fact",
+              "text": "Tren çuf çuf der. Rayların üstünde gider!",
+              "image": "assets/img/vehicles/train.svg",
+              "item": "train",
+              "sound": true
+            },
+            {
+              "id": "rail-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, trene binmeyi sever misin?",
+              "image": "assets/img/vehicles/train.svg",
+              "yes": {
+                "id": "rail-question-yes",
+                "text": "Ne güzel! Tren çuf çuf, hadi gidelim."
+              },
+              "no": {
+                "id": "rail-question-no",
+                "text": "Olsun. Bak, tren uzun mu uzun!"
+              }
+            },
+            {
+              "id": "rail-bullet-train-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu hızlı tren!",
+              "image": "assets/img/learn/bullet-train.svg"
+            },
+            {
+              "id": "rail-bullet-train-fact",
+              "kind": "fact",
+              "text": "Hızlı tren ok gibi gider. Vuuu!",
+              "image": "assets/img/learn/bullet-train.svg"
+            },
+            {
+              "id": "rail-locomotive-name",
+              "kind": "name",
+              "text": "Bu lokomotif.",
+              "image": "assets/img/learn/locomotive.svg"
+            },
+            {
+              "id": "rail-locomotive-fact",
+              "kind": "fact",
+              "text": "Lokomotif vagonları çeker. Güçlü mü güçlü!",
+              "image": "assets/img/learn/locomotive.svg"
+            },
+            {
+              "id": "rail-recap",
+              "kind": "recap",
+              "text": "{ad}, raylarda gidenleri öğrendik! Tramvay, metro, tren, hızlı tren, lokomotif.",
+              "image": "assets/img/vehicles/train.svg"
+            }
+          ]
+        },
+        {
+          "id": "air",
+          "label": "Havada olanlar",
+          "steps": [
+            {
+              "id": "air-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar havada.",
+              "image": "assets/img/vehicles/airplane.svg"
+            },
+            {
+              "id": "air-helicopter-name",
+              "kind": "name",
+              "text": "Bu helikopter.",
+              "image": "assets/img/vehicles/helicopter.svg"
+            },
+            {
+              "id": "air-helicopter-fact",
+              "kind": "fact",
+              "text": "Helikopter pırrr der. Pervanesi dönüyor!",
+              "image": "assets/img/vehicles/helicopter.svg",
+              "item": "helicopter",
+              "sound": true
+            },
+            {
+              "id": "air-rocket-name",
+              "kind": "name",
+              "text": "Bu roket.",
+              "image": "assets/img/learn/rocket.svg"
+            },
+            {
+              "id": "air-rocket-fact",
+              "kind": "fact",
+              "text": "Roket yıldızlara kadar uçar. Fışşş!",
+              "image": "assets/img/learn/rocket.svg"
+            },
+            {
+              "id": "air-airplane-name",
+              "kind": "name",
+              "text": "Bu uçak.",
+              "image": "assets/img/vehicles/airplane.svg"
+            },
+            {
+              "id": "air-airplane-fact",
+              "kind": "fact",
+              "text": "Uçak bulutların üstünde uçar. Vııızz!",
+              "image": "assets/img/vehicles/airplane.svg",
+              "item": "airplane",
+              "sound": true
+            },
+            {
+              "id": "air-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, uçağa bakmayı sever misin?",
+              "image": "assets/img/vehicles/airplane.svg",
+              "yes": {
+                "id": "air-question-yes",
+                "text": "Ne güzel! Uçak gökyüzünde el sallıyor."
+              },
+              "no": {
+                "id": "air-question-no",
+                "text": "Olsun. Bak, uçak çok yüksekte!"
+              }
+            },
+            {
+              "id": "air-balloon-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu balon!",
+              "image": "assets/img/learn/balloon.svg"
+            },
+            {
+              "id": "air-balloon-fact",
+              "kind": "fact",
+              "text": "Balon havada süzülür. Rengârenk, bak!",
+              "image": "assets/img/learn/balloon.svg"
+            },
+            {
+              "id": "air-tramway-name",
+              "kind": "name",
+              "text": "Bu teleferik.",
+              "image": "assets/img/learn/tramway.svg"
+            },
+            {
+              "id": "air-tramway-fact",
+              "kind": "fact",
+              "text": "Teleferik dağa çıkar. Yukarıdan her yer görünür!",
+              "image": "assets/img/learn/tramway.svg"
+            },
+            {
+              "id": "air-recap",
+              "kind": "recap",
+              "text": "{ad}, havada olanları öğrendik! Helikopter, roket, uçak, balon, teleferik.",
+              "image": "assets/img/vehicles/airplane.svg"
+            }
+          ]
+        },
+        {
+          "id": "sea",
+          "label": "Denizde gidenler",
+          "steps": [
+            {
+              "id": "sea-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar denizde gider.",
+              "image": "assets/img/vehicles/ship.svg"
+            },
+            {
+              "id": "sea-sailboat-name",
+              "kind": "name",
+              "text": "Bu yelkenli.",
+              "image": "assets/img/learn/sailboat.svg"
+            },
+            {
+              "id": "sea-sailboat-fact",
+              "kind": "fact",
+              "text": "Yelkenli rüzgârla gider. Yelkeni şişkin!",
+              "image": "assets/img/learn/sailboat.svg"
+            },
+            {
+              "id": "sea-speedboat-name",
+              "kind": "name",
+              "text": "Bu sürat teknesi.",
+              "image": "assets/img/learn/speedboat.svg"
+            },
+            {
+              "id": "sea-speedboat-fact",
+              "kind": "fact",
+              "text": "Sürat teknesi hızlı gider. Suyu sıçratır!",
+              "image": "assets/img/learn/speedboat.svg"
+            },
+            {
+              "id": "sea-ship-name",
+              "kind": "name",
+              "text": "Bu gemi.",
+              "image": "assets/img/vehicles/ship.svg"
+            },
+            {
+              "id": "sea-ship-fact",
+              "kind": "fact",
+              "text": "Gemi düüüt der. Kocaman, suda yüzer!",
+              "image": "assets/img/vehicles/ship.svg",
+              "item": "ship",
+              "sound": true
+            },
+            {
+              "id": "sea-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, gemiye bakmayı sever misin?",
+              "image": "assets/img/vehicles/ship.svg",
+              "yes": {
+                "id": "sea-question-yes",
+                "text": "Ne güzel! Gemi düüüt diye selam veriyor."
+              },
+              "no": {
+                "id": "sea-question-no",
+                "text": "Olsun. Bak, gemi dalgalarda sallanıyor!"
+              }
+            },
+            {
+              "id": "sea-ferry-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu vapur!",
+              "image": "assets/img/learn/ferry.svg"
+            },
+            {
+              "id": "sea-ferry-fact",
+              "kind": "fact",
+              "text": "Vapur insanları karşıya geçirir. Martılar da gelir!",
+              "image": "assets/img/learn/ferry.svg"
+            },
+            {
+              "id": "sea-canoe-name",
+              "kind": "name",
+              "text": "Bu kano.",
+              "image": "assets/img/learn/canoe.svg"
+            },
+            {
+              "id": "sea-canoe-fact",
+              "kind": "fact",
+              "text": "Kano küreklerle gider. Çek, çek!",
+              "image": "assets/img/learn/canoe.svg"
+            },
+            {
+              "id": "sea-recap",
+              "kind": "recap",
+              "text": "{ad}, denizde gidenleri öğrendik! Yelkenli, sürat teknesi, gemi, vapur, kano.",
+              "image": "assets/img/vehicles/ship.svg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

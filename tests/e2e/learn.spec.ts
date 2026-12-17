@@ -2,21 +2,25 @@ import { readFileSync } from 'node:fs';
 import { devices, expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { firstPlay, storedSettings } from './helpers';
+import type { Choice } from './helpers';
 
 interface Sub {
   id: string;
   steps: { id: string }[];
 }
-const level = (
-  JSON.parse(
-    readFileSync(
-      new URL('../../content/learn-colors.json', import.meta.url),
-      'utf8',
-    ),
-  ) as { levels: { subtopics: Sub[] }[] }
-).levels[0]!;
-const stepIds = (id: string) =>
-  level.subtopics.find((s) => s.id === id)!.steps.map((s) => s.id);
+const content = (topic: string) =>
+  (
+    JSON.parse(
+      readFileSync(
+        new URL(`../../content/learn-${topic}.json`, import.meta.url),
+        'utf8',
+      ),
+    ) as { levels: { subtopics: Sub[] }[] }
+  ).levels[0]!;
+const stepIds = (id: string, topic = 'colors') =>
+  content(topic)
+    .subtopics.find((s) => s.id === id)!
+    .steps.map((s) => s.id);
 
 // İstekleri servis çalışanı değil sayfa yapsın (ağ denetimi ve ses engelleme).
 test.use({ serviceWorkers: 'block' });
@@ -28,16 +32,21 @@ test.beforeEach(async ({ page }) => {
 const stage = (page: Page) => page.getByRole('main');
 const item = (page: Page) => page.getByTestId('item');
 
-/** Ayarlar: Öğrenme → alt konu → Bitti; sonra ilk oyun. */
-async function setupLearn(page: Page, subtopic: string) {
+/** Ayarlar: Öğrenme → (konu) → alt konu → Bitti; sonra ilk oyun. */
+async function setupLearn(
+  page: Page,
+  subtopic: string,
+  topic: { label: string; id: string } = { label: 'Renkler', id: 'colors' },
+) {
   await page.goto('/');
   await firstPlay(page, [
     ['radio', 'Öğrenme'],
+    ...(topic.id === 'colors' ? [] : ([['radio', topic.label]] as Choice[])),
     ['radio', subtopic],
   ]);
   expect(await storedSettings(page)).toMatchObject({
     mode: 'learn',
-    learn: { topic: 'colors', age: 2 },
+    learn: { topic: topic.id, age: 2 },
   });
 }
 
@@ -191,6 +200,54 @@ test('sarı bitince sıradaki renk (yeşil); "oyun bitsin" ile kapanış', async
   await page.getByTestId('start-button').click();
   await expect(page.getByTestId('dim')).toHaveCount(0);
   await advance(page, 'intro');
+});
+
+test('sayılar: sayı adımında görsel sayı kadar çizilir (count)', async ({
+  page,
+}) => {
+  await blockAudio(page);
+  await setupLearn(page, 'üç', { label: 'Sayılar', id: 'numbers' });
+  const ids = stepIds('three', 'numbers');
+  await walkTo(page, ['intro', ids[0]!]);
+  // Konu adımı tek rakam görseli
+  await expect(page.getByTestId('count-image')).toHaveCount(0);
+  await expect(item(page)).toHaveAttribute('src', /numbers\/three\.svg/);
+  await advance(page, ids[1]!);
+  await expect(page.getByTestId('count-image')).toHaveCount(3);
+  await expect(item(page)).toHaveAttribute('data-step-id', ids[1]!);
+  await advance(page, ids[2]!);
+  await expect(page.getByTestId('count-image')).toHaveCount(3);
+});
+
+test('hayvanlar: grup etiketi ayarlarda görünür, seçilen grup oynar', async ({
+  page,
+}) => {
+  await blockAudio(page);
+  await page.goto('/');
+  await page.getByTestId('settings-button').click();
+  await page.getByRole('radio', { name: 'Öğrenme', exact: true }).click();
+  await page.getByRole('radio', { name: 'Hayvanlar', exact: true }).click();
+  for (const label of [
+    'Çiftlik hayvanları',
+    'Evdeki hayvanlar',
+    'Doğadaki hayvanlar',
+    'Sudaki hayvanlar',
+  ]) {
+    await expect(
+      page.getByRole('radio', { name: label, exact: true }),
+    ).toBeVisible();
+  }
+  // Grup id'si (water) ekranda yok; etiket var.
+  await expect(page.getByRole('radio', { name: 'water' })).toHaveCount(0);
+  await page.getByRole('radio', { name: 'Sudaki hayvanlar' }).click();
+  await page.getByRole('button', { name: 'Bitti' }).click();
+  await page.getByTestId('start-button').click();
+  await page.getByRole('button', { name: 'Atla' }).click();
+  expect(await storedSettings(page)).toMatchObject({
+    learn: { topic: 'animals', subtopic: 'water' },
+  });
+  const ids = stepIds('water', 'animals');
+  await walkTo(page, ['intro', ids[0]!, ids[1]!]);
 });
 
 test.describe('telefon', () => {
