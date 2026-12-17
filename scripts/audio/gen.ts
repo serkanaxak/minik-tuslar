@@ -2,6 +2,7 @@
 // Anahtar yalnız burada, Node'un env-file seçeneğiyle ortamdan okunur; src/ bu dosyayı import edemez.
 import { spawnSync } from 'node:child_process';
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -24,21 +25,24 @@ import {
   parseLoudness,
   trimArgs,
   LEARN_MAX_CALLS,
+  LEARN_RUN_MAX_CALLS,
   LOOK_MAX_CALLS,
   MAX_CALLS,
   NAME_MAX_CALLS,
   ONOMATOPOEIA_STYLE,
+  learnTopics,
   parseArgs,
   planImitations,
   planJobs,
   planLearn,
+  planLearnCopies,
   planLook,
   planName,
   spokenText,
   withinLearnLimit,
   withinLimit,
 } from './lib.ts';
-import type { Imitation, Lang, LearnLevelLike } from './lib.ts';
+import type { Imitation, Lang, LearnLevelLike, LearnRef } from './lib.ts';
 import { createRequester, redact } from './request.ts';
 
 const REQUEST_GAP_MS = 6500;
@@ -131,66 +135,92 @@ function durationSec(file: string): number {
   return Number(r.stdout.trim());
 }
 
-/** Anlatım satırları (F6-C): çocuğun adı metinden çıkarılmış olarak gider. */
-async function generateLearn(
-  args: ReturnType<typeof parseArgs>,
-): Promise<void> {
-  const topic = args.learn!;
+function readLearnLevel(topic: string, age: number): LearnLevelLike {
   const file = join(ROOT, 'content', `learn-${topic}.json`);
   if (!existsSync(file)) fail(`İçerik yok: ${file}`);
   const { levels } = JSON.parse(readFileSync(file, 'utf8')) as {
     levels: LearnLevelLike[];
   };
-  const level = levels.find((l) => l.age === args.age);
-  if (!level) fail(`Seviye yok: ${topic} yaş ${args.age}`);
-  let jobs;
+  const level = levels.find((l) => l.age === age);
+  if (!level) fail(`Seviye yok: ${topic} yaş ${age}`);
+  return level;
+}
+
+/** Anlatım satırları (F6-C, F7-D): konu döngüsü; çocuğun adı metinden çıkarılmış olarak gider. */
+async function generateLearn(
+  args: ReturnType<typeof parseArgs>,
+): Promise<void> {
+  let topics: string[];
   try {
-    jobs = planLearn(ROOT, topic, level, args, existsSync);
+    topics = learnTopics(args.learn!, args.subtopic);
   } catch (e) {
     fail((e as Error).message);
   }
-  const dir = join(
-    ROOT,
-    'public/assets/audio',
-    level.lang,
-    'learn',
-    topic,
-    `age${level.age}`,
-  );
-  const existing = existsSync(dir)
-    ? readdirSync(dir).filter((f) => f.endsWith('.mp3')).length
-    : 0;
-  if (!withinLearnLimit(existing, jobs.length))
-    fail(
-      `${existing} var + ${jobs.length} yeni çağrı, sınır ${LEARN_MAX_CALLS}. Serkan onayı gerekir.`,
+  // Ortak satırlar renk dosyasından kopyalanır (metin eşitse); çağrı sayılmaz.
+  const ref: LearnRef = {
+    topic: 'colors',
+    level: readLearnLevel('colors', args.age),
+  };
+  const request = webRequester(LEARN_RUN_MAX_CALLS);
+  let files = 0;
+  for (const topic of topics) {
+    const level = readLearnLevel(topic, args.age);
+    const opts = { ...args, ref };
+    let jobs;
+    let copies;
+    try {
+      jobs = planLearn(ROOT, topic, level, opts, existsSync);
+      copies = planLearnCopies(ROOT, topic, level, opts, existsSync);
+    } catch (e) {
+      fail((e as Error).message);
+    }
+    const dir = join(
+      ROOT,
+      'public/assets/audio',
+      level.lang,
+      'learn',
+      topic,
+      `age${level.age}`,
     );
-  const request = webRequester(LEARN_MAX_CALLS - existing);
-  console.log(
-    `Model ${MODEL}, ses ${args.voice}, ${jobs.length} anlatım dosyası (var olan ${existing}).`,
-  );
-  const over: string[] = [];
-  const report: string[] = [];
-  for (const [i, j] of jobs.entries()) {
-    if (i > 0) await setTimeout(REQUEST_GAP_MS);
-    toMp3(
-      await synth(
-        request,
-        j.text,
-        args.voice,
-        level.lang,
-        args.languageCode,
-        j.style,
-      ),
-      j.dest,
+    const existing = existsSync(dir)
+      ? readdirSync(dir).filter((f) => f.endsWith('.mp3')).length
+      : 0;
+    if (!withinLearnLimit(existing, jobs.length + copies.length))
+      fail(
+        `${topic}: ${existing} var + ${jobs.length + copies.length} yeni dosya, sınır ${LEARN_MAX_CALLS}. Serkan onayı gerekir.`,
+      );
+    for (const c of copies) {
+      mkdirSync(dirname(c.dest), { recursive: true });
+      copyFileSync(c.src, c.dest);
+      console.log(`kopyalandı: ${c.dest}`);
+    }
+    console.log(
+      `${topic}: model ${MODEL}, ses ${args.voice}, ${jobs.length} üretim, ${copies.length} kopya (var olan ${existing}).`,
     );
-    const sec = durationSec(j.dest);
-    report.push(`${j.id} ${sec.toFixed(1)} sn`);
-    if (sec > j.maxSeconds) over.push(`${j.id} ${sec.toFixed(1)} sn`);
-    console.log(`yazıldı: ${j.dest} (${sec.toFixed(1)} sn)`);
+    const over: string[] = [];
+    for (const [i, j] of jobs.entries()) {
+      if (files++ > 0 || i > 0) await setTimeout(REQUEST_GAP_MS);
+      toMp3(
+        await synth(
+          request,
+          j.text,
+          args.voice,
+          level.lang,
+          args.languageCode,
+          j.style,
+        ),
+        j.dest,
+      );
+      const sec = durationSec(j.dest);
+      if (sec > j.maxSeconds) over.push(`${j.id} ${sec.toFixed(1)} sn`);
+      console.log(`yazıldı: ${j.dest} (${sec.toFixed(1)} sn)`);
+    }
+    if (over.length)
+      console.warn(
+        `UYARI: ${topic} süre sınırını aşan satırlar: ${over.join(', ')}`,
+      );
   }
-  console.log(`Çağrı: ${request.calls()}, dosya: ${jobs.length}.`);
-  if (over.length)
-    console.warn(`UYARI: süre sınırını aşan satırlar: ${over.join(', ')}`);
+  console.log(`Çağrı (toplam): ${request.calls()}.`);
 }
 
 /** "Bak!" / "Look!" (D-041): ad Gemini'ye gitmez. */

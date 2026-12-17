@@ -9,8 +9,8 @@ import type { LearnStep, LearnText } from './learn';
 
 const root = join(__dirname, '../..');
 const topics: TopicId[] = ['colors', 'animals', 'vehicles', 'numbers'];
-/** Ses dosyaları üretilmiş konular (yenileri F7-D'de gelir). */
-const withAudio: TopicId[] = ['colors'];
+/** Sesi tamam konular (taşıt ve sayılar F7-D devamında: Gemini günlük kotası doldu). */
+const withAudio: TopicId[] = ['colors', 'animals'];
 
 const questions = (list: readonly LearnStep[]) =>
   list.flatMap((s) => (s.kind === 'question' ? [s] : []));
