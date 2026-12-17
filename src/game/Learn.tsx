@@ -134,7 +134,30 @@ export function Learn({
       onPointerDown={(e) => press(e, { source: 'other' })}
     >
       <div className="learn-main">
-        {step ? (
+        {step?.count && step.count > 1 ? (
+          <div
+            key={step.id}
+            className="learn-count"
+            data-testid="item"
+            data-step-id={step.id}
+            role="img"
+            aria-label={step.text.replace('{ad}, ', '')}
+            style={
+              { '--columns': Math.min(step.count, 5) } as React.CSSProperties
+            }
+          >
+            {Array.from({ length: step.count }, (_, i) => (
+              <img
+                key={i}
+                data-testid="count-image"
+                src={`${import.meta.env.BASE_URL}${step.image}`}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+              />
+            ))}
+          </div>
+        ) : step ? (
           <img
             key={step.id}
             className="item"

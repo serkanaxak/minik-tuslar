@@ -1,7 +1,9 @@
+import { getTopic } from '../content';
 import type { TopicId } from '../content';
 import { ANSWER_IMAGES } from '../content/learn';
 import type {
   AnswerMode,
+  StepExtras,
   LearnLevel,
   LearnLine,
   LearnStep,
@@ -13,8 +15,9 @@ import type { ProfileSettings } from './settings';
 /** Öğrenme modu kuralları (D-031..D-037). Saf: saat ve girdi dışarıdan gelir. */
 
 export type ScriptStep = LearnLine &
+  StepExtras &
   (
-    | { kind: 'intro' | 'outro' | 'color' | 'name' | 'fact' | 'recap' }
+    | { kind: 'intro' | 'outro' | 'subject' | 'name' | 'fact' | 'recap' }
     | {
         kind: 'question';
         answer: AnswerMode;
@@ -275,6 +278,12 @@ export function inputKind(mode: AnswerMode, raw: RawPress): LearnInput {
   return { kind: 'other' };
 }
 
+/** `sound` adımında konu öğesinin doğal sesi; yoksa null (D-045). */
+export function stepSound(topic: TopicId, step: StepExtras): string | null {
+  if (!step.sound || !step.item) return null;
+  return getTopic(topic).items.find((i) => i.id === step.item)?.sound ?? null;
+}
+
 /** Ses yolu sözleşmesi (D-032) */
 export function learnClipPath(
   lang: 'tr' | 'en',
@@ -312,6 +321,8 @@ export function learnPreload(
   const play = (step: ScriptStep) => {
     images.push(step.image);
     clip(step.id);
+    const natural = stepSound(topic, step);
+    if (natural) audio.push(natural);
     if (step.kind !== 'question') return;
     images.push(ANSWER_IMAGES[step.answer].yes, ANSWER_IMAGES[step.answer].no);
     clip(script.instructions[step.answer].id);

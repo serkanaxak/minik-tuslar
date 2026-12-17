@@ -18,16 +18,29 @@ export interface LearnLine extends LearnText {
 /** Cevap yolu (D-037): ekrandaki iki şekil ya da Boşluk/Enter */
 export type AnswerMode = 'shapes' | 'keys';
 
+/** Adımın isteğe bağlı alanları (D-044, D-045) */
+export interface StepExtras {
+  /** 1-10: görsel o kadar tekrar çizilir */
+  count?: number;
+  /** Görseli olan konu öğesinin id'si (doğal ses için) */
+  item?: string;
+  /** Satırdan sonra `item`in doğal sesi çalar */
+  sound?: true;
+}
+
 export type LearnStep = LearnLine &
+  StepExtras &
   (
-    | { kind: 'color' | 'name' | 'fact' | 'recap' }
+    | { kind: 'subject' | 'name' | 'fact' | 'recap' }
     | { kind: 'question'; answer: AnswerMode; yes: LearnText; no: LearnText }
   );
 
 export interface LearnSubtopic {
-  /** Konudaki öğe id'si */
+  /** Konudaki öğe id'si ya da grup id'si (ASCII, öğe id'leriyle çakışmaz) */
   id: string;
-  /** color, örnek çiftleri (name + fact), bir question, sonda recap */
+  /** Ayarlardaki ad; yoksa öğenin tr adı (D-045) */
+  label?: string;
+  /** subject, örnek çiftleri (name + fact), bir question, sonda recap */
   steps: readonly LearnStep[];
 }
 

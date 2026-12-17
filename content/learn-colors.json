@@ -31,7 +31,7 @@
           "steps": [
             {
               "id": "red-color",
-              "kind": "color",
+              "kind": "subject",
               "text": "{ad}, bak! Bu kırmızı.",
               "image": "assets/img/colors/red.svg"
             },
@@ -123,7 +123,7 @@
           "steps": [
             {
               "id": "orange-color",
-              "kind": "color",
+              "kind": "subject",
               "text": "{ad}, sıra turuncuda. Bu turuncu.",
               "image": "assets/img/colors/orange.svg"
             },
@@ -215,7 +215,7 @@
           "steps": [
             {
               "id": "yellow-color",
-              "kind": "color",
+              "kind": "subject",
               "text": "{ad}, bak! Bu sarı.",
               "image": "assets/img/colors/yellow.svg"
             },
@@ -307,7 +307,7 @@
           "steps": [
             {
               "id": "green-color",
-              "kind": "color",
+              "kind": "subject",
               "text": "Bak, yeni bir renk! Bu yeşil.",
               "image": "assets/img/colors/green.svg"
             },
@@ -399,7 +399,7 @@
           "steps": [
             {
               "id": "blue-color",
-              "kind": "color",
+              "kind": "subject",
               "text": "{ad}, gel bakalım! Bu mavi.",
               "image": "assets/img/colors/blue.svg"
             },
@@ -491,7 +491,7 @@
           "steps": [
             {
               "id": "purple-color",
-              "kind": "color",
+              "kind": "subject",
               "text": "{ad}, sırada mor var. Bu mor.",
               "image": "assets/img/colors/purple.svg"
             },
@@ -583,7 +583,7 @@
           "steps": [
             {
               "id": "pink-color",
-              "kind": "color",
+              "kind": "subject",
               "text": "Şimdi pembeye bakalım. Bu pembe.",
               "image": "assets/img/colors/pink.svg"
             },
@@ -675,7 +675,7 @@
           "steps": [
             {
               "id": "brown-color",
-              "kind": "color",
+              "kind": "subject",
               "text": "{ad}, yeni renge bak! Bu kahverengi.",
               "image": "assets/img/colors/brown.svg"
             },

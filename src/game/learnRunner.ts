@@ -10,6 +10,7 @@ import {
   learnPress,
   learnTick,
   lineClips,
+  stepSound,
 } from '../domain/learn';
 import type {
   LearnEffect,
@@ -24,6 +25,9 @@ import type {
  * cevap alınmaz). Ses hiç dönmezse oyun bu süreden sonra yine sürer.
  */
 const LOADING_CAP_MS = 30000;
+
+/** Söylenecek parça: anlatım satırı ya da doğal ses yolu */
+type Part = LearnText | { naturalPath: string };
 
 export interface View {
   step: ScriptStep | null;
@@ -80,7 +84,7 @@ export function createLearnRunner({
   /** Cihazdaki ad sesi; yoksa satır adsız çalar (D-036). */
   let nameClip: string | null = null;
   /** Son söylenen satır: ara verilirse dönüşte baştan söylenir. */
-  let last: { line: string; lines: readonly LearnText[] } | null = null;
+  let last: { line: string; parts: readonly Part[] } | null = null;
   let interrupted = false;
 
   function show(patch: Partial<View>) {
@@ -103,17 +107,19 @@ export function createLearnRunner({
     );
   }
 
-  function say(line: string, lines: readonly LearnText[]) {
-    last = { line, lines };
+  function say(line: string, parts: readonly Part[]) {
+    last = { line, parts };
     const mine = ++token;
-    const clips = lines.flatMap((l) =>
-      lineClips(
-        {
-          text: l.text,
-          clip: learnClipPath(level.lang, topic, level.age, l.id),
-        },
-        nameClip,
-      ),
+    const clips = parts.flatMap((l) =>
+      'naturalPath' in l
+        ? [l.naturalPath]
+        : lineClips(
+            {
+              text: l.text,
+              clip: learnClipPath(level.lang, topic, level.age, l.id),
+            },
+            nameClip,
+          ),
     );
     state = { ...state, holdUntil: Date.now() + LOADING_CAP_MS };
     show({ line, speaking: true });
@@ -137,7 +143,12 @@ export function createLearnRunner({
         const mode =
           step.kind === 'question' ? answerMode(step, isTouch()) : null;
         show({ step, mode, open: mode !== null, hints: 0 });
-        say(step.id, mode ? [step, script.instructions[mode]] : [step]);
+        const natural = stepSound(topic, step);
+        say(step.id, [
+          step,
+          ...(natural ? [{ naturalPath: natural }] : []),
+          ...(mode ? [script.instructions[mode]] : []),
+        ]);
         break;
       }
       case 'answer':
@@ -193,7 +204,7 @@ export function createLearnRunner({
       }
       if (interrupted && last) {
         interrupted = false;
-        say(last.line, last.lines);
+        say(last.line, last.parts);
         return;
       }
       if (state.question) {

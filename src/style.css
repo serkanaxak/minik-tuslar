@@ -114,6 +114,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .item,
+  .learn-count,
   .dot {
     animation-name: item-fade;
   }
@@ -349,6 +350,18 @@ body {
 
 .learn-main .item {
   max-height: 100%;
+}
+
+.learn-count {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 15vmin);
+  gap: 2vmin;
+  animation: item-in 350ms ease-out both;
+}
+
+.learn-count img {
+  width: 15vmin;
+  height: 15vmin;
 }
 
 .targets {
