@@ -813,7 +813,7 @@
       "id": "F7-C",
       "phase": "F7",
       "title": "Öğrenme içerik modelini genelle: konu adımı (subject), sayım (count), doğal ses, grup etiketi",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [],
       "risk": "high",
