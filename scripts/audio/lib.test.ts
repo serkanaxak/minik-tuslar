@@ -15,6 +15,7 @@ import {
   learnLines,
   learnOutputPath,
   learnSpokenText,
+  learnTopics,
   measureArgs,
   parseLoudness,
   outputPath,
@@ -22,6 +23,7 @@ import {
   planImitations,
   planJobs,
   planLearn,
+  planLearnCopies,
   planLook,
   planName,
   shouldSkip,
@@ -339,5 +341,76 @@ describe('"Bak!" / "Look!" (D-041)', () => {
     ]);
     expect(planLook('/r', { force: false }, () => true)).toEqual([]);
     expect(parseArgs(['--look']).look).toBe(true);
+  });
+});
+
+describe('ortak satır kopyalama ve konu döngüsü (F7-D)', () => {
+  const colors = getLearnLevel('colors', 2)!;
+  const animals = getLearnLevel('animals', 2)!;
+  const ref = { topic: 'colors', level: colors };
+  const opts = { only: null, force: false, subtopic: null, ref };
+  const srcOnly = (p: string) => p.includes('/colors/');
+
+  it('metni aynı dört ortak satır kopyalanır, giriş (farklı metin) üretilir', () => {
+    const copies = planLearnCopies('/r', 'animals', animals, opts, srcOnly);
+    expect(copies.map((c) => c.id).sort()).toEqual([
+      'instruction-keys',
+      'instruction-shapes',
+      'no-answer',
+      'outro',
+    ]);
+    expect(copies[0]!.src).toContain('/learn/colors/age2/');
+    expect(copies[0]!.dest).toContain('/learn/animals/age2/');
+    const jobs = planLearn('/r', 'animals', animals, opts, srcOnly);
+    const ids = jobs.map((j) => j.id);
+    expect(ids).toContain('intro');
+    expect(ids).not.toContain('no-answer');
+    expect(ids).not.toContain('outro');
+  });
+
+  it('metin farklıysa kopyalamaz, üretir', () => {
+    const changed = {
+      ...animals,
+      noAnswer: { ...animals.noAnswer, text: 'Başka bir cümle.' },
+    };
+    const copies = planLearnCopies('/r', 'animals', changed, opts, srcOnly);
+    expect(copies.map((c) => c.id)).not.toContain('no-answer');
+    const jobs = planLearn('/r', 'animals', changed, opts, srcOnly);
+    expect(jobs.map((j) => j.id)).toContain('no-answer');
+  });
+
+  it('kaynak dosya yoksa üretir; hedef varsa kopyalamaz; renk kendine kopyalamaz', () => {
+    const none = () => false;
+    expect(planLearnCopies('/r', 'animals', animals, opts, none)).toEqual([]);
+    expect(
+      planLearn('/r', 'animals', animals, opts, none).map((j) => j.id),
+    ).toContain('outro');
+    const destExists = (p: string) =>
+      p.includes('/colors/') || p.endsWith('/animals/age2/outro.mp3');
+    expect(
+      planLearnCopies('/r', 'animals', animals, opts, destExists).map(
+        (c) => c.id,
+      ),
+    ).not.toContain('outro');
+    expect(planLearnCopies('/r', 'colors', colors, opts, () => true)).toEqual(
+      [],
+    );
+  });
+
+  it('kopya çağrı sayılmaz: toplam iş = satırlar - kopyalar', () => {
+    const all = learnLines(animals, null).length;
+    const jobs = planLearn('/r', 'animals', animals, opts, srcOnly);
+    expect(jobs).toHaveLength(all - 4);
+  });
+
+  it('konu döngüsü', () => {
+    expect(learnTopics('animals, vehicles,numbers,animals', null)).toEqual([
+      'animals',
+      'vehicles',
+      'numbers',
+    ]);
+    expect(() => learnTopics('animals,vehicles', 'farm')).toThrow(/tek konu/);
+    expect(learnTopics('animals', 'farm')).toEqual(['animals']);
+    expect(() => learnTopics(' , ', null)).toThrow();
   });
 });

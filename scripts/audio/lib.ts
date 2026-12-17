@@ -342,6 +342,8 @@ export const LEARN_QUESTION_STYLE = `${LEARN_STYLE}; bu bir soru: sonunda yumuş
 
 /** Anlatım üretiminin çağrı sınırı: iki anahtar toplamı (D-038). */
 export const LEARN_MAX_CALLS = 160;
+/** Tek komutun toplam çağrı sınırı (D-045: F7-D 240, konular arası). */
+export const LEARN_RUN_MAX_CALLS = 240;
 /** Süre sınırları, sn (D-039): cümle 6, özet 10,5. */
 export const LEARN_MAX_SECONDS = 6;
 export const LEARN_RECAP_MAX_SECONDS = 10.5;
@@ -432,20 +434,95 @@ export function learnLines(
   return lines;
 }
 
-/** Üretilecek anlatım dosyaları; var olanlar atlanır (--force ile atlanmaz). */
+/** Renk konusundaki ortak satırlarla aynı metinli satırlar kopyalanır (F7-D). */
+export interface LearnRef {
+  topic: string;
+  level: LearnLevelLike;
+}
+
+export interface LearnCopy {
+  id: string;
+  src: string;
+  dest: string;
+}
+
+export interface LearnOpts {
+  only: string | null;
+  force: boolean;
+  subtopic: string | null;
+  /** karşılaştırma konusu (renkler); yoksa kopyalama yok */
+  ref?: LearnRef | null;
+}
+
+/** Ortak satırlar (yönerge, "Hadi devam edelim.", "Bugünlük bu kadar."): id ve metin birebir aynıysa. */
+function sharedLines(level: LearnLevelLike): LearnTextLike[] {
+  return [
+    level.instructionShapes,
+    level.instructionKeys,
+    level.noAnswer,
+    level.outro,
+  ];
+}
+
+function copySources(
+  root: string,
+  topic: string,
+  level: LearnLevelLike,
+  opts: LearnOpts,
+  exists: (path: string) => boolean,
+): Map<string, string> {
+  const out = new Map<string, string>();
+  const ref = opts.ref;
+  if (!ref || ref.topic === topic || ref.level.lang !== level.lang) return out;
+  const theirs = new Map(sharedLines(ref.level).map((l) => [l.id, l.text]));
+  for (const l of sharedLines(level)) {
+    if (theirs.get(l.id) !== l.text) continue;
+    const src = learnOutputPath(
+      root,
+      ref.level.lang,
+      ref.topic,
+      ref.level.age,
+      l.id,
+    );
+    if (exists(src)) out.set(l.id, src);
+  }
+  return out;
+}
+
+/** Çağrısız kopyalanacak ortak satırlar; var olan hedef atlanır (--force atlamaz). */
+export function planLearnCopies(
+  root: string,
+  topic: string,
+  level: LearnLevelLike,
+  opts: LearnOpts,
+  exists: (path: string) => boolean,
+): LearnCopy[] {
+  const copies: LearnCopy[] = [];
+  for (const [id, src] of copySources(root, topic, level, opts, exists)) {
+    if (opts.only && opts.only !== id) continue;
+    if (opts.subtopic) continue;
+    const dest = learnOutputPath(root, level.lang, topic, level.age, id);
+    if (!shouldSkip(exists(dest), opts.force)) copies.push({ id, src, dest });
+  }
+  return copies;
+}
+
+/** Üretilecek anlatım dosyaları; var olanlar ve kopyalananlar atlanır (--force var olanı atlamaz). */
 export function planLearn(
   root: string,
   topic: string,
   level: LearnLevelLike,
-  opts: { only: string | null; force: boolean; subtopic: string | null },
+  opts: LearnOpts,
   exists: (path: string) => boolean,
 ): LearnJob[] {
+  const copied = copySources(root, topic, level, opts, exists);
   const lines = learnLines(level, opts.subtopic).filter(
     (l) => !opts.only || opts.only === l.id,
   );
   if (opts.only && lines.length === 0)
     throw new Error(`Satır yok: ${opts.only}`);
   return lines
+    .filter((l) => !copied.has(l.id))
     .map((l) => {
       const text = learnSpokenText(l.text);
       return {
@@ -457,6 +534,22 @@ export function planLearn(
       };
     })
     .filter((j) => !shouldSkip(exists(j.dest), opts.force));
+}
+
+/** `--learn animals,vehicles,numbers`: konu döngüsü; alt konu yalnız tek konuyla. */
+export function learnTopics(learn: string, subtopic: string | null): string[] {
+  const topics = [
+    ...new Set(
+      learn
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean),
+    ),
+  ];
+  if (topics.length === 0) throw new Error('--learn bir konu ister');
+  if (topics.length > 1 && subtopic)
+    throw new Error('--subtopic yalnız tek konuyla kullanılır');
+  return topics;
 }
 
 /** Önceden üretilmiş dosyalar da sayılır: sınır toplamdır (D-038). */
