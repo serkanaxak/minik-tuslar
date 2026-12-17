@@ -2,8 +2,8 @@
 <!-- ≤40 satır. Ayrıntı backlog.json, plans/ ve decisions.md'de. -->
 
 ## Şimdi
-- F6 (öğrenme modu) kapandı; Serkan 2026-12-17'de cihazda denedi (F6-S1). Faz onayı bekliyor.
-- Sıradaki iş: F7 faz planı (F7-A hayvan/taşıt/sayı öğrenme içeriği, F7-B hazır ad paketi), yeni oturumda /devam
+- F6 (öğrenme modu) kapandı; Serkan 2026-12-17'de cihazda denedi (F6-S1) ve fazı onayladı.
+- F7 planlandı (docs/plans/F7, D-043..D-045). Sıra: F7-C model → F7-A metin/görsel → F7-D sesler ‖ F7-B ad paketi → F7-E → F7-S1. F7-C bitti (model genellendi, PR açık). Sıradaki iş: F7-A, /devam
 - Üretim adresi: https://minik-tuslar.pages.dev
 - Açık PR: yok
 

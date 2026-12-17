@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getLearnLevel } from '../content/learn';
+import type { LearnLevel } from '../content/learn';
 import {
   INITIAL_LEARN_STATE,
   answerMode,
@@ -9,6 +10,7 @@ import {
   learnScript,
   learnTick,
   lineClips,
+  stepSound,
 } from './learn';
 import type { LearnEffect, LearnScript, LearnState } from './learn';
 import { DEFAULT_SETTINGS, MAX_COOLDOWN_MS, preloadPlan } from './settings';
@@ -406,5 +408,107 @@ describe('learnPress: kenar durumlar (F6-B incelemesi)', () => {
       script,
     );
     expect(next.effect.type).toBe('showStep');
+  });
+});
+
+/** Sahte seviye (content/ değil): grup alt konusu, sayım, doğal ses (D-044, D-045). */
+const text = (id: string) => ({ id, text: id });
+const fixture: LearnLevel = {
+  age: 2,
+  lang: 'tr',
+  intro: { ...text('intro'), image: 'i.svg' },
+  instructionShapes: text('is'),
+  instructionKeys: text('ik'),
+  noAnswer: text('na'),
+  outro: { ...text('outro'), image: 'o.svg' },
+  subtopics: [
+    {
+      id: 'farm',
+      label: 'Çiftlik hayvanları',
+      steps: [
+        { ...text('farm-s'), kind: 'subject', image: 'f.svg' },
+        {
+          ...text('cow-name'),
+          kind: 'name',
+          image: 'cow.svg',
+          item: 'cow',
+          sound: true,
+        },
+        { ...text('cow-fact'), kind: 'fact', image: 'cow.svg', count: 3 },
+        { ...text('farm-r'), kind: 'recap', image: 'f.svg' },
+      ],
+    },
+    {
+      id: 'pets',
+      steps: [
+        { ...text('pets-s'), kind: 'subject', image: 'p.svg' },
+        { ...text('cat-name'), kind: 'name', image: 'cat.svg' },
+        { ...text('cat-fact'), kind: 'fact', image: 'cat.svg' },
+        { ...text('pets-r'), kind: 'recap', image: 'p.svg' },
+      ],
+    },
+  ],
+};
+
+describe('learnScript: grup alt konusu (fixture)', () => {
+  it('grup id ile seçilir; stop yalnız o grup', () => {
+    const s = learnScript(
+      fixture,
+      learnOf({ subtopic: 'farm', onEnd: 'stop' }),
+    );
+    expect(ids(s)).toEqual([
+      'intro',
+      'farm-s',
+      'cow-name',
+      'cow-fact',
+      'farm-r',
+    ]);
+  });
+
+  it('next: sıradaki grup, sondan başa', () => {
+    const s = learnScript(fixture, learnOf({ subtopic: 'pets' }));
+    expect(ids(s).slice(1)).toEqual([
+      'pets-s',
+      'cat-name',
+      'cat-fact',
+      'pets-r',
+      'farm-s',
+      'cow-name',
+      'cow-fact',
+      'farm-r',
+    ]);
+  });
+
+  it('karışık sıra yeni alanlardan etkilenmez', () => {
+    expect(ids(learnScript(fixture, learnOf({}))).slice(1)).toEqual([
+      'farm-s',
+      'cow-name',
+      'cow-fact',
+      'pets-s',
+      'cat-name',
+      'cat-fact',
+    ]);
+  });
+
+  it('count ve sound adıma taşınır', () => {
+    const s = learnScript(fixture, learnOf({ subtopic: 'farm' }));
+    expect(s.steps.find((x) => x.id === 'cow-fact')).toMatchObject({
+      count: 3,
+    });
+    expect(s.steps.find((x) => x.id === 'cow-name')).toMatchObject({
+      sound: true,
+      item: 'cow',
+    });
+  });
+});
+
+describe('stepSound', () => {
+  it('sound adımında öğenin doğal sesi; yoksa ya da sound yoksa null', () => {
+    expect(stepSound('animals', { sound: true, item: 'cow' })).toBe(
+      'assets/sfx/animals/cow.mp3',
+    );
+    expect(stepSound('animals', { item: 'cow' })).toBeNull();
+    expect(stepSound('animals', { sound: true, item: 'nope' })).toBeNull();
+    expect(stepSound('colors', { sound: true, item: 'red' })).toBeNull();
   });
 });

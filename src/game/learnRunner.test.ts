@@ -80,3 +80,62 @@ describe('öğrenme yürütücüsü: ad sesi', () => {
     }
   });
 });
+
+describe('öğrenme yürütücüsü: doğal ses', () => {
+  it('sound adımında ses dizisi satır + doğal ses; bekleme dizi bitişine kadar', async () => {
+    const text = (id: string) => ({ id, text: id });
+    const level = {
+      age: 2,
+      lang: 'tr' as const,
+      intro: { ...text('intro'), image: 'i.svg' },
+      instructionShapes: text('is'),
+      instructionKeys: text('ik'),
+      noAnswer: text('na'),
+      outro: { ...text('outro'), image: 'o.svg' },
+      subtopics: [
+        {
+          id: 'farm',
+          steps: [
+            {
+              ...text('cow-name'),
+              kind: 'name' as const,
+              image: 'cow.svg',
+              item: 'cow',
+              sound: true as const,
+            },
+          ],
+        },
+      ],
+    };
+    const audio = {
+      playItem: vi.fn(async () => null),
+      playClips: vi.fn(async () => 6000),
+      stop: vi.fn(),
+    };
+    let view = EMPTY_VIEW;
+    const runner = createLearnRunner({
+      topic: 'animals',
+      level,
+      script: learnScript(level, { learn: { ...DEFAULT_SETTINGS.learn } }),
+      cooldownMs: 2000,
+      audio,
+      isTouch: () => false,
+      onView: (v) => (view = v),
+      onBubble: () => {},
+    });
+    runner.setActive(true);
+    runner.press({ source: 'other' });
+    await vi.advanceTimersByTimeAsync(7000);
+    audio.playClips.mockClear();
+    // sıradaki: cow-name
+    runner.press({ source: 'other' });
+    expect(audio.playClips).toHaveBeenCalledWith([
+      'assets/audio/tr/learn/animals/age2/cow-name.mp3',
+      'assets/sfx/animals/cow.mp3',
+    ]);
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(view.speaking).toBe(true);
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(view.speaking).toBe(false);
+  });
+});

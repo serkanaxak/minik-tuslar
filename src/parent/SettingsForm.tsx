@@ -121,7 +121,10 @@ function LearnFields({ settings, onChange }: FieldProps) {
           ['', tr.subtopicMixed] as const,
           ...level.subtopics.map(
             (s) =>
-              [s.id, items.find((i) => i.id === s.id)?.tr ?? s.id] as const,
+              [
+                s.id,
+                s.label ?? items.find((i) => i.id === s.id)?.tr ?? s.id,
+              ] as const,
           ),
         ]}
         onSelect={(id) => set({ subtopic: id || null })}

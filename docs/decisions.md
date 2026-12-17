@@ -45,6 +45,7 @@
 ### D-039 — Anlatım sesi süre ve boyut sınırları (2026-12-16)
 **Karar (Serkan):** İlk parti (sarı) dinlendi; ton, hız ve aksan onaylandı. Cümle sesi ≤ 6 sn, özet ≤ 10,5 sn (D-032'deki 5 ve 7 sn'nin yerine). Dosya ≤ 60 KB, özet dosyası ≤ 90 KB. Öğrenme varlıklarının toplamı (ses + öğrenme görselleri) ≤ 4 MB (önceki 2,5 MB'ın yerine). Yeniden kodlama yok.
 **Gerekçe:** Onaylanan tonda yönerge, "hayır" cevabı ve özet doğal olarak daha uzun; hızlandırmak ya da bit hızını düşürmek sesi bozardı.
+**Yerini aldı: D-045** (yalnız öğrenme toplamı 4 MB sınırı; süre ve dosya sınırları geçerli).
 
 ### D-040 — Kurulumsuz başlat ekranı ve tek sayfa ayarlar (2026-12-16)
 **Karar (Serkan):** Kurulum sihirbazı yok. Tek, kaydırmasız başlat ekranı: üstte yuvarlak oynat düğmesi ve "Oyuna başla", altında "Ayarlar" ve "Nasıl oynanır". İlk "Oyuna başla" "Nasıl oynanır"ı "Atla" ile gösterir, sonra doğrudan başlar (`app.howToSeen`). Ayarlar tek sayfa, mod en üstte; öğrenmeye ek seçim gerekmeden geçilir: `learn.topic` (varsayılan `colors`) serbest konulardan bağımsız. İlk oyundan önce ayarlar kilitsiz, sonra kilit sorusu (Serkan'a söylenen varsayım).
@@ -57,3 +58,15 @@
 ### D-042 — Ertelenenler: hazır ad paketi, diğer konularda öğrenme (2026-12-16)
 **Karar (Serkan):** Hazır ad paketi seçildi ama üretimi ertelendi: yaygın Türkçe adlar anlatıcı sesiyle önceden üretilir, paket bütünüyle indirilir, seçilen ad cihazdan çıkmaz; listede olmayan ad için ebeveyn kaydı. Hayvanlar, taşıtlar ve sayılar için öğrenme modu F6-F..H'den sonra ayrı fazda (F7), metinleri Serkan onaylar.
 **Gerekçe:** Önce cihaz denemesindeki hata ve akış sorunları.
+
+### D-043 — Hazır ad paketinin gizlilik biçimi (2026-12-17)
+**Karar:** Ad listesi ve dizin (id → bayt aralığı, boyut, özet) uygulama paketinde; eşleşme cihazda. Paket tek sabit dosya (`assets/names/tr/names.bin`), yalnız ebeveyn "hazır sesi kullan" deyince tek istekle, Range olmadan bütünüyle indirilir; adres ve başlıklar addan bağımsız. Seçilen ses `recordings` `learn.name`'e yazılır, paket saklanmaz; service worker önbelleğine girmez.
+**Gerekçe:** D-042 "seçilen ad cihazdan çıkmaz": sunucu hangi adın seçildiğini istekten çıkaramaz; herkese 1-2 MB önbellek yükü bindirilmez.
+
+### D-044 — Öğrenme içerik modelinin genellenmesi (2026-12-17)
+**Karar:** Alt konunun ilk adımı `kind: "subject"` (renkteki `color` yerine; adım id'leri ve ses yolları değişmez). Adımda isteğe bağlı `count` (görsel o kadar tekrar, sayılar) ve doğal ses işareti; alt konuda isteğe bağlı `label` (öğe olmayan grup alt konusu için). D-032'nin "alt konu id = öğe id'si" kuralı grup alt konularında `label` ile gevşer. Kurallar (D-034, D-036) konudan bağımsız kalır.
+**Gerekçe:** Hayvan/taşıt grupları ve sayılar renk modeline sığmıyor; yeni konu yalnız içerik eklesin. Doğal ses ve `label` S6/S1 cevabına bağlı; "hayır" gelirse kaldırılır.
+
+### D-045 — F7 cevapları (2026-12-17)
+**Karar (Serkan):** Hayvan ve taşıtta alt konu = grup, her grupta ≥ 5 örnek (`label`, D-044). Sayılar 1–5. Öğrenme sesleri konu başına hepsi önbellekte; boyut sınırı içeriği kısıtlamaz: test sınırı konu başına (başlangıç 4 MB), gerekirse yükseltilir, içerik kısaltılmaz. Gemini: F7-D 240, ad paketi 230 çağrı. Ad listesi ~100 kız + 100 erkek taslak, Serkan onaylar. Öğrenmede doğal ses bilgi satırından sonra çalar. `docs/plans/F7/ornek.md` tonu onaylandı.
+**Gerekçe:** Serkan: "önemli olan içerik". D-039'daki öğrenme toplamı 4 MB sınırının yerine konu başına sınır.

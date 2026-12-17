@@ -2,12 +2,14 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { learnClipPath } from '../domain/learn';
-import { COLORS } from './index';
-import { ANSWER_IMAGES, getLearnLevel } from './learn';
+import { COLORS, getTopic } from './index';
+import type { TopicId } from './index';
+import { ANSWER_IMAGES, LEARN, getLearnLevel } from './learn';
 import type { LearnStep, LearnText } from './learn';
 
 const root = join(__dirname, '../..');
-const level = getLearnLevel('colors', 2)!;
+const topic: TopicId = 'colors';
+const level = getLearnLevel(topic, 2)!;
 const steps = level.subtopics.flatMap((s) => s.steps);
 const questions = (list: readonly LearnStep[]) =>
   list.flatMap((s) => (s.kind === 'question' ? [s] : []));
@@ -64,7 +66,7 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
       const [first, ...rest] = sub.steps;
       const last = rest.pop()!;
       expect(first, sub.id).toMatchObject({
-        kind: 'color',
+        kind: 'subject',
         image: color.image,
       });
       expect(last, sub.id).toMatchObject({
@@ -137,9 +139,42 @@ describe('öğrenme içeriği: renkler, 2 yaş, TR', () => {
     expect(new Set(used).size).toBe(used.length);
   });
 
-  it('kullanılmayan öğrenme görseli yok', () => {
+  it('kullanılmayan öğrenme görseli yok (bütün konuların birleşimi)', () => {
+    const all = new Set(
+      Object.values(LEARN).flatMap((levels) =>
+        (levels ?? []).flatMap((l) => [
+          l.intro.image,
+          l.outro.image,
+          ...l.subtopics.flatMap((s) => s.steps.map((x) => x.image)),
+        ]),
+      ),
+    );
     for (const f of readdirSync(join(root, 'public/assets/img/learn'))) {
-      expect(images, f).toContain(`assets/img/learn/${f}`);
+      const path = `assets/img/learn/${f}`;
+      expect(all.has(path) || images.includes(path), f).toBe(true);
+    }
+  });
+
+  it('count 1-10, sound için item ve doğal ses var; grup id çakışmaz (D-044, D-045)', () => {
+    for (const [id, levels] of Object.entries(LEARN)) {
+      const items = getTopic(id as TopicId).items;
+      for (const l of levels ?? []) {
+        for (const sub of l.subtopics) {
+          const group = !items.some((i) => i.id === sub.id);
+          if (group) expect(sub.id, sub.id).toMatch(/^[a-z][a-z0-9-]*$/);
+          for (const s of sub.steps) {
+            if (s.count !== undefined) {
+              expect(Number.isInteger(s.count), s.id).toBe(true);
+              expect(s.count, s.id).toBeGreaterThanOrEqual(1);
+              expect(s.count, s.id).toBeLessThanOrEqual(10);
+            }
+            if (s.sound) {
+              const item = items.find((i) => i.id === s.item);
+              expect(item?.sound, s.id).toBeTruthy();
+            }
+          }
+        }
+      }
     }
   });
 
