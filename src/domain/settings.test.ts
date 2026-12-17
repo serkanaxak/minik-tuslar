@@ -107,8 +107,29 @@ describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
     expect(learnRaw({ subtopic: 3 }).learn.subtopic).toBeNull();
   });
 
+  it("grup alt konusu (D-044): bilinen id korunur, bilinmeyen null; başka konunun id'si geçmez", () => {
+    const farm = (subtopic: unknown) =>
+      learnRaw({ topic: 'animals', subtopic, age: 2 }).learn;
+    expect(farm('farm')).toEqual({
+      topic: 'animals',
+      subtopic: 'farm',
+      age: 2,
+      onEnd: 'next',
+    });
+    expect(farm('nope').subtopic).toBeNull();
+    // öğe id'si ve başka konunun alt konusu bu konuda alt konu değil
+    expect(farm('cow').subtopic).toBeNull();
+    expect(farm('yellow').subtopic).toBeNull();
+    expect(
+      learnRaw({ topic: 'numbers', subtopic: 'three', age: 2 }).learn.subtopic,
+    ).toBe('three');
+    expect(
+      learnRaw({ topic: 'numbers', subtopic: 'farm', age: 2 }).learn.subtopic,
+    ).toBeNull();
+  });
+
   it('learn.topic eksik ya da bilinmeyen: colors (D-040)', () => {
-    for (const topic of [undefined, null, 3, 'animals', 'fruits']) {
+    for (const topic of [undefined, null, 3, 'fruits', 'COLORS']) {
       expect(learnRaw({ topic }).learn.topic).toBe('colors');
     }
   });

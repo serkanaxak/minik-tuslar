@@ -1,4 +1,7 @@
+import animals from '../../content/learn-animals.json';
 import colors from '../../content/learn-colors.json';
+import numbers from '../../content/learn-numbers.json';
+import vehicles from '../../content/learn-vehicles.json';
 import type { TopicId } from './index';
 
 /**
@@ -67,7 +70,10 @@ export const ANSWER_IMAGES: Record<AnswerMode, { yes: string; no: string }> = {
 };
 
 export const LEARN: Partial<Record<TopicId, readonly LearnLevel[]>> = {
+  animals: animals.levels as LearnLevel[],
   colors: colors.levels as LearnLevel[],
+  vehicles: vehicles.levels as LearnLevel[],
+  numbers: numbers.levels as LearnLevel[],
 };
 
 export function getLearnLevel(topic: TopicId, age: number): LearnLevel | null {

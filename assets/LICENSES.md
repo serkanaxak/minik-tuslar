@@ -224,6 +224,23 @@
 | `public/assets/img/learn/monkey.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Monkey/Color | MIT | Fluent Emoji Color: Monkey |
 | `public/assets/img/learn/chair.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chair/Color | MIT | Fluent Emoji Color: Chair |
 | `public/assets/img/learn/hedgehog.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hedgehog/Color | MIT | Fluent Emoji Color: Hedgehog; boyut için yol ondalıkları yuvarlandı |
+| `public/assets/img/learn/tram.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tram/Color | MIT | Fluent Emoji Color: Tram |
+| `public/assets/img/learn/metro.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Metro/Color | MIT | Fluent Emoji Color: Metro |
+| `public/assets/img/learn/bullet-train.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bullet%20train/Color | MIT | Fluent Emoji Color: Bullet train |
+| `public/assets/img/learn/locomotive.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Locomotive/Color | MIT | Fluent Emoji Color: Locomotive |
+| `public/assets/img/learn/rocket.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Rocket/Color | MIT | Fluent Emoji Color: Rocket |
+| `public/assets/img/learn/balloon.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Balloon/Color | MIT | Fluent Emoji Color: Balloon |
+| `public/assets/img/learn/tramway.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Aerial%20tramway/Color | MIT | Fluent Emoji Color: Aerial tramway |
+| `public/assets/img/learn/sailboat.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Sailboat/Color | MIT | Fluent Emoji Color: Sailboat |
+| `public/assets/img/learn/speedboat.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Speedboat/Color | MIT | Fluent Emoji Color: Speedboat |
+| `public/assets/img/learn/ferry.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ferry/Color | MIT | Fluent Emoji Color: Ferry |
+| `public/assets/img/learn/canoe.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Canoe/Color | MIT | Fluent Emoji Color: Canoe |
+| `public/assets/img/learn/whale.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Whale/Color | MIT | Fluent Emoji Color: Whale |
+| `public/assets/img/learn/octopus.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Octopus/Color | MIT | Fluent Emoji Color: Octopus |
+| `public/assets/img/learn/eye.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Eye/Color | MIT | Fluent Emoji Color: Eye |
+| `public/assets/img/learn/ear.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ear/Default/Color | MIT | Fluent Emoji Color: Ear (varsayılan ton) |
+| `public/assets/img/learn/shoe.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Running%20shoe/Color | MIT | Fluent Emoji Color: Running shoe |
+| `public/assets/img/learn/hand.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Raised%20hand/Default/Color | MIT | Fluent Emoji Color: Raised hand (varsayılan ton) |
 | `public/assets/img/learn/answer-yes.svg` | kendi üretimimiz | MIT | evet şekli: yeşil yuvarlak (D-037) |
 | `public/assets/img/learn/answer-no.svg` | kendi üretimimiz | MIT | hayır şekli: mavi kare (D-037) |
 | `public/assets/img/learn/key-space.svg` | kendi üretimimiz | MIT | Boşluk tuşu çizimi |

@@ -1,0 +1,428 @@
+{
+  "levels": [
+    {
+      "age": 2,
+      "lang": "tr",
+      "intro": {
+        "id": "intro",
+        "text": "{ad}, şimdi hayvanları öğrenmeye başlıyoruz.",
+        "image": "assets/img/animals/cat.svg"
+      },
+      "instructionShapes": {
+        "id": "instruction-shapes",
+        "text": "Evet dersen yeşil yuvarlağa, hayır dersen mavi kareye dokun."
+      },
+      "instructionKeys": {
+        "id": "instruction-keys",
+        "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas."
+      },
+      "noAnswer": {
+        "id": "no-answer",
+        "text": "Hadi devam edelim."
+      },
+      "outro": {
+        "id": "outro",
+        "text": "Bugünlük bu kadar.",
+        "image": "assets/img/animals/cat.svg"
+      },
+      "subtopics": [
+        {
+          "id": "farm",
+          "label": "Çiftlik hayvanları",
+          "steps": [
+            {
+              "id": "farm-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar çiftlik hayvanları.",
+              "image": "assets/img/animals/cow.svg"
+            },
+            {
+              "id": "farm-sheep-name",
+              "kind": "name",
+              "text": "Bu koyun.",
+              "image": "assets/img/animals/sheep.svg"
+            },
+            {
+              "id": "farm-sheep-fact",
+              "kind": "fact",
+              "text": "Koyun mee der. Yünü yumuşacık, değil mi?",
+              "image": "assets/img/animals/sheep.svg",
+              "item": "sheep",
+              "sound": true
+            },
+            {
+              "id": "farm-chicken-name",
+              "kind": "name",
+              "text": "Bu tavuk.",
+              "image": "assets/img/animals/chicken.svg"
+            },
+            {
+              "id": "farm-chicken-fact",
+              "kind": "fact",
+              "text": "Tavuk gıt gıt der. Yumurta verir!",
+              "image": "assets/img/animals/chicken.svg",
+              "item": "chicken",
+              "sound": true
+            },
+            {
+              "id": "farm-cow-name",
+              "kind": "name",
+              "text": "Bu inek.",
+              "image": "assets/img/animals/cow.svg"
+            },
+            {
+              "id": "farm-cow-fact",
+              "kind": "fact",
+              "text": "İnek möö der. Süt verir, süt içeriz!",
+              "image": "assets/img/animals/cow.svg",
+              "item": "cow",
+              "sound": true
+            },
+            {
+              "id": "farm-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, ineği sever misin?",
+              "image": "assets/img/animals/cow.svg",
+              "yes": {
+                "id": "farm-question-yes",
+                "text": "Ne güzel! İnek de möö diye selam veriyor."
+              },
+              "no": {
+                "id": "farm-question-no",
+                "text": "Olsun. Bak, inek çimen yiyor. Ne tatlı!"
+              }
+            },
+            {
+              "id": "farm-horse-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu at!",
+              "image": "assets/img/animals/horse.svg"
+            },
+            {
+              "id": "farm-horse-fact",
+              "kind": "fact",
+              "text": "At dıgıdık koşar. Hızlı mı hızlı!",
+              "image": "assets/img/animals/horse.svg",
+              "item": "horse",
+              "sound": true
+            },
+            {
+              "id": "farm-duck-name",
+              "kind": "name",
+              "text": "Bu ördek.",
+              "image": "assets/img/animals/duck.svg"
+            },
+            {
+              "id": "farm-duck-fact",
+              "kind": "fact",
+              "text": "Ördek vak vak der. Suda yüzer, görüyor musun?",
+              "image": "assets/img/animals/duck.svg",
+              "item": "duck",
+              "sound": true
+            },
+            {
+              "id": "farm-recap",
+              "kind": "recap",
+              "text": "{ad}, çiftlik hayvanlarını öğrendik! Koyun, tavuk, inek, at, ördek.",
+              "image": "assets/img/animals/cow.svg"
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "label": "Evdeki hayvanlar",
+          "steps": [
+            {
+              "id": "home-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar evdeki hayvanlar.",
+              "image": "assets/img/animals/cat.svg"
+            },
+            {
+              "id": "home-dog-name",
+              "kind": "name",
+              "text": "Bu köpek.",
+              "image": "assets/img/animals/dog.svg"
+            },
+            {
+              "id": "home-dog-fact",
+              "kind": "fact",
+              "text": "Köpek hav hav der. Kuyruğunu sallar!",
+              "image": "assets/img/animals/dog.svg",
+              "item": "dog",
+              "sound": true
+            },
+            {
+              "id": "home-rabbit-name",
+              "kind": "name",
+              "text": "Bu tavşan.",
+              "image": "assets/img/animals/rabbit.svg"
+            },
+            {
+              "id": "home-rabbit-fact",
+              "kind": "fact",
+              "text": "Tavşan zıp zıp zıplar. Havuç sever!",
+              "image": "assets/img/animals/rabbit.svg"
+            },
+            {
+              "id": "home-cat-name",
+              "kind": "name",
+              "text": "Bu kedi.",
+              "image": "assets/img/animals/cat.svg"
+            },
+            {
+              "id": "home-cat-fact",
+              "kind": "fact",
+              "text": "Kedi miyav der. Tüyü yumuşacık!",
+              "image": "assets/img/animals/cat.svg",
+              "item": "cat",
+              "sound": true
+            },
+            {
+              "id": "home-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, kediyi sever misin?",
+              "image": "assets/img/animals/cat.svg",
+              "yes": {
+                "id": "home-question-yes",
+                "text": "Ne güzel! Kedi de seni seviyor. Miyav!"
+              },
+              "no": {
+                "id": "home-question-no",
+                "text": "Olsun. Bak, kedi pati pati yürüyor. Ne tatlı!"
+              }
+            },
+            {
+              "id": "home-bird-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu kuş!",
+              "image": "assets/img/animals/bird.svg"
+            },
+            {
+              "id": "home-bird-fact",
+              "kind": "fact",
+              "text": "Kuş cik cik öter. Kanat çırpar!",
+              "image": "assets/img/animals/bird.svg",
+              "item": "bird",
+              "sound": true
+            },
+            {
+              "id": "home-turtle-name",
+              "kind": "name",
+              "text": "Bu kaplumbağa.",
+              "image": "assets/img/animals/turtle.svg"
+            },
+            {
+              "id": "home-turtle-fact",
+              "kind": "fact",
+              "text": "Kaplumbağa yavaş yürür. Kabuğu sert!",
+              "image": "assets/img/animals/turtle.svg"
+            },
+            {
+              "id": "home-recap",
+              "kind": "recap",
+              "text": "{ad}, evdeki hayvanları öğrendik! Köpek, tavşan, kedi, kuş, kaplumbağa.",
+              "image": "assets/img/animals/cat.svg"
+            }
+          ]
+        },
+        {
+          "id": "wild",
+          "label": "Doğadaki hayvanlar",
+          "steps": [
+            {
+              "id": "wild-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar doğada yaşayan hayvanlar.",
+              "image": "assets/img/learn/bear.svg"
+            },
+            {
+              "id": "wild-monkey-name",
+              "kind": "name",
+              "text": "Bu maymun.",
+              "image": "assets/img/animals/monkey.svg"
+            },
+            {
+              "id": "wild-monkey-fact",
+              "kind": "fact",
+              "text": "Maymun ağaca tırmanır. Muz sever!",
+              "image": "assets/img/animals/monkey.svg",
+              "item": "monkey",
+              "sound": true
+            },
+            {
+              "id": "wild-bear-name",
+              "kind": "name",
+              "text": "Bu ayı.",
+              "image": "assets/img/learn/bear.svg"
+            },
+            {
+              "id": "wild-bear-fact",
+              "kind": "fact",
+              "text": "Ayı koca ve tüylü. Bal sever!",
+              "image": "assets/img/learn/bear.svg"
+            },
+            {
+              "id": "wild-elephant-name",
+              "kind": "name",
+              "text": "Bu fil.",
+              "image": "assets/img/animals/elephant.svg"
+            },
+            {
+              "id": "wild-elephant-fact",
+              "kind": "fact",
+              "text": "Fil kocaman. Uzun hortumuyla su içer!",
+              "image": "assets/img/animals/elephant.svg",
+              "item": "elephant",
+              "sound": true
+            },
+            {
+              "id": "wild-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, fili sever misin?",
+              "image": "assets/img/animals/elephant.svg",
+              "yes": {
+                "id": "wild-question-yes",
+                "text": "Ne güzel! Fil hortumuyla selam veriyor."
+              },
+              "no": {
+                "id": "wild-question-no",
+                "text": "Olsun. Bak, fil hortumuyla su fışkırtıyor. Ne komik!"
+              }
+            },
+            {
+              "id": "wild-lion-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu aslan!",
+              "image": "assets/img/animals/lion.svg"
+            },
+            {
+              "id": "wild-lion-fact",
+              "kind": "fact",
+              "text": "Aslan kükrer. Yelesi kabarık, bak!",
+              "image": "assets/img/animals/lion.svg",
+              "item": "lion",
+              "sound": true
+            },
+            {
+              "id": "wild-fox-name",
+              "kind": "name",
+              "text": "Bu tilki.",
+              "image": "assets/img/learn/fox.svg"
+            },
+            {
+              "id": "wild-fox-fact",
+              "kind": "fact",
+              "text": "Tilki turuncu. Kuyruğu pofuduk!",
+              "image": "assets/img/learn/fox.svg"
+            },
+            {
+              "id": "wild-recap",
+              "kind": "recap",
+              "text": "{ad}, doğadaki hayvanları öğrendik! Maymun, ayı, fil, aslan, tilki.",
+              "image": "assets/img/learn/bear.svg"
+            }
+          ]
+        },
+        {
+          "id": "water",
+          "label": "Sudaki hayvanlar",
+          "steps": [
+            {
+              "id": "water-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar suda yaşar.",
+              "image": "assets/img/learn/dolphin.svg"
+            },
+            {
+              "id": "water-fish-name",
+              "kind": "name",
+              "text": "Bu balık.",
+              "image": "assets/img/animals/fish.svg"
+            },
+            {
+              "id": "water-fish-fact",
+              "kind": "fact",
+              "text": "Balık suda yüzer. Baloncuk çıkarır!",
+              "image": "assets/img/animals/fish.svg"
+            },
+            {
+              "id": "water-dolphin-name",
+              "kind": "name",
+              "text": "Bu yunus.",
+              "image": "assets/img/learn/dolphin.svg"
+            },
+            {
+              "id": "water-dolphin-fact",
+              "kind": "fact",
+              "text": "Yunus suda zıplar. Çok neşeli!",
+              "image": "assets/img/learn/dolphin.svg"
+            },
+            {
+              "id": "water-frog-name",
+              "kind": "name",
+              "text": "Bu kurbağa.",
+              "image": "assets/img/animals/frog.svg"
+            },
+            {
+              "id": "water-frog-fact",
+              "kind": "fact",
+              "text": "Kurbağa vırak der. Zıp zıp zıplar!",
+              "image": "assets/img/animals/frog.svg",
+              "item": "frog",
+              "sound": true
+            },
+            {
+              "id": "water-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, kurbağayı sever misin?",
+              "image": "assets/img/animals/frog.svg",
+              "yes": {
+                "id": "water-question-yes",
+                "text": "Ne güzel! Kurbağa vırak diye selam veriyor."
+              },
+              "no": {
+                "id": "water-question-no",
+                "text": "Olsun. Bak, kurbağa zıp diye zıpladı!"
+              }
+            },
+            {
+              "id": "water-whale-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu balina!",
+              "image": "assets/img/learn/whale.svg"
+            },
+            {
+              "id": "water-whale-fact",
+              "kind": "fact",
+              "text": "Balina kocaman. Suyu yukarı fışkırtır!",
+              "image": "assets/img/learn/whale.svg"
+            },
+            {
+              "id": "water-octopus-name",
+              "kind": "name",
+              "text": "Bu ahtapot.",
+              "image": "assets/img/learn/octopus.svg"
+            },
+            {
+              "id": "water-octopus-fact",
+              "kind": "fact",
+              "text": "Ahtapotun sekiz kolu var. Say bakalım!",
+              "image": "assets/img/learn/octopus.svg"
+            },
+            {
+              "id": "water-recap",
+              "kind": "recap",
+              "text": "{ad}, sudaki hayvanları öğrendik! Balık, yunus, kurbağa, balina, ahtapot.",
+              "image": "assets/img/learn/dolphin.svg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
