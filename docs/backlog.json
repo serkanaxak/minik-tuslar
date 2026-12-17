@@ -836,7 +836,7 @@
       "id": "F7-A",
       "phase": "F7",
       "title": "Hayvanlar, taşıtlar ve sayılar için öğrenme anlatımı: metin ve görsel",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F7-C"

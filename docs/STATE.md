@@ -3,12 +3,12 @@
 
 ## Şimdi
 - F6 (öğrenme modu) kapandı; Serkan 2026-12-17'de cihazda denedi (F6-S1) ve fazı onayladı.
-- F7 planlandı (docs/plans/F7, D-043..D-045). Sıra: F7-C model → F7-A metin/görsel → F7-D sesler ‖ F7-B ad paketi → F7-E → F7-S1. F7-C bitti (model genellendi, PR açık). Sıradaki iş: F7-A, /devam
+- F7 planlandı (docs/plans/F7, D-043..D-045). Sıra: F7-C model → F7-A metin/görsel → F7-D sesler ‖ F7-B ad paketi → F7-E → F7-S1. F7-C bitti (#34). F7-A bitti (PR açık): hayvan/taşıt/sayı anlatımı 3 JSON, 17 yeni Fluent görsel; Serkan metinleri PR'da onaylamadan birleşmez. Sonra F7-D (sesler) ‖ F7-B, /devam
 - Üretim adresi: https://minik-tuslar.pages.dev
-- Açık PR: yok
+- Açık PR: F7-A (metin onayı bekliyor)
 
 ## Bekleyen Serkan işleri
-- yok
+- F7-A PR'ındaki üç konunun metin tablosunu onayla (Havada grubu 5. örnek, taşıt grupları: bkz. PR notları).
 
 ## Engeller
 - yok
