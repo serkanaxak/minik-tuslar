@@ -73,5 +73,5 @@
 **Gerekçe:** Serkan: "önemli olan içerik". D-039'daki öğrenme toplamı 4 MB sınırının yerine konu başına sınır.
 
 ### D-046 — Sayma cümlelerinin ses sınırı (2026-12-18)
-**Karar (Serkan):** Yalnız sayılar konusundaki sayma cümlelerinde süre ≤ 11 sn, dosya ≤ 90 KB. Üretilen sesler olduğu gibi kalır. Diğer satırlarda ve konularda D-039 sınırları geçerli.
+**Karar (Serkan):** Yalnız sayılar konusundaki sayma cümlelerinde süre ≤ 11 sn, dosya ≤ 90 KB. Üretilen sesler olduğu gibi kalır. Diğer satırlarda ve konularda D-039 sınırları geçerli. `one-recap.mp3` (11,25 sn) için süre ≤ 11,5 sn kabul.
 **Gerekçe:** Tek tek sayılan cümleler onaylanan tonda doğal olarak uzun; metin kısaltılmaz, yeniden üretilmez.

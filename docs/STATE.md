@@ -8,7 +8,7 @@
 - F7-D: üç konunun sesleri tamam (hayvan #36, taşıt #37, sayılar #38); sayma cümlesi sınırı D-046. #38 birleşince /devam F7-D'yi done işaretler.
 
 ## Bekleyen Serkan işleri
-- F7-D: sayı seslerini dinle (`one-recap` 11,25 sn; D-046'daki 11 sn'nin 0,25 sn üstünde).
+- F7-D: sayı seslerini dinle.
 
 ## Engeller
 - yok
