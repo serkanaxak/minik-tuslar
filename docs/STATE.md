@@ -3,12 +3,12 @@
 
 ## Şimdi
 - F6 (öğrenme modu) kapandı; Serkan 2026-12-17'de cihazda denedi (F6-S1) ve fazı onayladı.
-- F7 planlandı (docs/plans/F7, D-043..D-045). Sıra: F7-C model → F7-A metin/görsel → F7-D sesler ‖ F7-B ad paketi → F7-E → F7-S1. F7-C bitti (#34). F7-A bitti (PR açık): hayvan/taşıt/sayı anlatımı 3 JSON, 17 yeni Fluent görsel; Serkan metinleri PR'da onaylamadan birleşmez. Sonra F7-D (sesler) ‖ F7-B, /devam
+- F7 planlandı (docs/plans/F7, D-043..D-045). Sıra: F7-C model → F7-A metin/görsel → F7-D sesler ‖ F7-B ad paketi → F7-E → F7-S1. F7-C (#34) ve F7-A (#35) bitti. Sonra F7-D kapanışı ‖ F7-B, /devam
 - Üretim adresi: https://minik-tuslar.pages.dev
-- F7-D kısmi (PR açık): hayvan ve taşıt sesleri tamam (65+65), sayılar 50/80. Gemini günlük kota yine doldu. Kalan 30 dosya: kota yenilenince `pnpm gen:audio --learn numbers`, sonra learn.test.ts `withAudio`'a sayılar eklenir, F7-D done.
+- F7-D açık: üç konunun sesleri üretildi (hayvan #36, taşıt #37, sayılar 80/80). Sayılarda 11 sayma cümlesi D-039'un 60 KB (ve 6 sn) sınırını aşıyor; sayılar `withAudio`'da değil, karar bekliyor.
 
 ## Bekleyen Serkan işleri
-- F7-A PR'ındaki üç konunun metin tablosunu onayla (Havada grubu 5. örnek, taşıt grupları: bkz. PR notları).
+- F7-D: sayı sesleri için karar: D-039 sayma cümlelerinde 90 KB'a yükselsin mi (en büyük 82 KB, 10 sn), yoksa metinler kısaltılıp yeniden mi üretilsin?
 
 ## Engeller
 - yok
