@@ -9,7 +9,7 @@ import type { LearnStep, LearnText } from './learn';
 
 const root = join(__dirname, '../..');
 const topics: TopicId[] = ['colors', 'animals', 'vehicles', 'numbers'];
-/** Sesi tamam konular (sayılar F7-D devamında: Gemini günlük kotası doldu). */
+/** Sesi tamam ve sınır içindeki konular (sayılar: 11 dosya > 60 KB, D-039 kararı bekliyor). */
 const withAudio: TopicId[] = ['colors', 'animals', 'vehicles'];
 
 const questions = (list: readonly LearnStep[]) =>
