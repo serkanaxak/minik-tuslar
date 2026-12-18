@@ -46,6 +46,7 @@
 **Karar (Serkan):** İlk parti (sarı) dinlendi; ton, hız ve aksan onaylandı. Cümle sesi ≤ 6 sn, özet ≤ 10,5 sn (D-032'deki 5 ve 7 sn'nin yerine). Dosya ≤ 60 KB, özet dosyası ≤ 90 KB. Öğrenme varlıklarının toplamı (ses + öğrenme görselleri) ≤ 4 MB (önceki 2,5 MB'ın yerine). Yeniden kodlama yok.
 **Gerekçe:** Onaylanan tonda yönerge, "hayır" cevabı ve özet doğal olarak daha uzun; hızlandırmak ya da bit hızını düşürmek sesi bozardı.
 **Yerini aldı: D-045** (yalnız öğrenme toplamı 4 MB sınırı; süre ve dosya sınırları geçerli).
+**Yerini aldı: D-046** (yalnız sayma cümlesi sınırı).
 
 ### D-040 — Kurulumsuz başlat ekranı ve tek sayfa ayarlar (2026-12-16)
 **Karar (Serkan):** Kurulum sihirbazı yok. Tek, kaydırmasız başlat ekranı: üstte yuvarlak oynat düğmesi ve "Oyuna başla", altında "Ayarlar" ve "Nasıl oynanır". İlk "Oyuna başla" "Nasıl oynanır"ı "Atla" ile gösterir, sonra doğrudan başlar (`app.howToSeen`). Ayarlar tek sayfa, mod en üstte; öğrenmeye ek seçim gerekmeden geçilir: `learn.topic` (varsayılan `colors`) serbest konulardan bağımsız. İlk oyundan önce ayarlar kilitsiz, sonra kilit sorusu (Serkan'a söylenen varsayım).
@@ -70,3 +71,7 @@
 ### D-045 — F7 cevapları (2026-12-17)
 **Karar (Serkan):** Hayvan ve taşıtta alt konu = grup, her grupta ≥ 5 örnek (`label`, D-044). Sayılar 1–5. Öğrenme sesleri konu başına hepsi önbellekte; boyut sınırı içeriği kısıtlamaz: test sınırı konu başına (başlangıç 4 MB), gerekirse yükseltilir, içerik kısaltılmaz. Gemini: F7-D 240, ad paketi 230 çağrı. Ad listesi ~100 kız + 100 erkek taslak, Serkan onaylar. Öğrenmede doğal ses bilgi satırından sonra çalar. `docs/plans/F7/ornek.md` tonu onaylandı.
 **Gerekçe:** Serkan: "önemli olan içerik". D-039'daki öğrenme toplamı 4 MB sınırının yerine konu başına sınır.
+
+### D-046 — Sayma cümlelerinin ses sınırı (2026-12-18)
+**Karar (Serkan):** Yalnız sayılar konusundaki sayma cümlelerinde süre ≤ 11 sn, dosya ≤ 90 KB. Üretilen sesler olduğu gibi kalır. Diğer satırlarda ve konularda D-039 sınırları geçerli.
+**Gerekçe:** Tek tek sayılan cümleler onaylanan tonda doğal olarak uzun; metin kısaltılmaz, yeniden üretilmez.

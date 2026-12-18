@@ -9,8 +9,8 @@ import type { LearnStep, LearnText } from './learn';
 
 const root = join(__dirname, '../..');
 const topics: TopicId[] = ['colors', 'animals', 'vehicles', 'numbers'];
-/** Sesi tamam ve sınır içindeki konular (sayılar: 11 dosya > 60 KB, D-039 kararı bekliyor). */
-const withAudio: TopicId[] = ['colors', 'animals', 'vehicles'];
+/** Sesi tamam ve sınır içindeki konular. */
+const withAudio: TopicId[] = ['colors', 'animals', 'vehicles', 'numbers'];
 
 const questions = (list: readonly LearnStep[]) =>
   list.flatMap((s) => (s.kind === 'question' ? [s] : []));
@@ -188,7 +188,7 @@ describe.each(topics)('öğrenme içeriği: %s, 2 yaş, TR', (topic) => {
   });
 
   it.runIf(withAudio.includes(topic))(
-    'her satırın sesi var; dosya ve toplam boyut sınırları (D-039)',
+    'her satırın sesi var; dosya ve toplam boyut sınırları (D-039, D-046)',
     () => {
       const dir = join(
         root,
@@ -200,10 +200,19 @@ describe.each(topics)('öğrenme içeriği: %s, 2 yaş, TR', (topic) => {
       const recaps = new Set(
         steps.filter((s) => s.kind === 'recap').map((s) => `${s.id}.mp3`),
       );
+      // D-046: yalnız sayılar konusunun sayma cümleleri ("bir, iki…") 90 KB
+      const counting = new Set(
+        topic === 'numbers'
+          ? lines
+              .filter((l) => /bir, iki/i.test(l.text))
+              .map((l) => `${l.id}.mp3`)
+          : [],
+      );
       let total = 0;
       for (const f of files) {
+        const large = recaps.has(f) || counting.has(f);
         const size = statSync(join(dir, f)).size;
-        expect(size, f).toBeLessThanOrEqual((recaps.has(f) ? 90 : 60) * 1024);
+        expect(size, f).toBeLessThanOrEqual((large ? 90 : 60) * 1024);
         total += size;
       }
       // Konu başına sınır (D-045): konunun sesleri + kendi görselleri
