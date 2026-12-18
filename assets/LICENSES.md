@@ -582,3 +582,4 @@
 | `public/assets/audio/tr/learn/numbers/age2/four-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/numbers/age2/four-tomato-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/numbers/age2/four-tomato-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/names/tr/names.bin` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hazır ad paketi (D-043): ad klipleri art arda |

@@ -7,7 +7,11 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,mp3}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,mp3}'],
+        // Ad paketi yalnız ebeveyn isteyince indirilir (D-043).
+        globIgnores: ['**/node_modules/**/*', 'assets/names/**'],
+      },
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
         name: 'Minik Tuşlar',

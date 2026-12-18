@@ -273,6 +273,8 @@ export interface Args {
   name: boolean;
   /** yalnız "Bak!" / "Look!" (D-041) */
   look: boolean;
+  /** hazır ad paketi (F7-B): content/names-tr.json */
+  names: boolean;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -292,6 +294,7 @@ export function parseArgs(argv: readonly string[]): Args {
     age: 2,
     name: false,
     look: false,
+    names: false,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -303,6 +306,7 @@ export function parseArgs(argv: readonly string[]): Args {
     if (f === '--force') a.force = true;
     else if (f === '--sfx') a.sfx = true;
     else if (f === '--look') a.look = true;
+    else if (f === '--names') a.names = true;
     else if (f === '--name') {
       // Değer mesaja yazılmaz: ad loglara girmesin.
       const v = argv[i + 1];
@@ -627,8 +631,8 @@ export function contentItems(
 ): Map<string, { topic: string; item: ContentItem }> {
   const map = new Map<string, { topic: string; item: ContentItem }>();
   for (const file of [...files].sort()) {
-    // learn-<konu>.json anlatım içeriğidir (F6-A), öğe listesi değil.
-    if (!file.endsWith('.json') || file.startsWith('learn-')) continue;
+    // learn-<konu>.json anlatım (F6-A), names-*.json ad paketi (F7-B): öğe listesi değil.
+    if (!file.endsWith('.json') || /^(learn|names)-/.test(file)) continue;
     const topic = file.slice(0, -'.json'.length);
     const items = JSON.parse(read(file)) as ContentItem[];
     for (const item of items) map.set(`${topic}.${item.id}`, { topic, item });

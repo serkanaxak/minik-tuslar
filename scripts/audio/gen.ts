@@ -42,6 +42,21 @@ import {
   withinLearnLimit,
   withinLimit,
 } from './lib.ts';
+import {
+  NAME_INDEX_FILE,
+  NAME_PACK_FILE,
+  NAME_PACK_MAX_BYTES,
+  NAME_PACK_MAX_CLIP_BYTES,
+  NAME_PACK_MAX_SECONDS,
+  NAME_PACK_STYLE,
+  NAME_CACHE_DIR,
+  buildPack,
+  listNames,
+  nameCachePath,
+  planNamePack,
+  remainingNameCalls,
+} from './names.ts';
+import type { NameList } from './names.ts';
 import type { Imitation, Lang, LearnLevelLike, LearnRef } from './lib.ts';
 import { createRequester, redact } from './request.ts';
 
@@ -59,19 +74,24 @@ function checkFfmpeg(): void {
     fail('ffmpeg bulunamadı. Kurun (macOS: brew install ffmpeg).');
 }
 
-function webRequester(limit?: number): ReturnType<typeof createRequester> {
+function webRequester(
+  limit?: number,
+  onSend?: () => void,
+): ReturnType<typeof createRequester> {
   try {
     return createRequester(
       [process.env['GEMINI_API_KEY'], process.env['GEMINI_API_KEY_FALLBACK']],
-      (key, body) =>
-        fetch(ENDPOINT, {
+      (key, body) => {
+        onSend?.();
+        return fetch(ENDPOINT, {
           method: 'POST',
           headers: {
             'x-goog-api-key': key,
             'Content-Type': 'application/json',
           },
           body,
-        }),
+        });
+      },
       console.log,
       limit,
     );
@@ -278,10 +298,75 @@ async function generateName(args: ReturnType<typeof parseArgs>): Promise<void> {
   );
 }
 
+/** Hazır ad paketi (F7-B): klipler önbelleğe, hepsi tamamsa paket ve dizin yazılır. */
+async function generateNames(
+  args: ReturnType<typeof parseArgs>,
+): Promise<void> {
+  const list = JSON.parse(
+    readFileSync(join(ROOT, 'content', 'names-tr.json'), 'utf8'),
+  ) as NameList;
+  const jobs = planNamePack(ROOT, list, args, existsSync);
+  // Bütçe koşular arasında toplamdır: her istek gönderilmeden önce sayılır.
+  const counter = join(ROOT, NAME_CACHE_DIR, 'calls.txt');
+  let used = existsSync(counter) ? Number(readFileSync(counter, 'utf8')) : 0;
+  console.log(
+    `Model ${MODEL}, ses ${args.voice}, ${jobs.length} ad, harcanan çağrı ${used}.`,
+  );
+  if (jobs.length > 0) {
+    mkdirSync(join(ROOT, NAME_CACHE_DIR), { recursive: true });
+    const request = webRequester(remainingNameCalls(used), () =>
+      writeFileSync(counter, String(++used)),
+    );
+    for (const [i, j] of jobs.entries()) {
+      if (i > 0) await setTimeout(REQUEST_GAP_MS);
+      toMp3(
+        await synth(
+          request,
+          j.text,
+          args.voice,
+          'tr',
+          args.languageCode,
+          NAME_PACK_STYLE,
+        ),
+        j.dest,
+      );
+      console.log(`yazıldı: ${j.id} (${durationSec(j.dest).toFixed(2)} sn)`);
+    }
+  }
+  const names = listNames(list);
+  const missing = names.filter((n) => !existsSync(nameCachePath(ROOT, n.id)));
+  if (missing.length > 0) {
+    console.log(`Paket yazılmadı: ${missing.length} ad eksik.`);
+    return;
+  }
+  const over = names.filter((n) => {
+    const file = nameCachePath(ROOT, n.id);
+    return (
+      durationSec(file) > NAME_PACK_MAX_SECONDS ||
+      readFileSync(file).length > NAME_PACK_MAX_CLIP_BYTES
+    );
+  });
+  if (over.length > 0)
+    console.warn(
+      `UYARI: süre ya da boyut sınırını aşan: ${over.map((n) => n.id).join(' ')}`,
+    );
+  const { bytes, index } = buildPack(list, (id) =>
+    readFileSync(nameCachePath(ROOT, id)),
+  );
+  const pack = join(ROOT, 'public', NAME_PACK_FILE);
+  mkdirSync(dirname(pack), { recursive: true });
+  writeFileSync(pack, bytes);
+  writeFileSync(join(ROOT, NAME_INDEX_FILE), `${JSON.stringify(index)}\n`);
+  console.log(
+    `paket: ${bytes.length} bayt (sınır ${NAME_PACK_MAX_BYTES}), çağrı toplam ${used}.`,
+  );
+}
+
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   checkFfmpeg();
   if (args.name) return generateName(args);
+  if (args.names) return generateNames(args);
   if (args.learn) return generateLearn(args);
   if (args.look) return generateLook(args);
   const dir = join(ROOT, 'content');
