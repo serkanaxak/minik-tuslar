@@ -122,6 +122,10 @@ export function Learn({
 
   const { step, mode, speaking } = view;
   const tone = step ? tones.get(step.id) : undefined;
+  // Bir arada çizilenler: grubun örnekleri (D-047) ya da sayım (D-044).
+  const count = step?.count ?? 1;
+  const pictures =
+    step?.group ?? (count > 1 ? Array<string>(count).fill(step!.image) : null);
 
   return (
     <main
@@ -134,23 +138,25 @@ export function Learn({
       onPointerDown={(e) => press(e, { source: 'other' })}
     >
       <div className="learn-main">
-        {step?.count && step.count > 1 ? (
+        {step && pictures ? (
           <div
             key={step.id}
-            className="learn-count"
+            className={step.group ? 'learn-group' : 'learn-count'}
             data-testid="item"
             data-step-id={step.id}
             role="img"
             aria-label={step.text.replace('{ad}, ', '')}
             style={
-              { '--columns': Math.min(step.count, 5) } as React.CSSProperties
+              step.group
+                ? undefined
+                : ({ '--columns': Math.min(count, 5) } as React.CSSProperties)
             }
           >
-            {Array.from({ length: step.count }, (_, i) => (
+            {pictures.map((image, i) => (
               <img
                 key={i}
-                data-testid="count-image"
-                src={`${import.meta.env.BASE_URL}${step.image}`}
+                data-testid={step.group ? 'group-image' : 'count-image'}
+                src={`${import.meta.env.BASE_URL}${image}`}
                 alt=""
                 aria-hidden="true"
                 draggable={false}

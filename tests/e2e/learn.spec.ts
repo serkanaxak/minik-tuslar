@@ -247,7 +247,22 @@ test('hayvanlar: grup etiketi ayarlarda görünür, seçilen grup oynar', async 
     learn: { topic: 'animals', subtopic: 'water' },
   });
   const ids = stepIds('water', 'animals');
-  await walkTo(page, ['intro', ids[0]!, ids[1]!]);
+  await walkTo(page, ['intro', ids[0]!]);
+  // D-047: grup tanıtımında öğeler bir arada, ekrana sığar.
+  const pictures = page.getByTestId('group-image');
+  await expect(pictures).toHaveCount(5);
+  await page.evaluate(() => document.exitFullscreen().catch(() => {}));
+  for (const size of [
+    { width: 360, height: 640 },
+    { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const picture of await pictures.all()) {
+      await expect(picture).toBeInViewport({ ratio: 1 });
+    }
+  }
+  await advance(page, ids[1]!);
+  await expect(pictures).toHaveCount(0);
 });
 
 test.describe('telefon', () => {
