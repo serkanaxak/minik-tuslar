@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { firstPlay } from './helpers';
+import { NO_LOCK, firstPlay } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
-  await firstPlay(page);
+  await firstPlay(page, [NO_LOCK]);
 });
 
 async function holdCorner(page: Page, ms: number) {

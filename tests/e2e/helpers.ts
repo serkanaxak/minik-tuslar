@@ -43,6 +43,15 @@ export async function storedHowToSeen(page: Page) {
 export type Choice = [role: 'checkbox' | 'radio', name: string];
 
 /**
+ * İmleç kilidi ayarını kapatır (varsayılan açık): köşeyi fareyle tutan, kilitle
+ * ilgisi olmayan testler için. Kilitli akış `pointer-lock.spec.ts`'te.
+ */
+export const NO_LOCK: Choice = [
+  'checkbox',
+  'Oyunda imleç dışarı çıkmasın (Esc bırakır)',
+];
+
+/**
  * Yeni cihazda: (istenirse) kilitsiz ayarlarda seç ve kapat, sonra
  * "Oyuna başla" → "Atla". Dönüşte oyun açık, seçimler saklı.
  */

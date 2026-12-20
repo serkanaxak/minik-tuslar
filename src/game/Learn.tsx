@@ -15,6 +15,7 @@ import { tr } from '../i18n/tr';
 import { watchNameRecording } from '../storage/nameClip';
 import { Bubbles, useBubbles } from './useBubbles';
 import { Corner } from './Corner';
+import { usePointerLock } from './pointerLock';
 import { EMPTY_VIEW, createLearnRunner } from './learnRunner';
 import type { View } from './learnRunner';
 
@@ -57,6 +58,11 @@ export function Learn({
   const preloaded = useRef<HTMLImageElement[]>([]);
   const [view, setView] = useState<View>(EMPTY_VIEW);
   const { bubbles, pop } = useBubbles();
+  const lockOnPress = usePointerLock(
+    settings.pointerLock,
+    active,
+    view.mode === 'shapes',
+  );
   // Ayar değişince bileşen yeniden kurulur: yürütücü bir kez yaratılır.
   const [runner] = useState(() =>
     createLearnRunner({
@@ -114,10 +120,17 @@ export function Learn({
   const press = (e: React.PointerEvent, raw: RawPress) => {
     if (!activeRef.current) return;
     activityRef.current?.({});
-    runner.press(raw, {
-      x: (e.clientX / window.innerWidth) * 100,
-      y: (e.clientY / window.innerHeight) * 100,
-    });
+    lockOnPress(e);
+    // Kilitliyken fare konumu donuk: baloncuk rastgele yerde.
+    runner.press(
+      raw,
+      document.pointerLockElement
+        ? undefined
+        : {
+            x: (e.clientX / window.innerWidth) * 100,
+            y: (e.clientY / window.innerHeight) * 100,
+          },
+    );
   };
 
   const { step, mode, speaking } = view;

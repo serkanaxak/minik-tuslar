@@ -7,7 +7,8 @@ export const tr = {
   howToTitle: 'Nasıl oynanır',
   howToPlay: 'Herhangi bir tuşa basın ya da ekrana dokunun: bir öğe görünür.',
   howToModes: 'Modlar: sırayla, basılan harfe göre ya da anlatımlı öğrenme.',
-  howToExit: 'Ardından sorulan soruyu cevaplayın.',
+  howToExit:
+    'Ardından sorulan soruyu cevaplayın. İmleç gizliyse önce Esc’ye basın.',
   howToSettings: 'Ayarlar başlat ekranında; ilk oyundan sonra soruyla açılır.',
   skip: 'Atla',
   begin: 'Başla',
@@ -17,6 +18,8 @@ export const tr = {
   resumeGame: 'Oyuna dön',
   endGame: 'Oyunu bitir',
   exitHint: 'Çıkış: sağ üst köşeye 3 saniye basılı tutun',
+  pointerLockLegend: 'Fare',
+  pointerLockLabel: 'Oyunda imleç dışarı çıkmasın (Esc bırakır)',
   topicLegend: 'Konu',
   topicAnimals: 'Hayvanlar',
   topicColors: 'Renkler',

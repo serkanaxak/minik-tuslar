@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { devices, expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { firstPlay, storedSettings } from './helpers';
+import { NO_LOCK, firstPlay, storedSettings } from './helpers';
 import type { Choice } from './helpers';
 
 interface Sub {
@@ -37,12 +37,14 @@ async function setupLearn(
   page: Page,
   subtopic: string,
   topic: { label: string; id: string } = { label: 'Renkler', id: 'colors' },
+  extra: Choice[] = [],
 ) {
   await page.goto('/');
   await firstPlay(page, [
     ['radio', 'Öğrenme'],
     ...(topic.id === 'colors' ? [] : ([['radio', topic.label]] as Choice[])),
     ['radio', subtopic],
+    ...extra,
   ]);
   expect(await storedSettings(page)).toMatchObject({
     mode: 'learn',
@@ -124,6 +126,10 @@ test('anlatıcı konuşurken baloncuk; şekil sorusu; istekler aynı origin', as
   await expect(item(page)).toHaveAttribute('data-step-id', 'yellow-question');
   const targets = page.getByTestId('targets');
   await expect(targets).toHaveClass(/targets-waiting/);
+  // Şekil sorusunda imleç kilidi kalmaz: hedef fareyle tıklanabilmeli.
+  await expect
+    .poll(() => page.evaluate(() => document.pointerLockElement === null))
+    .toBe(true);
   // Ses bitmeden cevap sayılmaz.
   await page.getByTestId('target-no').click();
   await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question');
@@ -174,7 +180,7 @@ test('sarı bitince sıradaki renk (yeşil); "oyun bitsin" ile kapanış', async
 }) => {
   test.setTimeout(90000);
   await blockAudio(page);
-  await setupLearn(page, 'sarı');
+  await setupLearn(page, 'sarı', undefined, [NO_LOCK]);
   const ids = stepIds('yellow');
   await walkTo(page, ['intro', ...ids, stepIds('green')[0]!]);
 
