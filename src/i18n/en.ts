@@ -59,6 +59,14 @@ export const en: Dict = {
   nameRecording: 'Recording…',
   nameSaved: 'Name audio saved.',
   nameEmpty: 'No name audio.',
+  namePackHint:
+    'A ready-made narrator voice exists for this name. It needs internet and replaces the current name audio.',
+  namePackUse: 'Use the ready-made voice',
+  namePackLoading: 'Downloading the voice…',
+  namePackFailed:
+    'The voice could not be downloaded. Check the internet connection and try again.',
+  namePackMissing:
+    'There is no ready-made voice for this name. You can record your own or choose an audio file.',
   nameListen: 'Listen',
   nameDelete: 'Delete',
   nameBadFile: 'No sound could be heard in this recording. Try another one.',

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { openMicrophone } from '../audio/microphone';
 import { NAME_CLIP, NAME_MAX_BYTES, NAME_MAX_SECONDS } from '../audio/nameClip';
+import { downloadNameClip, findPackName } from '../audio/namePack';
 import { createWebPlayer } from '../audio/player';
 import { tr } from '../i18n/tr';
 import {
@@ -26,6 +27,11 @@ export function NameForm() {
   const asking = useRef(false);
   const typed = useRef(false);
   const recordButton = useRef<HTMLButtonElement>(null);
+  const [downloading, setDownloading] = useState(false);
+  const fetching = useRef(false);
+  /** Her yeni ebeveyn işlemi artırır: süren indirme ya da çözme onu ezmez. */
+  const latest = useRef(0);
+  const packName = findPackName(name);
 
   useEffect(() => {
     alive.current = true;
@@ -46,6 +52,8 @@ export function NameForm() {
 
   const rename = (value: string) => {
     typed.current = true;
+    latest.current++;
+    setError(null);
     setName(value);
     deviceStore()
       .then((s) => saveName(s, value, Date.now()))
@@ -53,6 +61,7 @@ export function NameForm() {
   };
 
   const change = (next: Blob | null) => {
+    latest.current++;
     setError(null);
     preview?.stop();
     changeNameRecording(next).catch(() => setError(tr.nameStoreFailed));
@@ -60,9 +69,34 @@ export function NameForm() {
 
   /** Yalnız çözülebilen ve duyulan kayıt saklanır. */
   const accept = async (next: Blob) => {
+    const mine = ++latest.current;
     if (next.size > NAME_MAX_BYTES) return setError(tr.nameTooBig);
-    if (await player().setClip?.(NAME_CLIP, next)) change(next);
+    const audible = await player().setClip?.(NAME_CLIP, next);
+    if (mine !== latest.current) return;
+    if (audible) change(next);
     else setError(tr.nameBadFile);
+  };
+
+  /** Hazır ses (D-043): paket yalnız bu düğmeyle iner. */
+  const applyPack = async (id: string) => {
+    if (fetching.current || stopRecording.current) return;
+    fetching.current = true;
+    const mine = ++latest.current;
+    setError(null);
+    setDownloading(true);
+    preview?.stop();
+    player().unlock();
+    try {
+      const clip = await downloadNameClip(id);
+      if (alive.current && mine === latest.current) await accept(clip);
+    } catch {
+      if (alive.current && mine === latest.current) {
+        setError(tr.namePackFailed);
+      }
+    } finally {
+      fetching.current = false;
+      if (alive.current) setDownloading(false);
+    }
   };
 
   const listen = async () => {
@@ -77,6 +111,7 @@ export function NameForm() {
   const record = async () => {
     if (asking.current || stopRecording.current) return;
     asking.current = true;
+    latest.current++;
     setError(null);
     preview?.stop();
     let release = () => {};
@@ -130,6 +165,22 @@ export function NameForm() {
         />
       </label>
       <p className="choices-hint">{tr.nameHint}</p>
+      {packName ? (
+        <>
+          <p className="choices-hint">{tr.namePackHint}</p>
+          {/* disabled değil: indirirken klavye odağı düşmesin. */}
+          <button
+            type="button"
+            className="btn"
+            aria-disabled={downloading || recording}
+            onClick={() => void applyPack(packName)}
+          >
+            {tr.namePackUse}
+          </button>
+        </>
+      ) : name.trim() ? (
+        <p className="choices-hint">{tr.namePackMissing}</p>
+      ) : null}
       <label className="name-field">
         {tr.nameImport}
         <input
@@ -171,7 +222,13 @@ export function NameForm() {
       ) : null}
       <p className="name-status" role="status">
         {error ??
-          (recording ? tr.nameRecording : blob ? tr.nameSaved : tr.nameEmpty)}
+          (recording
+            ? tr.nameRecording
+            : downloading
+              ? tr.namePackLoading
+              : blob
+                ? tr.nameSaved
+                : tr.nameEmpty)}
       </p>
     </fieldset>
   );
