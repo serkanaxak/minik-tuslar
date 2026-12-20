@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { releasesPointerLock, wantsPointerLock } from './pointerLock';
+import {
+  lockAllowed,
+  releasesPointerLock,
+  wantsPointerLock,
+} from './pointerLock';
 import type { LockTrigger } from './pointerLock';
 
 const on = { enabled: true, desktop: true, locked: false };
@@ -32,6 +36,18 @@ describe('imleç kilidi (D-047)', () => {
       false,
     );
     expect(wantsPointerLock(on, { ...mouse, pointerType: 'pen' })).toBe(false);
+  });
+
+  it('soru, ebeveyn ekranı ve şekil sorusunda kilit kalmaz', () => {
+    const game = { enabled: true, active: true, clickTargets: false };
+    expect(lockAllowed(game)).toBe(true);
+    for (const off of [
+      { enabled: false },
+      { active: false },
+      { clickTargets: true },
+    ]) {
+      expect(lockAllowed({ ...game, ...off })).toBe(false);
+    }
   });
 
   it('Esc bırakır, yeniden istemez', () => {

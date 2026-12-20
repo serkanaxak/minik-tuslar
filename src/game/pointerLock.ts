@@ -1,7 +1,11 @@
 /** Pointer Lock bağlantısı; desteklenmiyorsa ya da reddedilirse sessizce geçer. */
 import { useLayoutEffect, useRef } from 'react';
 import type { PointerEvent } from 'react';
-import { releasesPointerLock, wantsPointerLock } from '../domain/pointerLock';
+import {
+  lockAllowed,
+  releasesPointerLock,
+  wantsPointerLock,
+} from '../domain/pointerLock';
 import type { LockTrigger } from '../domain/pointerLock';
 
 const DESKTOP_QUERY = '(hover: hover) and (pointer: fine)';
@@ -30,11 +34,15 @@ function releaseLock(): void {
 }
 
 /**
- * Oyun etkinken tuş ya da fare basışıyla kilit ister, Esc ile bırakır; soru ve
- * ebeveyn ekranında kilit kalmaz. Dönen işleyici sahnenin basışına bağlanır.
+ * Oyun etkinken tuş ya da fare basışıyla kilit ister, Esc ile bırakır; soru,
+ * ebeveyn ekranı ve tıklanacak şekil varken kilit kalmaz. Dönen işleyici sahnenin basışına bağlanır.
  */
-export function usePointerLock(enabled: boolean, active: boolean) {
-  const on = enabled && active;
+export function usePointerLock(
+  enabled: boolean,
+  active: boolean,
+  clickTargets = false,
+) {
+  const on = lockAllowed({ enabled, active, clickTargets });
   const onRef = useRef(on);
 
   useLayoutEffect(() => {

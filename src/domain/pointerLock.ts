@@ -5,6 +5,18 @@ export type LockTrigger =
   | { type: 'key'; key: string }
   | { type: 'pointer'; pointerType: string; onCorner: boolean };
 
+/**
+ * Kilit açık kalabilir mi: ayar açık, oyun etkin ve ekranda tıklanacak hedef
+ * yok. Kilitliyken imleç olmadığından şekil sorusunda bırakılır.
+ */
+export function lockAllowed(game: {
+  enabled: boolean;
+  active: boolean;
+  clickTargets: boolean;
+}): boolean {
+  return game.enabled && game.active && !game.clickTargets;
+}
+
 /** Esc kilidi bırakır; ebeveyn köşesine fareyle böyle ulaşılır. */
 export function releasesPointerLock(key: string): boolean {
   return key === 'Escape';

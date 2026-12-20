@@ -58,7 +58,11 @@ export function Learn({
   const preloaded = useRef<HTMLImageElement[]>([]);
   const [view, setView] = useState<View>(EMPTY_VIEW);
   const { bubbles, pop } = useBubbles();
-  const lockOnPress = usePointerLock(settings.pointerLock, active);
+  const lockOnPress = usePointerLock(
+    settings.pointerLock,
+    active,
+    view.mode === 'shapes',
+  );
   // Ayar değişince bileşen yeniden kurulur: yürütücü bir kez yaratılır.
   const [runner] = useState(() =>
     createLearnRunner({

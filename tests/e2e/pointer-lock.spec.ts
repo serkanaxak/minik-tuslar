@@ -24,7 +24,9 @@ test('imleç kilidi: açılışta kilitli, Esc bırakır, köşe kilitlemez; aya
   await page.keyboard.press('Escape');
   await expect.poll(() => locked(page)).toBeNull();
   const vp = page.viewportSize()!;
+  // Yalnız fare hareketi yeniden kilitlemez.
   await page.mouse.move(vp.width - 20, 20);
+  expect(await locked(page)).toBeNull();
   await page.mouse.down();
   expect(await locked(page)).toBeNull();
   await page.clock.runFor(3000);

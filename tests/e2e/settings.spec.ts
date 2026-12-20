@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { firstPlay, start, storedSettings } from './helpers';
+import { NO_LOCK, firstPlay, start, storedSettings } from './helpers';
 
 function ids(topic: string): string[] {
   const url = new URL(`../../content/${topic}.json`, import.meta.url);
@@ -35,7 +35,7 @@ async function choose(page: Page, role: 'checkbox' | 'radio', name: string) {
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
   await page.goto('/');
-  await firstPlay(page);
+  await firstPlay(page, [NO_LOCK]);
   await openParent(page);
 });
 
