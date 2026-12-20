@@ -75,3 +75,11 @@
 ### D-046 — Sayma cümlelerinin ses sınırı (2026-12-18)
 **Karar (Serkan):** Yalnız sayılar konusundaki sayma cümlelerinde süre ≤ 11 sn, dosya ≤ 90 KB. Üretilen sesler olduğu gibi kalır. Diğer satırlarda ve konularda D-039 sınırları geçerli. `one-recap.mp3` (11,25 sn) için süre ≤ 11,5 sn kabul.
 **Gerekçe:** Tek tek sayılan cümleler onaylanan tonda doğal olarak uzun; metin kısaltılmaz, yeniden üretilmez.
+
+### D-047 — F7 deneme geri bildirimi (2026-12-20)
+**Karar (Serkan):** Karışık öğrenmede alt konu adı söylenmez (D-034'teki "alt konu adımı ilk örneğinden önce" kuralının yerine). Grup tanıtımında gruptaki öğeler bir arada görünür. Masaüstünde imleç kilidi ayarı vardır, varsayılan açık.
+**Gerekçe:** Karışıkta grup adı kafa karıştırıyor; tek örnek görseli o öğe anlatılacakmış gibi duruyor; imleç oyundan çıkıyor.
+
+### D-048 — F8 kapsamı; ad talebi ertelendi (2026-12-20)
+**Karar (Serkan):** Cevabın nasıl verileceği anlatılır. 2 yaşta sol yarıdaki herhangi bir tuş evet, sağ yarıdaki hayır de bir cevap yoludur; üçgen gibi temel şekiller eklenir, ağırlık klavye tuşlarındadır. 3 yaşta harf sorular ve ayrı harf öğrenme konusu. Hareket adımları isteğe bağlıdır, yapılmasa da akış sürer (D-036'daki "kendiliğinden ilerleme yok" hareket adımlarında geçmez). Listede olmayan ad için talep toplama, yönetim ekranı ve ücret şimdilik yapılmaz.
+**Gerekçe:** Serkan'ın deneme geri bildirimi. Ad talebi veri göndermeyi gerektirir (kural 2); sonra ayrıca ele alınır.

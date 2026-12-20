@@ -90,6 +90,18 @@
         "Mac, Windows, telefonda smoke e2e",
         "2 hafta aile testi: 10+ kelime, kazara çıkış yok"
       ]
+    },
+    {
+      "id": "F8",
+      "title": "Öğrenme: cevap yolları, 3 yaş harfler, hareketler",
+      "status": "todo",
+      "goal": "Çocuk soruyu nasıl cevaplayacağını duyar; 3 yaşta harfler; isteğe bağlı hareket adımları",
+      "exit": [
+        "her soru yolu anlatılıyor (şekil, tuş, sol/sağ)",
+        "3 yaşta harf tuşlu sorular ve harf konusu",
+        "hareket adımı atlanabiliyor ve kapatılabiliyor",
+        "Serkan cihazda denedi"
+      ]
     }
   ],
   "items": [
@@ -918,13 +930,13 @@
       "id": "F7-F",
       "phase": "F7",
       "title": "Hazır ad paketine eksik yaygın adlar",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F7-B"
       ],
       "risk": "low",
-      "pr": null,
+      "pr": 41,
       "touches": [
         "content/names-tr.json",
         "content/names-tr-pack.json",
@@ -935,6 +947,39 @@
       "note": "D-043, D-045: tek parti, kalan ad paketi çağrı bütçesi içinde."
     },
     {
+      "id": "F7-G",
+      "phase": "F7",
+      "title": "Karışık öğrenmede alt konu (grup/renk) adı söylenmesin",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "risk": "low",
+      "pr": null,
+      "note": "D-047. Hata: regresyon testi önce. Karışık turda subject adımları atlanır."
+    },
+    {
+      "id": "F7-H",
+      "phase": "F7",
+      "title": "Grup tanıtım adımında gruptaki öğeler bir arada gösterilsin",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "risk": "low",
+      "pr": null,
+      "note": "D-047. Tek örnek görseli yerine grubun öğeleri birlikte; sığmıyorsa görsel gösterme."
+    },
+    {
+      "id": "F7-I",
+      "phase": "F7",
+      "title": "Fare oyundan çıkmasın: imleç kilidi ayarı (varsayılan açık)",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-047. Pointer Lock, masaüstü; Esc bırakır, ebeveyn köşesi fareyle erişilebilir kalmalı; dokunmatikte etkisiz."
+    },
+    {
       "id": "F7-S1",
       "phase": "F7",
       "title": "Üç konunun ve ad paketinin dinlenmesi, cihaz denemesi",
@@ -942,11 +987,78 @@
       "owner": "serkan",
       "deps": [
         "F7-D",
-        "F7-E"
+        "F7-E",
+        "F7-G",
+        "F7-H",
+        "F7-I"
       ],
       "risk": "low",
       "pr": null,
       "note": "Kontrol listesi docs/plans/F7/F7-S1.md."
+    },
+    {
+      "id": "F8-A",
+      "phase": "F8",
+      "title": "Cevap yollarını anlat; 2 yaşa sol/sağ tuş ve üçgen gibi şekiller (ağırlık klavye)",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-048. Sol yarıdaki herhangi tuş = evet, sağ yarı = hayır; dokunmatikte şekil. Gemini sesi gerekir."
+    },
+    {
+      "id": "F8-B",
+      "phase": "F8",
+      "title": "3 yaş seviyesi: harf tuşlarıyla sorular ve oyun adımları",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F8-A"
+      ],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-048."
+    },
+    {
+      "id": "F8-C",
+      "phase": "F8",
+      "title": "Harf öğrenme konusu (A–Z anlatım, örnek sözcük, ses)",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F8-B"
+      ],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-048. Büyük iş: metinler Serkan onayı, görsel lisansı, birkaç günlük Gemini kotası."
+    },
+    {
+      "id": "F8-D",
+      "phase": "F8",
+      "title": "İsteğe bağlı hareket adımları (zıpla, çömel, yukarı/aşağı) tuşla",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F8-A"
+      ],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-048. Yapılmazsa ~15 sn ya da başka basışlardan sonra devam; ayardan kapatılır. Sakinlik kuralı."
+    },
+    {
+      "id": "F8-S1",
+      "phase": "F8",
+      "title": "F8 cihaz denemesi",
+      "status": "todo",
+      "owner": "serkan",
+      "deps": [
+        "F8-C",
+        "F8-D"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": ""
     }
   ]
 }

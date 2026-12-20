@@ -21,6 +21,8 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
    - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar. İsteğe bağlı nötr "pıt" sesi açılabilir.
    - Bölüm sonu: sakin bir kutlama (karakter alkışlar, tek yıldız), yanıp sönme yok.
 4. **Öğrenme modu (D-031):** Anlatıcı ses seçilen konuyu tuşa basıldıkça, her basışta bir adım anlatır. Alt konu (örn. renk → sarı, ya da karışık) ve yaş seviyesi ayarlardan seçilir; seçilmeden de varsayılanlarla oynanır.
+   - Karışık sırada alt konu adı söylenmez; grup tanıtımında gruptaki öğeler bir arada görünür (D-047). Masaüstünde imleç kilidi ayarı varsayılan açıktır.
+   - F8 (D-048): cevap yolu anlatılır (şekil, tuş, klavyenin sol/sağ yarısı); 3 yaşta harfler; isteğe bağlı, atlanabilir hareket adımları.
    - Bölüm bir girişle başlar ("Şimdi renkleri öğrenmeye başlıyoruz"). 2 yaş örneği: "Bu sarı." "Bu muz." "Muz sarı. Muzu çok severiz, değil mi?"
    - Alt konu başına, çocukların tanıdığı en az 5 gerçek hayat örneği (eşya, nesne) verilir.
    - Alt konu seçilmezse konunun alt konuları karışık anlatılır.
@@ -65,6 +67,7 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 - Oyun tam ekranda açılır. Tarayıcının izin verdiği tuşlar (Esc, F5, Backspace ile geri gitme, sağ tık, Tab) engellenir.
 
 ## MVP'de YOK
+- Listede olmayan ad için talep toplama, yönetim ekranı, ücret (D-048).
 - Hesap, giriş, sunucu, bulut senkronizasyonu.
 - Reklam ve ödeme (belki ileride, yalnızca ebeveyn ekranında).
 - Analitik ya da takip kodu.
