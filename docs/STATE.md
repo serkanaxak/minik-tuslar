@@ -4,7 +4,7 @@
 ## Şimdi
 - F6 (öğrenme modu) kapandı; Serkan 2026-12-17'de cihazda denedi (F6-S1) ve fazı onayladı.
 - F7 planlandı (docs/plans/F7, D-043..D-045). Sıra: F7-C model → F7-A metin/görsel → F7-D sesler ‖ F7-B ad paketi → F7-E → F7-S1. F7-C (#34), F7-A (#35), F7-D (#36-#38) bitti.
-- F7-B: hazır ad paketi PR'da (200 ad, ~1 MB, 204/230 çağrı). Sonra F7-E, /devam
+- F7-B (#39) birleşti. F7-E (ebeveyn ekranında hazır ad sesi) PR'da. Sonra F7-S1 (Serkan).
 - Üretim adresi: https://minik-tuslar.pages.dev
 - F7-D: sayma cümlesi sınırı D-046.
 

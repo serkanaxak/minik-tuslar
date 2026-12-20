@@ -52,7 +52,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 | lang | `"tr" \| "en"` | anahtar parçası |
 | blob | Blob | ebeveyn ses kaydı |
 
-Çocuğun ad sesi (F6-E, D-037): `itemId: "learn.name"`, `lang: "tr"`; içe aktarılan dosya ya da mikrofon kaydı, özgün haliyle (≤ 2 MB). Çalarken sessizlik kırpılır, en çok 2 sn çalınır, ses tavanı uygulanır. Kayıt yoksa `{ad}` satırları adsız çalar. Kişisel veridir: dışa aktarılmaz.
+Çocuğun ad sesi (F6-E, D-037): `itemId: "learn.name"`, `lang: "tr"`; içe aktarılan dosya ya da mikrofon kaydı, özgün haliyle (≤ 2 MB). Çalarken sessizlik kırpılır, en çok 2 sn çalınır, ses tavanı uygulanır. Hazır ad paketinden seçilen ses de (F7-E, D-043) aynı kayda yazılır ve var olanın yerine geçer; paketin kendisi saklanmaz. Kayıt yoksa `{ad}` satırları adsız çalar. Kişisel veridir: dışa aktarılmaz.
 
 ### `app` (tek kayıt)
 - `activeProfileId`, `parentLock`: `{ corner: true, secretCombo: string \| null }`
