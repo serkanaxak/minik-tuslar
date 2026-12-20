@@ -22,6 +22,7 @@ F7-C → F7-A → F7-D (birkaç güne yayılır) ‖ F7-B → F7-E → F7-S1. F7
 | F7-D | Üç konunun anlatım sesleri (Gemini TTS) | `scripts/audio/`, `public/assets/audio/tr/learn/{animals,vehicles,numbers}/`, `assets/LICENSES.md`, `src/content/learn.test.ts` | D-032 ses yolu; ortak satırlar kopyalanır; konu başına boyut (D-045) | medium |
 | F7-B | Hazır ad paketi: liste, üretim, paket dosyası | `content/names-tr.json`, `scripts/audio/`, `public/assets/names/tr/`, `vite.config.ts` (önbellek dışı), `assets/LICENSES.md`, `.gitignore` | paket biçimi ve dizin (D-043) | medium |
 | F7-E | Ebeveyn ekranında hazır ad sesi: eşleşme, bütün paketi indirme, cihaza kaydetme | `src/parent/NameForm.tsx`, `src/audio/`, `src/storage/nameClip*`, `src/domain/` (ad eşleme, saf), `src/i18n/`, `tests/e2e/`, `docs/data-model.md` | `recordings` `learn.name` (D-037); D-043 | high |
+| F7-F | Hazır ad paketine eksik yaygın adlar | `content/names-tr.json`, `content/names-tr-pack.json`, `public/assets/names/tr/`, ad sayısı testleri | D-043, D-045 | low |
 | F7-S1 | Dinleme ve cihaz denemesi (Serkan) | — | kontrol listesi | low |
 
 ## Teknik çerçeve
