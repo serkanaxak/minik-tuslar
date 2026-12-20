@@ -144,6 +144,62 @@ test('anlatıcı konuşurken baloncuk; şekil sorusu; istekler aynı origin', as
   expect(urls.some((u) => u.includes('/assets/img/learn/'))).toBe(true);
 });
 
+test('şekil sorusunda büyük imleç: yalnız uç seçer, soru bitince yerel imleç', async ({
+  page,
+}) => {
+  await blockAudio(page);
+  await setupLearn(page, 'sarı');
+  const cursor = page.getByTestId('big-cursor');
+  const nativeCursor = () =>
+    stage(page).evaluate((el) => getComputedStyle(el).cursor);
+  const ids = stepIds('yellow');
+  const question = ids.indexOf('yellow-question');
+  await walkTo(page, ['intro', ...ids.slice(0, question)]);
+  // Sorusuz adımda fare oynasa da büyük imleç yok.
+  await page.mouse.move(300, 300);
+  await expect(cursor).toBeHidden();
+  await advance(page, 'yellow-question');
+  await expect
+    .poll(() => page.evaluate(() => document.pointerLockElement === null))
+    .toBe(true);
+
+  const yes = (await page.getByTestId('target-yes').boundingBox())!;
+  const tip = { x: yes.x - 10, y: yes.y + 20 };
+  await page.mouse.move(tip.x, tip.y);
+  await expect(cursor).toBeVisible();
+  expect(await nativeCursor()).toBe('none');
+  const box = (await cursor.boundingBox())!;
+  // 2 yaş: 10 × 24 px; uç viewBox'ta %8 içeride.
+  expect(box.width).toBeCloseTo(240, 0);
+  expect(Math.abs(box.x + box.width * 0.08 - tip.x)).toBeLessThanOrEqual(2);
+  expect(Math.abs(box.y + box.height * 0.08 - tip.y)).toBeLessThanOrEqual(2);
+
+  // Gövde hedefin üstünde, uç dışında: cevap sayılmaz.
+  expect(box.x + box.width / 2).toBeGreaterThan(yes.x);
+  await page.mouse.click(tip.x, tip.y);
+  await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question');
+
+  await openParent(page);
+  await expect(cursor).toBeHidden();
+  await page.getByRole('button', { name: 'Oyuna dön' }).click();
+  await finishSpeaking(page);
+
+  await page.mouse.move(yes.x + 5, yes.y + yes.height / 2);
+  await expect(cursor).toBeVisible();
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question-yes');
+  await expect(cursor).toBeHidden();
+  expect(await nativeCursor()).not.toBe('none');
+
+  // 1280×800: hedef eski boyun (22vmin = 176 px) iki katı.
+  await page.evaluate(() => document.exitFullscreen().catch(() => {}));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  expect(
+    (await page.getByTestId('target-yes').boundingBox())!.width,
+  ).toBeCloseTo(352, 0);
+});
+
 test('tuş sorusu: Boşluk evet, Enter hayır; 15 sn cevapsız devam', async ({
   page,
 }) => {
@@ -157,6 +213,11 @@ test('tuş sorusu: Boşluk evet, Enter hayır; 15 sn cevapsız devam', async ({
     'data-mode',
     'keys',
   );
+  await page.mouse.move(300, 300);
+  await expect(page.getByTestId('big-cursor')).toBeHidden();
+  // Masaüstünde hedefler eskisinin (22vmin) iki katı (44vmin).
+  const target = (await page.locator('.target').first().boundingBox())!;
+  expect(target.width).toBeCloseTo(page.viewportSize()!.height * 0.44, 0);
   await page.keyboard.press('Space');
   await expect(stage(page)).toHaveAttribute('data-line', 'green-question-yes');
 
@@ -301,6 +362,9 @@ test.describe('telefon', () => {
     for (const size of [
       { width: 360, height: 640 },
       { width: 844, height: 390 },
+      { width: 1024, height: 600 },
+      { width: 800, height: 500 },
+      { width: 375, height: 667 },
     ]) {
       await page.setViewportSize(size);
       const image = (await item(page).boundingBox())!;
@@ -311,8 +375,15 @@ test.describe('telefon', () => {
       );
       expect(no.x - (yes.x + yes.width)).toBeGreaterThanOrEqual(48);
       expect(image.y + image.height).toBeLessThanOrEqual(yes.y);
+      if (size.width > size.height) {
+        // Kısa ekranda görsel yüksekliğin ~%35'inden küçük kalmaz.
+        expect(image.height).toBeGreaterThanOrEqual(size.height * 0.35);
+      }
+      expect(yes.x).toBeGreaterThanOrEqual(0);
+      expect(no.x + no.width).toBeLessThanOrEqual(size.width);
       expect(yes.y + yes.height).toBeLessThanOrEqual(size.height);
     }
+    await expect(page.getByTestId('big-cursor')).toBeHidden();
     await page.getByTestId('target-yes').tap();
     await expect(stage(page)).toHaveAttribute(
       'data-line',

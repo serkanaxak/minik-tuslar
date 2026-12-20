@@ -383,7 +383,8 @@ body {
 }
 
 .targets {
-  --target: clamp(120px, 22vmin, 180px);
+  /* Dar ekranda iki hedef ve 48 px boşluk yan yana sığar. */
+  --target: max(120px, min(44vmin, 360px, 50vw - 40px));
   flex: none;
   display: flex;
   gap: 48px;
@@ -435,6 +436,40 @@ body {
   50% {
     opacity: 0.9;
   }
+}
+
+/* Büyük imleç (D-049): gerçek nokta öğenin köşesinde; iz ve efekt yok. */
+.big-cursor,
+.big-cursor * {
+  cursor: none;
+}
+
+.big-pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms ease,
+    visibility 0s 300ms;
+}
+
+.big-pointer-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms ease;
+}
+
+.big-pointer svg {
+  position: absolute;
+  /* 24 px tabanın katı; en az 3 katı, en çok 35vmin. */
+  width: clamp(72px, var(--factor) * 24px, 35vmin);
+  height: clamp(72px, var(--factor) * 24px, 35vmin);
+  /* viewBox payı: ucun (0,0) işaretçiye oturması için. */
+  translate: -8% -8%;
 }
 
 /* Bitiş: tek yönlü, yavaş kararma. */
