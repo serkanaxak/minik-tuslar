@@ -60,7 +60,7 @@ describe('ad paketi (D-043)', () => {
   });
 
   it('listedeki her ad pakette var ve kendine eşleşir', () => {
-    expect(PACK_NAMES).toHaveLength(200);
+    expect(PACK_NAMES).toHaveLength(214);
     for (const { id, text } of PACK_NAMES) {
       expect(NAME_PACK.clips[id]).toBeDefined();
       expect(findPackName(text)).toBe(id);
