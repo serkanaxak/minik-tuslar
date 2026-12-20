@@ -43,10 +43,10 @@ describe('ad listesi', () => {
       'ışıl',
     );
   });
-  it('gerçek liste: 100 kız + 100 erkek, tekrarsız', () => {
+  it('gerçek liste: 109 kız + 105 erkek, tekrarsız', () => {
     const real = JSON.parse(read('content/names-tr.json')) as NameList;
-    expect([real.girls.length, real.boys.length]).toEqual([100, 100]);
-    expect(listNames(real)).toHaveLength(200);
+    expect([real.girls.length, real.boys.length]).toEqual([109, 105]);
+    expect(listNames(real)).toHaveLength(214);
   });
   it('ad listesi ve dizin kelime öğesi sayılmaz', () => {
     const items = contentItems(

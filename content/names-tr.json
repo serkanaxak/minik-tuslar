@@ -100,7 +100,16 @@
     { "id": "simay", "text": "Simay" },
     { "id": "yade", "text": "Yade" },
     { "id": "elanur", "text": "Elanur" },
-    { "id": "nazli", "text": "Nazlı" }
+    { "id": "nazli", "text": "Nazlı" },
+    { "id": "beril", "text": "Beril" },
+    { "id": "alara", "text": "Alara" },
+    { "id": "almila", "text": "Almila" },
+    { "id": "ahsen", "text": "Ahsen" },
+    { "id": "aleyna", "text": "Aleyna" },
+    { "id": "ilayda", "text": "İlayda" },
+    { "id": "yasemin", "text": "Yasemin" },
+    { "id": "arya", "text": "Arya" },
+    { "id": "aden", "text": "Aden" }
   ],
   "boys": [
     { "id": "alparslan", "text": "Alparslan" },
@@ -202,6 +211,11 @@
     { "id": "tarik", "text": "Tarık" },
     { "id": "volkan", "text": "Volkan" },
     { "id": "alp", "text": "Alp" },
-    { "id": "akin", "text": "Akın" }
+    { "id": "akin", "text": "Akın" },
+    { "id": "asaf", "text": "Asaf" },
+    { "id": "alperen", "text": "Alperen" },
+    { "id": "kutay", "text": "Kutay" },
+    { "id": "batu", "text": "Batu" },
+    { "id": "aybars", "text": "Aybars" }
   ]
 }

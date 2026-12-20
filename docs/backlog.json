@@ -915,6 +915,26 @@
       "note": "D-043. Kişisel veri: istek addan bağımsız, Range yok."
     },
     {
+      "id": "F7-F",
+      "phase": "F7",
+      "title": "Hazır ad paketine eksik yaygın adlar",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F7-B"
+      ],
+      "risk": "low",
+      "pr": null,
+      "touches": [
+        "content/names-tr.json",
+        "content/names-tr-pack.json",
+        "public/assets/names/tr/",
+        "scripts/audio/names.test.ts",
+        "src/audio/namePack.test.ts"
+      ],
+      "note": "D-043, D-045: tek parti, kalan ad paketi çağrı bütçesi içinde."
+    },
+    {
       "id": "F7-S1",
       "phase": "F7",
       "title": "Üç konunun ve ad paketinin dinlenmesi, cihaz denemesi",
