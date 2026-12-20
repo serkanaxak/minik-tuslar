@@ -13,6 +13,7 @@ import { preloadPlan } from '../domain/settings';
 import type { ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
 import { watchNameRecording } from '../storage/nameClip';
+import { BigCursor, useBigCursor } from './BigCursor';
 import { Bubbles, useBubbles } from './useBubbles';
 import { Corner } from './Corner';
 import { usePointerLock } from './pointerLock';
@@ -63,6 +64,7 @@ export function Learn({
     active,
     view.mode === 'shapes',
   );
+  const cursor = useBigCursor(active, view.mode, view.open);
   // Ayar değişince bileşen yeniden kurulur: yürütücü bir kez yaratılır.
   const [runner] = useState(() =>
     createLearnRunner({
@@ -142,7 +144,7 @@ export function Learn({
 
   return (
     <main
-      className="stage learn"
+      className={`stage learn${cursor.shown ? ' big-cursor' : ''}`}
       style={tone ? { backgroundColor: tone } : undefined}
       aria-label={tr.appName}
       data-line={view.line ?? undefined}
@@ -237,6 +239,11 @@ export function Learn({
         <div className="learn-dim" data-testid="dim" />
       ) : null}
       <Bubbles list={bubbles} />
+      <BigCursor
+        cursorRef={cursor.ref}
+        shown={cursor.shown}
+        age={settings.learn.age}
+      />
       {active && onCornerHold ? <Corner onHold={onCornerHold} /> : null}
     </main>
   );

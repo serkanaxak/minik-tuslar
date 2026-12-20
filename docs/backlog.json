@@ -1013,12 +1013,19 @@
       "id": "F7-K",
       "phase": "F7",
       "title": "Seçim ekranında büyük fare imleci (yaşa göre kat) ve büyük cevap şekilleri",
-      "status": "todo",
+      "status": "done",
       "owner": "claude",
       "deps": [],
       "risk": "medium",
       "pr": null,
-      "note": "D-049. F7-J sonrası sıradaki. İmleç 2 yaş 10×, 3 yaş 6×, 4+ 3×; şekiller ~2 kat; tıklayan uç belli."
+      "note": "D-049, D-050. Plan docs/plans/F7/F7-K.md. F7-J bağımlılığı bilerek kaldırıldı (F7-J Gemini kotasını bekliyor).",
+      "touches": [
+        "src/domain/",
+        "src/game/Learn.tsx",
+        "src/game/",
+        "src/style.css",
+        "tests/e2e/learn.spec.ts"
+      ]
     },
     {
       "id": "F7-L",

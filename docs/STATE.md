@@ -8,6 +8,7 @@
 - F7-G (D-047): karışık öğrenmede alt konu adı söylenmiyor; birleşti.
 - F7-H (D-047): grup tanıtımında grubun 5 öğesi bir arada görünüyor; PR'da.
 - F7-I (D-047): oyunda imleç kilidi ayarı (varsayılan açık, Esc bırakır); PR'da. Serkan Mac'te denemeli (F7-S1).
+- F7-K (D-049, D-050): şekil sorusunda yaşa göre büyük fare imleci (2 yaş 10×) ve ~2 kat cevap şekilleri; PR'da. F7-J'den bağımsız.
 - Üretim adresi: https://minik-tuslar.pages.dev
 - F7-D: sayma cümlesi sınırı D-046.
 

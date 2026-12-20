@@ -8,7 +8,7 @@ import {
 } from '../domain/pointerLock';
 import type { LockTrigger } from '../domain/pointerLock';
 
-const DESKTOP_QUERY = '(hover: hover) and (pointer: fine)';
+export const DESKTOP_QUERY = '(hover: hover) and (pointer: fine)';
 
 /** Kilit sahneye (`main.stage`) alınır: kilitliyken fare basışı oyuna gider. */
 export function requestLock(enabled: boolean, trigger: LockTrigger): void {
