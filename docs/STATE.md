@@ -7,6 +7,7 @@
 - F7-B (#39) birleşti. F7-E (#40) birleşti. F7-F (hazır ad paketine eksik yaygın adlar, 109 kız + 105 erkek) PR'da. Sonra F7-S1 (Serkan).
 - F7-G (D-047): karışık öğrenmede alt konu adı söylenmiyor; birleşti.
 - F7-H (D-047): grup tanıtımında grubun 5 öğesi bir arada görünüyor; PR'da.
+- F7-I (D-047): oyunda imleç kilidi ayarı (varsayılan açık, Esc bırakır); PR'da. Serkan Mac'te denemeli (F7-S1).
 - Üretim adresi: https://minik-tuslar.pages.dev
 - F7-D: sayma cümlesi sınırı D-046.
 
