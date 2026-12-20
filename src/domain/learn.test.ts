@@ -48,20 +48,16 @@ describe('learnScript', () => {
   it('karışık: tur sırası, soru örneğiyle, recap yok, giriş tek', () => {
     const s = learnScript(level, learnOf({}));
     const list = ids(s);
-    expect(list.slice(0, 4)).toEqual([
+    expect(list.slice(0, 5)).toEqual([
       'intro',
-      'red-color',
       'red-apple-name',
       'red-apple-fact',
-    ]);
-    // ikinci renk, ilk örneğinden önce bir kez rengini söyler
-    expect(list.slice(4, 7)).toEqual([
-      'orange-color',
       'orange-tangerine-name',
       'orange-tangerine-fact',
     ]);
     expect(list.filter((id) => id.endsWith('-recap'))).toEqual([]);
-    expect(list.filter((id) => id.endsWith('-color'))).toHaveLength(8);
+    // D-047: karışıkta alt konu adı söylenmez
+    expect(s.steps.filter((x) => x.kind === 'subject')).toEqual([]);
     expect(s.steps.filter((x) => x.kind === 'intro')).toHaveLength(1);
     // soru, ait olduğu örneğin fact'inden hemen sonra
     for (const [i, step] of s.steps.entries()) {
@@ -69,7 +65,7 @@ describe('learnScript', () => {
       expect(s.steps[i - 1]!.kind).toBe('fact');
       expect(s.steps[i - 1]!.image).toBe(step.image);
     }
-    // kırmızıdan önce hiçbir renk adımı tekrar gelmez; bütün adımlar bir kez
+    // bütün adımlar bir kez
     expect(new Set(list).size).toBe(list.length);
   });
 
@@ -82,7 +78,7 @@ describe('learnScript', () => {
       ],
     };
     const list = ids(learnScript(short, learnOf({})));
-    expect(list.filter((id) => id.startsWith('red-'))).toHaveLength(3);
+    expect(list.filter((id) => id.startsWith('red-'))).toHaveLength(2);
     expect(list).toContain('orange-fox-fact');
   });
 
@@ -481,10 +477,8 @@ describe('learnScript: grup alt konusu (fixture)', () => {
 
   it('karışık sıra yeni alanlardan etkilenmez', () => {
     expect(ids(learnScript(fixture, learnOf({}))).slice(1)).toEqual([
-      'farm-s',
       'cow-name',
       'cow-fact',
-      'pets-s',
       'cat-name',
       'cat-fact',
     ]);
