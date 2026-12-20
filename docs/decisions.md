@@ -91,3 +91,7 @@
 ### D-050 — Büyük imlecin kapsamı (planlayıcı varsayımı, 2026-12-20)
 **Karar:** Büyük imleç yalnız öğrenmedeki şekil sorusunda, masaüstünde fareyle çizilir; tuş sorusu klavyede kalır (D-037). Seçen yalnız okun ucudur. Ebeveyn ayarı yok; kat öğrenme yaşından gelir. Cevap şekilleri her cihazda ~2 kat.
 **Gerekçe:** D-049'u koda oturtur; tek cevap yolu kuralı korunur, fare ucu öğrenilir. Serkan F7-S1'de görüp değiştirebilir.
+
+### D-051 — Taşıt görselleri özgün çizim (2026-12-20)
+**Karar (Serkan):** Fluent ve OpenMoji'de olmayan iş araçları (kepçe, vinç, beton mikseri, forklift, çöp arabası) için görseller özgün çizilir; Openclipart ya da başka kaynaktan indirme, kopya veya iz yok. Bu çizimler "Tüm hakları saklıdır" (D-018 görsellere de uzanır).
+**Gerekçe:** Uygun lisanslı hazır görsel yok; tarz tutarlı kalır, lisans riski olmaz.

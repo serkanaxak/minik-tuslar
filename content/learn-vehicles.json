@@ -415,6 +415,99 @@
               "image": "assets/img/vehicles/ship.svg"
             }
           ]
+        },
+        {
+          "id": "work",
+          "label": "İş araçları",
+          "steps": [
+            {
+              "id": "work-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar iş araçları. Çok çalışırlar!",
+              "image": "assets/img/vehicles/excavator.svg"
+            },
+            {
+              "id": "work-mixer-name",
+              "kind": "name",
+              "text": "Bu beton mikseri.",
+              "image": "assets/img/vehicles/mixer.svg"
+            },
+            {
+              "id": "work-mixer-fact",
+              "kind": "fact",
+              "text": "Beton mikseri döner, döner. Beton karıştırır!",
+              "image": "assets/img/vehicles/mixer.svg"
+            },
+            {
+              "id": "work-crane-name",
+              "kind": "name",
+              "text": "Bu vinç.",
+              "image": "assets/img/vehicles/crane.svg"
+            },
+            {
+              "id": "work-crane-fact",
+              "kind": "fact",
+              "text": "Vinç upuzun. Ağır yükleri havaya kaldırır!",
+              "image": "assets/img/vehicles/crane.svg"
+            },
+            {
+              "id": "work-excavator-name",
+              "kind": "name",
+              "text": "Bu kepçe.",
+              "image": "assets/img/vehicles/excavator.svg"
+            },
+            {
+              "id": "work-excavator-fact",
+              "kind": "fact",
+              "text": "Kepçe toprağı kazar. Hop, kaldırır!",
+              "image": "assets/img/vehicles/excavator.svg"
+            },
+            {
+              "id": "work-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, kepçeye bakmayı sever misin?",
+              "image": "assets/img/vehicles/excavator.svg",
+              "yes": {
+                "id": "work-question-yes",
+                "text": "Ne güzel! Kepçe kolunu sallıyor, merhaba!"
+              },
+              "no": {
+                "id": "work-question-no",
+                "text": "Olsun. Bak, kepçe kum taşıyor."
+              }
+            },
+            {
+              "id": "work-forklift-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu forklift!",
+              "image": "assets/img/vehicles/forklift.svg"
+            },
+            {
+              "id": "work-forklift-fact",
+              "kind": "fact",
+              "text": "Forklift kutuları kaldırır. Yukarı, aşağı!",
+              "image": "assets/img/vehicles/forklift.svg"
+            },
+            {
+              "id": "work-garbagetruck-name",
+              "kind": "name",
+              "text": "Bu çöp arabası.",
+              "image": "assets/img/vehicles/garbagetruck.svg"
+            },
+            {
+              "id": "work-garbagetruck-fact",
+              "kind": "fact",
+              "text": "Çöp arabası çöpleri toplar. Sokaklar tertemiz olur!",
+              "image": "assets/img/vehicles/garbagetruck.svg"
+            },
+            {
+              "id": "work-recap",
+              "kind": "recap",
+              "text": "{ad}, iş araçlarını öğrendik! Kepçe, beton mikseri, vinç, forklift, çöp arabası.",
+              "image": "assets/img/vehicles/excavator.svg"
+            }
+          ]
         }
       ]
     }

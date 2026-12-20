@@ -56,6 +56,11 @@
 | `public/assets/img/vehicles/tractor.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tractor/Color | MIT | Fluent Emoji Color: Tractor |
 | `public/assets/img/vehicles/firetruck.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fire%20engine/Color | MIT | Fluent Emoji Color: Fire engine |
 | `public/assets/img/vehicles/ambulance.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ambulance/Color | MIT | Fluent Emoji Color: Ambulance |
+| `public/assets/img/vehicles/excavator.svg` | kendi üretimimiz (özgün çizim, Serkan onaylı, D-051) | Tüm hakları saklıdır | özgün çizim: kepçe; kaynaktan kopya ya da iz yok |
+| `public/assets/img/vehicles/crane.svg` | kendi üretimimiz (özgün çizim, Serkan onaylı, D-051) | Tüm hakları saklıdır | özgün çizim: vinç; kaynaktan kopya ya da iz yok |
+| `public/assets/img/vehicles/mixer.svg` | kendi üretimimiz (özgün çizim, Serkan onaylı, D-051) | Tüm hakları saklıdır | özgün çizim: beton mikseri; kaynaktan kopya ya da iz yok |
+| `public/assets/img/vehicles/forklift.svg` | kendi üretimimiz (özgün çizim, Serkan onaylı, D-051) | Tüm hakları saklıdır | özgün çizim: forklift; kaynaktan kopya ya da iz yok |
+| `public/assets/img/vehicles/garbagetruck.svg` | kendi üretimimiz (özgün çizim, Serkan onaylı, D-051) | Tüm hakları saklıdır | özgün çizim: çöp arabası; kaynaktan kopya ya da iz yok |
 | `public/assets/img/numbers/one.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Keycap%201/Color | MIT | Fluent Emoji Color: Keycap 1 |
 | `public/assets/img/numbers/two.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Keycap%202/Color | MIT | Fluent Emoji Color: Keycap 2 |
 | `public/assets/img/numbers/three.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Keycap%203/Color | MIT | Fluent Emoji Color: Keycap 3 |
@@ -104,6 +109,11 @@
 | `public/assets/audio/tr/vehicles/tractor.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/tr/vehicles/firetruck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/tr/vehicles/ambulance.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/vehicles/excavator.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/vehicles/crane.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/vehicles/mixer.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/vehicles/forklift.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/vehicles/garbagetruck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/tr/numbers/one.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/tr/numbers/two.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/tr/numbers/three.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
@@ -164,6 +174,11 @@
 | `public/assets/audio/en/vehicles/tractor.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/en/vehicles/firetruck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/audio/en/vehicles/ambulance.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/vehicles/excavator.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/vehicles/crane.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/vehicles/mixer.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/vehicles/forklift.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/vehicles/garbagetruck.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
 | `public/assets/sfx/animals/cow.mp3` | https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg | CC-BY-SA | Secretlondon; CC-BY-SA 3.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/cat.mp3` | https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav | CC0 | freemaster2; CC0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/dog.mp3` | https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg | CC-BY-SA | Amada44; CC-BY-SA 3.0; kırpıldı, normalize edildi |
@@ -502,6 +517,21 @@
 | `public/assets/audio/tr/learn/vehicles/age2/sea-speedboat-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/vehicles/age2/sea-speedboat-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/vehicles/age2/sea-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-crane-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-crane-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-excavator-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-excavator-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-forklift-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-forklift-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-garbagetruck-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-garbagetruck-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-mixer-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-mixer-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-question-no.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-question-yes.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-question.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-recap.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/vehicles/age2/work-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/numbers/age2/instruction-keys.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/numbers/age2/instruction-shapes.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/numbers/age2/intro.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |

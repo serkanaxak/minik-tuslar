@@ -106,5 +106,45 @@
     "letterEn": "A",
     "image": "assets/img/vehicles/ambulance.svg",
     "sound": "assets/sfx/vehicles/ambulance.mp3"
+  },
+  {
+    "id": "excavator",
+    "tr": "kepçe",
+    "en": "excavator",
+    "letterTr": "K",
+    "letterEn": "E",
+    "image": "assets/img/vehicles/excavator.svg"
+  },
+  {
+    "id": "crane",
+    "tr": "vinç",
+    "en": "crane",
+    "letterTr": "V",
+    "letterEn": "C",
+    "image": "assets/img/vehicles/crane.svg"
+  },
+  {
+    "id": "mixer",
+    "tr": "beton mikseri",
+    "en": "concrete mixer",
+    "letterTr": "B",
+    "letterEn": "C",
+    "image": "assets/img/vehicles/mixer.svg"
+  },
+  {
+    "id": "forklift",
+    "tr": "forklift",
+    "en": "forklift",
+    "letterTr": "F",
+    "letterEn": "F",
+    "image": "assets/img/vehicles/forklift.svg"
+  },
+  {
+    "id": "garbagetruck",
+    "tr": "çöp arabası",
+    "en": "garbage truck",
+    "letterTr": "Ç",
+    "letterEn": "G",
+    "image": "assets/img/vehicles/garbagetruck.svg"
   }
 ]

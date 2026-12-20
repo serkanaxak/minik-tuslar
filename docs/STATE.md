@@ -10,6 +10,7 @@
 - F7-I (D-047): oyunda imleç kilidi ayarı (varsayılan açık, Esc bırakır); birleşti. Serkan Mac'te denemeli (F7-S1).
 - F7-K (D-049, D-050): şekil sorusunda yaşa göre büyük fare imleci (2 yaş 10×) ve ~2 kat cevap şekilleri; birleşti.
 - F7-J (panda ve yeni hayvanlar): serbest modda 39 hayvan, öğrenmede 6 grup; PR'da. Serkan penguen ve domuz doğal sesini dinlemeli.
+- F7-L (D-049, D-051): iş araçları (5 taşıt + öğrenmede "İş araçları" grubu), kod/içerik/görsel hazır, yerel dal `claude/f7-l-is-araclari`; Gemini kotası dolu, 24 ses eksik (push yok).
 - Üretim adresi: https://minik-tuslar.pages.dev
 - F7-D: sayma cümlesi sınırı D-046.
 
@@ -18,7 +19,7 @@
 - F7-B: ad örneklemini dinle (en yaygın 20 + rastgele 20; `scripts/audio/names-cache/`).
 
 ## Engeller
-- yok
+- F7-L sesleri: kota açılınca (~11:00 TRT) `pnpm gen:audio` (kelime), `pnpm gen:audio --learn vehicles --subtopic work`; sonra check + e2e, push, PR. F7-J'nin 19 sesi de beklemede.
 
 ## Handoff (son oturum)
 - F6: renk anlatımı ve sesleri (#25-#27), öğrenme ekranı (#28), ad sesi (#29), ad kutusu (#30), kurulumsuz başlat ekranı (#31), serbest modda ad (#32).
