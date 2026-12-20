@@ -87,3 +87,7 @@
 ### D-049 — Büyük imleç, büyük şekiller, iş araçları (2026-12-20)
 **Karar (Serkan):** Seçim ekranında fare imleci yaşa göre büyür (2 yaş 10×, 3 yaş 6×, 4+ 3×), cevap şekilleri büyütülür. Taşıtlara kepçe, vinç, beton mikseri, forklift, çöp arabası eklenir. Sıra: F7-J → F7-K → F7-L.
 **Gerekçe:** Çocuk kolay seçebilsin ve fare kullanmayı öğrensin.
+
+### D-050 — Büyük imlecin kapsamı (planlayıcı varsayımı, 2026-12-20)
+**Karar:** Büyük imleç yalnız öğrenmedeki şekil sorusunda, masaüstünde fareyle çizilir; tuş sorusu klavyede kalır (D-037). Seçen yalnız okun ucudur. Ebeveyn ayarı yok; kat öğrenme yaşından gelir. Cevap şekilleri her cihazda ~2 kat.
+**Gerekçe:** D-049'u koda oturtur; tek cevap yolu kuralı korunur, fare ucu öğrenilir. Serkan F7-S1'de görüp değiştirebilir.
