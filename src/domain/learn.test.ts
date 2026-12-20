@@ -506,3 +506,27 @@ describe('stepSound', () => {
     expect(stepSound('colors', { sound: true, item: 'red' })).toBeNull();
   });
 });
+
+describe('learnScript: grup tanıtımında öğeler bir arada (D-047)', () => {
+  const subjects = (topic: 'animals' | 'colors' | 'numbers') => {
+    const l = getLearnLevel(topic, 2)!;
+    const sub = l.subtopics[0]!;
+    return learnScript(l, learnOf({ subtopic: sub.id })).steps.filter(
+      (x) => x.kind === 'subject',
+    );
+  };
+
+  it('grup: subject adımı grubun örnek görsellerini taşır', () => {
+    expect(subjects('animals')[0]!.group).toEqual(
+      ['sheep', 'chicken', 'cow', 'horse', 'duck'].map(
+        (id) => `assets/img/animals/${id}.svg`,
+      ),
+    );
+  });
+
+  it('renk ve sayı subject adımları değişmez', () => {
+    for (const topic of ['colors', 'numbers'] as const) {
+      expect(subjects(topic).filter((x) => x.group)).toEqual([]);
+    }
+  });
+});

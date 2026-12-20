@@ -15,8 +15,10 @@ import type { ProfileSettings } from './settings';
 /** Öğrenme modu kuralları (D-031..D-037). Saf: saat ve girdi dışarıdan gelir. */
 
 export type ScriptStep = LearnLine &
-  StepExtras &
-  (
+  StepExtras & {
+    /** Grup tanıtımında bir arada çizilen örnek görselleri (D-047) */
+    group?: readonly string[];
+  } & (
     | { kind: 'intro' | 'outro' | 'subject' | 'name' | 'fact' | 'recap' }
     | {
         kind: 'question';
@@ -57,6 +59,25 @@ function exampleUnits(steps: readonly LearnStep[]): LearnStep[][] {
   return units;
 }
 
+/** Grubun (etiketli alt konu) tanıtım adımına örnek görselleri eklenir. */
+function withGroupImages(level: LearnLevel): LearnLevel {
+  return {
+    ...level,
+    subtopics: level.subtopics.map((sub) => {
+      if (!sub.label) return sub;
+      const group = sub.steps
+        .filter((s) => s.kind === 'name')
+        .map((s) => s.image);
+      return {
+        ...sub,
+        steps: sub.steps.map((s) =>
+          s.kind === 'subject' ? { ...s, group } : s,
+        ),
+      };
+    }),
+  };
+}
+
 /** Karışık sıra: her turda her alt konudan bir örnek; alt konu adı yok (D-047). */
 function mixedSteps(level: LearnLevel): LearnStep[] {
   const parts = level.subtopics.map((s) => exampleUnits(s.steps));
@@ -79,13 +100,11 @@ export function learnScript(
   if (at < 0) {
     body = mixedSteps(level);
   } else if (onEnd === 'stop') {
-    body = level.subtopics[at]!.steps;
+    body = withGroupImages(level).subtopics[at]!.steps;
   } else {
     // sıradaki renk, sondan başa
-    const rotated = [
-      ...level.subtopics.slice(at),
-      ...level.subtopics.slice(0, at),
-    ];
+    const all = withGroupImages(level).subtopics;
+    const rotated = [...all.slice(at), ...all.slice(0, at)];
     body = rotated.flatMap((s) => s.steps);
   }
   return {
@@ -310,7 +329,7 @@ export function learnPreload(
     audio.push(learnClipPath(level.lang, topic, level.age, id));
   let noAnswerDone = false;
   const play = (step: ScriptStep) => {
-    images.push(step.image);
+    images.push(step.image, ...(step.group ?? []));
     clip(step.id);
     const natural = stepSound(topic, step);
     if (natural) audio.push(natural);

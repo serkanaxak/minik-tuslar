@@ -115,6 +115,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .item,
   .learn-count,
+  .learn-group,
   .dot {
     animation-name: item-fade;
   }
@@ -362,6 +363,23 @@ body {
 .learn-count img {
   width: 15vmin;
   height: 15vmin;
+}
+
+/* Grup tanıtımı: en çok üçlü sıralar, ortalı (5 öğe: 3 + 2). */
+.learn-group {
+  --picture: 26vmin;
+  --gap: 3vmin;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  width: calc(3 * var(--picture) + 2 * var(--gap));
+  animation: item-in 350ms ease-out both;
+}
+
+.learn-group img {
+  width: var(--picture);
+  height: var(--picture);
 }
 
 .targets {
