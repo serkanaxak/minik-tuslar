@@ -858,7 +858,7 @@
       "id": "F7-D",
       "phase": "F7",
       "title": "Üç konunun anlatım sesleri (Gemini TTS, TR): önce örnek alt konular, sonra kalanlar",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F7-A"
@@ -877,7 +877,7 @@
       "id": "F7-B",
       "phase": "F7",
       "title": "Hazır ad paketi: ad listesi, anlatıcı sesiyle üretim, tek dosya paket",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [],
       "risk": "medium",

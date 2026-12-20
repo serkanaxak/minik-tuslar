@@ -56,6 +56,14 @@ export const tr = {
   nameRecording: 'Kaydediliyor…',
   nameSaved: 'Ad sesi kayıtlı.',
   nameEmpty: 'Ad sesi yok.',
+  namePackHint:
+    'Bu ad için hazır anlatıcı sesi var. İnternet gerekir; var olan ad sesinin yerine geçer.',
+  namePackUse: 'Hazır sesi kullan',
+  namePackLoading: 'Hazır ses indiriliyor…',
+  namePackFailed:
+    'Hazır ses indirilemedi. İnternet bağlantısını kontrol edip yeniden deneyin.',
+  namePackMissing:
+    'Bu ad için hazır ses yok. Sesinle kaydedebilir ya da ses dosyası seçebilirsiniz.',
   nameListen: 'Dinle',
   nameDelete: 'Sil',
   nameBadFile: 'Bu kayıtta ses duyulamadı. Başka bir kayıt deneyin.',
