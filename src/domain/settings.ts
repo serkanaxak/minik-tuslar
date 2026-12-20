@@ -30,6 +30,8 @@ export interface ProfileSettings {
   everyKeyNew: boolean;
   sessionMinutes: number | null;
   wrongKeySound: boolean;
+  /** Oyunda fare imleci pencerede kalsın (D-047); yalnız masaüstü */
+  pointerLock: boolean;
   learn: LearnSettings;
 }
 
@@ -46,6 +48,7 @@ export const DEFAULT_SETTINGS: ProfileSettings = {
   everyKeyNew: false,
   sessionMinutes: 10,
   wrongKeySound: false,
+  pointerLock: true,
   learn: { topic: 'colors', subtopic: null, age: 2, onEnd: 'next' },
 };
 
@@ -84,6 +87,7 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
         ? minutes
         : d.sessionMinutes,
     wrongKeySound: oneOf(r.wrongKeySound, [true, false], d.wrongKeySound),
+    pointerLock: oneOf(r.pointerLock, [true, false], d.pointerLock),
     learn,
   };
 }

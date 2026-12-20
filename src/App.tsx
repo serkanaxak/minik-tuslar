@@ -8,6 +8,7 @@ import { Game } from './game/Game';
 import { Learn } from './game/Learn';
 import { StartScreen } from './game/StartScreen';
 import { enterFullscreen, exitFullscreen } from './game/fullscreen';
+import { requestLock } from './game/pointerLock';
 import { LockDialog } from './parent/LockDialog';
 import { ParentHome } from './parent/ParentHome';
 import { HowTo } from './parent/HowTo';
@@ -73,10 +74,12 @@ export function App() {
   const start = useCallback(() => {
     audio.unlock();
     wantFullscreen.current = true;
+    // Kilit tam ekrandan önce istenir: tam ekran kullanıcı hareketini tüketir.
+    requestLock(settings.pointerLock, { type: 'start' });
     void enterFullscreen();
     markSeen();
     setPhase('playing');
-  }, [audio, markSeen]);
+  }, [audio, markSeen, settings.pointerLock]);
 
   const onActivity = useCallback((e: { key?: string }) => {
     if (e.key === 'Escape') return;
@@ -89,9 +92,10 @@ export function App() {
 
   const resume = useCallback(() => {
     wantFullscreen.current = true;
+    requestLock(settings.pointerLock, { type: 'start' });
     void enterFullscreen();
     setPhase('playing');
-  }, []);
+  }, [settings.pointerLock]);
 
   const end = useCallback(() => {
     wantFullscreen.current = false;

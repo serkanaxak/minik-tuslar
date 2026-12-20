@@ -9,7 +9,8 @@ export const en: Dict = {
   howToTitle: 'How to play',
   howToPlay: 'Press any key or touch the screen: one item appears.',
   howToModes: 'Modes: in order, by the pressed letter, or narrated learning.',
-  howToExit: 'Then answer the question shown.',
+  howToExit:
+    'Then answer the question shown. If the pointer is hidden, press Esc first.',
   howToSettings:
     'Settings are on the start screen; after the first game a question opens them.',
   skip: 'Skip',
@@ -20,6 +21,8 @@ export const en: Dict = {
   resumeGame: 'Back to game',
   endGame: 'End game',
   exitHint: 'Exit: press and hold the top-right corner for 3 seconds',
+  pointerLockLegend: 'Mouse',
+  pointerLockLabel: 'Keep the pointer inside the game (Esc releases it)',
   topicLegend: 'Topic',
   topicAnimals: 'Animals',
   topicColors: 'Colours',

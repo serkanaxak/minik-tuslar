@@ -24,6 +24,7 @@ import { dotStepMs, dotsDurationMs, nameCallDue } from '../domain/sequence';
 import { CENTER, WALK_STEPS, isWalkable, walk } from '../domain/walk';
 import { Bubbles, useBubbles } from './useBubbles';
 import { Corner } from './Corner';
+import { usePointerLock } from './pointerLock';
 import { tr } from '../i18n/tr';
 import { watchNameRecording } from '../storage/nameClip';
 
@@ -63,6 +64,7 @@ export function Game({
   });
   const stateRef = useRef<GameState>(INITIAL_STATE);
   const { bubbles, pop } = useBubbles();
+  const lockOnPress = usePointerLock(settings.pointerLock, active);
   const preloaded = useRef<HTMLImageElement[]>([]);
   const currentRef = useRef<Shown | null>(null);
   const [current, setCurrent] = useState<Shown | null>(null);
@@ -203,10 +205,16 @@ export function Game({
       onPointerDown={(e) => {
         if (!activeRef.current) return;
         activityRef.current?.({});
-        handle({
-          x: (e.clientX / window.innerWidth) * 100,
-          y: (e.clientY / window.innerHeight) * 100,
-        });
+        lockOnPress(e);
+        // Kilitliyken fare konumu donuk: baloncuk rastgele yerde.
+        handle(
+          document.pointerLockElement
+            ? undefined
+            : {
+                x: (e.clientX / window.innerWidth) * 100,
+                y: (e.clientY / window.innerHeight) * 100,
+              },
+        );
       }}
     >
       {current ? (

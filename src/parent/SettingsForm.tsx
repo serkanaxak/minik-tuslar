@@ -33,6 +33,7 @@ export function SettingsForm(props: FieldProps) {
           <LanguageField {...props} />
         </>
       )}
+      <PointerLockField {...props} />
     </>
   );
 }
@@ -172,6 +173,24 @@ function LanguageField({ settings, onChange }: FieldProps) {
       ]}
       onSelect={(language) => onChange({ ...settings, language })}
     />
+  );
+}
+
+function PointerLockField({ settings, onChange }: FieldProps) {
+  return (
+    <fieldset className="choices">
+      <legend>{tr.pointerLockLegend}</legend>
+      <label>
+        <input
+          type="checkbox"
+          checked={settings.pointerLock}
+          onChange={() =>
+            onChange({ ...settings, pointerLock: !settings.pointerLock })
+          }
+        />
+        {tr.pointerLockLabel}
+      </label>
+    </fieldset>
   );
 }
 
