@@ -10,6 +10,8 @@ playwright-report/
 
 # Ses örnekleri (F1-C), commit edilmez
 scripts/audio/samples/
+# Ad paketi ara dosyaları (F7-B)
+scripts/audio/names-cache/
 
 # Doğal ses ham dosyaları (F2-C), commit edilmez
 scripts/sfx/raw/
