@@ -509,14 +509,14 @@
               "id": "five-hedgehog-name",
               "kind": "name",
               "text": "{ad}, bunlar ne? Kirpiler!",
-              "image": "assets/img/learn/hedgehog.svg",
+              "image": "assets/img/animals/hedgehog.svg",
               "count": 5
             },
             {
               "id": "five-hedgehog-fact",
               "kind": "fact",
               "text": "Bir, iki, üç, dört, beş. Beş kirpi!",
-              "image": "assets/img/learn/hedgehog.svg",
+              "image": "assets/img/animals/hedgehog.svg",
               "count": 5
             },
             {

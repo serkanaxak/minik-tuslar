@@ -182,13 +182,13 @@
               "id": "orange-fox-name",
               "kind": "name",
               "text": "Bu tilki.",
-              "image": "assets/img/learn/fox.svg"
+              "image": "assets/img/animals/fox.svg"
             },
             {
               "id": "orange-fox-fact",
               "kind": "fact",
               "text": "Tilki de turuncu. Kulakları sivri, görüyor musun?",
-              "image": "assets/img/learn/fox.svg"
+              "image": "assets/img/animals/fox.svg"
             },
             {
               "id": "orange-tiger-name",
@@ -431,20 +431,20 @@
               "id": "blue-dolphin-name",
               "kind": "name",
               "text": "Bu yunus.",
-              "image": "assets/img/learn/dolphin.svg"
+              "image": "assets/img/animals/dolphin.svg"
             },
             {
               "id": "blue-dolphin-fact",
               "kind": "fact",
               "text": "Yunus da mavi. Hop diye atlıyor, ne güzel!",
-              "image": "assets/img/learn/dolphin.svg"
+              "image": "assets/img/animals/dolphin.svg"
             },
             {
               "id": "blue-question",
               "kind": "question",
               "answer": "shapes",
               "text": "{ad}, suda oynamayı sever misin?",
-              "image": "assets/img/learn/dolphin.svg",
+              "image": "assets/img/animals/dolphin.svg",
               "yes": {
                 "id": "blue-question-yes",
                 "text": "Şıpır şıpır! Suda oynamak çok keyifli."
@@ -618,13 +618,13 @@
               "id": "pink-pig-name",
               "kind": "name",
               "text": "Bu domuz.",
-              "image": "assets/img/learn/pig.svg"
+              "image": "assets/img/animals/pig.svg"
             },
             {
               "id": "pink-pig-fact",
               "kind": "fact",
               "text": "Domuz da pembe. Burnu yuvarlacık, görüyor musun?",
-              "image": "assets/img/learn/pig.svg"
+              "image": "assets/img/animals/pig.svg"
             },
             {
               "id": "pink-flamingo-name",
@@ -683,13 +683,13 @@
               "id": "brown-bear-name",
               "kind": "name",
               "text": "Bu ayı.",
-              "image": "assets/img/learn/bear.svg"
+              "image": "assets/img/animals/bear.svg"
             },
             {
               "id": "brown-bear-fact",
               "kind": "fact",
               "text": "Ayı kahverengi. Yumuşacık, değil mi?",
-              "image": "assets/img/learn/bear.svg"
+              "image": "assets/img/animals/bear.svg"
             },
             {
               "id": "brown-horse-name",
@@ -746,13 +746,13 @@
               "id": "brown-hedgehog-name",
               "kind": "name",
               "text": "Bu kirpi.",
-              "image": "assets/img/learn/hedgehog.svg"
+              "image": "assets/img/animals/hedgehog.svg"
             },
             {
               "id": "brown-hedgehog-fact",
               "kind": "fact",
               "text": "Kirpi de kahverengi. Minik dikenleri var!",
-              "image": "assets/img/learn/hedgehog.svg"
+              "image": "assets/img/animals/hedgehog.svg"
             },
             {
               "id": "brown-recap",

@@ -122,9 +122,23 @@
               "sound": true
             },
             {
+              "id": "farm-pig-name",
+              "kind": "name",
+              "text": "Bu domuz.",
+              "image": "assets/img/animals/pig.svg"
+            },
+            {
+              "id": "farm-pig-fact",
+              "kind": "fact",
+              "text": "Domuz hırk hırk der. Çamuru sever!",
+              "image": "assets/img/animals/pig.svg",
+              "item": "pig",
+              "sound": true
+            },
+            {
               "id": "farm-recap",
               "kind": "recap",
-              "text": "{ad}, çiftlik hayvanlarını öğrendik! Koyun, tavuk, inek, at, ördek.",
+              "text": "{ad}, çiftlik hayvanlarını öğrendik! Koyun, tavuk, inek, at, ördek, domuz.",
               "image": "assets/img/animals/cow.svg"
             }
           ]
@@ -236,7 +250,7 @@
               "id": "wild-subject",
               "kind": "subject",
               "text": "{ad}, bak! Bunlar doğada yaşayan hayvanlar.",
-              "image": "assets/img/learn/bear.svg"
+              "image": "assets/img/animals/bear.svg"
             },
             {
               "id": "wild-monkey-name",
@@ -256,13 +270,13 @@
               "id": "wild-bear-name",
               "kind": "name",
               "text": "Bu ayı.",
-              "image": "assets/img/learn/bear.svg"
+              "image": "assets/img/animals/bear.svg"
             },
             {
               "id": "wild-bear-fact",
               "kind": "fact",
               "text": "Ayı koca ve tüylü. Bal sever!",
-              "image": "assets/img/learn/bear.svg"
+              "image": "assets/img/animals/bear.svg"
             },
             {
               "id": "wild-elephant-name",
@@ -311,19 +325,19 @@
               "id": "wild-fox-name",
               "kind": "name",
               "text": "Bu tilki.",
-              "image": "assets/img/learn/fox.svg"
+              "image": "assets/img/animals/fox.svg"
             },
             {
               "id": "wild-fox-fact",
               "kind": "fact",
               "text": "Tilki turuncu. Kuyruğu pofuduk!",
-              "image": "assets/img/learn/fox.svg"
+              "image": "assets/img/animals/fox.svg"
             },
             {
               "id": "wild-recap",
               "kind": "recap",
               "text": "{ad}, doğadaki hayvanları öğrendik! Maymun, ayı, fil, aslan, tilki.",
-              "image": "assets/img/learn/bear.svg"
+              "image": "assets/img/animals/bear.svg"
             }
           ]
         },
@@ -335,7 +349,7 @@
               "id": "water-subject",
               "kind": "subject",
               "text": "{ad}, bak! Bunlar suda yaşar.",
-              "image": "assets/img/learn/dolphin.svg"
+              "image": "assets/img/animals/dolphin.svg"
             },
             {
               "id": "water-fish-name",
@@ -353,13 +367,13 @@
               "id": "water-dolphin-name",
               "kind": "name",
               "text": "Bu yunus.",
-              "image": "assets/img/learn/dolphin.svg"
+              "image": "assets/img/animals/dolphin.svg"
             },
             {
               "id": "water-dolphin-fact",
               "kind": "fact",
               "text": "Yunus suda zıplar. Çok neşeli!",
-              "image": "assets/img/learn/dolphin.svg"
+              "image": "assets/img/animals/dolphin.svg"
             },
             {
               "id": "water-frog-name",
@@ -394,31 +408,269 @@
               "id": "water-whale-name",
               "kind": "name",
               "text": "{ad}, bu ne? Bu balina!",
-              "image": "assets/img/learn/whale.svg"
+              "image": "assets/img/animals/whale.svg"
             },
             {
               "id": "water-whale-fact",
               "kind": "fact",
               "text": "Balina kocaman. Suyu yukarı fışkırtır!",
-              "image": "assets/img/learn/whale.svg"
+              "image": "assets/img/animals/whale.svg"
             },
             {
               "id": "water-octopus-name",
               "kind": "name",
               "text": "Bu ahtapot.",
-              "image": "assets/img/learn/octopus.svg"
+              "image": "assets/img/animals/octopus.svg"
             },
             {
               "id": "water-octopus-fact",
               "kind": "fact",
               "text": "Ahtapotun sekiz kolu var. Say bakalım!",
-              "image": "assets/img/learn/octopus.svg"
+              "image": "assets/img/animals/octopus.svg"
+            },
+            {
+              "id": "water-crab-name",
+              "kind": "name",
+              "text": "Bu yengeç.",
+              "image": "assets/img/animals/crab.svg"
+            },
+            {
+              "id": "water-crab-fact",
+              "kind": "fact",
+              "text": "Yengeç yan yan yürür. Kıskaçları var!",
+              "image": "assets/img/animals/crab.svg"
+            },
+            {
+              "id": "water-penguin-name",
+              "kind": "name",
+              "text": "Bu penguen.",
+              "image": "assets/img/animals/penguin.svg"
+            },
+            {
+              "id": "water-penguin-fact",
+              "kind": "fact",
+              "text": "Penguen paytak paytak yürür. Buzda kayar!",
+              "image": "assets/img/animals/penguin.svg",
+              "item": "penguin",
+              "sound": true
             },
             {
               "id": "water-recap",
               "kind": "recap",
-              "text": "{ad}, sudaki hayvanları öğrendik! Balık, yunus, kurbağa, balina, ahtapot.",
-              "image": "assets/img/learn/dolphin.svg"
+              "text": "{ad}, sudaki hayvanları öğrendik! Balık, yunus, kurbağa, balina, ahtapot, yengeç, penguen.",
+              "image": "assets/img/animals/dolphin.svg"
+            }
+          ]
+        },
+        {
+          "id": "faraway",
+          "label": "Uzaktaki hayvanlar",
+          "steps": [
+            {
+              "id": "faraway-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar uzaklarda yaşayan hayvanlar.",
+              "image": "assets/img/animals/panda.svg"
+            },
+            {
+              "id": "faraway-giraffe-name",
+              "kind": "name",
+              "text": "Bu zürafa.",
+              "image": "assets/img/animals/giraffe.svg"
+            },
+            {
+              "id": "faraway-giraffe-fact",
+              "kind": "fact",
+              "text": "Zürafanın boynu upuzun. Yaprak yer!",
+              "image": "assets/img/animals/giraffe.svg"
+            },
+            {
+              "id": "faraway-koala-name",
+              "kind": "name",
+              "text": "Bu koala.",
+              "image": "assets/img/animals/koala.svg"
+            },
+            {
+              "id": "faraway-koala-fact",
+              "kind": "fact",
+              "text": "Koala ağaca sarılır. Uyumayı çok sever!",
+              "image": "assets/img/animals/koala.svg"
+            },
+            {
+              "id": "faraway-panda-name",
+              "kind": "name",
+              "text": "Bu panda.",
+              "image": "assets/img/animals/panda.svg"
+            },
+            {
+              "id": "faraway-panda-fact",
+              "kind": "fact",
+              "text": "Panda siyah beyaz. Kıtır kıtır bambu yer!",
+              "image": "assets/img/animals/panda.svg"
+            },
+            {
+              "id": "faraway-question",
+              "kind": "question",
+              "answer": "shapes",
+              "text": "{ad}, pandayı sever misin?",
+              "image": "assets/img/animals/panda.svg",
+              "yes": {
+                "id": "faraway-question-yes",
+                "text": "Ne güzel! Panda da sana el sallıyor."
+              },
+              "no": {
+                "id": "faraway-question-no",
+                "text": "Olsun. Bak, panda yuvarlanıyor. Ne komik!"
+              }
+            },
+            {
+              "id": "faraway-zebra-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu zebra!",
+              "image": "assets/img/animals/zebra.svg"
+            },
+            {
+              "id": "faraway-zebra-fact",
+              "kind": "fact",
+              "text": "Zebra çizgili. Siyah beyaz, bak!",
+              "image": "assets/img/animals/zebra.svg"
+            },
+            {
+              "id": "faraway-kangaroo-name",
+              "kind": "name",
+              "text": "Bu kanguru.",
+              "image": "assets/img/animals/kangaroo.svg"
+            },
+            {
+              "id": "faraway-kangaroo-fact",
+              "kind": "fact",
+              "text": "Kanguru zıp zıp zıplar. Cebinde yavrusu var!",
+              "image": "assets/img/animals/kangaroo.svg"
+            },
+            {
+              "id": "faraway-camel-name",
+              "kind": "name",
+              "text": "Bu deve.",
+              "image": "assets/img/animals/camel.svg"
+            },
+            {
+              "id": "faraway-camel-fact",
+              "kind": "fact",
+              "text": "Devenin sırtında hörgüç var. Koca hörgüç!",
+              "image": "assets/img/animals/camel.svg"
+            },
+            {
+              "id": "faraway-recap",
+              "kind": "recap",
+              "text": "{ad}, uzaktaki hayvanları öğrendik! Panda, koala, zürafa, zebra, kanguru, deve.",
+              "image": "assets/img/animals/panda.svg"
+            }
+          ]
+        },
+        {
+          "id": "tiny",
+          "label": "Minik hayvanlar",
+          "steps": [
+            {
+              "id": "tiny-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bunlar minik hayvanlar.",
+              "image": "assets/img/animals/butterfly.svg"
+            },
+            {
+              "id": "tiny-ladybug-name",
+              "kind": "name",
+              "text": "Bu uğur böceği.",
+              "image": "assets/img/animals/ladybug.svg"
+            },
+            {
+              "id": "tiny-ladybug-fact",
+              "kind": "fact",
+              "text": "Uğur böceği kırmızı. Siyah benekleri var!",
+              "image": "assets/img/animals/ladybug.svg"
+            },
+            {
+              "id": "tiny-snail-name",
+              "kind": "name",
+              "text": "Bu salyangoz.",
+              "image": "assets/img/animals/snail.svg"
+            },
+            {
+              "id": "tiny-snail-fact",
+              "kind": "fact",
+              "text": "Salyangoz yavaş gider. Evi sırtında!",
+              "image": "assets/img/animals/snail.svg"
+            },
+            {
+              "id": "tiny-butterfly-name",
+              "kind": "name",
+              "text": "Bu kelebek.",
+              "image": "assets/img/animals/butterfly.svg"
+            },
+            {
+              "id": "tiny-butterfly-fact",
+              "kind": "fact",
+              "text": "Kelebek uçar. Kanatları rengârenk!",
+              "image": "assets/img/animals/butterfly.svg"
+            },
+            {
+              "id": "tiny-question",
+              "kind": "question",
+              "answer": "keys",
+              "text": "{ad}, kelebeği sever misin?",
+              "image": "assets/img/animals/butterfly.svg",
+              "yes": {
+                "id": "tiny-question-yes",
+                "text": "Ne güzel! Kelebek kanat çırpıyor, pır pır!"
+              },
+              "no": {
+                "id": "tiny-question-no",
+                "text": "Olsun. Bak, kelebek çiçeğe kondu."
+              }
+            },
+            {
+              "id": "tiny-hedgehog-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu kirpi!",
+              "image": "assets/img/animals/hedgehog.svg"
+            },
+            {
+              "id": "tiny-hedgehog-fact",
+              "kind": "fact",
+              "text": "Kirpi dikenli. Top gibi kıvrılır!",
+              "image": "assets/img/animals/hedgehog.svg"
+            },
+            {
+              "id": "tiny-ant-name",
+              "kind": "name",
+              "text": "Bu karınca.",
+              "image": "assets/img/animals/ant.svg"
+            },
+            {
+              "id": "tiny-ant-fact",
+              "kind": "fact",
+              "text": "Karınca minicik. Sırayla yürür!",
+              "image": "assets/img/animals/ant.svg"
+            },
+            {
+              "id": "tiny-bee-name",
+              "kind": "name",
+              "text": "Bu arı.",
+              "image": "assets/img/animals/bee.svg"
+            },
+            {
+              "id": "tiny-bee-fact",
+              "kind": "fact",
+              "text": "Arı vız vız der. Bal yapar!",
+              "image": "assets/img/animals/bee.svg",
+              "item": "bee",
+              "sound": true
+            },
+            {
+              "id": "tiny-recap",
+              "kind": "recap",
+              "text": "{ad}, minik hayvanları öğrendik! Kelebek, uğur böceği, salyangoz, kirpi, karınca, arı.",
+              "image": "assets/img/animals/butterfly.svg"
             }
           ]
         }

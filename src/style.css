@@ -377,6 +377,12 @@ body {
   animation: item-in 350ms ease-out both;
 }
 
+/* 7 ve üzeri öğe: dörtlü sıralar, kısa ekranda taşmasın. */
+.learn-group:has(> :nth-child(7)) {
+  --picture: 22vmin;
+  width: calc(4 * var(--picture) + 3 * var(--gap));
+}
+
 .learn-group img {
   width: var(--picture);
   height: var(--picture);

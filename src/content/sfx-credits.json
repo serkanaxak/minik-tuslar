@@ -295,5 +295,27 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/AmbulanceSound1.wav",
     "start": 0,
     "length": 2.95
+  },
+  {
+    "key": "animals.pig",
+    "title": "Mudchute pig 1.ogg",
+    "author": "Secretlondon",
+    "license": "CC-BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Mudchute_pig_1.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mudchute_pig_1.ogg",
+    "start": 0,
+    "length": 2.95
+  },
+  {
+    "key": "animals.penguin",
+    "title": "20091121 Little Penguin calls at St Kilda Breakwater.ogg",
+    "author": "Mikeybear",
+    "license": "CC-BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg",
+    "start": 55,
+    "length": 2.95
   }
 ]

@@ -199,7 +199,7 @@
 | `public/assets/img/learn/cherries.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cherries/Color | MIT | Fluent Emoji Color: Cherries |
 | `public/assets/img/learn/carrot.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Carrot/Color | MIT | Fluent Emoji Color: Carrot |
 | `public/assets/img/learn/basketball.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Basketball/Color | MIT | Fluent Emoji Color: Basketball |
-| `public/assets/img/learn/fox.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fox/Color | MIT | Fluent Emoji Color: Fox |
+| `public/assets/img/animals/fox.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Fox/Color | MIT | Fluent Emoji Color: Fox |
 | `public/assets/img/learn/tiger.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tiger%20face/Color | MIT | Fluent Emoji Color: Tiger face |
 | `public/assets/img/learn/lemon.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Lemon/Color | MIT | Fluent Emoji Color: Lemon |
 | `public/assets/img/learn/sun.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Sun/Color | MIT | Fluent Emoji Color: Sun |
@@ -209,21 +209,21 @@
 | `public/assets/img/learn/tree.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Deciduous%20tree/Color | MIT | Fluent Emoji Color: Deciduous tree |
 | `public/assets/img/learn/cucumber.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cucumber/Color | MIT | Fluent Emoji Color: Cucumber |
 | `public/assets/img/learn/broccoli.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Broccoli/Color | MIT | Fluent Emoji Color: Broccoli |
-| `public/assets/img/learn/dolphin.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Dolphin/Color | MIT | Fluent Emoji Color: Dolphin |
+| `public/assets/img/animals/dolphin.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Dolphin/Color | MIT | Fluent Emoji Color: Dolphin |
 | `public/assets/img/learn/droplet.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Droplet/Color | MIT | Fluent Emoji Color: Droplet |
 | `public/assets/img/learn/jeans.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Jeans/Color | MIT | Fluent Emoji Color: Jeans |
 | `public/assets/img/learn/eggplant.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Eggplant/Color | MIT | Fluent Emoji Color: Eggplant |
 | `public/assets/img/learn/purple-heart.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Purple%20heart/Color | MIT | Fluent Emoji Color: Purple heart |
-| `public/assets/img/learn/pig.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pig%20face/Color | MIT | Fluent Emoji Color: Pig face |
+| `public/assets/img/animals/pig.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Pig%20face/Color | MIT | Fluent Emoji Color: Pig face |
 | `public/assets/img/learn/flamingo.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Flamingo/Color | MIT | Fluent Emoji Color: Flamingo |
 | `public/assets/img/learn/tulip.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tulip/Color | MIT | Fluent Emoji Color: Tulip |
 | `public/assets/img/learn/tshirt.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Woman%E2%80%99s%20clothes/Color | MIT | Fluent Emoji Color: Woman’s clothes |
 | `public/assets/img/learn/umbrella.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Closed%20umbrella/Color | MIT | Fluent Emoji Color: Closed umbrella |
 | `public/assets/img/learn/comb.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hair%20pick/Color | MIT | Fluent Emoji Color: Hair pick; boyut için yol ondalıkları yuvarlandı |
-| `public/assets/img/learn/bear.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bear/Color | MIT | Fluent Emoji Color: Bear |
+| `public/assets/img/animals/bear.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bear/Color | MIT | Fluent Emoji Color: Bear |
 | `public/assets/img/learn/monkey.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Monkey/Color | MIT | Fluent Emoji Color: Monkey |
 | `public/assets/img/learn/chair.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Chair/Color | MIT | Fluent Emoji Color: Chair |
-| `public/assets/img/learn/hedgehog.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hedgehog/Color | MIT | Fluent Emoji Color: Hedgehog; boyut için yol ondalıkları yuvarlandı |
+| `public/assets/img/animals/hedgehog.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Hedgehog/Color | MIT | Fluent Emoji Color: Hedgehog; boyut için yol ondalıkları yuvarlandı |
 | `public/assets/img/learn/tram.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Tram/Color | MIT | Fluent Emoji Color: Tram |
 | `public/assets/img/learn/metro.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Metro/Color | MIT | Fluent Emoji Color: Metro |
 | `public/assets/img/learn/bullet-train.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Bullet%20train/Color | MIT | Fluent Emoji Color: Bullet train |
@@ -235,8 +235,8 @@
 | `public/assets/img/learn/speedboat.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Speedboat/Color | MIT | Fluent Emoji Color: Speedboat |
 | `public/assets/img/learn/ferry.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ferry/Color | MIT | Fluent Emoji Color: Ferry |
 | `public/assets/img/learn/canoe.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Canoe/Color | MIT | Fluent Emoji Color: Canoe |
-| `public/assets/img/learn/whale.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Whale/Color | MIT | Fluent Emoji Color: Whale |
-| `public/assets/img/learn/octopus.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Octopus/Color | MIT | Fluent Emoji Color: Octopus |
+| `public/assets/img/animals/whale.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Whale/Color | MIT | Fluent Emoji Color: Whale |
+| `public/assets/img/animals/octopus.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Octopus/Color | MIT | Fluent Emoji Color: Octopus |
 | `public/assets/img/learn/eye.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Eye/Color | MIT | Fluent Emoji Color: Eye |
 | `public/assets/img/learn/ear.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ear/Default/Color | MIT | Fluent Emoji Color: Ear (varsayılan ton) |
 | `public/assets/img/learn/shoe.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Running%20shoe/Color | MIT | Fluent Emoji Color: Running shoe |
@@ -583,3 +583,95 @@
 | `public/assets/audio/tr/learn/numbers/age2/four-tomato-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/numbers/age2/four-tomato-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/names/tr/names.bin` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hazır ad paketi (D-043): ad klipleri art arda |
+| `public/assets/audio/en/animals/ant.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/bear.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/butterfly.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/camel.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/crab.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/dolphin.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/fox.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/giraffe.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/hedgehog.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/kangaroo.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/koala.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/ladybug.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/octopus.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/panda.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/penguin.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/pig.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/snail.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/whale.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/en/animals/zebra.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/ant.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/bear.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/butterfly.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/camel.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/crab.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/dolphin.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/fox.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/giraffe.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/hedgehog.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/kangaroo.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/koala.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/ladybug.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/octopus.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/panda.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/penguin.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/pig.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/snail.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/whale.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/animals/zebra.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | kelime sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-camel-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-giraffe-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-giraffe-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-kangaroo-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-kangaroo-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-koala-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-koala-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-panda-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-panda-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-question-no.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-question-yes.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-question.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-zebra-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-zebra-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/farm-pig-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/farm-pig-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/water-crab-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/water-crab-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/water-penguin-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/water-penguin-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-camel-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/faraway-recap.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-ant-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-ant-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-bee-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-bee-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-butterfly-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-butterfly-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-hedgehog-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-hedgehog-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-ladybug-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-ladybug-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-question-no.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-question-yes.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-question.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-recap.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-snail-fact.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-snail-name.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/audio/tr/learn/animals/age2/tiny-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım sesi (D-018) |
+| `public/assets/img/animals/panda.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Panda/Color | MIT | Fluent Emoji Color: Panda |
+| `public/assets/img/animals/koala.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Koala/Color | MIT | Fluent Emoji Color: Koala |
+| `public/assets/img/animals/giraffe.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Giraffe/Color | MIT | Fluent Emoji Color: Giraffe |
+| `public/assets/img/animals/zebra.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Zebra/Color | MIT | Fluent Emoji Color: Zebra |
+| `public/assets/img/animals/kangaroo.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Kangaroo/Color | MIT | Fluent Emoji Color: Kangaroo |
+| `public/assets/img/animals/camel.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Camel/Color | MIT | Fluent Emoji Color: Camel |
+| `public/assets/img/animals/butterfly.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Butterfly/Color | MIT | Fluent Emoji Color: Butterfly; boyut için yol ondalıkları yuvarlandı |
+| `public/assets/img/animals/ladybug.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Lady%20beetle/Color | MIT | Fluent Emoji Color: Lady beetle |
+| `public/assets/img/animals/snail.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Snail/Color | MIT | Fluent Emoji Color: Snail |
+| `public/assets/img/animals/ant.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ant/Color | MIT | Fluent Emoji Color: Ant |
+| `public/assets/img/animals/crab.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Crab/Color | MIT | Fluent Emoji Color: Crab |
+| `public/assets/img/animals/penguin.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Penguin/Color | MIT | Fluent Emoji Color: Penguin |
+| `public/assets/sfx/animals/pig.mp3` | https://commons.wikimedia.org/wiki/File:Mudchute_pig_1.ogg | CC-BY-SA | Secretlondon; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/penguin.mp3` | https://commons.wikimedia.org/wiki/File:20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg | CC-BY | Mikeybear; CC-BY 3.0; kırpıldı, normalize edildi |
