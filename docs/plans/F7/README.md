@@ -24,6 +24,7 @@ F7-C → F7-A → F7-D (birkaç güne yayılır) ‖ F7-B → F7-E → F7-S1. F7
 | F7-E | Ebeveyn ekranında hazır ad sesi: eşleşme, bütün paketi indirme, cihaza kaydetme | `src/parent/NameForm.tsx`, `src/audio/`, `src/storage/nameClip*`, `src/domain/` (ad eşleme, saf), `src/i18n/`, `tests/e2e/`, `docs/data-model.md` | `recordings` `learn.name` (D-037); D-043 | high |
 | F7-F | Hazır ad paketine eksik yaygın adlar | `content/names-tr.json`, `content/names-tr-pack.json`, `public/assets/names/tr/`, ad sayısı testleri | D-043, D-045 | low |
 | F7-K | Şekil sorusunda yaşa göre büyük fare imleci, ~2 kat cevap şekilleri (D-049, D-050) | `src/domain/`, `src/game/`, `src/style.css`, `tests/e2e/learn.spec.ts` | `--target` tek değişken (F8-A); yaş → kat saf işlevi | medium |
+| F7-L | İş araçları: serbest modda 5 taşıt, öğrenmede "İş araçları" grubu (D-049) | `content/vehicles.json`, `content/learn-vehicles.json`, `public/assets/img/vehicles/`, `public/assets/audio/{tr,en}/vehicles/`, `public/assets/audio/tr/learn/vehicles/`, `assets/LICENSES.md`, `src/content/content.test.ts` | alt konu id `work`; doğal ses yok; Gemini F7-J ile aynı kota | medium |
 | F7-S1 | Dinleme ve cihaz denemesi (Serkan) | — | kontrol listesi | low |
 
 ## Teknik çerçeve

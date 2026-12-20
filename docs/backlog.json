@@ -1031,14 +1031,24 @@
       "id": "F7-L",
       "phase": "F7",
       "title": "İş araçları: kepçe, vinç, beton mikseri, forklift, çöp arabası",
-      "status": "todo",
+      "status": "doing",
       "owner": "claude",
       "deps": [
         "F7-K"
       ],
       "risk": "medium",
       "pr": null,
-      "note": "D-049. Görsel için hazır emoji yok sayılıyor (doğrulanmadı): lisansı uygun görsel ya da özgün çizim. Metinler Serkan onayı; ses Gemini kotası."
+      "note": "D-049. Plan docs/plans/F7/F7-L.md, taslak F7-L-taslak.md. Başlamadan Serkan: görsel yolu, metin onayı, (Openclipart ise) indirme izni. Fluent ve OpenMoji'de yok (doğrulandı). Gemini 25 çağrı, tavan 35.",
+      "touches": [
+        "content/vehicles.json",
+        "content/learn-vehicles.json",
+        "public/assets/img/vehicles/",
+        "public/assets/audio/tr/vehicles/",
+        "public/assets/audio/en/vehicles/",
+        "public/assets/audio/tr/learn/vehicles/",
+        "assets/LICENSES.md",
+        "src/content/content.test.ts"
+      ]
     },
     {
       "id": "F7-S1",
@@ -1053,7 +1063,8 @@
         "F7-H",
         "F7-I",
         "F7-J",
-        "F7-K"
+        "F7-K",
+        "F7-L"
       ],
       "risk": "low",
       "pr": null,
