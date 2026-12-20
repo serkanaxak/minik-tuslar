@@ -46,33 +46,24 @@ function cooldownOf(ms: number): number {
   return Math.min(MAX_COOLDOWN_MS, Math.max(0, ms));
 }
 
-/** Bir alt konu: örnekten önceki adımlar + örnek birimleri (name, fact, varsa soru). */
-function splitSubtopic(steps: readonly LearnStep[]): {
-  head: LearnStep[];
-  units: LearnStep[][];
-} {
-  const head: LearnStep[] = [];
+/** Bir alt konunun örnek birimleri (name, fact, varsa soru). */
+function exampleUnits(steps: readonly LearnStep[]): LearnStep[][] {
   const units: LearnStep[][] = [];
   for (const step of steps) {
     if (step.kind === 'recap') continue;
     if (step.kind === 'name') units.push([step]);
-    else if (units.length === 0) head.push(step);
-    else units[units.length - 1]!.push(step);
+    else units[units.length - 1]?.push(step);
   }
-  return { head, units };
+  return units;
 }
 
+/** Karışık sıra: her turda her alt konudan bir örnek; alt konu adı yok (D-047). */
 function mixedSteps(level: LearnLevel): LearnStep[] {
-  const parts = level.subtopics.map((s) => splitSubtopic(s.steps));
-  const rounds = Math.max(0, ...parts.map((p) => p.units.length));
+  const parts = level.subtopics.map((s) => exampleUnits(s.steps));
+  const rounds = Math.max(0, ...parts.map((units) => units.length));
   const out: LearnStep[] = [];
   for (let k = 0; k < rounds; k++) {
-    for (const p of parts) {
-      const unit = p.units[k];
-      if (!unit) continue;
-      if (k === 0) out.push(...p.head);
-      out.push(...unit);
-    }
+    for (const units of parts) out.push(...(units[k] ?? []));
   }
   return out;
 }
