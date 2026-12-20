@@ -980,6 +980,60 @@
       "note": "D-047. Pointer Lock, masaüstü; Esc bırakır, ebeveyn köşesi fareyle erişilebilir kalmalı; dokunmatikte etkisiz."
     },
     {
+      "id": "F7-J",
+      "phase": "F7",
+      "title": "Hayvanlara panda ve yeni hayvan çeşitleri (serbest mod ve öğrenme grupları)",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "risk": "medium",
+      "pr": null,
+      "touches": [
+        "content/animals.json",
+        "content/learn-animals.json",
+        "content/learn-colors.json",
+        "content/learn-numbers.json",
+        "public/assets/img/animals/",
+        "public/assets/img/learn/",
+        "public/assets/audio/tr/animals/",
+        "public/assets/audio/en/animals/",
+        "public/assets/audio/tr/learn/animals/",
+        "public/assets/sfx/animals/",
+        "src/content/sfx-credits.json",
+        "src/content/content.test.ts",
+        "src/domain/learn.test.ts",
+        "src/content/learn.test.ts",
+        "tests/e2e/",
+        "src/style.css",
+        "assets/LICENSES.md"
+      ],
+      "note": "Serkan 2026-12-20. Plan docs/plans/F7/F7-J.md; hayvan listesi ve metinler Serkan onayı bekliyor."
+    },
+    {
+      "id": "F7-K",
+      "phase": "F7",
+      "title": "Seçim ekranında büyük fare imleci (yaşa göre kat) ve büyük cevap şekilleri",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-049. F7-J sonrası sıradaki. İmleç 2 yaş 10×, 3 yaş 6×, 4+ 3×; şekiller ~2 kat; tıklayan uç belli."
+    },
+    {
+      "id": "F7-L",
+      "phase": "F7",
+      "title": "İş araçları: kepçe, vinç, beton mikseri, forklift, çöp arabası",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F7-K"
+      ],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-049. Görsel için hazır emoji yok sayılıyor (doğrulanmadı): lisansı uygun görsel ya da özgün çizim. Metinler Serkan onayı; ses Gemini kotası."
+    },
+    {
       "id": "F7-S1",
       "phase": "F7",
       "title": "Üç konunun ve ad paketinin dinlenmesi, cihaz denemesi",
@@ -990,7 +1044,9 @@
         "F7-E",
         "F7-G",
         "F7-H",
-        "F7-I"
+        "F7-I",
+        "F7-J",
+        "F7-K"
       ],
       "risk": "low",
       "pr": null,
