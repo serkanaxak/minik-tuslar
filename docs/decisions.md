@@ -83,3 +83,7 @@
 ### D-048 — F8 kapsamı; ad talebi ertelendi (2026-12-20)
 **Karar (Serkan):** Cevabın nasıl verileceği anlatılır. 2 yaşta sol yarıdaki herhangi bir tuş evet, sağ yarıdaki hayır de bir cevap yoludur; üçgen gibi temel şekiller eklenir, ağırlık klavye tuşlarındadır. 3 yaşta harf sorular ve ayrı harf öğrenme konusu. Hareket adımları isteğe bağlıdır, yapılmasa da akış sürer (D-036'daki "kendiliğinden ilerleme yok" hareket adımlarında geçmez). Listede olmayan ad için talep toplama, yönetim ekranı ve ücret şimdilik yapılmaz.
 **Gerekçe:** Serkan'ın deneme geri bildirimi. Ad talebi veri göndermeyi gerektirir (kural 2); sonra ayrıca ele alınır.
+
+### D-049 — Büyük imleç, büyük şekiller, iş araçları (2026-12-20)
+**Karar (Serkan):** Seçim ekranında fare imleci yaşa göre büyür (2 yaş 10×, 3 yaş 6×, 4+ 3×), cevap şekilleri büyütülür. Taşıtlara kepçe, vinç, beton mikseri, forklift, çöp arabası eklenir. Sıra: F7-J → F7-K → F7-L.
+**Gerekçe:** Çocuk kolay seçebilsin ve fare kullanmayı öğrensin.
