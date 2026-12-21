@@ -1,0 +1,42 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="exBody" x1="12" y1="12" x2="12" y2="23" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC83D"/>
+<stop offset="1" stop-color="#F9A21B"/>
+</linearGradient>
+<linearGradient id="exArm" x1="6" y1="4" x2="14" y2="16" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC83D"/>
+<stop offset="1" stop-color="#F59A12"/>
+</linearGradient>
+<linearGradient id="exTrack" x1="15" y1="22" x2="15" y2="29" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5A4F7A"/>
+<stop offset="1" stop-color="#3E3558"/>
+</linearGradient>
+</defs>
+<g transform="translate(1.28 1.28) scale(0.92)">
+<!-- boom (back arm) -->
+<path d="M13.5 16.2L7.2 7.3C6.9 6.9 7 6.3 7.5 6.1C7.9 5.9 8.4 6 8.7 6.4L15.5 14.8L13.5 16.2Z" fill="url(#exArm)"/>
+<!-- stick (forearm) -->
+<path d="M7.6 6.2C7.2 5.9 6.6 6 6.4 6.5L3.4 13.2C3.2 13.7 3.5 14.2 4 14.4C4.4 14.5 4.9 14.3 5.1 13.9L8.1 7.2C8.2 6.8 8 6.4 7.6 6.2Z" fill="#E88A0C"/>
+<!-- bucket -->
+<path d="M2.2 13.4H5.8L6.6 16.6C6.8 17.5 6.2 18.2 5.4 18.2H3.6C2.6 18.2 1.9 17.3 2 16.3L2.2 13.4Z" fill="#F29A14"/>
+<path d="M2.2 13.4H5.8L5.9 14.4H2.1L2.2 13.4Z" fill="#FFD36B"/>
+<!-- cab + body -->
+<path d="M14 10.5C14 9.67 14.67 9 15.5 9H20C20.6 9 21.1 9.35 21.35 9.87L23 13.5H25.5C26.33 13.5 27 14.17 27 15V21.5H12V12.5C12 11.4 12.9 10.5 14 10.5Z" fill="url(#exBody)"/>
+<path d="M14.8 10.9C14.8 10.5 15.1 10.2 15.5 10.2H19.7C19.95 10.2 20.2 10.35 20.3 10.6L21.5 13.5H14.8V10.9Z" fill="#BFE6F7"/>
+<path d="M14.8 12.3H21L21.5 13.5H14.8V12.3Z" fill="#9AD0EA" opacity="0.6"/>
+<!-- body highlight -->
+<path d="M12 19.2H27V21.5H12V19.2Z" fill="#E88A0C" opacity="0.55"/>
+<!-- track base -->
+<rect x="9" y="21.5" width="21" height="7" rx="3.5" fill="url(#exTrack)"/>
+<circle cx="12.8" cy="25" r="1.7" fill="#CFC4E0"/>
+<circle cx="19.5" cy="25" r="1.5" fill="#CFC4E0"/>
+<circle cx="26.2" cy="25" r="1.7" fill="#CFC4E0"/>
+<circle cx="12.8" cy="25" r="0.6" fill="#5A4F7A"/>
+<circle cx="19.5" cy="25" r="0.55" fill="#5A4F7A"/>
+<circle cx="26.2" cy="25" r="0.6" fill="#5A4F7A"/>
+<!-- pivot -->
+<circle cx="14.4" cy="15.7" r="1.2" fill="#E88A0C"/>
+<circle cx="14.4" cy="15.7" r="0.5" fill="#FFD36B"/>
+</g>
+</svg>
