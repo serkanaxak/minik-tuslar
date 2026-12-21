@@ -1114,7 +1114,7 @@
       "id": "F8-D",
       "phase": "F8",
       "title": "İsteğe bağlı hareket adımları (zıpla, çömel, yukarı/aşağı) tuşla",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-A"
