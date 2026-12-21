@@ -57,6 +57,18 @@
       ]
     },
     {
+      "id": "F8",
+      "title": "Öğrenme: cevap yolları, 3 yaş harfler, hareketler",
+      "status": "todo",
+      "goal": "Çocuk soruyu nasıl cevaplayacağını duyar ve görür; 3 yaşta harf soruları ve ilk harfler; isteğe bağlı hareket adımları",
+      "exit": [
+        "her soru yolu anlatılıyor (şekil, üçgen, tuş, sol/sağ)",
+        "3 yaşta harf bulma soruları ve başlangıç harfleriyle harf konusu (29 harf F9-A)",
+        "hareket adımı atlanabiliyor ve kapatılabiliyor",
+        "Serkan cihazda denedi"
+      ]
+    },
+    {
       "id": "F3",
       "title": "Bölüm modu",
       "status": "todo",
@@ -92,15 +104,13 @@
       ]
     },
     {
-      "id": "F8",
-      "title": "Öğrenme: cevap yolları, 3 yaş harfler, hareketler",
+      "id": "F9",
+      "title": "Sonrası: 5 yaş harfler",
       "status": "todo",
-      "goal": "Çocuk soruyu nasıl cevaplayacağını duyar; 3 yaşta harfler; isteğe bağlı hareket adımları",
+      "goal": "5 yaş seviyesinde 29 harfin tamamı öğreniliyor",
       "exit": [
-        "her soru yolu anlatılıyor (şekil, tuş, sol/sağ)",
-        "3 yaşta harf tuşlu sorular ve harf konusu",
-        "hareket adımı atlanabiliyor ve kapatılabiliyor",
-        "Serkan cihazda denedi"
+        "29 harf 5 yaş seviyesinde sesli ve oynanıyor",
+        "Serkan metinleri ve sesleri onayladı"
       ]
     }
   ],
@@ -1073,58 +1083,131 @@
     {
       "id": "F8-A",
       "phase": "F8",
-      "title": "Cevap yollarını anlat; 2 yaşa sol/sağ tuş ve üçgen gibi şekiller (ağırlık klavye)",
-      "status": "todo",
+      "title": "Cevap yollarını anlat ve göster; 2 yaşa sol/sağ tuş ve üçgen (ağırlık klavye)",
+      "status": "done",
       "owner": "claude",
       "deps": [],
-      "risk": "medium",
+      "risk": "high",
       "pr": null,
-      "note": "D-048. Sol yarıdaki herhangi tuş = evet, sağ yarı = hayır; dokunmatikte şekil. Gemini sesi gerekir."
-    },
-    {
-      "id": "F8-B",
-      "phase": "F8",
-      "title": "3 yaş seviyesi: harf tuşlarıyla sorular ve oyun adımları",
-      "status": "todo",
-      "owner": "claude",
-      "deps": [
-        "F8-A"
-      ],
-      "risk": "medium",
-      "pr": null,
-      "note": "D-048."
-    },
-    {
-      "id": "F8-C",
-      "phase": "F8",
-      "title": "Harf öğrenme konusu (A–Z anlatım, örnek sözcük, ses)",
-      "status": "todo",
-      "owner": "claude",
-      "deps": [
-        "F8-B"
-      ],
-      "risk": "medium",
-      "pr": null,
-      "note": "D-048. Büyük iş: metinler Serkan onayı, görsel lisansı, birkaç günlük Gemini kotası."
+      "note": "D-048, D-052, D-053. Plan docs/plans/F8/F8-A.md. Metinler ve üçgen onaylı. Gemini 2 çağrı (en çok 6).",
+      "touches": [
+        "src/content/learn.ts",
+        "src/content/learn.test.ts",
+        "src/domain/learn.ts",
+        "src/domain/bigCursor.ts",
+        "src/game/learnRunner.ts",
+        "src/game/Learn.tsx",
+        "src/audio/",
+        "src/style.css",
+        "content/learn-colors.json",
+        "content/learn-animals.json",
+        "content/learn-vehicles.json",
+        "content/learn-numbers.json",
+        "public/assets/img/learn/",
+        "public/assets/audio/tr/learn/",
+        "scripts/audio/",
+        "assets/LICENSES.md",
+        "tests/e2e/learn.spec.ts"
+      ]
     },
     {
       "id": "F8-D",
       "phase": "F8",
       "title": "İsteğe bağlı hareket adımları (zıpla, çömel, yukarı/aşağı) tuşla",
-      "status": "todo",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F8-A"
       ],
-      "risk": "medium",
+      "risk": "high",
       "pr": null,
-      "note": "D-048. Yapılmazsa ~15 sn ya da başka basışlardan sonra devam; ayardan kapatılır. Sakinlik kuralı."
+      "note": "D-048, D-053. Plan docs/plans/F8/F8-D.md. Varsayılan açık, alt konu başına 1; 15 sn ya da 3 başka basıştan sonra kendiliğinden devam; ayardan kapatılır. ~9 Gemini çağrısı; metinler Serkan onayı.",
+      "touches": [
+        "content/learn-moves.json",
+        "src/content/learn.ts",
+        "src/domain/learn.ts",
+        "src/domain/settings.ts",
+        "src/game/learnRunner.ts",
+        "src/game/Learn.tsx",
+        "src/parent/SettingsForm.tsx",
+        "src/i18n/",
+        "src/style.css",
+        "public/assets/audio/tr/learn/moves/",
+        "public/assets/img/learn/",
+        "scripts/audio/",
+        "assets/LICENSES.md",
+        "docs/data-model.md",
+        "tests/e2e/"
+      ]
+    },
+    {
+      "id": "F8-B",
+      "phase": "F8",
+      "title": "3 yaş seviyesi: harf bulma soruları",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F8-A",
+        "F8-D"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-048, D-053. Plan docs/plans/F8/F8-B.md. Yalnız sorular değişir. Harfin okunuşu ilk 4 satırla denenir, Serkan dinleyip seçer. ~50 Gemini çağrısı (en çok 70). F8-D ile aynı dosyalar, ondan sonra.",
+      "touches": [
+        "content/learn-colors.json",
+        "content/learn-animals.json",
+        "content/learn-vehicles.json",
+        "content/learn-numbers.json",
+        "src/content/learn.ts",
+        "src/content/learn.test.ts",
+        "src/domain/learn.ts",
+        "src/domain/letter.ts",
+        "src/domain/settings.ts",
+        "src/game/learnRunner.ts",
+        "src/game/Learn.tsx",
+        "src/parent/SettingsForm.tsx",
+        "src/style.css",
+        "public/assets/audio/tr/learn/",
+        "scripts/audio/",
+        "assets/LICENSES.md",
+        "docs/data-model.md",
+        "tests/e2e/"
+      ]
+    },
+    {
+      "id": "F8-C",
+      "phase": "F8",
+      "title": "Harf öğrenme konusu, 3 yaş: başlangıç harfleri (A, B, K, M, T)",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F8-B"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-048, D-053, D-054. Plan docs/plans/F8/F8-C.md. Harf grubu ve metinler Serkan onayı. ~47 Gemini çağrısı (en çok 70). 29 harf F9-A.",
+      "touches": [
+        "content/learn-letters.json",
+        "src/content/learn.ts",
+        "src/content/learn.test.ts",
+        "src/domain/settings.ts",
+        "src/game/Learn.tsx",
+        "src/parent/SettingsForm.tsx",
+        "src/parent/parent.css",
+        "src/i18n/",
+        "public/assets/img/learn/",
+        "public/assets/audio/tr/learn/letters/",
+        "scripts/audio/",
+        "assets/LICENSES.md",
+        "docs/data-model.md",
+        "tests/e2e/"
+      ]
     },
     {
       "id": "F8-S1",
       "phase": "F8",
       "title": "F8 cihaz denemesi",
-      "status": "todo",
+      "status": "planned",
       "owner": "serkan",
       "deps": [
         "F8-C",
@@ -1132,7 +1215,20 @@
       ],
       "risk": "low",
       "pr": null,
-      "note": ""
+      "note": "Kontrol listesi docs/plans/F8/F8-S1.md."
+    },
+    {
+      "id": "F9-A",
+      "phase": "F9",
+      "title": "5 yaş harf seviyesi: 29 harfin tamamı",
+      "status": "parked",
+      "owner": "claude",
+      "deps": [
+        "F8-C"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-053, D-054. Serkan demeden başlamaz. Ğ sözcük içinde geçer; eksik harflere yeni görsel; örnek sayısı ve Gemini çağrısı (~210-400) o zaman kararlaştırılır."
     }
   ]
 }
