@@ -175,5 +175,159 @@
     "letterTr": "K",
     "letterEn": "T",
     "image": "assets/img/animals/turtle.svg"
+  },
+  {
+    "id": "panda",
+    "tr": "panda",
+    "en": "panda",
+    "letterTr": "P",
+    "letterEn": "P",
+    "image": "assets/img/animals/panda.svg"
+  },
+  {
+    "id": "koala",
+    "tr": "koala",
+    "en": "koala",
+    "letterTr": "K",
+    "letterEn": "K",
+    "image": "assets/img/animals/koala.svg"
+  },
+  {
+    "id": "giraffe",
+    "tr": "zürafa",
+    "en": "giraffe",
+    "letterTr": "Z",
+    "letterEn": "G",
+    "image": "assets/img/animals/giraffe.svg"
+  },
+  {
+    "id": "zebra",
+    "tr": "zebra",
+    "en": "zebra",
+    "letterTr": "Z",
+    "letterEn": "Z",
+    "image": "assets/img/animals/zebra.svg"
+  },
+  {
+    "id": "kangaroo",
+    "tr": "kanguru",
+    "en": "kangaroo",
+    "letterTr": "K",
+    "letterEn": "K",
+    "image": "assets/img/animals/kangaroo.svg"
+  },
+  {
+    "id": "camel",
+    "tr": "deve",
+    "en": "camel",
+    "letterTr": "D",
+    "letterEn": "C",
+    "image": "assets/img/animals/camel.svg"
+  },
+  {
+    "id": "butterfly",
+    "tr": "kelebek",
+    "en": "butterfly",
+    "letterTr": "K",
+    "letterEn": "B",
+    "image": "assets/img/animals/butterfly.svg"
+  },
+  {
+    "id": "ladybug",
+    "tr": "uğur böceği",
+    "en": "ladybug",
+    "letterTr": "U",
+    "letterEn": "L",
+    "image": "assets/img/animals/ladybug.svg"
+  },
+  {
+    "id": "snail",
+    "tr": "salyangoz",
+    "en": "snail",
+    "letterTr": "S",
+    "letterEn": "S",
+    "image": "assets/img/animals/snail.svg"
+  },
+  {
+    "id": "hedgehog",
+    "tr": "kirpi",
+    "en": "hedgehog",
+    "letterTr": "K",
+    "letterEn": "H",
+    "image": "assets/img/animals/hedgehog.svg"
+  },
+  {
+    "id": "ant",
+    "tr": "karınca",
+    "en": "ant",
+    "letterTr": "K",
+    "letterEn": "A",
+    "image": "assets/img/animals/ant.svg"
+  },
+  {
+    "id": "pig",
+    "tr": "domuz",
+    "en": "pig",
+    "letterTr": "D",
+    "letterEn": "P",
+    "image": "assets/img/animals/pig.svg",
+    "sound": "assets/sfx/animals/pig.mp3"
+  },
+  {
+    "id": "crab",
+    "tr": "yengeç",
+    "en": "crab",
+    "letterTr": "Y",
+    "letterEn": "C",
+    "image": "assets/img/animals/crab.svg"
+  },
+  {
+    "id": "penguin",
+    "tr": "penguen",
+    "en": "penguin",
+    "letterTr": "P",
+    "letterEn": "P",
+    "image": "assets/img/animals/penguin.svg",
+    "sound": "assets/sfx/animals/penguin.mp3"
+  },
+  {
+    "id": "bear",
+    "tr": "ayı",
+    "en": "bear",
+    "letterTr": "A",
+    "letterEn": "B",
+    "image": "assets/img/animals/bear.svg"
+  },
+  {
+    "id": "fox",
+    "tr": "tilki",
+    "en": "fox",
+    "letterTr": "T",
+    "letterEn": "F",
+    "image": "assets/img/animals/fox.svg"
+  },
+  {
+    "id": "dolphin",
+    "tr": "yunus",
+    "en": "dolphin",
+    "letterTr": "Y",
+    "letterEn": "D",
+    "image": "assets/img/animals/dolphin.svg"
+  },
+  {
+    "id": "whale",
+    "tr": "balina",
+    "en": "whale",
+    "letterTr": "B",
+    "letterEn": "W",
+    "image": "assets/img/animals/whale.svg"
+  },
+  {
+    "id": "octopus",
+    "tr": "ahtapot",
+    "en": "octopus",
+    "letterTr": "A",
+    "letterEn": "O",
+    "image": "assets/img/animals/octopus.svg"
   }
 ]

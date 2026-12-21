@@ -57,7 +57,7 @@ test('harf modu, iki konu karışık: eşleşmeler konu konu döner', async ({
   ]);
   const item = page.getByTestId('item');
   // Karışık listede A sırası "car" ile başlardı; harf araması konu konudur.
-  for (const id of ['horse', 'lion', 'bee', 'car']) {
+  for (const id of ['horse', 'lion', 'bee', 'bear', 'octopus', 'car']) {
     await page.keyboard.press('a');
     await expect(item).toHaveAttribute('data-item-id', id);
     await page.clock.runFor(AFTER_SEQUENCE_MS);

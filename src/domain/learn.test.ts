@@ -518,7 +518,7 @@ describe('learnScript: grup tanıtımında öğeler bir arada (D-047)', () => {
 
   it('grup: subject adımı grubun örnek görsellerini taşır', () => {
     expect(subjects('animals')[0]!.group).toEqual(
-      ['sheep', 'chicken', 'cow', 'horse', 'duck'].map(
+      ['sheep', 'chicken', 'cow', 'horse', 'duck', 'pig'].map(
         (id) => `assets/img/animals/${id}.svg`,
       ),
     );

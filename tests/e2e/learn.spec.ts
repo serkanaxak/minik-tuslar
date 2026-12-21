@@ -299,6 +299,8 @@ test('hayvanlar: grup etiketi ayarlarda görünür, seçilen grup oynar', async 
     'Evdeki hayvanlar',
     'Doğadaki hayvanlar',
     'Sudaki hayvanlar',
+    'Uzaktaki hayvanlar',
+    'Minik hayvanlar',
   ]) {
     await expect(
       page.getByRole('radio', { name: label, exact: true }),
@@ -317,7 +319,7 @@ test('hayvanlar: grup etiketi ayarlarda görünür, seçilen grup oynar', async 
   await walkTo(page, ['intro', ids[0]!]);
   // D-047: grup tanıtımında öğeler bir arada, ekrana sığar.
   const pictures = page.getByTestId('group-image');
-  await expect(pictures).toHaveCount(5);
+  await expect(pictures).toHaveCount(7);
   await page.evaluate(() => document.exitFullscreen().catch(() => {}));
   for (const size of [
     { width: 360, height: 640 },

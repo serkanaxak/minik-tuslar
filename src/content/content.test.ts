@@ -14,7 +14,7 @@ function walk(dir: string): string[] {
   });
 }
 
-const MIN_ITEMS = { animals: 20, colors: 8, vehicles: 12, numbers: 10 };
+const MIN_ITEMS = { animals: 39, colors: 8, vehicles: 12, numbers: 10 };
 
 function expectImage(path: string, expected: string) {
   const f = join(root, 'public', path);
