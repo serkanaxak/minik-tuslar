@@ -183,7 +183,7 @@
 | `public/assets/sfx/animals/cat.mp3` | https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav | CC0 | freemaster2; CC0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/dog.mp3` | https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg | CC-BY-SA | Amada44; CC-BY-SA 3.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/duck.mp3` | https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg | CC-BY-SA | Jonathon Jongsma; CC-BY-SA 3.0; kırpıldı, normalize edildi |
-| `public/assets/sfx/animals/chicken.mp3` | https://commons.wikimedia.org/wiki/File:Voice_of_Poland_chicken.ogg | CC-BY-SA | Nokia ST; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/chicken.mp3` | https://commons.wikimedia.org/wiki/File:Chicken_01.wav | CC-BY-SA | Ganesh Mohan T; CC-BY-SA 4.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/sheep.mp3` | https://commons.wikimedia.org/wiki/File:Mudchute_sheep_1.ogg | CC-BY-SA | Secretlondon; CC-BY-SA 3.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/horse.mp3` | https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga | CC-BY | Lemasson A, Remeuf K, Trabalon M, Cuir F, Hausberger M; CC-BY 4.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/lion.mp3` | https://commons.wikimedia.org/wiki/File:Lionroar.wav | CC-BY | Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons; CC-BY 4.0; kırpıldı, normalize edildi |
@@ -703,5 +703,5 @@
 | `public/assets/img/animals/ant.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Ant/Color | MIT | Fluent Emoji Color: Ant |
 | `public/assets/img/animals/crab.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Crab/Color | MIT | Fluent Emoji Color: Crab |
 | `public/assets/img/animals/penguin.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Penguin/Color | MIT | Fluent Emoji Color: Penguin |
-| `public/assets/sfx/animals/pig.mp3` | https://commons.wikimedia.org/wiki/File:Mudchute_pig_1.ogg | CC-BY-SA | Secretlondon; CC-BY-SA 3.0; kırpıldı, normalize edildi |
+| `public/assets/sfx/animals/pig.mp3` | https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg | CC-BY | erdie; CC-BY 3.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/penguin.mp3` | https://commons.wikimedia.org/wiki/File:20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg | CC-BY | Mikeybear; CC-BY 3.0; kırpıldı, normalize edildi |

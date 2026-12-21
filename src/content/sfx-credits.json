@@ -45,13 +45,13 @@
   },
   {
     "key": "animals.chicken",
-    "title": "Voice of Poland chicken.ogg",
-    "author": "Nokia ST",
-    "license": "CC-BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Voice_of_Poland_chicken.ogg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Voice_of_Poland_chicken.ogg",
-    "start": 12,
+    "title": "Chicken 01.wav",
+    "author": "Ganesh Mohan T",
+    "license": "CC-BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chicken_01.wav",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Chicken_01.wav",
+    "start": 0.4,
     "length": 2.95
   },
   {
@@ -282,7 +282,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:WWS_FiretruckFordF600-19588211sirens.ogg",
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/WWS_FiretruckFordF600-19588211sirens.ogg",
-    "start": 6,
+    "start": 8.35,
     "length": 2.95
   },
   {
@@ -298,12 +298,12 @@
   },
   {
     "key": "animals.pig",
-    "title": "Mudchute pig 1.ogg",
-    "author": "Secretlondon",
-    "license": "CC-BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Mudchute_pig_1.ogg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mudchute_pig_1.ogg",
+    "title": "Pig grunt - Erdie.ogg",
+    "author": "erdie",
+    "license": "CC-BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Pig_grunt_-_Erdie.ogg",
     "start": 0,
     "length": 2.95
   },
