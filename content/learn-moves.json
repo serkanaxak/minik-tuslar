@@ -1,0 +1,69 @@
+{
+  "lang": "tr",
+  "instructionUp": {
+    "id": "instruction-up",
+    "text": "Sonra yukarı ok tuşuna bas."
+  },
+  "instructionDown": {
+    "id": "instruction-down",
+    "text": "Sonra aşağı ok tuşuna bas."
+  },
+  "instructionTouch": {
+    "id": "instruction-touch",
+    "text": "Sonra oka dokun."
+  },
+  "moves": [
+    {
+      "id": "jump",
+      "direction": "up",
+      "image": "assets/img/animals/kangaroo.svg",
+      "request": {
+        "id": "jump-request",
+        "text": "Hadi kanguru gibi zıpla!"
+      },
+      "done": {
+        "id": "jump-done",
+        "text": "Hop! Ne güzel zıpladın."
+      }
+    },
+    {
+      "id": "crouch",
+      "direction": "down",
+      "image": "assets/img/animals/turtle.svg",
+      "request": {
+        "id": "crouch-request",
+        "text": "Hadi kaplumbağa gibi çömel!"
+      },
+      "done": {
+        "id": "crouch-done",
+        "text": "Ne güzel çömeldin, küçücük oldun."
+      }
+    },
+    {
+      "id": "arms-up",
+      "direction": "up",
+      "image": "assets/img/learn/monkey.svg",
+      "request": {
+        "id": "arms-up-request",
+        "text": "Hadi maymun gibi kollarını kaldır!"
+      },
+      "done": {
+        "id": "arms-up-done",
+        "text": "Kollar havada! Ne güzel kaldırdın."
+      }
+    },
+    {
+      "id": "arms-down",
+      "direction": "down",
+      "image": "assets/img/animals/penguin.svg",
+      "request": {
+        "id": "arms-down-request",
+        "text": "Hadi penguen gibi kollarını indir!"
+      },
+      "done": {
+        "id": "arms-down-done",
+        "text": "Oh, ne güzel indirdin."
+      }
+    }
+  ]
+}

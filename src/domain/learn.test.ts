@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getLearnLevel } from '../content/learn';
+import { MOVES, getLearnLevel } from '../content/learn';
 import type { LearnLevel } from '../content/learn';
 import {
   INITIAL_LEARN_STATE,
@@ -12,15 +12,22 @@ import {
   learnScript,
   learnTick,
   lineClips,
+  moveInputKind,
   stepSound,
 } from './learn';
 import type { LearnEffect, LearnScript, LearnState } from './learn';
-import { DEFAULT_SETTINGS, MAX_COOLDOWN_MS, preloadPlan } from './settings';
+import {
+  DEFAULT_SETTINGS,
+  MAX_COOLDOWN_MS,
+  normalizeSettings,
+  preloadPlan,
+} from './settings';
 import type { LearnSettings } from './settings';
 
 const level = getLearnLevel('colors', 2)!;
+/** Hareket adımları varsayılan açık; burada yalnız istenince (kendi testleri var). */
 const learnOf = (o: Partial<LearnSettings>): { learn: LearnSettings } => ({
-  learn: { ...DEFAULT_SETTINGS.learn, ...o },
+  learn: { ...DEFAULT_SETTINGS.learn, moves: false, ...o },
 });
 const ids = (s: LearnScript) => s.steps.map((x) => x.id);
 const cd = { cooldownMs: 2000 };
@@ -290,7 +297,6 @@ describe('keySide (D-052): fiziksel yerle klavye yarısı', () => {
     'Tab',
     'CapsLock',
     'ShiftLeft',
-    'ControlLeft',
     'MetaLeft',
     'AltLeft',
     'KeyA',
@@ -326,12 +332,18 @@ describe('keySide (D-052): fiziksel yerle klavye yarısı', () => {
     expect(keySide(code)).toBe('right');
   });
 
-  it.each(['Space', 'Escape', '', 'Unidentified', 'AudioVolumeUp', 'Fn'])(
-    '"%s" ikisi de değil',
-    (code) => {
-      expect(keySide(code)).toBeNull();
-    },
-  );
+  // ControlLeft: Windows'ta AltGr'li düzende (TR-Q) sağ AltGr önce bunu yollar
+  it.each([
+    'Space',
+    'Escape',
+    '',
+    'Unidentified',
+    'AudioVolumeUp',
+    'Fn',
+    'ControlLeft',
+  ])('"%s" ikisi de değil', (code) => {
+    expect(keySide(code)).toBeNull();
+  });
 });
 
 describe('answerMode / inputKind', () => {
@@ -432,7 +444,24 @@ describe('preloadPlan: öğrenme modu', () => {
 });
 
 describe('learnPreload: cevap yolları', () => {
-  it('yeni görseller ve yönergeler; dokunmatik karşılıkları da yüklenir', () => {
+  it('tek alt konuda klavye sorusunun dokunmatik karşılığı da yüklenir', () => {
+    // kırmızının tek sorusu yarı sorusu: şekiller yalnız dokunmatik için gelir
+    const script = learnScript(
+      level,
+      learnOf({ subtopic: 'red', onEnd: 'stop' }),
+    );
+    expect(
+      script.steps.flatMap((s) => (s.kind === 'question' ? [s.answer] : [])),
+    ).toEqual(['halves']);
+    const plan = learnPreload('colors', level, script);
+    expect(plan.images).toContain('assets/img/learn/answer-yes.svg');
+    expect(plan.images).toContain('assets/img/learn/answer-no.svg');
+    expect(plan.audio).toContain(
+      learnClipPath('tr', 'colors', 2, 'instruction-shapes'),
+    );
+  });
+
+  it('karışıkta bütün yolların görseli ve yönergesi yüklenir', () => {
     const plan = learnPreload('colors', level, learnScript(level, learnOf({})));
     for (const name of [
       'answer-yes',
@@ -450,6 +479,34 @@ describe('learnPreload: cevap yolları', () => {
         learnClipPath('tr', 'colors', 2, `instruction-${name}`),
       );
     }
+  });
+});
+
+describe('yarı sorusu: Windows AltGr (ControlLeft + AltRight)', () => {
+  it('sağ AltGr evet demez, hayır der', () => {
+    const script = learnScript(
+      level,
+      learnOf({ subtopic: 'red', onEnd: 'stop' }),
+    );
+    const at = script.steps.findIndex((s) => s.kind === 'question');
+    let state = INITIAL_LEARN_STATE;
+    for (let i = 0; i <= at; i++) {
+      state = learnPress(state, i * 2000, { kind: 'other' }, cd, script).state;
+    }
+    const t = at * 2000 + 2000;
+    const answers: LearnEffect[] = [];
+    for (const code of ['ControlLeft', 'AltRight']) {
+      const r = learnPress(
+        state,
+        t,
+        inputKind('halves', { source: 'key', code }),
+        cd,
+        script,
+      );
+      state = r.state;
+      if (r.effect.type === 'answer') answers.push(r.effect);
+    }
+    expect(answers).toMatchObject([{ which: 'no' }]);
   });
 });
 
@@ -621,5 +678,221 @@ describe('learnScript: grup tanıtımında öğeler bir arada (D-047)', () => {
     for (const topic of ['colors', 'numbers'] as const) {
       expect(subjects(topic).filter((x) => x.group)).toEqual([]);
     }
+  });
+});
+
+describe('hareket adımları (F8-D, D-048)', () => {
+  const on = (o: Partial<LearnSettings> = {}) =>
+    learnScript(level, learnOf({ moves: true, ...o }));
+  const off = (o: Partial<LearnSettings> = {}) =>
+    learnScript(level, learnOf(o));
+  const moveIds = MOVES.moves.map((m) => m.request.id);
+  const withoutMoves = (s: LearnScript) =>
+    s.steps.filter((x) => x.kind !== 'move').map((x) => x.id);
+
+  it('dört hareket: zıpla, çömel, kaldır, indir', () => {
+    expect(MOVES.moves.map((m) => [m.id, m.direction])).toEqual([
+      ['jump', 'up'],
+      ['crouch', 'down'],
+      ['arms-up', 'up'],
+      ['arms-down', 'down'],
+    ]);
+  });
+
+  it('alt konu: özetten hemen sonra bir hareket, sırayla', () => {
+    const s = on({ subtopic: 'yellow' });
+    const after = s.steps.flatMap((x, i) =>
+      x.kind === 'recap' ? [s.steps[i + 1]!] : [],
+    );
+    expect(after.map((x) => x.id)).toEqual(
+      level.subtopics.map((_, i) => moveIds[i % moveIds.length]),
+    );
+    expect(s.steps.filter((x) => x.kind === 'move')).toHaveLength(
+      level.subtopics.length,
+    );
+  });
+
+  it('karışık: her turun sonunda bir hareket', () => {
+    const s = on();
+    const rounds = s.steps.filter((x) => x.kind === 'move').length;
+    expect(rounds).toBe(5);
+    // ilk tur: her alt konudan bir örnek (+ sorusu), sonra hareket
+    const first = s.steps.findIndex((x) => x.kind === 'move');
+    expect(
+      s.steps.slice(0, first).filter((x) => x.kind === 'name'),
+    ).toHaveLength(level.subtopics.length);
+    expect(s.steps.at(-1)!.kind).toBe('move');
+  });
+
+  it('kapalıyken sıra birebir aynı, hareket yok', () => {
+    for (const o of [
+      {},
+      { subtopic: 'yellow' },
+      { subtopic: 'yellow', onEnd: 'stop' as const },
+    ]) {
+      expect(withoutMoves(on(o))).toEqual(ids(off(o)));
+      expect(off(o).steps.some((x) => x.kind === 'move')).toBe(false);
+      expect(off(o).moves).toEqual([]);
+    }
+  });
+
+  /** İlk harekete kadar 2 sn arayla ilerler */
+  function toMove(s: LearnScript, from = INITIAL_LEARN_STATE, start = 0) {
+    let state = from;
+    let t = start;
+    for (;;) {
+      const kind = state.question ? 'yes' : 'other';
+      const r = learnPress(state, t, { kind }, cd, s);
+      state = r.state;
+      if (r.effect.type === 'showStep' && r.effect.step.kind === 'move') {
+        return { state, t, step: r.effect.step };
+      }
+      t += 2000;
+    }
+  }
+  const script = on({ subtopic: 'yellow' });
+  const press = (s: LearnState, t: number, kind: 'done' | 'other') =>
+    learnPress(s, t, { kind }, cd, script);
+
+  it('doğru ok: kapanış satırı; kendiliğinden ilerlemez, sonraki basış sürdürür', () => {
+    const { state, t, step } = toMove(script);
+    expect(step.id).toBe('jump-request');
+    const r = press(state, t + 2000, 'done');
+    expect(r.effect).toMatchObject({
+      type: 'moved',
+      line: { id: 'jump-done' },
+    });
+    expect(learnTick(r.state, t + 99000, cd, script).effect).toBeNull();
+    expect(press(r.state, t + 3000, 'other').effect.type).toBe('bubble');
+    expect(press(r.state, t + 4000, 'other').effect).toMatchObject({
+      type: 'showStep',
+      step: { id: 'green-color' },
+    });
+  });
+
+  it('ses sürerken basış sayılmaz', () => {
+    const { state, t } = toMove(script);
+    const speaking = { ...state, holdUntil: t + 6000 };
+    for (const kind of ['done', 'other', 'other', 'other'] as const) {
+      expect(press(speaking, t + 3000, kind).effect).toEqual({
+        type: 'bubble',
+      });
+    }
+    expect(press(speaking, t + 6000, 'done').effect.type).toBe('moved');
+  });
+
+  it('3. başka basış: yorum yok, yalnız sıradaki adım', () => {
+    let { state, t } = toMove(script);
+    for (let i = 0; i < 2; i++) {
+      t += 2000;
+      const r = press(state, t, 'other');
+      expect(r.effect).toEqual({ type: 'bubble' });
+      state = r.state;
+    }
+    const r = press(state, t + 100, 'other');
+    expect(r.effect).toMatchObject({
+      type: 'showStep',
+      step: { id: 'green-color' },
+    });
+  });
+
+  it('15 sn (ses bitiminden): tek adım ilerler', () => {
+    const { state, t } = toMove(script);
+    const speaking = { ...state, holdUntil: t + 8000 };
+    expect(learnTick(speaking, t + 22999, cd, script).effect).toBeNull();
+    const r = learnTick(speaking, t + 23000, cd, script);
+    expect(r.effect).toMatchObject({
+      type: 'showStep',
+      step: { id: 'green-color' },
+    });
+    expect(learnTick(r.state, t + 99000, cd, script).effect).toBeNull();
+  });
+
+  it('hareketler başa sarınca da sırayla döner', () => {
+    const s = on();
+    let state = INITIAL_LEARN_STATE;
+    let t = 0;
+    const seen: string[] = [];
+    while (seen.length < 9) {
+      const found = toMove(s, state, t);
+      seen.push(found.step.id);
+      state = found.state;
+      t = found.t + 2000;
+      const r = learnPress(state, t, { kind: 'done' }, cd, s);
+      state = r.state;
+      t += 2000;
+    }
+    expect(seen).toEqual(seen.map((_, i) => moveIds[i % moveIds.length]));
+  });
+
+  it('oyun bitsin: son hareketten sonra kapanış (süreyle de)', () => {
+    const s = on({ subtopic: 'yellow', onEnd: 'stop' });
+    expect(s.steps.at(-1)!.kind).toBe('move');
+    const { state, t } = toMove(s);
+    const r = learnTick(state, t + 17000, cd, s);
+    expect(r.effect).toMatchObject({ type: 'outro', step: { id: 'outro' } });
+    expect(learnTick(r.state, t + 99000, cd, s).effect).toBeNull();
+    const done = learnPress(state, t + 2000, { kind: 'done' }, cd, s);
+    expect(
+      learnPress(done.state, t + 4000, { kind: 'other' }, cd, s).effect.type,
+    ).toBe('outro');
+  });
+
+  it.each([
+    ['up', { source: 'key', code: 'ArrowUp' }, 'done'],
+    ['up', { source: 'key', code: 'ArrowDown' }, 'other'],
+    ['down', { source: 'key', code: 'ArrowDown' }, 'done'],
+    ['down', { source: 'key', code: 'ArrowUp' }, 'other'],
+    ['up', { source: 'key', code: 'Space' }, 'other'],
+    ['up', { source: 'arrow' }, 'done'],
+    ['down', { source: 'arrow' }, 'done'],
+    ['up', { source: 'other' }, 'other'],
+  ] as const)('moveInputKind %s + %o → %s', (direction, raw, kind) => {
+    expect(moveInputKind(direction, raw)).toEqual({ kind });
+  });
+
+  it('önyükleme: görseller, ok çizimleri ve hareket sesleri; kapalıyken hiçbiri', () => {
+    const plan = learnPreload('colors', level, on());
+    const clip = (id: string) => `assets/audio/tr/learn/moves/${id}.mp3`;
+    for (const m of MOVES.moves) {
+      expect(plan.images).toContain(m.image);
+      expect(plan.audio).toContain(clip(m.request.id));
+      expect(plan.audio).toContain(clip(m.done.id));
+    }
+    for (const id of [
+      'instruction-up',
+      'instruction-down',
+      'instruction-touch',
+    ]) {
+      expect(plan.audio).toContain(clip(id));
+    }
+    expect(plan.images).toContain('assets/img/learn/key-up.svg');
+    expect(plan.images).toContain('assets/img/learn/key-down.svg');
+
+    const none = learnPreload('colors', level, off());
+    expect(none.audio.filter((p) => p.includes('/moves/'))).toEqual([]);
+    expect(none.images.filter((p) => /key-(up|down)|kangaroo/.test(p))).toEqual(
+      [],
+    );
+  });
+
+  it('oyun bitsin tek alt konu: yalnız gelecek hareket yüklenir', () => {
+    const plan = learnPreload(
+      'colors',
+      level,
+      on({ subtopic: 'yellow', onEnd: 'stop' }),
+    );
+    expect(plan.audio.filter((p) => p.endsWith('-request.mp3'))).toEqual([
+      'assets/audio/tr/learn/moves/jump-request.mp3',
+    ]);
+  });
+
+  it('ayar: eksik ya da bozuk değer açık; false saklanır', () => {
+    for (const moves of [undefined, 'no', 0, null]) {
+      expect(normalizeSettings({ learn: { moves } }).learn.moves).toBe(true);
+    }
+    expect(normalizeSettings({ learn: { moves: false } }).learn.moves).toBe(
+      false,
+    );
   });
 });

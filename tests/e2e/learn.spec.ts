@@ -29,6 +29,8 @@ test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
 });
 
+const NO_MOVES: Choice = ['checkbox', 'Hareket adımları'];
+
 const stage = (page: Page) => page.getByRole('main');
 const item = (page: Page) => page.getByTestId('item');
 
@@ -312,7 +314,7 @@ test('sarı bitince sıradaki renk (yeşil); "oyun bitsin" ile kapanış', async
 }) => {
   test.setTimeout(90000);
   await blockAudio(page);
-  await setupLearn(page, 'sarı', undefined, [NO_LOCK]);
+  await setupLearn(page, 'sarı', undefined, [NO_LOCK, NO_MOVES]);
   const ids = stepIds('yellow');
   await walkTo(page, ['intro', ...ids, stepIds('green')[0]!]);
 
@@ -405,6 +407,45 @@ test('hayvanlar: grup etiketi ayarlarda görünür, seçilen grup oynar', async 
   await expect(pictures).toHaveCount(0);
 });
 
+test('hareket: yukarı ok kapanışı söyler; yapılmazsa 15 sn sonra sürer; "oyun bitsin"', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await blockAudio(page);
+  await setupLearn(page, 'sarı', undefined, [['radio', 'Oyun bitsin']]);
+  const ids = stepIds('yellow');
+  await walkTo(page, ['intro', ...ids, 'jump-request']);
+  await expect(item(page)).toHaveAttribute('src', /kangaroo\.svg/);
+  const targets = page.getByTestId('targets');
+  await expect(targets).toHaveAttribute('data-mode', 'arrow-up');
+  await expect(targets.locator('img')).toHaveAttribute('src', /key-up\.svg/);
+  await expect(targets.getByRole('button')).toHaveCount(0);
+  await page.keyboard.press('ArrowUp');
+  await expect(stage(page)).toHaveAttribute('data-line', 'jump-done');
+  await expect(item(page)).toHaveClass(/item-up/);
+  // Tamamlandıktan sonra kendiliğinden ilerlemez.
+  await finishSpeaking(page);
+  await page.clock.runFor(20000);
+  await expect(item(page)).toHaveAttribute('data-step-id', 'jump-request');
+  await advance(page, 'outro');
+
+  // Yapılmazsa: aynı oyunda yeniden, 15 sn sonra yorumsuz kapanış.
+  await page.reload();
+  await page.getByTestId('start-button').click();
+  await walkTo(page, ['intro', ...ids, 'jump-request']);
+  await page.clock.runFor(16000);
+  await expect(item(page)).toHaveAttribute('data-step-id', 'outro');
+});
+
+test('hareket ayardan kapatılınca hiç gelmez', async ({ page }) => {
+  await blockAudio(page);
+  await setupLearn(page, 'sarı', undefined, [NO_MOVES]);
+  expect(await storedSettings(page)).toMatchObject({
+    learn: { moves: false },
+  });
+  await walkTo(page, ['intro', ...stepIds('yellow'), stepIds('green')[0]!]);
+});
+
 test.describe('telefon', () => {
   const { viewport, hasTouch, isMobile, userAgent } = devices['Pixel 7'];
   test.use({ viewport, hasTouch, isMobile, userAgent });
@@ -479,4 +520,36 @@ test.describe('telefon', () => {
       );
     });
   }
+
+  test('hareket adımı: büyük ok düğmesiyle tamamlanır', async ({ page }) => {
+    await blockAudio(page);
+    await setupLearn(page, 'sarı');
+    const tap = async (id: string) => {
+      await page.touchscreen.tap(40, 200);
+      await expect(item(page)).toHaveAttribute('data-step-id', id);
+      await finishSpeaking(page);
+    };
+    for (const id of ['intro', ...stepIds('yellow'), 'jump-request']) {
+      await tap(id);
+      if (id.endsWith('-question')) {
+        await page.getByTestId('target-yes').tap();
+        await finishSpeaking(page);
+      }
+    }
+    const arrow = page.getByRole('button', { name: 'Yukarı ok' });
+    await page.evaluate(() => document.exitFullscreen().catch(() => {}));
+    for (const size of [
+      { width: 360, height: 640 },
+      { width: 844, height: 390 },
+    ]) {
+      await page.setViewportSize(size);
+      const box = (await arrow.boundingBox())!;
+      const image = (await item(page).boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(120);
+      expect(image.y + image.height).toBeLessThanOrEqual(box.y);
+      expect(box.y + box.height).toBeLessThanOrEqual(size.height);
+    }
+    await arrow.tap();
+    await expect(stage(page)).toHaveAttribute('data-line', 'jump-done');
+  });
 });

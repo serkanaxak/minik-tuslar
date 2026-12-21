@@ -26,7 +26,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 - `sessionMinutes`: number \| null (varsayılan 10)
 - `wrongKeySound`: boolean (varsayılan false)
 - `pointerLock`: boolean (varsayılan true; eksik/bozuk → true). Oyunda fare imleci pencereden çıkmasın (Pointer Lock, D-047); Esc bırakır, dokunmatikte ve desteklemeyen tarayıcıda etkisiz.
-- `learn`: `{ topic: "colors", subtopic: string \| null, age: number, onEnd: "next" \| "stop" }`, varsayılan `{ "colors", null, 2, "next" }` (D-033, D-040). `topic` öğrenme konusu, `topics`'ten bağımsız (`LEARN`deki konular; eksik/bilinmeyen → `colors`). `subtopic` konudaki öğe id'si ya da içerikteki grup id'si (null = karışık); bilinmeyen değer varsayılana normalleşir. Öğrenme ilerlemesi saklanmaz.
+- `learn`: `{ topic: "colors", subtopic: string \| null, age: number, onEnd: "next" \| "stop", moves: boolean }`, varsayılan `{ "colors", null, 2, "next", true }` (D-033, D-040). `moves`: isteğe bağlı hareket adımları (D-048, D-053; eksik/bozuk → true). `topic` öğrenme konusu, `topics`'ten bağımsız (`LEARN`deki konular; eksik/bilinmeyen → `colors`). `subtopic` konudaki öğe id'si ya da içerikteki grup id'si (null = karışık); bilinmeyen değer varsayılana normalleşir. Öğrenme ilerlemesi saklanmaz.
 
 ### `progress`
 | alan | tür | not |

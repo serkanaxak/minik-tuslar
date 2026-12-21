@@ -226,3 +226,83 @@ describe('öğrenme yürütücüsü: söylenirken gösterme', () => {
     runner.dispose();
   });
 });
+
+describe('öğrenme yürütücüsü: hareket adımı', () => {
+  const level = getLearnLevel('colors', 2)!;
+  const script = learnScript(level, {
+    learn: { ...DEFAULT_SETTINGS.learn, subtopic: 'red' },
+  });
+
+  async function toMove(touch = false) {
+    const audio = {
+      playItem: vi.fn(async () => null),
+      playClips: vi.fn(async () => 3000),
+      clipMs: vi.fn(() => 1500),
+      stop: vi.fn(),
+    };
+    let view = EMPTY_VIEW;
+    const runner = createLearnRunner({
+      topic: 'colors',
+      level,
+      script,
+      cooldownMs: 2000,
+      audio,
+      isTouch: () => touch,
+      onView: (v) => (view = v),
+      onBubble: () => {},
+    });
+    runner.setActive(true);
+    for (;;) {
+      runner.press({ source: 'other' });
+      if (view.step?.kind === 'move') break;
+      await vi.advanceTimersByTimeAsync(4000);
+      // açık soru: evet
+      if (view.open) {
+        runner.press({ source: 'key', code: 'KeyA' });
+        runner.press({ source: 'shape', answer: 'yes' });
+        await vi.advanceTimersByTimeAsync(4000);
+      }
+    }
+    return { runner, audio, now: () => view };
+  }
+  const clip = (id: string) => `assets/audio/tr/learn/moves/${id}.mp3`;
+
+  it('istek + tuş yönergesi; doğru ok kapanışı söyler', async () => {
+    const { runner, audio, now } = await toMove();
+    expect(audio.playClips).toHaveBeenLastCalledWith([
+      clip('jump-request'),
+      clip('instruction-up'),
+    ]);
+    expect(now()).toMatchObject({ arrow: 'key', open: true, moved: false });
+    await vi.advanceTimersByTimeAsync(3000);
+    runner.press({ source: 'key', code: 'ArrowUp' });
+    expect(audio.playClips).toHaveBeenLastCalledWith([clip('jump-done')]);
+    expect(now()).toMatchObject({ open: false, moved: true });
+    runner.dispose();
+  });
+
+  it('dokunmatikte ok düğmesi ve kısa yönerge', async () => {
+    const { runner, audio, now } = await toMove(true);
+    expect(audio.playClips).toHaveBeenLastCalledWith([
+      clip('jump-request'),
+      clip('instruction-touch'),
+    ]);
+    expect(now().arrow).toBe('button');
+    runner.dispose();
+  });
+
+  it('ara verince süre durur; dönüşte 15 sn baştan', async () => {
+    const { runner, now } = await toMove();
+    await vi.advanceTimersByTimeAsync(3000 + 10000);
+    runner.setActive(false);
+    await vi.advanceTimersByTimeAsync(60000);
+    expect(now().step!.kind).toBe('move');
+    runner.setActive(true);
+    await vi.advanceTimersByTimeAsync(14000);
+    expect(now().step!.kind).toBe('move');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(now().step!.id).toBe('orange-color');
+    expect(now()).toMatchObject({ arrow: null, moved: false });
+    runner.dispose();
+  });
+});

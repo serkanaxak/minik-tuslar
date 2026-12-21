@@ -388,6 +388,30 @@ body {
   height: var(--picture);
 }
 
+/* Hareket (D-048): görsel bir kez yavaşça yükselir ya da alçalır. */
+.learn-main .item-up {
+  --shift: -8%;
+  animation: move-once 1600ms ease-in-out;
+}
+
+.learn-main .item-down {
+  --shift: 6%;
+  animation: move-once 1600ms ease-in-out;
+}
+
+@keyframes move-once {
+  50% {
+    transform: translateY(var(--shift));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-main .item-up,
+  .learn-main .item-down {
+    animation: none;
+  }
+}
+
 .targets {
   /* Dar ekranda iki hedef ve 48 px boşluk yan yana sığar. */
   --target: max(120px, min(44vmin, 360px, 50vw - 40px));

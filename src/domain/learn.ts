@@ -1,6 +1,6 @@
 import { getTopic } from '../content';
 import type { TopicId } from '../content';
-import { ANSWER_PATHS } from '../content/learn';
+import { ANSWER_PATHS, ARROW_PATHS, MOVES } from '../content/learn';
 import type {
   AnswerMode,
   StepExtras,
@@ -8,16 +8,21 @@ import type {
   LearnLine,
   LearnStep,
   LearnText,
+  MoveDirection,
 } from '../content/learn';
 import { MAX_COOLDOWN_MS } from './settings';
 import type { ProfileSettings } from './settings';
 
 /** Öğrenme modu kuralları (D-031..D-037). Saf: saat ve girdi dışarıdan gelir. */
 
+/** Söylenecek satır; `path` yoksa ses konunun yaş dizinindedir */
+export type SpokenLine = LearnText & { path?: string };
+
 export type ScriptStep = LearnLine &
   StepExtras & {
     /** Grup tanıtımında bir arada çizilen örnek görselleri (D-047) */
     group?: readonly string[];
+    path?: string;
   } & (
     | { kind: 'intro' | 'outro' | 'subject' | 'name' | 'fact' | 'recap' }
     | {
@@ -26,7 +31,11 @@ export type ScriptStep = LearnLine &
         yes: LearnText;
         no: LearnText;
       }
+    | { kind: 'move'; direction: MoveDirection; done: SpokenLine }
   );
+
+/** İstek satırı + görsel; `done` doğru oktan sonra söylenir */
+export type MoveStep = Extract<ScriptStep, { kind: 'move' }>;
 
 export interface LearnScript {
   /** Giriş + oynama sırası; `next`te `loopFrom`'dan başa sarar */
@@ -36,6 +45,9 @@ export interface LearnScript {
   outro: ScriptStep;
   noAnswer: LearnText;
   instructions: Record<AnswerMode, LearnText>;
+  /** Sırayla dönen hareketler; ayar kapalıyken boş */
+  moves: readonly MoveStep[];
+  moveInstructions: Record<MoveDirection | 'touch', SpokenLine>;
 }
 
 /** Hint aralığı, cevapsızlık eşikleri (D-036) */
@@ -79,14 +91,30 @@ function withGroupImages(level: LearnLevel): LearnLevel {
 }
 
 /** Karışık sıra: her turda her alt konudan bir örnek; alt konu adı yok (D-047). */
-function mixedSteps(level: LearnLevel): LearnStep[] {
+function mixedRounds(level: LearnLevel): LearnStep[][] {
   const parts = level.subtopics.map((s) => exampleUnits(s.steps));
   const rounds = Math.max(0, ...parts.map((units) => units.length));
-  const out: LearnStep[] = [];
-  for (let k = 0; k < rounds; k++) {
-    for (const units of parts) out.push(...(units[k] ?? []));
-  }
-  return out;
+  return Array.from({ length: rounds }, (_, k) =>
+    parts.flatMap((units) => (units[k] ?? []).flat()),
+  );
+}
+
+export function moveClipPath(lang: 'tr' | 'en', lineId: string): string {
+  return `assets/audio/${lang}/learn/moves/${lineId}.mp3`;
+}
+
+function moveLine(line: LearnText): SpokenLine & { path: string } {
+  return { ...line, path: moveClipPath(MOVES.lang, line.id) };
+}
+
+function moveSteps(): MoveStep[] {
+  return MOVES.moves.map((m) => ({
+    ...moveLine(m.request),
+    image: m.image,
+    kind: 'move',
+    direction: m.direction,
+    done: moveLine(m.done),
+  }));
 }
 
 /** Oyun sırası (D-034): rastgelelik yok, giriş bir kez. */
@@ -96,17 +124,23 @@ export function learnScript(
 ): LearnScript {
   const { subtopic, onEnd } = settings.learn;
   const at = level.subtopics.findIndex((s) => s.id === subtopic);
-  let body: readonly LearnStep[];
+  // Bölümler: karışıkta tur, değilse alt konu; her birinin ardından bir hareket
+  let sections: readonly (readonly LearnStep[])[];
   if (at < 0) {
-    body = mixedSteps(level);
-  } else if (onEnd === 'stop') {
-    body = withGroupImages(level).subtopics[at]!.steps;
+    sections = mixedRounds(level);
   } else {
-    // sıradaki renk, sondan başa
     const all = withGroupImages(level).subtopics;
-    const rotated = [...all.slice(at), ...all.slice(0, at)];
-    body = rotated.flatMap((s) => s.steps);
+    // `next`: sıradaki alt konu, sondan başa
+    const ordered =
+      onEnd === 'stop' ? [all[at]!] : [...all.slice(at), ...all.slice(0, at)];
+    sections = ordered.map((s) => s.steps);
   }
+  const moves = settings.learn.moves ? moveSteps() : [];
+  const body = sections.flatMap((section, i): ScriptStep[] => [
+    ...section,
+    // Yer tutucu: söylenecek hareket oynarken sırayla seçilir
+    ...(moves.length > 0 ? [moves[i % moves.length]!] : []),
+  ]);
   return {
     steps: [{ ...level.intro, kind: 'intro' }, ...body],
     loopFrom: 1,
@@ -118,6 +152,12 @@ export function learnScript(
       keys: level.instructionKeys,
       triangle: level.instructionTriangle,
       halves: level.instructionHalves,
+    },
+    moves,
+    moveInstructions: {
+      up: moveLine(MOVES.instructionUp),
+      down: moveLine(MOVES.instructionDown),
+      touch: moveLine(MOVES.instructionTouch),
     },
   };
 }
@@ -132,18 +172,24 @@ export interface LearnState {
   stage?: 'outro' | 'finished';
   /** Açık soru (cevap bekleniyor) */
   question?: { others: number; lastHintAt: number | null };
+  /** Açık hareket adımı (D-048) */
+  move?: { others: number; direction: MoveDirection; done: SpokenLine };
+  /** Şimdiye dek gösterilen hareket sayısı: sıra başa sarınca da döner */
+  moved?: number;
 }
 
 export const INITIAL_LEARN_STATE: LearnState = { index: null, shownAt: null };
 
 export interface LearnInput {
-  kind: 'yes' | 'no' | 'other';
+  /** `done`: açık hareketin oku */
+  kind: 'yes' | 'no' | 'done' | 'other';
 }
 
 export type LearnEffect =
   | { type: 'showStep'; step: ScriptStep }
   | { type: 'outro'; step: ScriptStep }
   | { type: 'answer'; which: 'yes' | 'no'; line: LearnText }
+  | { type: 'moved'; line: SpokenLine }
   | { type: 'noAnswer'; line: LearnText }
   /** baloncuk + tek yumuşak parlama */
   | { type: 'hint' }
@@ -168,7 +214,8 @@ function holding(
 
 /** Yeni bir satır gösterildi: adım `max(cooldownMs, ses)` kalır. */
 function settled(state: LearnState, now: number): LearnState {
-  return { index: state.index, shownAt: now, stage: state.stage };
+  const { index, stage, moved } = state;
+  return { index, shownAt: now, stage, moved };
 }
 
 export function learnPress(
@@ -182,6 +229,22 @@ export function learnPress(
   if (script.steps.length === 0 || state.stage === 'finished') return bubble;
   // D-031: everyKeyNew yok sayılır; anlatıcı kesilmez.
   if (holding(state, now, settings)) return bubble;
+
+  if (state.move) {
+    if (input.kind === 'done') {
+      return {
+        state: settled(state, now),
+        effect: { type: 'moved', line: state.move.done },
+      };
+    }
+    const others = state.move.others + 1;
+    // Yorum yok: yalnız sıradaki adım (D-048)
+    if (others >= MAX_OTHER_PRESSES) return advance(state, now, script);
+    return {
+      state: { ...state, move: { ...state.move, others } },
+      effect: { type: 'bubble' },
+    };
+  }
 
   const current = state.index === null ? null : script.steps[state.index];
   if (state.question && current?.kind === 'question') {
@@ -213,6 +276,16 @@ export function learnPress(
     };
   }
 
+  return advance(state, now, script);
+}
+
+/** Sıradaki tek adım: basışla ya da yapılmayan hareketin ardından. */
+function advance(
+  state: LearnState,
+  now: number,
+  script: LearnScript,
+): { state: LearnState; effect: LearnEffect } {
+  const { moved = 0 } = state;
   if (state.stage === 'outro') {
     return {
       state: { index: state.index, shownAt: now, stage: 'finished' },
@@ -229,35 +302,49 @@ export function learnPress(
       };
     }
     // Başa sarılacak adım yoksa (yalnız giriş): crash yerine baloncuk
-    if (script.loopFrom >= script.steps.length) return bubble;
+    if (script.loopFrom >= script.steps.length) {
+      return { state, effect: { type: 'bubble' } };
+    }
     index = script.loopFrom;
   }
-  const step = script.steps[index]!;
+  let step = script.steps[index]!;
+  if (step.kind === 'move') step = script.moves[moved % script.moves.length]!;
   return {
     state: {
       index,
       shownAt: now,
       question:
         step.kind === 'question' ? { others: 0, lastHintAt: null } : undefined,
+      move:
+        step.kind === 'move'
+          ? { others: 0, direction: step.direction, done: step.done }
+          : undefined,
+      moved: step.kind === 'move' ? moved + 1 : moved,
     },
     effect: { type: 'showStep', step },
   };
 }
 
-/** Açık soruda 15 sn cevapsızlık: "Hadi devam edelim."; kendiliğinden yeni adım yok. */
+/**
+ * 15 sn hareketsizlik: açık soruda "Hadi devam edelim." (yeni adım yok); açık
+ * harekette yorumsuz, tek adım ilerleme (D-048).
+ */
 export function learnTick(
   state: LearnState,
   now: number,
   settings: Pick<ProfileSettings, 'cooldownMs'>,
   script: LearnScript,
 ): { state: LearnState; effect: LearnEffect | null } {
-  if (!state.question || state.shownAt === null) return { state, effect: null };
-  // Süre, soru sesi bittiğinde (cevap penceresi açılınca) başlar.
+  if ((!state.question && !state.move) || state.shownAt === null) {
+    return { state, effect: null };
+  }
+  // Süre, satırın sesi bittiğinde (cevap penceresi açılınca) başlar.
   const opened = Math.max(
     state.shownAt + cooldownOf(settings.cooldownMs),
     state.holdUntil ?? 0,
   );
   if (now - opened < NO_ANSWER_MS) return { state, effect: null };
+  if (state.move) return advance(state, now, script);
   return {
     state: settled(state, now),
     effect: { type: 'noAnswer', line: script.noAnswer },
@@ -277,9 +364,10 @@ export function answerMode(
 /**
  * Klavye yarısı (D-052): `KeyboardEvent.code` fiziksel yeri verir. Sol:
  * 5/T/G/B ve solu; sağ: 6/Y/H/N ve sağı. Boşluk, Esc ve tanınmayan kod yok.
+ * ControlLeft de yok: Windows'ta AltGr'li düzende sağ AltGr'den önce gelir.
  */
 const LEFT_KEYS =
-  /^(Key[QWERTASDFGZXCVB]|Digit[1-5]|F[1-5]|Backquote|IntlBackslash|Tab|CapsLock|(Shift|Control|Alt|Meta)Left)$/;
+  /^(Key[QWERTASDFGZXCVB]|Digit[1-5]|F[1-5]|Backquote|IntlBackslash|Tab|CapsLock|(Shift|Alt|Meta)Left)$/;
 const RIGHT_KEYS =
   /^(Key[YUIOPHJKLNM]|Digit[06-9]|F([6-9]|1[0-9]|2[0-4])|Numpad\w+|NumLock|Arrow(Up|Down|Left|Right)|(Shift|Control|Alt|Meta)Right|Bracket(Left|Right)|Minus|Equal|Backspace|Backslash|Semicolon|Quote|Comma|Period|Slash|Enter|IntlRo|IntlYen|ContextMenu|Insert|Delete|Home|End|PageUp|PageDown|PrintScreen|ScrollLock|Pause)$/;
 
@@ -291,6 +379,8 @@ export function keySide(code: string): 'left' | 'right' | null {
 export type RawPress =
   | { source: 'shape'; answer: 'yes' | 'no' }
   | { source: 'key'; code: string }
+  /** Dokunmatikte ekrandaki ok düğmesi */
+  | { source: 'arrow' }
   | { source: 'other' };
 
 export function inputKind(mode: AnswerMode, raw: RawPress): LearnInput {
@@ -308,6 +398,16 @@ export function inputKind(mode: AnswerMode, raw: RawPress): LearnInput {
     }
   }
   return { kind: 'other' };
+}
+
+export function moveInputKind(
+  direction: MoveDirection,
+  raw: RawPress,
+): LearnInput {
+  const code = direction === 'up' ? 'ArrowUp' : 'ArrowDown';
+  const done =
+    raw.source === 'arrow' || (raw.source === 'key' && raw.code === code);
+  return { kind: done ? 'done' : 'other' };
 }
 
 /** `sound` adımında konu öğesinin doğal sesi; yoksa null (D-045). */
@@ -349,8 +449,15 @@ export function learnPreload(
   const audio: string[] = [];
   const clip = (id: string) =>
     audio.push(learnClipPath(level.lang, topic, level.age, id));
+  const playMove = (move: MoveStep) => {
+    images.push(move.image, ARROW_PATHS[move.direction]);
+    const { touch } = script.moveInstructions;
+    const key = script.moveInstructions[move.direction];
+    audio.push(move.path!, key.path!, touch.path!, move.done.path!);
+  };
   let noAnswerDone = false;
   const play = (step: ScriptStep) => {
+    if (step.kind === 'move') return playMove(step);
     images.push(step.image, ...(step.group ?? []));
     clip(step.id);
     const natural = stepSound(topic, step);
@@ -368,6 +475,8 @@ export function learnPreload(
     noAnswerDone = true;
   };
   script.steps.forEach(play);
+  // Başa sarınca sıra ilerler: bütün hareketler gelebilir
+  if (script.onEnd === 'next') script.moves.forEach(playMove);
   if (script.onEnd === 'stop') play(script.outro);
   const unique = (list: string[]) => [...new Set(list)];
   return { images: unique(images), audio: unique(audio) };

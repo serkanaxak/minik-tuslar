@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TOPICS } from '../content';
 import type { TopicId } from '../content';
-import { ANSWER_PATHS } from '../content/learn';
+import { ANSWER_PATHS, ARROW_PATHS } from '../content/learn';
 import type { LearnLevel } from '../content/learn';
 import { NAME_CLIP } from '../audio/nameClip';
 import { noopAudio } from '../audio/port';
@@ -22,8 +22,15 @@ import type { View } from './learnRunner';
 
 const TOUCH_QUERY = '(pointer: coarse) and (hover: none)';
 
+type Props = Parameters<typeof LearnGame>[0];
+
+/** Hareket ayarı App'in oyun anahtarında yok: değişince oyun burada yeniden kurulur. */
+export function Learn(props: Props) {
+  return <LearnGame key={String(props.settings.learn.moves)} {...props} />;
+}
+
 /** Öğrenme modu (D-031..D-037): kurallar `domain/learn`, burada yalnız ekran. */
-export function Learn({
+function LearnGame({
   topic,
   level,
   settings,
@@ -34,7 +41,7 @@ export function Learn({
 }: {
   topic: TopicId;
   level: LearnLevel;
-  /** Ayar değişince App bileşeni yeniden kurar. */
+  /** Ayar değişince bileşen yeniden kurulur. */
   settings: ProfileSettings;
   audio?: AudioPort;
   active?: boolean;
@@ -135,7 +142,8 @@ export function Learn({
     );
   };
 
-  const { step, mode, speaking } = view;
+  const { step, mode, arrow, speaking } = view;
+  const direction = step?.kind === 'move' ? step.direction : null;
   const tone = step ? tones.get(step.id) : undefined;
   // Bir arada çizilenler: grubun örnekleri (D-047) ya da sayım (D-044).
   const count = step?.count ?? 1;
@@ -181,7 +189,7 @@ export function Learn({
         ) : step ? (
           <img
             key={step.id}
-            className="item"
+            className={`item${view.moved && direction ? ` item-${direction}` : ''}`}
             data-testid="item"
             data-step-id={step.id}
             src={`${import.meta.env.BASE_URL}${step.image}`}
@@ -238,6 +246,41 @@ export function Learn({
               </button>
             );
           })}
+        </div>
+      ) : null}
+      {arrow && direction ? (
+        <div
+          className={`targets${speaking ? ' targets-waiting' : ''}${view.open ? '' : ' targets-closed'}`}
+          data-testid="targets"
+          data-mode={`arrow-${direction}`}
+        >
+          {arrow === 'button' ? (
+            <button
+              type="button"
+              tabIndex={-1}
+              className={`target${view.cue ? ' target-cued' : ''}`}
+              aria-label={direction === 'up' ? tr.arrowUp : tr.arrowDown}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                press(e, { source: 'arrow' });
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}${ARROW_PATHS[direction]}`}
+                alt=""
+                draggable={false}
+              />
+            </button>
+          ) : (
+            // Tuş çizimine dokunulmaz (D-037): basış sahneye gider.
+            <span className={`target${view.cue ? ' target-cued' : ''}`}>
+              <img
+                src={`${import.meta.env.BASE_URL}${ARROW_PATHS[direction]}`}
+                alt=""
+                draggable={false}
+              />
+            </span>
+          )}
         </div>
       ) : null}
       {step?.kind === 'outro' ? (

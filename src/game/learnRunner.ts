@@ -1,5 +1,5 @@
 import type { TopicId } from '../content';
-import type { AnswerMode, LearnLevel, LearnText } from '../content/learn';
+import type { AnswerMode, LearnLevel } from '../content/learn';
 import type { AudioPort } from '../audio/port';
 import {
   INITIAL_LEARN_STATE,
@@ -10,6 +10,7 @@ import {
   learnPress,
   learnTick,
   lineClips,
+  moveInputKind,
   stepSound,
 } from '../domain/learn';
 import type {
@@ -18,6 +19,7 @@ import type {
   LearnState,
   RawPress,
   ScriptStep,
+  SpokenLine,
 } from '../domain/learn';
 
 /**
@@ -27,7 +29,7 @@ import type {
 const LOADING_CAP_MS = 30000;
 
 /** Söylenecek parça: anlatım satırı ya da doğal ses yolu */
-type Part = LearnText | { naturalPath: string };
+type Part = SpokenLine | { naturalPath: string };
 
 export interface View {
   step: ScriptStep | null;
@@ -35,6 +37,11 @@ export interface View {
   line: string | null;
   /** Soru adımında cevap yolu; diğer adımlarda null */
   mode: AnswerMode | null;
+  /** Hareket adımında ok: masaüstünde tuş çizimi, dokunmatikte düğme */
+  arrow: 'key' | 'button' | null;
+  /** Hareket yapıldı: görsel bir kez yükselir ya da alçalır */
+  moved: boolean;
+  /** Cevap ya da hareket bekleniyor */
   open: boolean;
   hints: number;
   speaking: boolean;
@@ -46,6 +53,8 @@ export const EMPTY_VIEW: View = {
   step: null,
   line: null,
   mode: null,
+  arrow: null,
+  moved: false,
   open: false,
   hints: 0,
   speaking: false,
@@ -91,7 +100,7 @@ export function createLearnRunner({
   let last: {
     line: string;
     parts: readonly Part[];
-    instruction?: LearnText;
+    instruction?: SpokenLine;
   } | null = null;
   let interrupted = false;
 
@@ -100,8 +109,8 @@ export function createLearnRunner({
     onView(view);
   }
 
-  const clipOf = (l: LearnText) =>
-    learnClipPath(level.lang, topic, level.age, l.id);
+  const clipOf = (l: SpokenLine) =>
+    l.path ?? learnClipPath(level.lang, topic, level.age, l.id);
 
   function clearCues() {
     cueTimers.forEach(clearTimeout);
@@ -112,7 +121,7 @@ export function createLearnRunner({
    * Yönerge dizinin son parçasıdır: ilk yarısında evet, ikinci yarısında hayır
    * hedefi belirginleşir (metinler "Evet dersen…, hayır dersen…" biçiminde).
    */
-  function cueTargets(instruction: LearnText, totalMs: number) {
+  function cueTargets(instruction: SpokenLine, totalMs: number) {
     const ms = audio.clipMs?.(clipOf(instruction));
     if (!ms) return;
     const start = Math.max(0, totalMs - ms);
@@ -121,6 +130,8 @@ export function createLearnRunner({
       setTimeout(() => show({ cue: 'no' }), start + ms / 2),
     ];
   }
+
+  const waiting = () => Boolean(state.question || state.move);
 
   /** Satır bitince hedefler belirginleşir ve cevap süresi başlar. */
   function wait() {
@@ -132,13 +143,13 @@ export function createLearnRunner({
       () => {
         clearCues();
         show({ speaking: false, cue: null });
-        if (state.question && active) timer = setTimeout(tick, NO_ANSWER_MS);
+        if (waiting() && active) timer = setTimeout(tick, NO_ANSWER_MS);
       },
       Math.max(0, end - Date.now()),
     );
   }
 
-  function say(line: string, parts: readonly Part[], instruction?: LearnText) {
+  function say(line: string, parts: readonly Part[], instruction?: SpokenLine) {
     last = { line, parts, instruction };
     const mine = ++token;
     clearCues();
@@ -168,17 +179,28 @@ export function createLearnRunner({
       case 'showStep':
       case 'outro': {
         const { step } = effect;
-        const mode =
-          step.kind === 'question' ? answerMode(step, isTouch()) : null;
-        show({ step, mode, open: mode !== null, hints: 0 });
+        const touch = isTouch();
+        const mode = step.kind === 'question' ? answerMode(step, touch) : null;
+        const move = step.kind === 'move' ? step : null;
+        const arrow = move ? (touch ? 'button' : 'key') : null;
+        const open = mode !== null || move !== null;
+        show({ step, mode, arrow, moved: false, open, hints: 0 });
         const natural = stepSound(topic, step);
         say(
           step.id,
           [step, ...(natural ? [{ naturalPath: natural }] : [])],
-          mode ? script.instructions[mode] : undefined,
+          mode
+            ? script.instructions[mode]
+            : move
+              ? script.moveInstructions[touch ? 'touch' : move.direction]
+              : undefined,
         );
         break;
       }
+      case 'moved':
+        show({ open: false, moved: true });
+        say(effect.line.id, [effect.line]);
+        break;
       case 'answer':
       case 'noAnswer':
         show({ open: false });
@@ -205,13 +227,12 @@ export function createLearnRunner({
       nameClip = key;
     },
     press(raw: RawPress, at?: Point) {
-      const r = learnPress(
-        state,
-        Date.now(),
-        view.mode ? inputKind(view.mode, raw) : { kind: 'other' },
-        settings,
-        script,
-      );
+      const input = state.move
+        ? moveInputKind(state.move.direction, raw)
+        : view.mode
+          ? inputKind(view.mode, raw)
+          : ({ kind: 'other' } as const);
+      const r = learnPress(state, Date.now(), input, settings, script);
       state = r.state;
       apply(r.effect, at);
     },
@@ -236,7 +257,7 @@ export function createLearnRunner({
         say(last.line, last.parts, last.instruction);
         return;
       }
-      if (state.question) {
+      if (waiting()) {
         state = {
           ...state,
           holdUntil: Math.max(state.holdUntil ?? 0, Date.now()),
