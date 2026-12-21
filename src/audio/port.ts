@@ -19,6 +19,8 @@ export interface AudioPort {
    */
   playClips(paths: readonly string[]): Promise<number | null>;
   stop(): void;
+  /** Yüklü parçanın süresi; yüklü değilse null. */
+  clipMs?(path: string): number | null;
   unlock?(): void;
   /** Parçaları çalmadan önceden yükler. */
   preloadClips?(paths: readonly string[]): Promise<void>;

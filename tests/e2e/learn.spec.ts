@@ -108,7 +108,7 @@ test('anlatıcı konuşurken baloncuk; şekil sorusu; istekler aynı origin', as
 }) => {
   const urls: string[] = [];
   page.on('request', (r) => urls.push(r.url()));
-  await setupLearn(page, 'sarı');
+  await setupLearn(page, 'turuncu');
 
   await page.keyboard.press('a');
   await expect(item(page)).toHaveAttribute('data-step-id', 'intro');
@@ -119,11 +119,11 @@ test('anlatıcı konuşurken baloncuk; şekil sorusu; istekler aynı origin', as
   await expect(item(page)).toHaveAttribute('data-step-id', 'intro');
   await finishSpeaking(page);
 
-  const ids = stepIds('yellow');
-  const question = ids.indexOf('yellow-question');
+  const ids = stepIds('orange');
+  const question = ids.indexOf('orange-question');
   await walkTo(page, ids.slice(0, question));
   await page.keyboard.press('a');
-  await expect(item(page)).toHaveAttribute('data-step-id', 'yellow-question');
+  await expect(item(page)).toHaveAttribute('data-step-id', 'orange-question');
   const targets = page.getByTestId('targets');
   await expect(targets).toHaveClass(/targets-waiting/);
   // Şekil sorusunda imleç kilidi kalmaz: hedef fareyle tıklanabilmeli.
@@ -132,11 +132,11 @@ test('anlatıcı konuşurken baloncuk; şekil sorusu; istekler aynı origin', as
     .toBe(true);
   // Ses bitmeden cevap sayılmaz.
   await page.getByTestId('target-no').click();
-  await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question');
+  await expect(stage(page)).toHaveAttribute('data-line', 'orange-question');
   await finishSpeaking(page);
   await expect(targets).not.toHaveClass(/targets-waiting/);
   await page.getByTestId('target-no').click();
-  await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question-no');
+  await expect(stage(page)).toHaveAttribute('data-line', 'orange-question-no');
 
   const origin = new URL(page.url()).origin;
   expect(urls.filter((u) => new URL(u).origin !== origin)).toEqual([]);
@@ -148,17 +148,17 @@ test('şekil sorusunda büyük imleç: yalnız uç seçer, soru bitince yerel im
   page,
 }) => {
   await blockAudio(page);
-  await setupLearn(page, 'sarı');
+  await setupLearn(page, 'turuncu');
   const cursor = page.getByTestId('big-cursor');
   const nativeCursor = () =>
     stage(page).evaluate((el) => getComputedStyle(el).cursor);
-  const ids = stepIds('yellow');
-  const question = ids.indexOf('yellow-question');
+  const ids = stepIds('orange');
+  const question = ids.indexOf('orange-question');
   await walkTo(page, ['intro', ...ids.slice(0, question)]);
   // Sorusuz adımda fare oynasa da büyük imleç yok.
   await page.mouse.move(300, 300);
   await expect(cursor).toBeHidden();
-  await advance(page, 'yellow-question');
+  await advance(page, 'orange-question');
   await expect
     .poll(() => page.evaluate(() => document.pointerLockElement === null))
     .toBe(true);
@@ -177,7 +177,7 @@ test('şekil sorusunda büyük imleç: yalnız uç seçer, soru bitince yerel im
   // Gövde hedefin üstünde, uç dışında: cevap sayılmaz.
   expect(box.x + box.width / 2).toBeGreaterThan(yes.x);
   await page.mouse.click(tip.x, tip.y);
-  await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question');
+  await expect(stage(page)).toHaveAttribute('data-line', 'orange-question');
 
   await openParent(page);
   await expect(cursor).toBeHidden();
@@ -188,7 +188,7 @@ test('şekil sorusunda büyük imleç: yalnız uç seçer, soru bitince yerel im
   await expect(cursor).toBeVisible();
   await page.mouse.down();
   await page.mouse.up();
-  await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question-yes');
+  await expect(stage(page)).toHaveAttribute('data-line', 'orange-question-yes');
   await expect(cursor).toBeHidden();
   expect(await nativeCursor()).not.toBe('none');
 
@@ -204,11 +204,11 @@ test('tuş sorusu: Boşluk evet, Enter hayır; 15 sn cevapsız devam', async ({
   page,
 }) => {
   await blockAudio(page);
-  await setupLearn(page, 'yeşil');
-  const ids = stepIds('green');
-  const question = ids.indexOf('green-question');
+  await setupLearn(page, 'sarı');
+  const ids = stepIds('yellow');
+  const question = ids.indexOf('yellow-question');
   await walkTo(page, ['intro', ...ids.slice(0, question)]);
-  await advance(page, 'green-question');
+  await advance(page, 'yellow-question');
   await expect(page.getByTestId('targets')).toHaveAttribute(
     'data-mode',
     'keys',
@@ -219,21 +219,92 @@ test('tuş sorusu: Boşluk evet, Enter hayır; 15 sn cevapsız devam', async ({
   const target = (await page.locator('.target').first().boundingBox())!;
   expect(target.width).toBeCloseTo(page.viewportSize()!.height * 0.44, 0);
   await page.keyboard.press('Space');
-  await expect(stage(page)).toHaveAttribute('data-line', 'green-question-yes');
+  await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question-yes');
 
   // Enter: aynı soruya yeni oyunda.
   await page.reload();
   await page.getByTestId('start-button').click();
   await walkTo(page, ['intro', ...ids.slice(0, question + 1)]);
   await page.keyboard.press('Enter');
-  await expect(stage(page)).toHaveAttribute('data-line', 'green-question-no');
+  await expect(stage(page)).toHaveAttribute('data-line', 'yellow-question-no');
 
   await page.reload();
   await page.getByTestId('start-button').click();
   await walkTo(page, ['intro', ...ids.slice(0, question + 1)]);
   await page.clock.runFor(16000);
   await expect(stage(page)).toHaveAttribute('data-line', 'no-answer');
-  await expect(item(page)).toHaveAttribute('data-step-id', 'green-question');
+  await expect(item(page)).toHaveAttribute('data-step-id', 'yellow-question');
+});
+
+test('yarı sorusu: sol yarıdan evet, sağ yarıdan hayır, Boşluk ipucu', async ({
+  page,
+}) => {
+  await blockAudio(page);
+  await setupLearn(page, 'yeşil');
+  const ids = stepIds('green');
+  const upTo = ids.slice(0, ids.indexOf('green-question') + 1);
+  await walkTo(page, ['intro', ...upTo]);
+  const targets = page.getByTestId('targets');
+  await expect(targets).toHaveAttribute('data-mode', 'halves');
+  await expect(page.getByTestId('target-yes').locator('img')).toHaveAttribute(
+    'src',
+    /keys-left\.svg/,
+  );
+  await expect(page.getByTestId('target-no').locator('img')).toHaveAttribute(
+    'src',
+    /keys-right\.svg/,
+  );
+  await page.keyboard.press('Space');
+  await expect(page.getByTestId('bubble')).not.toHaveCount(0);
+  await expect(page.locator('.target-glow')).toHaveCount(2);
+  await expect(stage(page)).toHaveAttribute('data-line', 'green-question');
+  await page.keyboard.press('g');
+  await expect(stage(page)).toHaveAttribute('data-line', 'green-question-yes');
+
+  await page.reload();
+  await page.getByTestId('start-button').click();
+  await walkTo(page, ['intro', ...upTo]);
+  await page.keyboard.press('h');
+  await expect(stage(page)).toHaveAttribute('data-line', 'green-question-no');
+});
+
+test('üçgen sorusu: hedefler söylenirken sırayla belirir, fareyle cevap', async ({
+  page,
+}) => {
+  await setupLearn(page, 'mavi');
+  const ids = stepIds('blue');
+  await walkTo(page, ['intro', ...ids.slice(0, ids.indexOf('blue-question'))]);
+  // Belirginleşen hedeflerin sırası.
+  await page.evaluate(() => {
+    const seen: string[] = [];
+    Object.assign(window, { cued: seen });
+    new MutationObserver(() => {
+      const id =
+        document.querySelector<HTMLElement>('.target-cued')?.dataset.testid;
+      if (id && seen.at(-1) !== id) seen.push(id);
+    }).observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributeFilter: ['class'],
+    });
+  });
+  await advance(page, 'blue-question');
+  expect(
+    await page.evaluate(() => (window as unknown as { cued: string[] }).cued),
+  ).toEqual(['target-yes', 'target-no']);
+  await expect(page.locator('.target-cued')).toHaveCount(0);
+  await expect(page.getByTestId('targets')).toHaveAttribute(
+    'data-mode',
+    'triangle',
+  );
+  const yes = page.getByTestId('target-yes');
+  await expect(yes.locator('img')).toHaveAttribute('src', /answer-triangle/);
+  const box = (await yes.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByTestId('big-cursor')).toBeVisible();
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(stage(page)).toHaveAttribute('data-line', 'blue-question-yes');
 });
 
 test('sarı bitince sıradaki renk (yeşil); "oyun bitsin" ile kapanış', async ({
@@ -338,58 +409,74 @@ test.describe('telefon', () => {
   const { viewport, hasTouch, isMobile, userAgent } = devices['Pixel 7'];
   test.use({ viewport, hasTouch, isMobile, userAgent });
 
-  test('tuş sorusu şekille gelir; hedefler büyük ve görselle çakışmaz', async ({
-    page,
-  }) => {
-    await blockAudio(page);
-    await setupLearn(page, 'yeşil');
-    const ids = stepIds('green');
-    const tap = async (id: string) => {
-      await page.touchscreen.tap(40, 200);
-      await expect(item(page)).toHaveAttribute('data-step-id', id);
-      await finishSpeaking(page);
-    };
-    for (const id of [
-      'intro',
-      ...ids.slice(0, ids.indexOf('green-question') + 1),
-    ]) {
-      await tap(id);
-    }
-    await expect(page.getByTestId('targets')).toHaveAttribute(
-      'data-mode',
-      'shapes',
-    );
-    // Tam ekranda görünüm boyutu değiştirilemez.
-    await page.evaluate(() => document.exitFullscreen().catch(() => {}));
-    for (const size of [
-      { width: 360, height: 640 },
-      { width: 844, height: 390 },
-      { width: 1024, height: 600 },
-      { width: 800, height: 500 },
-      { width: 375, height: 667 },
-    ]) {
-      await page.setViewportSize(size);
-      const image = (await item(page).boundingBox())!;
-      const yes = (await page.getByTestId('target-yes').boundingBox())!;
-      const no = (await page.getByTestId('target-no').boundingBox())!;
-      expect(Math.min(yes.width, yes.height, no.width)).toBeGreaterThanOrEqual(
-        120,
-      );
-      expect(no.x - (yes.x + yes.width)).toBeGreaterThanOrEqual(48);
-      expect(image.y + image.height).toBeLessThanOrEqual(yes.y);
-      if (size.width > size.height) {
-        // Kısa ekranda görsel yüksekliğin ~%35'inden küçük kalmaz.
-        expect(image.height).toBeGreaterThanOrEqual(size.height * 0.35);
+  for (const { name, label, color, mode } of [
+    {
+      name: 'yarı sorusu şekille',
+      label: 'yeşil',
+      color: 'green',
+      mode: 'shapes',
+    },
+    {
+      name: 'üçgen sorusu üçgenle',
+      label: 'mavi',
+      color: 'blue',
+      mode: 'triangle',
+    },
+  ]) {
+    test(`${name} gelir; hedefler büyük ve görselle çakışmaz`, async ({
+      page,
+    }) => {
+      await blockAudio(page);
+      await setupLearn(page, label);
+      const ids = stepIds(color);
+      const tap = async (id: string) => {
+        await page.touchscreen.tap(40, 200);
+        await expect(item(page)).toHaveAttribute('data-step-id', id);
+        await finishSpeaking(page);
+      };
+      for (const id of [
+        'intro',
+        ...ids.slice(0, ids.indexOf(`${color}-question`) + 1),
+      ]) {
+        await tap(id);
       }
-      expect(yes.x).toBeGreaterThanOrEqual(0);
-      expect(no.x + no.width).toBeLessThanOrEqual(size.width);
-      expect(yes.y + yes.height).toBeLessThanOrEqual(size.height);
-    }
-    await expect(page.getByTestId('big-cursor')).toBeHidden();
-    await page.getByTestId('target-yes').tap();
-    await expect(stage(page)).toHaveAttribute(
-      'data-line',
-      'green-question-yes',
-    );
-  });
+      await expect(page.getByTestId('targets')).toHaveAttribute(
+        'data-mode',
+        mode,
+      );
+      await expect(page.locator('img[src*="key"]')).toHaveCount(0);
+      // Tam ekranda görünüm boyutu değiştirilemez.
+      await page.evaluate(() => document.exitFullscreen().catch(() => {}));
+      for (const size of [
+        { width: 360, height: 640 },
+        { width: 844, height: 390 },
+        { width: 1024, height: 600 },
+        { width: 800, height: 500 },
+        { width: 375, height: 667 },
+      ]) {
+        await page.setViewportSize(size);
+        const image = (await item(page).boundingBox())!;
+        const yes = (await page.getByTestId('target-yes').boundingBox())!;
+        const no = (await page.getByTestId('target-no').boundingBox())!;
+        expect(
+          Math.min(yes.width, yes.height, no.width),
+        ).toBeGreaterThanOrEqual(120);
+        expect(no.x - (yes.x + yes.width)).toBeGreaterThanOrEqual(48);
+        expect(image.y + image.height).toBeLessThanOrEqual(yes.y);
+        if (size.width > size.height) {
+          // Kısa ekranda görsel yüksekliğin ~%35'inden küçük kalmaz.
+          expect(image.height).toBeGreaterThanOrEqual(size.height * 0.35);
+        }
+        expect(yes.x).toBeGreaterThanOrEqual(0);
+        expect(no.x + no.width).toBeLessThanOrEqual(size.width);
+        expect(yes.y + yes.height).toBeLessThanOrEqual(size.height);
+      }
+      await expect(page.getByTestId('big-cursor')).toBeHidden();
+      await page.getByTestId('target-yes').tap();
+      await expect(stage(page)).toHaveAttribute(
+        'data-line',
+        `${color}-question-yes`,
+      );
+    });
+  }
 });

@@ -398,8 +398,14 @@ body {
   transition: opacity 700ms ease;
 }
 
-.targets-waiting {
+/* Beklerken soluk; yönergede sözü edilen hedef bir kez yavaşça belirir. */
+.targets-waiting .target {
   opacity: 0.35;
+}
+
+.targets-waiting .target-cued {
+  opacity: 1;
+  transform: scale(1.06);
 }
 
 .targets-closed {
@@ -418,6 +424,9 @@ body {
   border: 0;
   border-radius: 24px;
   background: transparent;
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
 }
 
 .target img {

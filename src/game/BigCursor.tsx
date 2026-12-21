@@ -1,5 +1,6 @@
 /** Büyük fare imleci: CSS `cursor` ~128 px ile sınırlı olduğu için kendimiz çizeriz. */
 import { useEffect, useRef, useState } from 'react';
+import { ANSWER_PATHS } from '../content/learn';
 import type { AnswerMode } from '../content/learn';
 import { bigCursorWanted, cursorFactor } from '../domain/bigCursor';
 import { DESKTOP_QUERY } from './pointerLock';
@@ -15,7 +16,8 @@ export function useBigCursor(
 ) {
   const ref = useRef<HTMLDivElement>(null);
   const [pointerType, setPointerType] = useState<string | null>(null);
-  const tracking = active && open && mode === 'shapes';
+  const tracking =
+    active && open && mode !== null && ANSWER_PATHS[mode].onScreen;
 
   useEffect(() => {
     if (!tracking) return;

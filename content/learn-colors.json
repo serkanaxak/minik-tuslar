@@ -16,6 +16,14 @@
         "id": "instruction-keys",
         "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas."
       },
+      "instructionTriangle": {
+        "id": "instruction-triangle",
+        "text": "Evet dersen yeşil üçgene, hayır dersen mavi kareye dokun."
+      },
+      "instructionHalves": {
+        "id": "instruction-halves",
+        "text": "Evet dersen sol taraftaki, hayır dersen sağ taraftaki tuşlara bas."
+      },
       "noAnswer": {
         "id": "no-answer",
         "text": "Hadi devam edelim."
@@ -62,7 +70,7 @@
             {
               "id": "red-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "halves",
               "text": "{ad}, çilek sever misin?",
               "image": "assets/img/learn/strawberry.svg",
               "yes": {
@@ -166,7 +174,7 @@
             {
               "id": "orange-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "shapes",
               "text": "{ad}, top oynamayı sever misin?",
               "image": "assets/img/learn/basketball.svg",
               "yes": {
@@ -270,7 +278,7 @@
             {
               "id": "yellow-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "keys",
               "text": "{ad}, civcivi sevdin mi?",
               "image": "assets/img/learn/chick.svg",
               "yes": {
@@ -326,7 +334,7 @@
             {
               "id": "green-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "halves",
               "text": "{ad}, kurbağa gibi zıplar mısın?",
               "image": "assets/img/colors/green-object.svg",
               "yes": {
@@ -442,7 +450,7 @@
             {
               "id": "blue-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "triangle",
               "text": "{ad}, suda oynamayı sever misin?",
               "image": "assets/img/animals/dolphin.svg",
               "yes": {
@@ -602,7 +610,7 @@
             {
               "id": "pink-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "halves",
               "text": "{ad}, çiçek koklamak ister misin?",
               "image": "assets/img/colors/pink-object.svg",
               "yes": {
@@ -706,7 +714,7 @@
             {
               "id": "brown-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "shapes",
               "text": "{ad}, ata binmek ister misin?",
               "image": "assets/img/animals/horse.svg",
               "yes": {

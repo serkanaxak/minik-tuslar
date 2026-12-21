@@ -16,6 +16,14 @@
         "id": "instruction-keys",
         "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas."
       },
+      "instructionTriangle": {
+        "id": "instruction-triangle",
+        "text": "Evet dersen yeşil üçgene, hayır dersen mavi kareye dokun."
+      },
+      "instructionHalves": {
+        "id": "instruction-halves",
+        "text": "Evet dersen sol taraftaki, hayır dersen sağ taraftaki tuşlara bas."
+      },
       "noAnswer": {
         "id": "no-answer",
         "text": "Hadi devam edelim."
@@ -81,7 +89,7 @@
             {
               "id": "road-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "halves",
               "text": "{ad}, arabaya binmeyi sever misin?",
               "image": "assets/img/vehicles/car.svg",
               "yes": {
@@ -180,7 +188,7 @@
             {
               "id": "rail-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "shapes",
               "text": "{ad}, trene binmeyi sever misin?",
               "image": "assets/img/vehicles/train.svg",
               "yes": {
@@ -277,7 +285,7 @@
             {
               "id": "air-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "keys",
               "text": "{ad}, uçağa bakmayı sever misin?",
               "image": "assets/img/vehicles/airplane.svg",
               "yes": {
@@ -372,7 +380,7 @@
             {
               "id": "sea-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "halves",
               "text": "{ad}, gemiye bakmayı sever misin?",
               "image": "assets/img/vehicles/ship.svg",
               "yes": {
@@ -465,7 +473,7 @@
             {
               "id": "work-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "triangle",
               "text": "{ad}, kepçeye bakmayı sever misin?",
               "image": "assets/img/vehicles/excavator.svg",
               "yes": {

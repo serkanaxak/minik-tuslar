@@ -90,6 +90,8 @@ describe('öğrenme yürütücüsü: doğal ses', () => {
       intro: { ...text('intro'), image: 'i.svg' },
       instructionShapes: text('is'),
       instructionKeys: text('ik'),
+      instructionTriangle: text('it'),
+      instructionHalves: text('ih'),
       noAnswer: text('na'),
       outro: { ...text('outro'), image: 'o.svg' },
       subtopics: [
@@ -137,5 +139,90 @@ describe('öğrenme yürütücüsü: doğal ses', () => {
     expect(view.speaking).toBe(true);
     await vi.advanceTimersByTimeAsync(1500);
     expect(view.speaking).toBe(false);
+  });
+});
+
+describe('öğrenme yürütücüsü: söylenirken gösterme', () => {
+  const level = getLearnLevel('colors', 2)!;
+  const script = learnScript(level, {
+    learn: { ...DEFAULT_SETTINGS.learn, subtopic: 'red' },
+  });
+
+  /** İlk soruya kadar ilerler. Soru dizisi 8 sn, yönergesi 4 sn sayılır. */
+  async function toQuestion(ms: number | null) {
+    const audio = {
+      playItem: vi.fn(async () => null),
+      playClips: vi.fn(async () => ms),
+      clipMs: vi.fn(() => 4000),
+      stop: vi.fn(),
+    };
+    const views: (typeof EMPTY_VIEW)[] = [];
+    let view = EMPTY_VIEW;
+    const runner = createLearnRunner({
+      topic: 'colors',
+      level,
+      script,
+      cooldownMs: 2000,
+      audio,
+      isTouch: () => false,
+      onView: (v) => {
+        view = v;
+        views.push(v);
+      },
+      onBubble: () => {},
+    });
+    runner.setActive(true);
+    for (;;) {
+      runner.press({ source: 'other' });
+      if (view.mode) break;
+      await vi.advanceTimersByTimeAsync(9000);
+    }
+    views.length = 0;
+    return { runner, audio, views, now: () => view };
+  }
+  const cues = (views: (typeof EMPTY_VIEW)[]) =>
+    views.map((v) => v.cue).filter((c, i, all) => c !== all[i - 1]);
+
+  it('yönerge sırasında önce evet, sonra hayır; bitince ikisi açık', async () => {
+    const { runner, audio, views, now } = await toQuestion(8000);
+    expect(audio.clipMs).toHaveBeenLastCalledWith(
+      'assets/audio/tr/learn/colors/age2/instruction-halves.mp3',
+    );
+    await vi.advanceTimersByTimeAsync(3999);
+    expect(now().cue).toBeNull();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(now()).toMatchObject({ cue: 'yes', speaking: true });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(now()).toMatchObject({ cue: 'no', speaking: true });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(now()).toMatchObject({ cue: null, speaking: false });
+    expect(cues(views)).toEqual(['yes', 'no', null]);
+    runner.dispose();
+  });
+
+  it('kilit ekranından dönünce yönerge ve sıra baştan', async () => {
+    const { runner, audio, views, now } = await toQuestion(8000);
+    await vi.advanceTimersByTimeAsync(4500);
+    runner.setActive(false);
+    expect(now().cue).toBeNull();
+    await vi.advanceTimersByTimeAsync(20000);
+    expect(now().cue).toBeNull();
+    views.length = 0;
+    runner.setActive(true);
+    const calls = audio.playClips.mock.calls;
+    expect(calls.at(-1)).toEqual(calls.at(-2));
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(cues(views)).toEqual([null, 'yes', 'no', null]);
+    runner.dispose();
+  });
+
+  it('ses çalınamazsa gösterme yok; soru açılır ve cevaplanır', async () => {
+    const { runner, views, now } = await toQuestion(null);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(now()).toMatchObject({ open: true, speaking: false });
+    expect(cues(views)).toEqual([null]);
+    runner.press({ source: 'key', code: 'KeyA' });
+    expect(now().line).toBe('red-question-yes');
+    runner.dispose();
   });
 });
