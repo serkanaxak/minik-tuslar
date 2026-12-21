@@ -4,7 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { learnClipPath } from '../domain/learn';
 import { COLORS, NUMBERS, getTopic } from './index';
 import type { TopicId } from './index';
-import { ANSWER_PATHS, LEARN, getLearnLevel } from './learn';
+import {
+  ANSWER_PATHS,
+  ARROW_PATHS,
+  LEARN,
+  MOVES,
+  getLearnLevel,
+} from './learn';
 import type { LearnStep, LearnText } from './learn';
 
 const root = join(__dirname, '../..');
@@ -292,13 +298,58 @@ describe('öğrenme içeriği: konular arası', () => {
         ]),
       ),
     );
-    const own: string[] = Object.values(ANSWER_PATHS).flatMap((a) => [
-      a.yes,
-      a.no,
-    ]);
+    const own: string[] = [
+      ...Object.values(ANSWER_PATHS).flatMap((a) => [a.yes, a.no]),
+      ...Object.values(ARROW_PATHS),
+      ...MOVES.moves.map((m) => m.image),
+    ];
     for (const f of readdirSync(join(root, 'public/assets/img/learn'))) {
       const path = `assets/img/learn/${f}`;
       expect(all.has(path) || own.includes(path), f).toBe(true);
+    }
+  });
+});
+
+describe('hareket içeriği (F8-D)', () => {
+  const lines = [
+    MOVES.instructionUp,
+    MOVES.instructionDown,
+    MOVES.instructionTouch,
+    ...MOVES.moves.flatMap((m) => [m.request, m.done]),
+  ];
+
+  it('satır id benzersiz; metin kısa, yer tutucusuz (konudan bağımsız)', () => {
+    expect(MOVES.lang).toBe('tr');
+    const ids = lines.map((l) => l.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const l of lines) {
+      expect(l.id).toMatch(/^[a-z][a-z0-9-]*$/);
+      expect(l.text, l.id).not.toMatch(/[{}]/);
+      expect(words(l.text), l.id).toBeLessThanOrEqual(10);
+    }
+  });
+
+  it('her satırın sesi var, ≤ 60 KB; fazla dosya yok', () => {
+    const dir = join(root, 'public/assets/audio/tr/learn/moves');
+    const files = readdirSync(dir).filter((f) => f.endsWith('.mp3'));
+    expect(files.sort()).toEqual(lines.map((l) => `${l.id}.mp3`).sort());
+    const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
+    for (const f of files) {
+      expect(statSync(join(dir, f)).size, f).toBeLessThanOrEqual(60 * 1024);
+      expect(md, f).toContain(`\`public/assets/audio/tr/learn/moves/${f}\``);
+    }
+  });
+
+  it('görseller var, ≤ 50 KB, lisans listesinde', () => {
+    const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
+    for (const image of [
+      ...MOVES.moves.map((m) => m.image),
+      ...Object.values(ARROW_PATHS),
+    ]) {
+      const f = join(root, 'public', image);
+      expect(existsSync(f), image).toBe(true);
+      expect(statSync(f).size, image).toBeLessThanOrEqual(50 * 1024);
+      expect(md, image).toContain(`\`public/${image}\``);
     }
   });
 });

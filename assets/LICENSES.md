@@ -716,3 +716,16 @@
 | `public/assets/img/animals/penguin.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Penguin/Color | MIT | Fluent Emoji Color: Penguin |
 | `public/assets/sfx/animals/pig.mp3` | https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg | CC-BY | erdie; CC-BY 3.0; kırpıldı, normalize edildi |
 | `public/assets/sfx/animals/penguin.mp3` | https://commons.wikimedia.org/wiki/File:20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg | CC-BY | Mikeybear; CC-BY 3.0; kırpıldı, normalize edildi |
+| `public/assets/img/learn/key-up.svg` | kendi üretimimiz | MIT | ok tuşu çizimi (F8-D) |
+| `public/assets/img/learn/key-down.svg` | kendi üretimimiz | MIT | ok tuşu çizimi (F8-D) |
+| `public/assets/audio/tr/learn/moves/instruction-up.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/instruction-down.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/instruction-touch.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/jump-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/jump-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/crouch-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/crouch-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/arms-up-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/arms-up-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/arms-down-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/arms-down-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |

@@ -275,6 +275,8 @@ export interface Args {
   look: boolean;
   /** hazır ad paketi (F7-B): content/names-tr.json */
   names: boolean;
+  /** hareket adımı satırları (F8-D): content/learn-moves.json */
+  moves: boolean;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -295,6 +297,7 @@ export function parseArgs(argv: readonly string[]): Args {
     name: false,
     look: false,
     names: false,
+    moves: false,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -307,6 +310,7 @@ export function parseArgs(argv: readonly string[]): Args {
     else if (f === '--sfx') a.sfx = true;
     else if (f === '--look') a.look = true;
     else if (f === '--names') a.names = true;
+    else if (f === '--moves') a.moves = true;
     else if (f === '--name') {
       // Değer mesaja yazılmaz: ad loglara girmesin.
       const v = argv[i + 1];
@@ -543,6 +547,38 @@ export function planLearn(
         dest: learnOutputPath(root, level.lang, topic, level.age, l.id),
       };
     })
+    .filter((j) => !shouldSkip(exists(j.dest), opts.force));
+}
+
+/** İçerik tipinin üretim için gereken kısmı (content/learn-moves.json). */
+export interface LearnMovesLike {
+  lang: Lang;
+  instructionUp: LearnTextLike;
+  instructionDown: LearnTextLike;
+  instructionTouch: LearnTextLike;
+  moves: readonly { request: LearnTextLike; done: LearnTextLike }[];
+}
+
+/** public/assets/audio/<lang>/learn/moves/<lineId>.mp3; var olanlar atlanır. */
+export function planMoves(
+  root: string,
+  content: LearnMovesLike,
+  opts: { force: boolean },
+  exists: (path: string) => boolean,
+): LearnJob[] {
+  return [
+    content.instructionUp,
+    content.instructionDown,
+    content.instructionTouch,
+    ...content.moves.flatMap((m) => [m.request, m.done]),
+  ]
+    .map((l) => ({
+      id: l.id,
+      text: learnSpokenText(l.text),
+      style: LEARN_STYLE,
+      maxSeconds: LEARN_MAX_SECONDS,
+      dest: `${root}/public/assets/audio/${content.lang}/learn/moves/${l.id}.mp3`,
+    }))
     .filter((j) => !shouldSkip(exists(j.dest), opts.force));
 }
 

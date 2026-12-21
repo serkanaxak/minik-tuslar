@@ -25,6 +25,7 @@ import {
   planLearn,
   planLearnCopies,
   planLook,
+  planMoves,
   planName,
   shouldSkip,
   spokenText,
@@ -416,5 +417,35 @@ describe('ortak satır kopyalama ve konu döngüsü (F7-D)', () => {
     expect(() => learnTopics('animals,vehicles', 'farm')).toThrow(/tek konu/);
     expect(learnTopics('animals', 'farm')).toEqual(['animals']);
     expect(() => learnTopics(' , ', null)).toThrow();
+  });
+});
+
+describe('hareket sesleri (F8-D)', () => {
+  const text = (id: string) => ({ id, text: `${id}.` });
+  const content = {
+    lang: 'tr' as const,
+    instructionUp: text('instruction-up'),
+    instructionDown: text('instruction-down'),
+    instructionTouch: text('instruction-touch'),
+    moves: [{ request: text('jump-request'), done: text('jump-done') }],
+  };
+
+  it('--moves; konudan bağımsız yol, var olan atlanır', () => {
+    expect(parseArgs(['--moves']).moves).toBe(true);
+    expect(parseArgs([]).moves).toBe(false);
+    const jobs = planMoves('/r', content, { force: false }, (p) =>
+      p.endsWith('/jump-done.mp3'),
+    );
+    expect(jobs.map((j) => j.id)).toEqual([
+      'instruction-up',
+      'instruction-down',
+      'instruction-touch',
+      'jump-request',
+    ]);
+    expect(jobs[0]).toMatchObject({
+      // Türkçe büyük harf: i → İ
+      text: 'İnstruction-up.',
+      dest: '/r/public/assets/audio/tr/learn/moves/instruction-up.mp3',
+    });
   });
 });

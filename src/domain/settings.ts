@@ -17,6 +17,8 @@ export interface LearnSettings {
   age: number;
   /** Alt konu bitince: sıradaki alt konu ya da oyun biter */
   onEnd: 'next' | 'stop';
+  /** İsteğe bağlı hareket adımları (D-048, D-053) */
+  moves: boolean;
 }
 
 export interface ProfileSettings {
@@ -49,7 +51,13 @@ export const DEFAULT_SETTINGS: ProfileSettings = {
   sessionMinutes: 10,
   wrongKeySound: false,
   pointerLock: true,
-  learn: { topic: 'colors', subtopic: null, age: 2, onEnd: 'next' },
+  learn: {
+    topic: 'colors',
+    subtopic: null,
+    age: 2,
+    onEnd: 'next',
+    moves: true,
+  },
 };
 
 function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
@@ -112,7 +120,8 @@ function normalizeLearn(raw: unknown): LearnSettings {
     ['next', 'stop'],
     d.onEnd,
   );
-  return { topic, subtopic, age, onEnd };
+  const moves = oneOf(r.moves, [true, false], d.moves);
+  return { topic, subtopic, age, onEnd, moves };
 }
 
 export interface PlaylistEntry {

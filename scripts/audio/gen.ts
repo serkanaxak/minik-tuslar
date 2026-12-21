@@ -37,6 +37,7 @@ import {
   planLearn,
   planLearnCopies,
   planLook,
+  planMoves,
   planName,
   spokenText,
   withinLearnLimit,
@@ -57,7 +58,13 @@ import {
   remainingNameCalls,
 } from './names.ts';
 import type { NameList } from './names.ts';
-import type { Imitation, Lang, LearnLevelLike, LearnRef } from './lib.ts';
+import type {
+  Imitation,
+  Lang,
+  LearnLevelLike,
+  LearnMovesLike,
+  LearnRef,
+} from './lib.ts';
 import { createRequester, redact } from './request.ts';
 
 const REQUEST_GAP_MS = 6500;
@@ -243,6 +250,37 @@ async function generateLearn(
   console.log(`Çağrı (toplam): ${request.calls()}.`);
 }
 
+/** Hareket adımı satırları (F8-D): konudan ve yaştan bağımsız. */
+async function generateMoves(
+  args: ReturnType<typeof parseArgs>,
+): Promise<void> {
+  const content = JSON.parse(
+    readFileSync(join(ROOT, 'content', 'learn-moves.json'), 'utf8'),
+  ) as LearnMovesLike;
+  const jobs = planMoves(ROOT, content, args, existsSync);
+  const request = webRequester(LEARN_RUN_MAX_CALLS);
+  console.log(`Model ${MODEL}, ses ${args.voice}, ${jobs.length} dosya.`);
+  for (const [i, j] of jobs.entries()) {
+    if (i > 0) await setTimeout(REQUEST_GAP_MS);
+    toMp3(
+      await synth(
+        request,
+        j.text,
+        args.voice,
+        content.lang,
+        args.languageCode,
+        j.style,
+      ),
+      j.dest,
+    );
+    const sec = durationSec(j.dest);
+    if (sec > j.maxSeconds)
+      console.warn(`UYARI: ${j.id} süre sınırını aşıyor.`);
+    console.log(`yazıldı: ${j.dest} (${sec.toFixed(1)} sn)`);
+  }
+  console.log(`Çağrı: ${request.calls()}.`);
+}
+
 /** "Bak!" / "Look!" (D-041): ad Gemini'ye gitmez. */
 async function generateLook(args: ReturnType<typeof parseArgs>): Promise<void> {
   const request = webRequester(LOOK_MAX_CALLS);
@@ -369,6 +407,7 @@ async function main(): Promise<void> {
   if (args.names) return generateNames(args);
   if (args.learn) return generateLearn(args);
   if (args.look) return generateLook(args);
+  if (args.moves) return generateMoves(args);
   const dir = join(ROOT, 'content');
   const items = contentItems(readdirSync(dir), (file) =>
     readFileSync(join(dir, file), 'utf8'),

@@ -25,6 +25,7 @@ export function SettingsForm(props: FieldProps) {
         <>
           <LearnFields {...props} />
           <OnEndField {...props} />
+          <MovesField {...props} />
         </>
       ) : (
         <>
@@ -157,6 +158,28 @@ function OnEndField({ settings, onChange }: FieldProps) {
         onChange({ ...settings, learn: { ...settings.learn, onEnd } })
       }
     />
+  );
+}
+
+function MovesField({ settings, onChange }: FieldProps) {
+  const { moves } = settings.learn;
+  return (
+    <fieldset className="choices">
+      <legend>{tr.movesLegend}</legend>
+      <label>
+        <input
+          type="checkbox"
+          checked={moves}
+          onChange={() =>
+            onChange({
+              ...settings,
+              learn: { ...settings.learn, moves: !moves },
+            })
+          }
+        />
+        {tr.movesLabel}
+      </label>
+    </fieldset>
   );
 }
 

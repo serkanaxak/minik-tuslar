@@ -1,5 +1,6 @@
 import animals from '../../content/learn-animals.json';
 import colors from '../../content/learn-colors.json';
+import moves from '../../content/learn-moves.json';
 import numbers from '../../content/learn-numbers.json';
 import vehicles from '../../content/learn-vehicles.json';
 import type { TopicId } from './index';
@@ -85,6 +86,34 @@ export interface LearnLevel {
   outro: LearnLine;
   subtopics: readonly LearnSubtopic[];
 }
+
+export type MoveDirection = 'up' | 'down';
+
+export interface LearnMove {
+  id: string;
+  /** Cevap oku: yukarı ya da aşağı */
+  direction: MoveDirection;
+  image: string;
+  request: LearnText;
+  done: LearnText;
+}
+
+/** İsteğe bağlı hareket adımları (D-048): konudan ve yaştan bağımsız. */
+export interface LearnMoves {
+  lang: 'tr';
+  instructionUp: LearnText;
+  instructionDown: LearnText;
+  instructionTouch: LearnText;
+  moves: readonly LearnMove[];
+}
+
+export const MOVES = moves as LearnMoves;
+
+/** Ok tuşu çizimleri (dokunmatikte aynısı düğme) */
+export const ARROW_PATHS: Record<MoveDirection, string> = {
+  up: 'assets/img/learn/key-up.svg',
+  down: 'assets/img/learn/key-down.svg',
+};
 
 export const LEARN: Partial<Record<TopicId, readonly LearnLevel[]>> = {
   animals: animals.levels as LearnLevel[],

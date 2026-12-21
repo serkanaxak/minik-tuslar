@@ -96,7 +96,13 @@ describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
   it('geçerli değerler korunur', () => {
     expect(
       learnRaw({ subtopic: 'yellow', age: 2, onEnd: 'stop' }).learn,
-    ).toEqual({ topic: 'colors', subtopic: 'yellow', age: 2, onEnd: 'stop' });
+    ).toEqual({
+      topic: 'colors',
+      subtopic: 'yellow',
+      age: 2,
+      onEnd: 'stop',
+      moves: true,
+    });
     expect(learnRaw({ subtopic: 'yellow' }).mode).toBe('learn');
   });
 
@@ -115,6 +121,7 @@ describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
       subtopic: 'farm',
       age: 2,
       onEnd: 'next',
+      moves: true,
     });
     expect(farm('nope').subtopic).toBeNull();
     // öğe id'si ve başka konunun alt konusu bu konuda alt konu değil
@@ -147,6 +154,7 @@ describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
       subtopic: 'yellow',
       age: 2,
       onEnd: 'stop',
+      moves: true,
     });
   });
 
