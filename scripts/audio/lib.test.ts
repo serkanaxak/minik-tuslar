@@ -222,16 +222,18 @@ describe('anlatım sesi planı (F6-C)', () => {
     const lines = learnLines(level, null);
     const steps = level.subtopics.flatMap((s) => s.steps);
     const answers = steps.filter((s) => s.kind === 'question').length * 2;
-    expect(lines).toHaveLength(5 + steps.length + answers);
+    expect(lines).toHaveLength(7 + steps.length + answers);
     expect(new Set(lines.map((l) => l.id)).size).toBe(lines.length);
   });
 
   it('alt konu: ortak satırlar + yalnız o rengin satırları', () => {
     const ids = learnLines(level, 'yellow').map((l) => l.id);
-    expect(ids.slice(0, 5)).toEqual([
+    expect(ids.slice(0, 7)).toEqual([
       'intro',
       'instruction-shapes',
       'instruction-keys',
+      'instruction-triangle',
+      'instruction-halves',
       'no-answer',
       'outro',
     ]);
@@ -351,11 +353,13 @@ describe('ortak satır kopyalama ve konu döngüsü (F7-D)', () => {
   const opts = { only: null, force: false, subtopic: null, ref };
   const srcOnly = (p: string) => p.includes('/colors/');
 
-  it('metni aynı dört ortak satır kopyalanır, giriş (farklı metin) üretilir', () => {
+  it('metni aynı altı ortak satır kopyalanır, giriş (farklı metin) üretilir', () => {
     const copies = planLearnCopies('/r', 'animals', animals, opts, srcOnly);
     expect(copies.map((c) => c.id).sort()).toEqual([
+      'instruction-halves',
       'instruction-keys',
       'instruction-shapes',
+      'instruction-triangle',
       'no-answer',
       'outro',
     ]);
@@ -400,7 +404,7 @@ describe('ortak satır kopyalama ve konu döngüsü (F7-D)', () => {
   it('kopya çağrı sayılmaz: toplam iş = satırlar - kopyalar', () => {
     const all = learnLines(animals, null).length;
     const jobs = planLearn('/r', 'animals', animals, opts, srcOnly);
-    expect(jobs).toHaveLength(all - 4);
+    expect(jobs).toHaveLength(all - 6);
   });
 
   it('konu döngüsü', () => {

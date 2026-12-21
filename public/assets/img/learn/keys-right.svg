@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="4" y="28" width="120" height="82" rx="10" fill="#cfc6bd"/>
+  <rect x="12" y="36" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="30" y="36" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="48" y="36" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="66" y="36" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="84" y="36" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="102" y="36" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="12" y="54" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="30" y="54" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="48" y="54" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="66" y="54" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="84" y="54" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="102" y="54" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="12" y="72" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="30" y="72" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="48" y="72" width="14" height="14" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="66" y="72" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="84" y="72" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="102" y="72" width="14" height="14" rx="3" fill="#42a5f5" stroke="#8d8178" stroke-width="1.5"/>
+  <rect x="34" y="91" width="60" height="12" rx="3" fill="#fffaf4" stroke="#8d8178" stroke-width="1.5"/>
+</svg>

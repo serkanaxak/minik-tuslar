@@ -18,8 +18,34 @@ export interface LearnLine extends LearnText {
   image: string;
 }
 
-/** Cevap yolu (D-037): ekrandaki iki şekil ya da Boşluk/Enter */
-export type AnswerMode = 'shapes' | 'keys';
+/**
+ * Cevap yolları (D-037, D-052). `onScreen`: seçim ekrandaki şekillerle (fare ya
+ * da dokunma); değilse klavyeyle, çizimler yalnız gösterir.
+ */
+export const ANSWER_PATHS = {
+  shapes: {
+    onScreen: true,
+    yes: 'assets/img/learn/answer-yes.svg',
+    no: 'assets/img/learn/answer-no.svg',
+  },
+  triangle: {
+    onScreen: true,
+    yes: 'assets/img/learn/answer-triangle.svg',
+    no: 'assets/img/learn/answer-no.svg',
+  },
+  keys: {
+    onScreen: false,
+    yes: 'assets/img/learn/key-space.svg',
+    no: 'assets/img/learn/key-enter.svg',
+  },
+  halves: {
+    onScreen: false,
+    yes: 'assets/img/learn/keys-left.svg',
+    no: 'assets/img/learn/keys-right.svg',
+  },
+} as const;
+
+export type AnswerMode = keyof typeof ANSWER_PATHS;
 
 /** Adımın isteğe bağlı alanları (D-044, D-045) */
 export interface StepExtras {
@@ -53,21 +79,12 @@ export interface LearnLevel {
   intro: LearnLine;
   instructionShapes: LearnText;
   instructionKeys: LearnText;
+  instructionTriangle: LearnText;
+  instructionHalves: LearnText;
   noAnswer: LearnText;
   outro: LearnLine;
   subtopics: readonly LearnSubtopic[];
 }
-
-export const ANSWER_IMAGES: Record<AnswerMode, { yes: string; no: string }> = {
-  shapes: {
-    yes: 'assets/img/learn/answer-yes.svg',
-    no: 'assets/img/learn/answer-no.svg',
-  },
-  keys: {
-    yes: 'assets/img/learn/key-space.svg',
-    no: 'assets/img/learn/key-enter.svg',
-  },
-};
 
 export const LEARN: Partial<Record<TopicId, readonly LearnLevel[]>> = {
   animals: animals.levels as LearnLevel[],

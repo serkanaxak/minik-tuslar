@@ -1,4 +1,5 @@
-/** Büyük fare imleci (D-049, D-050): yalnız şekil sorusunda, masaüstünde. */
+/** Büyük fare imleci (D-049, D-050): ekranda seçilen soruda, masaüstünde. */
+import { ANSWER_PATHS } from '../content/learn';
 import type { AnswerMode } from '../content/learn';
 
 /** Yaşa göre imleç katı. */
@@ -19,7 +20,8 @@ export function bigCursorWanted(s: {
     s.desktop &&
     s.active &&
     s.open &&
-    s.mode === 'shapes' &&
+    s.mode !== null &&
+    ANSWER_PATHS[s.mode].onScreen &&
     s.pointerType === 'mouse'
   );
 }

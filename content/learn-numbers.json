@@ -16,6 +16,14 @@
         "id": "instruction-keys",
         "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas."
       },
+      "instructionTriangle": {
+        "id": "instruction-triangle",
+        "text": "Evet dersen yeşil üçgene, hayır dersen mavi kareye dokun."
+      },
+      "instructionHalves": {
+        "id": "instruction-halves",
+        "text": "Evet dersen sol taraftaki, hayır dersen sağ taraftaki tuşlara bas."
+      },
       "noAnswer": {
         "id": "no-answer",
         "text": "Hadi devam edelim."
@@ -80,7 +88,7 @@
             {
               "id": "one-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "halves",
               "text": "{ad}, lale sever misin?",
               "image": "assets/img/learn/tulip.svg",
               "count": 1,
@@ -183,7 +191,7 @@
             {
               "id": "two-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "shapes",
               "text": "{ad}, alkış yapmayı sever misin?",
               "image": "assets/img/learn/hand.svg",
               "count": 2,
@@ -286,7 +294,7 @@
             {
               "id": "three-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "keys",
               "text": "{ad}, civciv sever misin?",
               "image": "assets/img/learn/chick.svg",
               "count": 3,
@@ -389,7 +397,7 @@
             {
               "id": "four-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "halves",
               "text": "{ad}, yaprakları sever misin?",
               "image": "assets/img/learn/leaf.svg",
               "count": 4,
@@ -492,7 +500,7 @@
             {
               "id": "five-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "triangle",
               "text": "{ad}, ördek sever misin?",
               "image": "assets/img/animals/duck.svg",
               "count": 5,

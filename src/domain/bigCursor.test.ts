@@ -26,10 +26,15 @@ describe('bigCursorWanted (D-050)', () => {
     expect(bigCursorWanted(on)).toBe(true);
   });
 
+  it('üçgen sorusunda da', () => {
+    expect(bigCursorWanted({ ...on, mode: 'triangle' })).toBe(true);
+  });
+
   it.each([
     { desktop: false },
     { active: false },
     { mode: 'keys' },
+    { mode: 'halves' },
     { mode: null },
     { open: false },
     { pointerType: 'touch' },

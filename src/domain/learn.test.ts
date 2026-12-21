@@ -5,6 +5,8 @@ import {
   INITIAL_LEARN_STATE,
   answerMode,
   inputKind,
+  keySide,
+  learnPreload,
   learnClipPath,
   learnPress,
   learnScript,
@@ -275,37 +277,104 @@ describe('learnPress', () => {
   });
 });
 
+describe('keySide (D-052): fiziksel yerle klavye yarısı', () => {
+  it.each([
+    // sınır tuşları
+    'Digit5',
+    'KeyT',
+    'KeyG',
+    'KeyB',
+    // sol kenar ve ISO ek tuş
+    'Backquote',
+    'IntlBackslash',
+    'Tab',
+    'CapsLock',
+    'ShiftLeft',
+    'ControlLeft',
+    'MetaLeft',
+    'AltLeft',
+    'KeyA',
+    'Digit1',
+    'F1',
+    'F5',
+  ])('%s sol', (code) => {
+    expect(keySide(code)).toBe('left');
+  });
+
+  it.each([
+    'Digit6',
+    'KeyY',
+    'KeyH',
+    'KeyN',
+    'KeyP',
+    'Backslash',
+    'Enter',
+    'Backspace',
+    'ShiftRight',
+    'AltRight',
+    'ArrowUp',
+    'ArrowLeft',
+    'Delete',
+    'Numpad0',
+    'Numpad7',
+    'NumpadEnter',
+    'NumpadDecimal',
+    'NumLock',
+    'F6',
+    'F12',
+  ])('%s sağ', (code) => {
+    expect(keySide(code)).toBe('right');
+  });
+
+  it.each(['Space', 'Escape', '', 'Unidentified', 'AudioVolumeUp', 'Fn'])(
+    '"%s" ikisi de değil',
+    (code) => {
+      expect(keySide(code)).toBeNull();
+    },
+  );
+});
+
 describe('answerMode / inputKind', () => {
-  it('dokunmatikte tuş sorusu şekle döner', () => {
-    expect(answerMode({ answer: 'keys' }, true)).toBe('shapes');
-    expect(answerMode({ answer: 'keys' }, false)).toBe('keys');
-    expect(answerMode({ answer: 'shapes' }, false)).toBe('shapes');
+  it.each([
+    ['shapes', false, 'shapes'],
+    ['triangle', false, 'triangle'],
+    ['keys', false, 'keys'],
+    ['halves', false, 'halves'],
+    ['shapes', true, 'shapes'],
+    ['triangle', true, 'triangle'],
+    ['keys', true, 'shapes'],
+    ['halves', true, 'shapes'],
+  ] as const)('%s, dokunmatik %s → %s', (answer, touch, mode) => {
+    expect(answerMode({ answer }, touch)).toBe(mode);
   });
 
-  it('şekil sorusunda yalnız şekiller; Boşluk other', () => {
-    expect(inputKind('shapes', { source: 'shape', answer: 'yes' })).toEqual({
-      kind: 'yes',
-    });
-    expect(inputKind('shapes', { source: 'shape', answer: 'no' })).toEqual({
-      kind: 'no',
-    });
-    expect(inputKind('shapes', { source: 'key', code: 'Space' })).toEqual({
-      kind: 'other',
-    });
-    expect(inputKind('shapes', { source: 'other' })).toEqual({ kind: 'other' });
-  });
+  const key = (code: string) => ({ source: 'key', code }) as const;
+  const shape = (answer: 'yes' | 'no') =>
+    ({ source: 'shape', answer }) as const;
 
-  it('tuş sorusunda Boşluk = evet, Enter = hayır, gerisi other', () => {
-    expect(inputKind('keys', { source: 'key', code: 'Space' }).kind).toBe(
-      'yes',
-    );
-    expect(inputKind('keys', { source: 'key', code: 'Enter' }).kind).toBe('no');
-    expect(inputKind('keys', { source: 'key', code: 'KeyA' }).kind).toBe(
-      'other',
-    );
-    expect(inputKind('keys', { source: 'shape', answer: 'yes' }).kind).toBe(
-      'other',
-    );
+  it.each([
+    ['shapes', shape('yes'), 'yes'],
+    ['shapes', shape('no'), 'no'],
+    ['shapes', key('Space'), 'other'],
+    ['shapes', key('KeyA'), 'other'],
+    ['shapes', { source: 'other' }, 'other'],
+    ['triangle', shape('yes'), 'yes'],
+    ['triangle', shape('no'), 'no'],
+    ['triangle', key('Enter'), 'other'],
+    ['keys', key('Space'), 'yes'],
+    ['keys', key('Enter'), 'no'],
+    ['keys', key('NumpadEnter'), 'no'],
+    ['keys', key('KeyA'), 'other'],
+    ['keys', shape('yes'), 'other'],
+    ['halves', key('KeyA'), 'yes'],
+    ['halves', key('KeyL'), 'no'],
+    ['halves', key('Enter'), 'no'],
+    ['halves', key('Space'), 'other'],
+    ['halves', key('Escape'), 'other'],
+    ['halves', shape('yes'), 'other'],
+    ['halves', { source: 'other' }, 'other'],
+  ] as const)('%s + %o → %s', (mode, raw, kind) => {
+    expect(inputKind(mode, raw)).toEqual({ kind });
   });
 });
 
@@ -362,6 +431,28 @@ describe('preloadPlan: öğrenme modu', () => {
   });
 });
 
+describe('learnPreload: cevap yolları', () => {
+  it('yeni görseller ve yönergeler; dokunmatik karşılıkları da yüklenir', () => {
+    const plan = learnPreload('colors', level, learnScript(level, learnOf({})));
+    for (const name of [
+      'answer-yes',
+      'answer-no',
+      'answer-triangle',
+      'keys-left',
+      'keys-right',
+      'key-space',
+      'key-enter',
+    ]) {
+      expect(plan.images).toContain(`assets/img/learn/${name}.svg`);
+    }
+    for (const name of ['shapes', 'keys', 'triangle', 'halves']) {
+      expect(plan.audio).toContain(
+        learnClipPath('tr', 'colors', 2, `instruction-${name}`),
+      );
+    }
+  });
+});
+
 describe('learnPress: kenar durumlar (F6-B incelemesi)', () => {
   const only = (onEnd: 'next' | 'stop'): LearnScript => ({
     ...learnScript(level, learnOf({ onEnd })),
@@ -415,6 +506,8 @@ const fixture: LearnLevel = {
   intro: { ...text('intro'), image: 'i.svg' },
   instructionShapes: text('is'),
   instructionKeys: text('ik'),
+  instructionTriangle: text('it'),
+  instructionHalves: text('ih'),
   noAnswer: text('na'),
   outro: { ...text('outro'), image: 'o.svg' },
   subtopics: [

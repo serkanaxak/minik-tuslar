@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { learnClipPath } from '../domain/learn';
 import { COLORS, NUMBERS, getTopic } from './index';
 import type { TopicId } from './index';
-import { ANSWER_IMAGES, LEARN, getLearnLevel } from './learn';
+import { ANSWER_PATHS, LEARN, getLearnLevel } from './learn';
 import type { LearnStep, LearnText } from './learn';
 
 const root = join(__dirname, '../..');
@@ -35,13 +35,15 @@ describe.each(topics)('öğrenme içeriği: %s, 2 yaş, TR', (topic) => {
     level.intro,
     level.instructionShapes,
     level.instructionKeys,
+    level.instructionTriangle,
+    level.instructionHalves,
     level.noAnswer,
     level.outro,
   ];
   const lines = [...shared, ...linesOf(steps)];
   const images = [
     ...allImages(topic),
-    ...Object.values(ANSWER_IMAGES).flatMap((a) => [a.yes, a.no]),
+    ...Object.values(ANSWER_PATHS).flatMap((a) => [a.yes, a.no]),
   ];
   const items = getTopic(topic).items;
   const isGroup = (id: string) => !items.some((i) => i.id === id);
@@ -52,6 +54,8 @@ describe.each(topics)('öğrenme içeriği: %s, 2 yaş, TR', (topic) => {
       'intro',
       'instruction-shapes',
       'instruction-keys',
+      'instruction-triangle',
+      'instruction-halves',
       'no-answer',
       'outro',
     ]);
@@ -114,9 +118,29 @@ describe.each(topics)('öğrenme içeriği: %s, 2 yaş, TR', (topic) => {
     }
   });
 
-  it('cevap yolu şekille başlar ve alt konudan alt konuya değişir', () => {
-    expect(questions(steps).map((q) => q.answer)).toEqual(
-      level.subtopics.map((_, i) => (i % 2 ? 'keys' : 'shapes')),
+  it('cevap yolu alt konu sırasıyla döner; en az yarısı klavye (D-052)', () => {
+    const cycle = [
+      'halves',
+      'shapes',
+      'keys',
+      'halves',
+      'triangle',
+      'keys',
+    ] as const;
+    const answers = questions(steps).map((q) => q.answer);
+    expect(answers).toEqual(
+      level.subtopics.map((_, i) => cycle[i % cycle.length]),
+    );
+    const keyboard = answers.filter((a) => !ANSWER_PATHS[a].onScreen);
+    expect(keyboard.length * 2).toBeGreaterThanOrEqual(answers.length);
+  });
+
+  it('yeni yönerge metinleri (D-053)', () => {
+    expect(level.instructionHalves.text).toBe(
+      'Evet dersen sol taraftaki, hayır dersen sağ taraftaki tuşlara bas.',
+    );
+    expect(level.instructionTriangle.text).toBe(
+      'Evet dersen yeşil üçgene, hayır dersen mavi kareye dokun.',
     );
   });
 
@@ -215,11 +239,12 @@ describe.each(topics)('öğrenme içeriği: %s, 2 yaş, TR', (topic) => {
         expect(size, f).toBeLessThanOrEqual((large ? 90 : 60) * 1024);
         total += size;
       }
-      // Konu başına sınır (D-045): konunun sesleri + kendi görselleri
+      // Konu başına sınır (D-045: 4 MB'tan başlar, gerekirse yükseltilir;
+      // F8-A yönergeleriyle 4,5 MB): konunun sesleri + kendi görselleri
       for (const image of new Set(images)) {
         total += statSync(join(root, 'public', image)).size;
       }
-      expect(total).toBeLessThanOrEqual(4 * 1024 * 1024);
+      expect(total).toBeLessThanOrEqual(4.5 * 1024 * 1024);
     },
   );
 });
@@ -267,7 +292,10 @@ describe('öğrenme içeriği: konular arası', () => {
         ]),
       ),
     );
-    const own = Object.values(ANSWER_IMAGES).flatMap((a) => [a.yes, a.no]);
+    const own: string[] = Object.values(ANSWER_PATHS).flatMap((a) => [
+      a.yes,
+      a.no,
+    ]);
     for (const f of readdirSync(join(root, 'public/assets/img/learn'))) {
       const path = `assets/img/learn/${f}`;
       expect(all.has(path) || own.includes(path), f).toBe(true);

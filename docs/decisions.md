@@ -49,3 +49,15 @@
 ### D-051 — Taşıt görselleri özgün çizim (2026-12-20)
 **Karar (Serkan):** Fluent ve OpenMoji'de olmayan iş araçları (kepçe, vinç, beton mikseri, forklift, çöp arabası) için görseller özgün çizilir; Openclipart ya da başka kaynaktan indirme, kopya veya iz yok. Bu çizimler "Tüm hakları saklıdır" (D-018 görsellere de uzanır).
 **Gerekçe:** Uygun lisanslı hazır görsel yok; tarz tutarlı kalır, lisans riski olmaz.
+
+### D-052 — Cevap yollarının biçimi (planlayıcı varsayımı, 2026-12-22)
+**Karar:** Klavye yarısı fiziksel yerle ayrılır (sol: 5/T/G/B ve solu; sağ: 6/Y/H/N ve sağı, oklar, Enter, sayı takımı); Boşluk ve Esc ikisi de değil. Yönerge söylenirken söz edilen hedef bir kez yavaşça belirginleşir; cevap yine ses bitince alınır (D-036). Yeşil hep evet, mavi hep hayır. 2 yaş soru dağılımı alt konu sırasıyla: yarılar, şekil, Boşluk/Enter, yarılar, üçgen, Boşluk/Enter. Dokunmatikte hep şekil (D-037).
+**Gerekçe:** D-048'i koda oturtur; 2 yaş sol/sağ sözcüğünü bilmez, görerek anlar. Ağırlık klavyede kalır.
+
+### D-053 — F8 cevapları (2026-12-22)
+**Karar (Serkan):** Üçgenli soruda evet yeşil üçgen, hayır mavi kare; iki yönerge metni onaylı (F8-A). 3 yaşta harf ekranda görünür ve harf bulma sorulur; 2 yaş anlatımı kalır, yalnız sorular değişir. Harf konusunda 3 yaşta önce birkaç harf, 29 harfin tamamı 5 yaş kısmında. Okunuşta önce harfin sesi ("b") denenir, iyi çıkmazsa harfin adı ("be"); Serkan ilk partiyi dinleyip seçer. Hareketler varsayılan açık, alt konu başına 1.
+**Gerekçe:** Serkan'ın F8 plan cevapları; plan onaylandı.
+
+### D-054 — Başlangıç harfleri ve 5 yaş seviyesi (planlayıcı varsayımı, 2026-12-22)
+**Karar:** 3 yaş harf grubu A, B, K, M, T; harf başına ≥ 5 örnek (D-045). 5 yaş için 29 harf F8'de değildir; F9-A olarak bekletilir, Serkan demeden başlamaz.
+**Gerekçe:** Bu harfler her klavyede var, tanıdık sözcüklerinin görselleri hazır. Serkan 5 yaşın zamanını söylemedi; grubu metin tablosuyla onaylar.

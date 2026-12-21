@@ -16,6 +16,14 @@
         "id": "instruction-keys",
         "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas."
       },
+      "instructionTriangle": {
+        "id": "instruction-triangle",
+        "text": "Evet dersen yeşil üçgene, hayır dersen mavi kareye dokun."
+      },
+      "instructionHalves": {
+        "id": "instruction-halves",
+        "text": "Evet dersen sol taraftaki, hayır dersen sağ taraftaki tuşlara bas."
+      },
       "noAnswer": {
         "id": "no-answer",
         "text": "Hadi devam edelim."
@@ -81,7 +89,7 @@
             {
               "id": "farm-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "halves",
               "text": "{ad}, ineği sever misin?",
               "image": "assets/img/animals/cow.svg",
               "yes": {
@@ -196,7 +204,7 @@
             {
               "id": "home-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "shapes",
               "text": "{ad}, kediyi sever misin?",
               "image": "assets/img/animals/cat.svg",
               "yes": {
@@ -295,7 +303,7 @@
             {
               "id": "wild-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "keys",
               "text": "{ad}, fili sever misin?",
               "image": "assets/img/animals/elephant.svg",
               "yes": {
@@ -392,7 +400,7 @@
             {
               "id": "water-question",
               "kind": "question",
-              "answer": "keys",
+              "answer": "halves",
               "text": "{ad}, kurbağayı sever misin?",
               "image": "assets/img/animals/frog.svg",
               "yes": {
@@ -511,7 +519,7 @@
             {
               "id": "faraway-question",
               "kind": "question",
-              "answer": "shapes",
+              "answer": "triangle",
               "text": "{ad}, pandayı sever misin?",
               "image": "assets/img/animals/panda.svg",
               "yes": {

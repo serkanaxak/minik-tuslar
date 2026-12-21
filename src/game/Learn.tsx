@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TOPICS } from '../content';
 import type { TopicId } from '../content';
-import { ANSWER_IMAGES } from '../content/learn';
+import { ANSWER_PATHS } from '../content/learn';
 import type { LearnLevel } from '../content/learn';
 import { NAME_CLIP } from '../audio/nameClip';
 import { noopAudio } from '../audio/port';
@@ -62,7 +62,7 @@ export function Learn({
   const lockOnPress = usePointerLock(
     settings.pointerLock,
     active,
-    view.mode === 'shapes',
+    view.mode !== null && ANSWER_PATHS[view.mode].onScreen,
   );
   const cursor = useBigCursor(active, view.mode, view.open);
   // Ayar değişince bileşen yeniden kurulur: yürütücü bir kez yaratılır.
@@ -205,15 +205,20 @@ export function Learn({
                   <span key={view.hints} className="target-glow" />
                 ) : null}
                 <img
-                  src={`${import.meta.env.BASE_URL}${ANSWER_IMAGES[mode][answer]}`}
+                  src={`${import.meta.env.BASE_URL}${ANSWER_PATHS[mode][answer]}`}
                   alt=""
                   draggable={false}
                 />
               </>
             );
+            const className = `target${view.cue === answer ? ' target-cued' : ''}`;
             // Tuş çizimlerine dokunulmaz (D-037): basış sahneye gider.
-            return mode === 'keys' ? (
-              <span key={answer} className="target">
+            return !ANSWER_PATHS[mode].onScreen ? (
+              <span
+                key={answer}
+                className={className}
+                data-testid={`target-${answer}`}
+              >
                 {content}
               </span>
             ) : (
@@ -221,7 +226,7 @@ export function Learn({
                 key={answer}
                 type="button"
                 tabIndex={-1}
-                className="target"
+                className={className}
                 data-testid={`target-${answer}`}
                 aria-label={answer === 'yes' ? tr.answerYes : tr.answerNo}
                 onPointerDown={(e) => {

@@ -1,6 +1,6 @@
 import { getTopic } from '../content';
 import type { TopicId } from '../content';
-import { ANSWER_IMAGES } from '../content/learn';
+import { ANSWER_PATHS } from '../content/learn';
 import type {
   AnswerMode,
   StepExtras,
@@ -116,6 +116,8 @@ export function learnScript(
     instructions: {
       shapes: level.instructionShapes,
       keys: level.instructionKeys,
+      triangle: level.instructionTriangle,
+      halves: level.instructionHalves,
     },
   };
 }
@@ -262,12 +264,28 @@ export function learnTick(
   };
 }
 
-/** D-037: dokunmatikte hep şekil, yoksa sorunun kendi yolu. */
+/** D-037: dokunmatikte hep şekil; ekranda seçilen yol (üçgen) aynı kalır. */
 export function answerMode(
   question: { answer: AnswerMode },
   touch: boolean,
 ): AnswerMode {
-  return touch ? 'shapes' : question.answer;
+  return touch && !ANSWER_PATHS[question.answer].onScreen
+    ? 'shapes'
+    : question.answer;
+}
+
+/**
+ * Klavye yarısı (D-052): `KeyboardEvent.code` fiziksel yeri verir. Sol:
+ * 5/T/G/B ve solu; sağ: 6/Y/H/N ve sağı. Boşluk, Esc ve tanınmayan kod yok.
+ */
+const LEFT_KEYS =
+  /^(Key[QWERTASDFGZXCVB]|Digit[1-5]|F[1-5]|Backquote|IntlBackslash|Tab|CapsLock|(Shift|Control|Alt|Meta)Left)$/;
+const RIGHT_KEYS =
+  /^(Key[YUIOPHJKLNM]|Digit[06-9]|F([6-9]|1[0-9]|2[0-4])|Numpad\w+|NumLock|Arrow(Up|Down|Left|Right)|(Shift|Control|Alt|Meta)Right|Bracket(Left|Right)|Minus|Equal|Backspace|Backslash|Semicolon|Quote|Comma|Period|Slash|Enter|IntlRo|IntlYen|ContextMenu|Insert|Delete|Home|End|PageUp|PageDown|PrintScreen|ScrollLock|Pause)$/;
+
+export function keySide(code: string): 'left' | 'right' | null {
+  if (LEFT_KEYS.test(code)) return 'left';
+  return RIGHT_KEYS.test(code) ? 'right' : null;
 }
 
 export type RawPress =
@@ -276,10 +294,14 @@ export type RawPress =
   | { source: 'other' };
 
 export function inputKind(mode: AnswerMode, raw: RawPress): LearnInput {
-  if (mode === 'shapes') {
+  if (ANSWER_PATHS[mode].onScreen) {
     return { kind: raw.source === 'shape' ? raw.answer : 'other' };
   }
-  if (raw.source === 'key') {
+  if (raw.source !== 'key') return { kind: 'other' };
+  if (mode === 'halves') {
+    const side = keySide(raw.code);
+    if (side) return { kind: side === 'left' ? 'yes' : 'no' };
+  } else {
     if (raw.code === 'Space') return { kind: 'yes' };
     if (raw.code === 'Enter' || raw.code === 'NumpadEnter') {
       return { kind: 'no' };
@@ -334,10 +356,12 @@ export function learnPreload(
     const natural = stepSound(topic, step);
     if (natural) audio.push(natural);
     if (step.kind !== 'question') return;
-    images.push(ANSWER_IMAGES[step.answer].yes, ANSWER_IMAGES[step.answer].no);
-    clip(script.instructions[step.answer].id);
-    // Dokunmatikte her soru şekille sorulur (D-037)
-    clip(script.instructions.shapes.id);
+    // Dokunmatikte klavye soruları şekille sorulur (D-037)
+    for (const touch of [false, true]) {
+      const mode = answerMode(step, touch);
+      images.push(ANSWER_PATHS[mode].yes, ANSWER_PATHS[mode].no);
+      clip(script.instructions[mode].id);
+    }
     clip(step.yes.id);
     clip(step.no.id);
     if (!noAnswerDone) clip(script.noAnswer.id);
@@ -345,8 +369,6 @@ export function learnPreload(
   };
   script.steps.forEach(play);
   if (script.onEnd === 'stop') play(script.outro);
-  // Dokunmatikte her soru şekille sorulur (D-037)
-  images.push(ANSWER_IMAGES.shapes.yes, ANSWER_IMAGES.shapes.no);
   const unique = (list: string[]) => [...new Set(list)];
   return { images: unique(images), audio: unique(audio) };
 }

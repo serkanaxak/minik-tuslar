@@ -214,12 +214,7 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
         /* yok say */
       }
     },
-    playItem(
-      item: Item,
-      topic: TopicId,
-      language: Language,
-      nameCall = false,
-    ) {
+    playItem(item: Item, topic: TopicId, language: Language, nameCall = false) {
       // Ad sesi yoksa hitap yok sayılır: dizi olağan hâliyle çalar (D-041).
       const call = nameCall && buffers.has(NAME_CLIP);
       return playClips(
@@ -240,6 +235,10 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     playClips,
     stop,
     setClip,
+    clipMs(path: string) {
+      const buf = buffers.get(path);
+      return buf ? buf.duration * 1000 : null;
+    },
   };
 }
 

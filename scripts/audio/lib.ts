@@ -363,6 +363,8 @@ export interface LearnLevelLike {
   intro: LearnTextLike;
   instructionShapes: LearnTextLike;
   instructionKeys: LearnTextLike;
+  instructionTriangle: LearnTextLike;
+  instructionHalves: LearnTextLike;
   noAnswer: LearnTextLike;
   outro: LearnTextLike;
   subtopics: readonly {
@@ -425,6 +427,8 @@ export function learnLines(
     level.intro,
     level.instructionShapes,
     level.instructionKeys,
+    level.instructionTriangle,
+    level.instructionHalves,
     level.noAnswer,
     level.outro,
   ].map(plain);
@@ -463,6 +467,8 @@ function sharedLines(level: LearnLevelLike): LearnTextLike[] {
   return [
     level.instructionShapes,
     level.instructionKeys,
+    level.instructionTriangle,
+    level.instructionHalves,
     level.noAnswer,
     level.outro,
   ];
