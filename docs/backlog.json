@@ -49,7 +49,7 @@
     {
       "id": "F7",
       "title": "Öğrenme modu: diğer konular ve hazır ad paketi",
-      "status": "todo",
+      "status": "done",
       "goal": "Hayvanlar, taşıtlar ve sayılar öğrenme modunda; yaygın Türkçe adlardan hazır ad paketi (D-042)",
       "exit": [
         "3 konunun anlatımı Serkan onaylı, görsel ve sesli",
@@ -908,7 +908,7 @@
       "id": "F7-E",
       "phase": "F7",
       "title": "Ebeveyn ekranında hazır ad sesi: cihazda eşleşme, paketi bütünüyle indirme, cihaza kaydetme",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F7-B"
@@ -950,7 +950,7 @@
       "id": "F7-G",
       "phase": "F7",
       "title": "Karışık öğrenmede alt konu (grup/renk) adı söylenmesin",
-      "status": "todo",
+      "status": "done",
       "owner": "claude",
       "deps": [],
       "risk": "low",
@@ -961,7 +961,7 @@
       "id": "F7-H",
       "phase": "F7",
       "title": "Grup tanıtım adımında gruptaki öğeler bir arada gösterilsin",
-      "status": "todo",
+      "status": "done",
       "owner": "claude",
       "deps": [],
       "risk": "low",
@@ -972,7 +972,7 @@
       "id": "F7-I",
       "phase": "F7",
       "title": "Fare oyundan çıkmasın: imleç kilidi ayarı (varsayılan açık)",
-      "status": "todo",
+      "status": "done",
       "owner": "claude",
       "deps": [],
       "risk": "medium",
@@ -1054,7 +1054,7 @@
       "id": "F7-S1",
       "phase": "F7",
       "title": "Üç konunun ve ad paketinin dinlenmesi, cihaz denemesi",
-      "status": "planned",
+      "status": "done",
       "owner": "serkan",
       "deps": [
         "F7-D",
