@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NUMBERS } from '../content';
 import type { TopicId } from '../content';
-import { letterPick } from './letter';
+import { letterPick, matchesLetter } from './letter';
 import type { LetterCursors } from './letter';
 import type { Language } from './settings';
 import type { PlaylistEntry } from './settings';
@@ -107,5 +107,47 @@ describe('letterPick (D-023)', () => {
     }
     // NumLock kapalı tuş takımı rakam değildir.
     expect(id('End', 'tr', {}, 'Numpad1')).toBeNull();
+  });
+});
+
+describe('matchesLetter (D-053)', () => {
+  const m = (key: string, target: string, code = '') =>
+    matchesLetter({ key, code }, target);
+
+  it.each([
+    ['K', 'k'],
+    ['İ', 'i'],
+    ['I', 'ı'],
+    ['Ç', 'ç'],
+    ['Ş', 'ş'],
+    // ABD klavyesindeki karşılığı
+    ['Ç', 'c'],
+    ['Ğ', 'g'],
+    ['İ', 'I'],
+    ['I', 'i'],
+    ['Ö', 'o'],
+    ['Ş', 's'],
+    ['Ü', 'u'],
+  ])('%s sorusu "%s" ile geçer', (target, key) => {
+    expect(m(key, target)).toBe(true);
+  });
+
+  it.each([
+    ['K', 'm'],
+    // tersine eşleme yok
+    ['C', 'ç'],
+    ['S', 'ş'],
+    ['K', 'Shift'],
+    ['K', ''],
+  ])('%s sorusu "%s" ile geçmez', (target, key) => {
+    expect(m(key, target)).toBe(false);
+  });
+
+  it('rakam: tuş, sayı takımı ve AZERTY sırası', () => {
+    expect(m('3', '3', 'Digit3')).toBe(true);
+    expect(m('3', '3', 'Numpad3')).toBe(true);
+    expect(m('"', '3', 'Digit3')).toBe(true);
+    expect(m('4', '3', 'Digit4')).toBe(false);
+    expect(m('k', '3', 'KeyK')).toBe(false);
   });
 });

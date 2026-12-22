@@ -61,6 +61,7 @@ import type { NameList } from './names.ts';
 import type {
   Imitation,
   Lang,
+  LearnExtensionLike,
   LearnLevelLike,
   LearnMovesLike,
   LearnRef,
@@ -162,11 +163,14 @@ function durationSec(file: string): number {
   return Number(r.stdout.trim());
 }
 
-function readLearnLevel(topic: string, age: number): LearnLevelLike {
+function readLearnLevel(
+  topic: string,
+  age: number,
+): LearnLevelLike | LearnExtensionLike {
   const file = join(ROOT, 'content', `learn-${topic}.json`);
   if (!existsSync(file)) fail(`İçerik yok: ${file}`);
   const { levels } = JSON.parse(readFileSync(file, 'utf8')) as {
-    levels: LearnLevelLike[];
+    levels: (LearnLevelLike | LearnExtensionLike)[];
   };
   const level = levels.find((l) => l.age === age);
   if (!level) fail(`Seviye yok: ${topic} yaş ${age}`);

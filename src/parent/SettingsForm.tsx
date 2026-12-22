@@ -102,6 +102,9 @@ function LearnFields({ settings, onChange }: FieldProps) {
   const level = getLearnLevel(topic, age);
   if (!level) return null;
   const items = TOPICS.find((t) => t.id === topic)!.items;
+  const hasLetters = level.subtopics.some((s) =>
+    s.steps.some((step) => step.letterLine),
+  );
   const set = (learn: Partial<LearnSettings>) =>
     onChange({ ...settings, learn: { ...settings.learn, ...learn } });
   return (
@@ -140,6 +143,18 @@ function LearnFields({ settings, onChange }: FieldProps) {
         )}
         onSelect={(next) => set({ age: Number(next) })}
       />
+      {hasLetters ? (
+        <Radios
+          legend={tr.letterSoundLegend}
+          name="letterSound"
+          value={settings.learn.letterSound}
+          options={[
+            ['name', tr.letterSoundName],
+            ['sound', tr.letterSoundShort],
+          ]}
+          onSelect={(letterSound) => set({ letterSound })}
+        />
+      ) : null}
     </>
   );
 }

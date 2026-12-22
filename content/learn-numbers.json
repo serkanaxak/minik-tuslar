@@ -550,6 +550,67 @@
           ]
         }
       ]
+    },
+    {
+      "age": 3,
+      "lang": "tr",
+      "base": 2,
+      "instructionLetterTouch": {
+        "id": "instruction-digit-touch",
+        "text": "Ekrandaki rakama dokun."
+      },
+      "questions": {
+        "one": {
+          "id": "one-letter",
+          "letter": "1",
+          "other": "8",
+          "text": "{ad}, bir lale var. 1 tuşunu bulur musun?",
+          "yes": {
+            "id": "one-letter-yes",
+            "text": "Yaşasın, buldun! Bir lale!"
+          }
+        },
+        "two": {
+          "id": "two-letter",
+          "letter": "2",
+          "other": "7",
+          "text": "{ad}, iki el var. 2 tuşunu bulur musun?",
+          "yes": {
+            "id": "two-letter-yes",
+            "text": "Yaşasın, buldun! İki el, alkış!"
+          }
+        },
+        "three": {
+          "id": "three-letter",
+          "letter": "3",
+          "other": "1",
+          "text": "{ad}, üç civciv var. 3 tuşunu bulur musun?",
+          "yes": {
+            "id": "three-letter-yes",
+            "text": "Yaşasın, buldun! Üç civciv, cik cik!"
+          }
+        },
+        "four": {
+          "id": "four-letter",
+          "letter": "4",
+          "other": "2",
+          "text": "{ad}, dört yaprak var. 4 tuşunu bulur musun?",
+          "yes": {
+            "id": "four-letter-yes",
+            "text": "Yaşasın, buldun! Dört yaprak, hışır hışır!"
+          }
+        },
+        "five": {
+          "id": "five-letter",
+          "letter": "5",
+          "other": "1",
+          "text": "{ad}, beş ördek var. 5 tuşunu bulur musun?",
+          "yes": {
+            "id": "five-letter-yes",
+            "text": "Yaşasın, buldun! Beş ördek, vak vak!"
+          }
+        }
+      }
     }
   ]
 }

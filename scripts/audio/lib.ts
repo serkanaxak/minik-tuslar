@@ -269,6 +269,8 @@ export interface Args {
   /** anlatım: yalnız ortak satırlar + bu alt konu (ilk parti) */
   subtopic: string | null;
   age: number;
+  /** 3 yaş harf satırlarının okunuşu (D-053) */
+  letterAs: LetterAs;
   /** çocuğun adı (F6-E): CHILD_NAME ortamdan, çıktı .private/ altına */
   name: boolean;
   /** yalnız "Bak!" / "Look!" (D-041) */
@@ -294,6 +296,7 @@ export function parseArgs(argv: readonly string[]): Args {
     learn: null,
     subtopic: null,
     age: 2,
+    letterAs: 'name',
     name: false,
     look: false,
     names: false,
@@ -326,6 +329,11 @@ export function parseArgs(argv: readonly string[]): Args {
       if (!Number.isInteger(n) || n < 1)
         throw new Error('--age tam sayı olmalı');
       a.age = n;
+    } else if (f === '--letter-as') {
+      const v = val(i++, f);
+      if (v !== 'sound' && v !== 'name')
+        throw new Error('--letter-as sound|name olmalı');
+      a.letterAs = v;
     } else if (f === '--only') a.only = val(i++, f);
     else if (f === '--voice') a.voice = val(i++, f);
     else if (f === '--sample') a.sample = val(i++, f);
@@ -414,7 +422,7 @@ export interface LearnJob {
 
 /** Seviyenin bütün satırları: önce ortak, sonra alt konu sırasıyla (cevaplar dahil). */
 export function learnLines(
-  level: LearnLevelLike,
+  level: LearnLevelLike | LearnExtensionLike,
   subtopic: string | null,
 ): { id: string; text: string; recap: boolean }[] {
   const plain = (l: LearnTextLike) => ({
@@ -422,6 +430,17 @@ export function learnLines(
     text: l.text,
     recap: false,
   });
+  if ('base' in level) {
+    const ids = subtopic ? [subtopic] : Object.keys(level.questions);
+    return [
+      plain(level.instructionLetterTouch),
+      ...ids.flatMap((id) => {
+        const q = level.questions[id];
+        if (!q) throw new Error(`Alt konu yok: ${id}`);
+        return [plain(q), plain(q.yes)];
+      }),
+    ];
+  }
   const subs = subtopic
     ? level.subtopics.filter((s) => s.id === subtopic)
     : level.subtopics;
@@ -446,10 +465,79 @@ export function learnLines(
   return lines;
 }
 
+/** Yalnız soruları değiştiren seviye (D-053): temel satırlar yeniden üretilmez. */
+export interface LearnExtensionLike {
+  age: number;
+  lang: Lang;
+  base: number;
+  instructionLetterTouch: LearnTextLike;
+  questions: Record<string, LearnTextLike & { yes: LearnTextLike }>;
+}
+
+/** Harfin okunuşu (D-053): kısa sesi ("k") ya da adı ("ke"). */
+export type LetterAs = 'sound' | 'name';
+
+/** Uygulamanın ses yolu sözleşmesi (D-058): kısa ses `<satır>-sound.mp3`. */
+const SOUND_SUFFIX = '-sound';
+
+const LETTER_NAMES: Record<string, string> = {
+  B: 'be',
+  C: 'ce',
+  Ç: 'çe',
+  D: 'de',
+  F: 'fe',
+  G: 'ge',
+  Ğ: 'yumuşak ge',
+  H: 'he',
+  J: 'je',
+  K: 'ke',
+  L: 'le',
+  M: 'me',
+  N: 'ne',
+  P: 'pe',
+  R: 're',
+  S: 'se',
+  Ş: 'şe',
+  T: 'te',
+  V: 've',
+  Y: 'ye',
+  Z: 'ze',
+};
+
+const LONE_LETTER = /(?<!\p{L})\p{Lu}(?![\p{L}'’])/u;
+
+/** Tek başına duran büyük ünsüz; ünlünün sesi ve adı aynıdır. */
+const LONE_CONSONANT = /(?<!\p{L})[BCÇDFGĞHJKLMNPRSŞTVYZ](?![\p{L}'’])/gu;
+
+/** Harf satırının Gemini'ye gidecek metni ve ton eki. */
+export function sayLetters(
+  text: string,
+  as: LetterAs,
+): { text: string; style: string } {
+  const found = [...new Set(text.match(LONE_CONSONANT) ?? [])];
+  const said = text.replace(LONE_CONSONANT, (letter, at: number) => {
+    if (as === 'sound') return letter.toLocaleLowerCase('tr');
+    const name = LETTER_NAMES[letter]!;
+    return /(^|[.!?]\s+)$/.test(text.slice(0, at))
+      ? spokenText(name, 'tr')
+      : name;
+  });
+  const style =
+    as === 'sound'
+      ? found
+          .map((l) => {
+            const low = l.toLocaleLowerCase('tr');
+            return `; tek başına yazılan "${low}" harfini adıyla değil, kısa sesiyle söyle`;
+          })
+          .join('')
+      : '';
+  return { text: said, style };
+}
+
 /** Renk konusundaki ortak satırlarla aynı metinli satırlar kopyalanır (F7-D). */
 export interface LearnRef {
   topic: string;
-  level: LearnLevelLike;
+  level: LearnLevelLike | LearnExtensionLike;
 }
 
 export interface LearnCopy {
@@ -464,10 +552,15 @@ export interface LearnOpts {
   subtopic: string | null;
   /** karşılaştırma konusu (renkler); yoksa kopyalama yok */
   ref?: LearnRef | null;
+  /** harf satırlarının okunuşu; yoksa `name` */
+  letterAs?: LetterAs;
 }
 
 /** Ortak satırlar (yönerge, "Hadi devam edelim.", "Bugünlük bu kadar."): id ve metin birebir aynıysa. */
-function sharedLines(level: LearnLevelLike): LearnTextLike[] {
+function sharedLines(
+  level: LearnLevelLike | LearnExtensionLike,
+): LearnTextLike[] {
+  if ('base' in level) return [level.instructionLetterTouch];
   return [
     level.instructionShapes,
     level.instructionKeys,
@@ -481,7 +574,7 @@ function sharedLines(level: LearnLevelLike): LearnTextLike[] {
 function copySources(
   root: string,
   topic: string,
-  level: LearnLevelLike,
+  level: LearnLevelLike | LearnExtensionLike,
   opts: LearnOpts,
   exists: (path: string) => boolean,
 ): Map<string, string> {
@@ -503,11 +596,46 @@ function copySources(
   return out;
 }
 
+/** Harf satırı mı (yalnız 3 yaşın kendi satırları): okunuşa göre yol. */
+function variantId(
+  level: LearnLevelLike | LearnExtensionLike,
+  line: LearnTextLike,
+  letterAs: LetterAs,
+): string {
+  return 'base' in level && letterAs === 'sound' && LONE_LETTER.test(line.text)
+    ? `${line.id}${SOUND_SUFFIX}`
+    : line.id;
+}
+
+/**
+ * Ünlünün adı ve sesi aynıdır (D-058): ad dosyası varsa kısa ses ondan
+ * kopyalanır.
+ */
+function vowelSources(
+  root: string,
+  topic: string,
+  level: LearnLevelLike | LearnExtensionLike,
+  opts: LearnOpts,
+  exists: (path: string) => boolean,
+): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!('base' in level) || opts.letterAs !== 'sound') return out;
+  for (const l of learnLines(level, opts.subtopic)) {
+    const bare = learnSpokenText(l.text);
+    if (!LONE_LETTER.test(bare) || sayLetters(bare, 'name').text !== bare) {
+      continue;
+    }
+    const src = learnOutputPath(root, level.lang, topic, level.age, l.id);
+    if (exists(src)) out.set(l.id, src);
+  }
+  return out;
+}
+
 /** Çağrısız kopyalanacak ortak satırlar; var olan hedef atlanır (--force atlamaz). */
 export function planLearnCopies(
   root: string,
   topic: string,
-  level: LearnLevelLike,
+  level: LearnLevelLike | LearnExtensionLike,
   opts: LearnOpts,
   exists: (path: string) => boolean,
 ): LearnCopy[] {
@@ -518,6 +646,17 @@ export function planLearnCopies(
     const dest = learnOutputPath(root, level.lang, topic, level.age, id);
     if (!shouldSkip(exists(dest), opts.force)) copies.push({ id, src, dest });
   }
+  for (const [id, src] of vowelSources(root, topic, level, opts, exists)) {
+    if (opts.only && opts.only !== id) continue;
+    const dest = learnOutputPath(
+      root,
+      level.lang,
+      topic,
+      level.age,
+      `${id}${SOUND_SUFFIX}`,
+    );
+    if (!shouldSkip(exists(dest), opts.force)) copies.push({ id, src, dest });
+  }
   return copies;
 }
 
@@ -525,11 +664,14 @@ export function planLearnCopies(
 export function planLearn(
   root: string,
   topic: string,
-  level: LearnLevelLike,
+  level: LearnLevelLike | LearnExtensionLike,
   opts: LearnOpts,
   exists: (path: string) => boolean,
 ): LearnJob[] {
-  const copied = copySources(root, topic, level, opts, exists);
+  const copied = new Map([
+    ...copySources(root, topic, level, opts, exists),
+    ...vowelSources(root, topic, level, opts, exists),
+  ]);
   const lines = learnLines(level, opts.subtopic).filter(
     (l) => !opts.only || opts.only === l.id,
   );
@@ -538,13 +680,24 @@ export function planLearn(
   return lines
     .filter((l) => !copied.has(l.id))
     .map((l) => {
-      const text = learnSpokenText(l.text);
+      const bare = learnSpokenText(l.text);
+      const { text, style } =
+        'base' in level
+          ? sayLetters(bare, opts.letterAs ?? 'name')
+          : { text: bare, style: '' };
       return {
         id: l.id,
         text,
-        style: text.endsWith('?') ? LEARN_QUESTION_STYLE : LEARN_STYLE,
+        style:
+          (text.endsWith('?') ? LEARN_QUESTION_STYLE : LEARN_STYLE) + style,
         maxSeconds: l.recap ? LEARN_RECAP_MAX_SECONDS : LEARN_MAX_SECONDS,
-        dest: learnOutputPath(root, level.lang, topic, level.age, l.id),
+        dest: learnOutputPath(
+          root,
+          level.lang,
+          topic,
+          level.age,
+          variantId(level, l, opts.letterAs ?? 'name'),
+        ),
       };
     })
     .filter((j) => !shouldSkip(exists(j.dest), opts.force));

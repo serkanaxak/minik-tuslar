@@ -446,6 +446,103 @@ test('hareket ayardan kapatılınca hiç gelmez', async ({ page }) => {
   await walkTo(page, ['intro', ...stepIds('yellow'), stepIds('green')[0]!]);
 });
 
+/** 3 yaş: aynı satırlar, sorunun yerinde harf sorusu (F8-B). */
+const letterSteps = (color: string) => {
+  const ids = stepIds(color);
+  return ids.slice(0, ids.indexOf(`${color}-question`));
+};
+const AGE_3: Choice = ['radio', '3 yaş'];
+
+async function setupLetters(page: Page, label: string) {
+  await page.goto('/');
+  await firstPlay(page, [['radio', 'Öğrenme'], ['radio', label], AGE_3]);
+  expect(await storedSettings(page)).toMatchObject({ learn: { age: 3 } });
+}
+
+test('3 yaş: başka tuş yalnız ipucu, ABD klavyesinde C "Ç" sorusunu geçer', async ({
+  page,
+}) => {
+  await blockAudio(page);
+  await setupLetters(page, 'kırmızı');
+  await walkTo(page, ['intro', ...letterSteps('red'), 'red-letter']);
+  const targets = page.getByTestId('targets');
+  await expect(targets).toHaveAttribute('data-mode', 'letter');
+  await expect(targets).toHaveText('Ç');
+  await expect(targets.getByRole('button')).toHaveCount(0);
+
+  await page.keyboard.press('m');
+  await expect(page.locator('.target-glow')).toHaveCount(1);
+  await expect(stage(page)).toHaveAttribute('data-line', 'red-letter');
+  await page.keyboard.press('c');
+  await expect(stage(page)).toHaveAttribute('data-line', 'red-letter-yes');
+});
+
+const LETTERS = 'Harfler nasıl söylensin?';
+
+test('harf okunuşu ayarı istenen ses dosyasını değiştirir; 2 yaşta yok', async ({
+  page,
+}) => {
+  const urls: string[] = [];
+  page.on('request', (r) => urls.push(r.url()));
+  await blockAudio(page);
+  await page.goto('/');
+  await page.getByTestId('settings-button').click();
+  await page.getByRole('radio', { name: 'Öğrenme', exact: true }).click();
+  await page.getByRole('radio', { name: 'kırmızı', exact: true }).click();
+  const group = page.getByRole('group', { name: LETTERS });
+  await expect(group).toHaveCount(0);
+  await page.getByRole('radio', { name: '3 yaş' }).click();
+  await expect(
+    group.getByRole('radio', { name: 'Adıyla (be, ke)' }),
+  ).toBeChecked();
+  const asked = (file: string) => urls.some((u) => u.endsWith(`/age3/${file}`));
+  await expect.poll(() => asked('red-letter.mp3')).toBe(true);
+  expect(asked('red-letter-sound.mp3')).toBe(false);
+  await group.getByRole('radio', { name: 'Kısa sesiyle (b, k)' }).click();
+  await expect.poll(() => asked('red-letter-sound.mp3')).toBe(true);
+});
+
+test.describe('telefon, 3 yaş', () => {
+  const { viewport, hasTouch, isMobile, userAgent } = devices['Pixel 7'];
+  test.use({ viewport, hasTouch, isMobile, userAgent });
+
+  test('iki büyük harf sığar; öbürü ipucu, doğrusu karşılık getirir', async ({
+    page,
+  }) => {
+    await blockAudio(page);
+    await setupLetters(page, 'kırmızı');
+    for (const id of ['intro', ...letterSteps('red'), 'red-letter']) {
+      await page.touchscreen.tap(40, 200);
+      await expect(item(page)).toHaveAttribute('data-step-id', id);
+      await finishSpeaking(page);
+    }
+    await expect(page.getByTestId('targets')).toHaveAttribute(
+      'data-mode',
+      'letterTouch',
+    );
+    await page.evaluate(() => document.exitFullscreen().catch(() => {}));
+    for (const size of [
+      { width: 360, height: 640 },
+      { width: 844, height: 390 },
+    ]) {
+      await page.setViewportSize(size);
+      const yes = (await page.getByTestId('target-yes').boundingBox())!;
+      const no = (await page.getByTestId('target-no').boundingBox())!;
+      for (const box of [yes, no]) {
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(120);
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(size.width);
+        expect(box.y + box.height).toBeLessThanOrEqual(size.height);
+      }
+    }
+    await page.getByTestId('target-no').tap();
+    await expect(page.locator('.target-glow')).toHaveCount(1);
+    await expect(stage(page)).toHaveAttribute('data-line', 'red-letter');
+    await page.getByTestId('target-yes').tap();
+    await expect(stage(page)).toHaveAttribute('data-line', 'red-letter-yes');
+  });
+});
+
 test.describe('telefon', () => {
   const { viewport, hasTouch, isMobile, userAgent } = devices['Pixel 7'];
   test.use({ viewport, hasTouch, isMobile, userAgent });

@@ -6,7 +6,7 @@ import {
   NO_ANSWER_MS,
   answerMode,
   inputKind,
-  learnClipPath,
+  lineClipPath,
   learnPress,
   learnTick,
   lineClips,
@@ -110,7 +110,7 @@ export function createLearnRunner({
   }
 
   const clipOf = (l: SpokenLine) =>
-    l.path ?? learnClipPath(level.lang, topic, level.age, l.id);
+    l.path ?? lineClipPath(topic, level, l, script.letterSound);
 
   function clearCues() {
     cueTimers.forEach(clearTimeout);
@@ -169,7 +169,10 @@ export function createLearnRunner({
         holdUntil: ms === null ? undefined : Date.now() + ms,
       };
       wait();
-      if (ms !== null && instruction) cueTargets(instruction, ms);
+      // Harf yönergesi hedef saymaz: belirginleşen harf cevabı söylerdi.
+      if (ms !== null && instruction && view.mode !== 'letterTouch') {
+        cueTargets(instruction, ms);
+      }
     };
     void audio.playClips(clips).then(done, () => done(null));
   }
@@ -230,7 +233,13 @@ export function createLearnRunner({
       const input = state.move
         ? moveInputKind(state.move.direction, raw)
         : view.mode
-          ? inputKind(view.mode, raw)
+          ? inputKind(
+              view.mode,
+              raw,
+              view.step?.kind === 'question' && view.step.answer === 'letter'
+                ? view.step.letter
+                : undefined,
+            )
           : ({ kind: 'other' } as const);
       const r = learnPress(state, Date.now(), input, settings, script);
       state = r.state;

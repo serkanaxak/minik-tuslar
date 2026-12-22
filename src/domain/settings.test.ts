@@ -102,6 +102,7 @@ describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
       age: 2,
       onEnd: 'stop',
       moves: true,
+      letterSound: 'name',
     });
     expect(learnRaw({ subtopic: 'yellow' }).mode).toBe('learn');
   });
@@ -113,6 +114,20 @@ describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
     expect(learnRaw({ subtopic: 3 }).learn.subtopic).toBeNull();
   });
 
+  it('harf okunuşu: eksik ya da bozuk → ad (D-058)', () => {
+    for (const letterSound of [undefined, null, 1, 'ke', 'NAME']) {
+      expect(learnRaw({ letterSound }).learn.letterSound).toBe('name');
+    }
+    expect(learnRaw({ letterSound: 'sound' }).learn.letterSound).toBe('sound');
+  });
+
+  it('3 yaş ve alt konusu korunur (F8-B)', () => {
+    expect(learnRaw({ age: 3, subtopic: 'yellow' }).learn).toMatchObject({
+      age: 3,
+      subtopic: 'yellow',
+    });
+  });
+
   it("grup alt konusu (D-044): bilinen id korunur, bilinmeyen null; başka konunun id'si geçmez", () => {
     const farm = (subtopic: unknown) =>
       learnRaw({ topic: 'animals', subtopic, age: 2 }).learn;
@@ -122,6 +137,7 @@ describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
       age: 2,
       onEnd: 'next',
       moves: true,
+      letterSound: 'name',
     });
     expect(farm('nope').subtopic).toBeNull();
     // öğe id'si ve başka konunun alt konusu bu konuda alt konu değil
@@ -155,6 +171,7 @@ describe('normalizeSettings: öğrenme (D-033, D-040)', () => {
       age: 2,
       onEnd: 'stop',
       moves: true,
+      letterSound: 'name',
     });
   });
 

@@ -138,7 +138,8 @@ describe('learnPress', () => {
     for (const kind of ['yes', 'no'] as const) {
       const { state, t } = toQuestion();
       const r = press(state, t + 2000, kind);
-      expect(r.effect).toEqual({ type: 'answer', which: kind, line: q[kind] });
+      const line = (q as unknown as Record<typeof kind, unknown>)[kind];
+      expect(r.effect).toEqual({ type: 'answer', which: kind, line });
       expect(r.state.question).toBeUndefined();
       // cevap satırı da bekleme süresiyle kalır
       expect(press(r.state, t + 3000, 'other').effect.type).toBe('bubble');
@@ -507,6 +508,158 @@ describe('yarı sorusu: Windows AltGr (ControlLeft + AltRight)', () => {
       if (r.effect.type === 'answer') answers.push(r.effect);
     }
     expect(answers).toMatchObject([{ which: 'no' }]);
+  });
+
+  // Tek basış iki kez sayılmaz: 3. "başka basış" erken gelmez.
+  it.each([
+    ['halves', 'no-answer'],
+    ['letter', 'letter'],
+  ])('ControlLeft açık soruda sayılmaz (%s)', (mode) => {
+    const age = mode === 'letter' ? 3 : 2;
+    const script = learnScript(
+      getLearnLevel('colors', age)!,
+      learnOf({ subtopic: 'red', onEnd: 'stop', age }),
+    );
+    const at = script.steps.findIndex((s) => s.kind === 'question');
+    let state = INITIAL_LEARN_STATE;
+    for (let i = 0; i <= at; i++) {
+      state = learnPress(state, i * 2000, { kind: 'other' }, cd, script).state;
+    }
+    const input = inputKind(mode as 'halves' | 'letter', {
+      source: 'key',
+      code: 'ControlLeft',
+      key: 'Control',
+    });
+    for (let i = 1; i <= 4; i++) {
+      const r = learnPress(state, at * 2000 + i * 3000, input, cd, script);
+      expect(r.effect).toEqual({ type: 'bubble' });
+      expect(r.state).toBe(state);
+    }
+  });
+
+  it('ControlLeft açık hareket adımında da sayılmaz', () => {
+    const control = { source: 'key', code: 'ControlLeft' } as const;
+    expect(moveInputKind('up', control)).toEqual({ kind: 'ignored' });
+    const script = learnScript(level, learnOf({ moves: true }));
+    let state: LearnState = {
+      ...INITIAL_LEARN_STATE,
+      index: 1,
+      shownAt: 0,
+      move: { others: 2, direction: 'up', done: script.moves[0]!.done },
+    };
+    state = learnPress(
+      state,
+      5000,
+      moveInputKind('up', control),
+      cd,
+      script,
+    ).state;
+    expect(state.move?.others).toBe(2);
+  });
+});
+
+describe('harf sorusu (F8-B)', () => {
+  const three = getLearnLevel('colors', 3)!;
+  const script = learnScript(
+    three,
+    learnOf({ subtopic: 'red', onEnd: 'stop', age: 3 }),
+  );
+  const at = script.steps.findIndex((s) => s.kind === 'question');
+  const question = script.steps[at]!;
+  if (question.kind !== 'question' || question.answer !== 'letter') {
+    throw new Error('harf sorusu yok');
+  }
+  const open = () => {
+    let state = INITIAL_LEARN_STATE;
+    for (let i = 0; i <= at; i++) {
+      state = learnPress(state, i * 2000, { kind: 'other' }, cd, script).state;
+    }
+    return state;
+  };
+  const t = at * 2000 + 2000;
+  const key = (k: string, code = '') =>
+    inputKind('letter', { source: 'key', code, key: k }, question.letter);
+
+  it('dokunmatikte iki harf, masaüstünde tuş', () => {
+    expect(answerMode(question, false)).toBe('letter');
+    expect(answerMode(question, true)).toBe('letterTouch');
+  });
+
+  it('doğru tuş karşılık satırını getirir; ABD klavyesinde Ç için C de', () => {
+    for (const k of ['ç', 'Ç', 'c', 'C']) {
+      expect(key(k), k).toEqual({ kind: 'yes' });
+    }
+    const r = learnPress(open(), t, key('c', 'KeyC'), cd, script);
+    expect(r.effect).toEqual({
+      type: 'answer',
+      which: 'yes',
+      line: question.yes,
+    });
+  });
+
+  it('başka tuş yalnız ipucu; üçüncüde "Hadi devam edelim."', () => {
+    expect(key('m', 'KeyM')).toEqual({ kind: 'other' });
+    let r = learnPress(open(), t, key('m'), cd, script);
+    expect(r.effect).toEqual({ type: 'hint' });
+    r = learnPress(r.state, t + 100, key(' ', 'Space'), cd, script);
+    expect(r.effect).toEqual({ type: 'bubble' });
+    r = learnPress(r.state, t + 200, key('Enter', 'Enter'), cd, script);
+    expect(r.effect).toEqual({ type: 'noAnswer', line: script.noAnswer });
+  });
+
+  it('dokunmatikte öbür harf ve tuş "hayır" üretmez', () => {
+    expect(
+      inputKind('letterTouch', { source: 'shape', answer: 'yes' }),
+    ).toEqual({ kind: 'yes' });
+    const no = inputKind('letterTouch', { source: 'shape', answer: 'no' });
+    expect(learnPress(open(), t, no, cd, script).effect).toEqual({
+      type: 'hint',
+    });
+  });
+
+  it('ses yolları: sorular 3 yaş, kalanlar 2 yaş; yönerge yalnız dokunmatik', () => {
+    const { audio, images } = learnPreload('colors', three, script);
+    for (const id of ['red-letter', 'red-letter-yes']) {
+      expect(audio).toContain(learnClipPath('tr', 'colors', 3, id));
+    }
+    expect(audio).toContain(
+      learnClipPath('tr', 'colors', 3, 'instruction-letter-touch'),
+    );
+    for (const id of ['intro', 'red-color', 'red-recap', 'no-answer']) {
+      expect(audio).toContain(learnClipPath('tr', 'colors', 2, id));
+    }
+    expect(audio.filter((a) => a.includes('/age3/'))).toHaveLength(3);
+    expect(images).not.toContain(null);
+  });
+
+  it('önyüklemede yalnız seçili okunuş (D-058)', () => {
+    const clips = (letterSound: 'name' | 'sound') =>
+      learnPreload(
+        'colors',
+        three,
+        learnScript(
+          three,
+          learnOf({ subtopic: 'red', onEnd: 'stop', age: 3, letterSound }),
+        ),
+      ).audio.filter((a) => a.includes('/age3/'));
+    const path = (id: string) => learnClipPath('tr', 'colors', 3, id);
+    expect(clips('name').sort()).toEqual(
+      ['instruction-letter-touch', 'red-letter', 'red-letter-yes']
+        .map(path)
+        .sort(),
+    );
+    // yönergede harf yok: tek dosya
+    expect(clips('sound').sort()).toEqual(
+      ['instruction-letter-touch', 'red-letter-sound', 'red-letter-yes-sound']
+        .map(path)
+        .sort(),
+    );
+  });
+
+  it('karışıkta soru, kendi örneğinin ardından gelir', () => {
+    const mixed = learnScript(three, learnOf({ age: 3 }));
+    const list = ids(mixed);
+    expect(list[list.indexOf('red-letter') - 1]).toBe('red-strawberry-fact');
   });
 });
 
