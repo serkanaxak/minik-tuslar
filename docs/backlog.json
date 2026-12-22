@@ -64,6 +64,7 @@
       "exit": [
         "her soru yolu anlatılıyor (şekil, üçgen, tuş, sol/sağ)",
         "3 yaşta harf bulma soruları ve başlangıç harfleriyle harf konusu (29 harf F9-A)",
+        "ad girilmişse 3 yaşta kendi adının harfi her turda en az iki kez soruluyor",
         "hareket adımı atlanabiliyor ve kapatılabiliyor",
         "Serkan cihazda denedi"
       ]
@@ -1144,7 +1145,7 @@
       "id": "F8-B",
       "phase": "F8",
       "title": "3 yaş seviyesi: harf bulma soruları",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-A",
@@ -1152,7 +1153,7 @@
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-048, D-053. Plan docs/plans/F8/F8-B.md. Yalnız sorular değişir. Harfin okunuşu ilk 4 satırla denenir, Serkan dinleyip seçer. ~50 Gemini çağrısı (en çok 70). F8-D ile aynı dosyalar, ondan sonra.",
+      "note": "D-048, D-053. Plan docs/plans/F8/F8-B.md. Yalnız sorular değişir. İki okunuş (varsayılan harfin adı, seçenek kısa sesi) ayardan seçilir, D-057, D-058; ad biçimi önce 4 satırla dinletilir. 80 Gemini çağrısı (en çok 120). F8-D ile aynı dosyalar, ondan sonra. Metinler onaylı (2026-12-22). Kendi adı sorusu ayrı iş: F8-E.",
       "touches": [
         "content/learn-colors.json",
         "content/learn-animals.json",
@@ -1171,6 +1172,42 @@
         "scripts/audio/",
         "assets/LICENSES.md",
         "docs/data-model.md",
+        "tests/e2e/",
+        "src/i18n/",
+        "src/App.tsx"
+      ]
+    },
+    {
+      "id": "F8-E",
+      "phase": "F8",
+      "title": "Kendi adının harfi: 3 yaşta çocuğun adından harf sorusu (en az iki kez)",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F8-B"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-055..D-058. Plan docs/plans/F8/F8-E.md. Metinler onaylı. 49 Gemini çağrısı (en çok 70, Serkan onayı 2026-12-22). Gerçek ad repoya girmez; ses istekleri harften bağımsız.",
+      "touches": [
+        "content/learn-name.json",
+        "src/content/learn.ts",
+        "src/content/learn.test.ts",
+        "src/domain/learn.ts",
+        "src/domain/letter.ts",
+        "src/domain/settings.ts",
+        "src/game/learnRunner.ts",
+        "src/game/Learn.tsx",
+        "src/App.tsx",
+        "src/audio/player.ts",
+        "src/storage/",
+        "src/parent/NameForm.tsx",
+        "src/i18n/",
+        "src/style.css",
+        "public/assets/audio/tr/learn/name/",
+        "scripts/audio/",
+        "assets/LICENSES.md",
+        "docs/data-model.md",
         "tests/e2e/"
       ]
     },
@@ -1181,11 +1218,12 @@
       "status": "planned",
       "owner": "claude",
       "deps": [
-        "F8-B"
+        "F8-B",
+        "F8-E"
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-048, D-053, D-054. Plan docs/plans/F8/F8-C.md. Harf grubu ve metinler Serkan onayı. ~47 Gemini çağrısı (en çok 70). 29 harf F9-A.",
+      "note": "D-048, D-053, D-054. Plan docs/plans/F8/F8-C.md. Harf grubu ve metinler Serkan onayı. İki okunuş (D-057). ~83 Gemini çağrısı (en çok 110, Serkan onayı 2026-12-22). 29 harf F9-A.",
       "touches": [
         "content/learn-letters.json",
         "src/content/learn.ts",
@@ -1211,7 +1249,8 @@
       "owner": "serkan",
       "deps": [
         "F8-C",
-        "F8-D"
+        "F8-D",
+        "F8-E"
       ],
       "risk": "low",
       "pr": null,
