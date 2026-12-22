@@ -496,6 +496,14 @@ body {
   }
 }
 
+/* Harf kartı opak: parlama arkasında kalmasın diye kartın dışına taşar. */
+.target-glow:has(+ .target-letter) {
+  inset: 0;
+  border-radius: 24px;
+  background: none;
+  box-shadow: 0 0 24px 14px #ffc83d;
+}
+
 /* Büyük imleç (D-049): gerçek nokta öğenin köşesinde; iz ve efekt yok. */
 .big-cursor,
 .big-cursor * {

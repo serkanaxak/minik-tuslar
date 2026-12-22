@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { devices, expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import sharp from 'sharp';
 import { NO_LOCK, firstPlay, storedSettings } from './helpers';
 import type { Choice } from './helpers';
 
@@ -102,6 +103,45 @@ async function openParent(page: Page) {
   await page.keyboard.press('Enter');
 }
 
+/**
+ * İpucu parlaması gerçekten görünüyor mu: tepe anında durdurulup parlamalı ve
+ * parlamasız ekran karşılaştırılır (öğenin var olması yetmez: kart örtebilir).
+ */
+async function expectGlowVisible(page: Page) {
+  const target = page.getByTestId('target-yes');
+  // Soluk hâlden dönüş (CSS geçişi) bitmeden ölçülmez.
+  await expect(target).toHaveCSS('opacity', '1');
+  const glow = target.locator('.target-glow');
+  await glow.evaluate((el) =>
+    el.getAnimations().forEach((a) => {
+      a.pause();
+      a.currentTime = 800;
+    }),
+  );
+  const box = (await target.boundingBox())!;
+  const clip = {
+    x: box.x - 24,
+    y: box.y - 24,
+    width: box.width + 48,
+    height: box.height + 40,
+  };
+  const pixels = async () =>
+    sharp(await page.screenshot({ clip }))
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+  const lit = await pixels();
+  await glow.evaluate((el) => (el.style.visibility = 'hidden'));
+  const plain = await pixels();
+  await glow.evaluate((el) => (el.style.visibility = ''));
+  let changed = 0;
+  for (let i = 0; i < lit.length; i += 3) {
+    const diff = [0, 1, 2].map((c) => Math.abs(lit[i + c]! - plain[i + c]!));
+    if (Math.max(...diff) >= 40) changed++;
+  }
+  expect(changed).toBeGreaterThan(1000);
+}
+
 const blockAudio = (page: Page) =>
   page.route('**/*.mp3', (route) => route.abort());
 
@@ -111,6 +151,8 @@ test('anlatıcı konuşurken baloncuk; şekil sorusu; istekler aynı origin', as
   const urls: string[] = [];
   page.on('request', (r) => urls.push(r.url()));
   await setupLearn(page, 'turuncu');
+  // Gerçek zaman akarsa anlatım ya da baloncuk yük altında bitebilir.
+  await page.clock.pauseAt(60_000);
 
   await page.keyboard.press('a');
   await expect(item(page)).toHaveAttribute('data-step-id', 'intro');
@@ -471,7 +513,7 @@ test('3 yaş: başka tuş yalnız ipucu, ABD klavyesinde C "Ç" sorusunu geçer'
   await expect(targets.getByRole('button')).toHaveCount(0);
 
   await page.keyboard.press('m');
-  await expect(page.locator('.target-glow')).toHaveCount(1);
+  await expectGlowVisible(page);
   await expect(stage(page)).toHaveAttribute('data-line', 'red-letter');
   await page.keyboard.press('c');
   await expect(stage(page)).toHaveAttribute('data-line', 'red-letter-yes');
@@ -536,7 +578,7 @@ test.describe('telefon, 3 yaş', () => {
       }
     }
     await page.getByTestId('target-no').tap();
-    await expect(page.locator('.target-glow')).toHaveCount(1);
+    await expectGlowVisible(page);
     await expect(stage(page)).toHaveAttribute('data-line', 'red-letter');
     await page.getByTestId('target-yes').tap();
     await expect(stage(page)).toHaveAttribute('data-line', 'red-letter-yes');
