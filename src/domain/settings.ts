@@ -165,6 +165,8 @@ export function preloadPlan(
   images: string[];
   /** Öğrenme modunda oynama sırasıyla ses yolları; serbest modlarda boş */
   audio: string[];
+  /** Yalnız istenip bekletilen sesler (kendi adının harfi) */
+  pool: string[];
   languages: ('tr' | 'en')[];
 } {
   if (settings.mode === 'learn') {
@@ -188,6 +190,7 @@ export function preloadPlan(
   return {
     entries,
     audio: [],
+    pool: [],
     images: items.flatMap((it) =>
       'altImage' in it ? [it.image, it.altImage as string] : [it.image],
     ),

@@ -11,6 +11,7 @@ import {
   LEARN,
   MOVES,
   getLearnLevel,
+  OWN_NAME,
 } from './learn';
 import type { LearnStep, LearnText } from './learn';
 
@@ -455,6 +456,28 @@ describe.each(topics)('harf soruları: %s, 3 yaş (F8-B)', (topic) => {
     const wanted = own.flatMap((l) =>
       l.letterLine ? [`${l.id}.mp3`, `${l.id}-sound.mp3`] : [`${l.id}.mp3`],
     );
+    expect(files.sort()).toEqual(wanted.sort());
+    for (const f of files) {
+      expect(statSync(join(dir, f)).size, f).toBeLessThanOrEqual(60 * 1024);
+    }
+  });
+});
+
+describe('kendi adının harfi sesleri (F8-E)', () => {
+  const dir = join(root, 'public/assets/audio/tr/learn/name/age3');
+
+  it('28 harfin iki biçimi, cevap ve yönerge; fazla dosya yok; ≤ 60 KB', () => {
+    const wanted = [
+      `${OWN_NAME.yes.id}.mp3`,
+      `${OWN_NAME.instructionLetterTouch.id}.mp3`,
+      ...OWN_NAME.questions.flatMap((q) => [
+        `${q.id}.mp3`,
+        `${q.id}-sound.mp3`,
+      ]),
+    ];
+    const files = existsSync(dir)
+      ? readdirSync(dir).filter((f) => f.endsWith('.mp3'))
+      : [];
     expect(files.sort()).toEqual(wanted.sort());
     for (const f of files) {
       expect(statSync(join(dir, f)).size, f).toBeLessThanOrEqual(60 * 1024);

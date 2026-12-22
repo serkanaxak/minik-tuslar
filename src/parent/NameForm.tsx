@@ -165,6 +165,7 @@ export function NameForm() {
         />
       </label>
       <p className="choices-hint">{tr.nameHint}</p>
+      <p className="choices-hint">{tr.nameLetterHint}</p>
       {packName ? (
         <>
           <p className="choices-hint">{tr.namePackHint}</p>

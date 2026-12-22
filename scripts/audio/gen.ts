@@ -28,6 +28,7 @@ import {
   LEARN_RUN_MAX_CALLS,
   LOOK_MAX_CALLS,
   MAX_CALLS,
+  OWN_NAME_MAX_CALLS,
   NAME_MAX_CALLS,
   ONOMATOPOEIA_STYLE,
   learnTopics,
@@ -39,6 +40,7 @@ import {
   planLook,
   planMoves,
   planName,
+  planOwnName,
   spokenText,
   withinLearnLimit,
   withinLimit,
@@ -64,6 +66,7 @@ import type {
   LearnExtensionLike,
   LearnLevelLike,
   LearnMovesLike,
+  LearnNameLike,
   LearnRef,
 } from './lib.ts';
 import { createRequester, redact } from './request.ts';
@@ -285,6 +288,56 @@ async function generateMoves(
   console.log(`Çağrı: ${request.calls()}.`);
 }
 
+/** Kendi adının harfi satırları (F8-E): ad yok, bütün harfler. */
+async function generateOwnName(
+  args: ReturnType<typeof parseArgs>,
+): Promise<void> {
+  const content = JSON.parse(
+    readFileSync(join(ROOT, 'content', 'learn-name.json'), 'utf8'),
+  ) as LearnNameLike;
+  const { jobs, copies } = planOwnName(ROOT, content, args, existsSync);
+  const dir = join(
+    ROOT,
+    'public/assets/audio',
+    content.lang,
+    'learn/name',
+    `age${content.age}`,
+  );
+  // Sınır koşular arasında toplamdır: var olan dosyalar harcanmış sayılır.
+  const existing = existsSync(dir)
+    ? readdirSync(dir).filter((f) => f.endsWith('.mp3')).length
+    : 0;
+  const request = webRequester(Math.max(0, OWN_NAME_MAX_CALLS - existing));
+  mkdirSync(dir, { recursive: true });
+  console.log(
+    `Model ${MODEL}, ses ${args.voice}, ${jobs.length} üretim, ${copies.length} kopya.`,
+  );
+  for (const [i, j] of jobs.entries()) {
+    if (i > 0) await setTimeout(REQUEST_GAP_MS);
+    toMp3(
+      await synth(
+        request,
+        j.text,
+        args.voice,
+        content.lang,
+        args.languageCode,
+        j.style,
+      ),
+      j.dest,
+    );
+    const sec = durationSec(j.dest);
+    if (sec > j.maxSeconds)
+      console.warn(`UYARI: ${j.id} süre sınırını aşıyor.`);
+    console.log(`yazıldı: ${j.dest} (${sec.toFixed(1)} sn)`);
+  }
+  // Ünlü kopyaları kaynaklarından sonra gelir.
+  for (const c of copies) {
+    copyFileSync(c.src, c.dest);
+    console.log(`kopyalandı: ${c.dest}`);
+  }
+  console.log(`Çağrı: ${request.calls()}.`);
+}
+
 /** "Bak!" / "Look!" (D-041): ad Gemini'ye gitmez. */
 async function generateLook(args: ReturnType<typeof parseArgs>): Promise<void> {
   const request = webRequester(LOOK_MAX_CALLS);
@@ -412,6 +465,7 @@ async function main(): Promise<void> {
   if (args.learn) return generateLearn(args);
   if (args.look) return generateLook(args);
   if (args.moves) return generateMoves(args);
+  if (args.ownName) return generateOwnName(args);
   const dir = join(ROOT, 'content');
   const items = contentItems(readdirSync(dir), (file) =>
     readFileSync(join(dir, file), 'utf8'),

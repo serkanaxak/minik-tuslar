@@ -306,3 +306,35 @@ describe('öğrenme yürütücüsü: hareket adımı', () => {
     runner.dispose();
   });
 });
+
+describe('öğrenme yürütücüsü: cevapsız soru', () => {
+  it('küsuratlı ses süresinde de 15 sn sonra devam edilir', async () => {
+    const level = getLearnLevel('colors', 3)!;
+    const script = learnScript(level, DEFAULT_SETTINGS);
+    let view = EMPTY_VIEW;
+    const runner = createLearnRunner({
+      topic: 'colors',
+      level,
+      script,
+      cooldownMs: 2000,
+      // Gerçek ses süresi tam milisaniye değildir
+      audio: {
+        playItem: async () => null,
+        playClips: async () => 3000.7,
+        stop: () => {},
+      },
+      isTouch: () => false,
+      onView: (v) => (view = v),
+      onBubble: () => {},
+    });
+    runner.setActive(true);
+    for (;;) {
+      runner.press({ source: 'other' });
+      await vi.advanceTimersByTimeAsync(4000);
+      if (view.mode) break;
+    }
+    await vi.advanceTimersByTimeAsync(16000);
+    expect(view.line).toBe(script.noAnswer.id);
+    runner.dispose();
+  });
+});

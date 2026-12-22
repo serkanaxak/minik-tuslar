@@ -166,7 +166,8 @@ export function createLearnRunner({
       if (mine !== token) return;
       state = {
         ...state,
-        holdUntil: ms === null ? undefined : Date.now() + ms,
+        // Tam ms: küsurat, 15 sn sayacını bir kıl payı erken çaldırıyordu.
+        holdUntil: ms === null ? undefined : Date.now() + Math.ceil(ms),
       };
       wait();
       // Harf yönergesi hedef saymaz: belirginleşen harf cevabı söylerdi.
@@ -189,11 +190,14 @@ export function createLearnRunner({
         const open = mode !== null || move !== null;
         show({ step, mode, arrow, moved: false, open, hints: 0 });
         const natural = stepSound(topic, step);
+        // Kendi adı sorusu dokunmatikte her konuda "harfe dokun" der
+        const ownInstruction =
+          mode === 'letterTouch' ? step.instruction : undefined;
         say(
           step.id,
           [step, ...(natural ? [{ naturalPath: natural }] : [])],
           mode
-            ? script.instructions[mode]
+            ? (ownInstruction ?? script.instructions[mode])
             : move
               ? script.moveInstructions[touch ? 'touch' : move.direction]
               : undefined,

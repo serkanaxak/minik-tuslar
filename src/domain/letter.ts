@@ -40,6 +40,24 @@ export function matchesLetter(input: KeyInput, target: string): boolean {
   return letter === target || (us !== undefined && letter === us);
 }
 
+/** Addan sorulabilen harfler: Ğ dışında Türkçe alfabe (D-055, D-056). */
+export const NAME_LETTERS: readonly string[] = [
+  ...'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ',
+];
+
+const HATS: Record<string, string> = { Â: 'A', Î: 'İ', Û: 'U' };
+
+/**
+ * Yazılı adın ilk harfi, Türkçe büyük harfle; sorulamayan harf (Q, rakam,
+ * simge, başka alfabe) ya da boş ad null.
+ */
+export function nameLetter(name: string): string | null {
+  const [first = ''] = name.normalize('NFC').trim();
+  const upper = first.toLocaleUpperCase('tr');
+  const letter = HATS[upper] ?? upper;
+  return NAME_LETTERS.includes(letter) ? letter : null;
+}
+
 /**
  * Harfe göre mod (D-023). Eşleşme yoksa null: çağıran "sıradaki" gibi davranır.
  * `cursors` yalnız öğe gerçekten gösterilirse saklanmalı.

@@ -3,6 +3,7 @@ import { preloadPlan } from './domain/settings';
 import { getLearnLevel } from './content/learn';
 import type { ProfileSettings } from './domain/settings';
 import { useSettings } from './storage/useSettings';
+import { useNameLetter } from './storage/useNameLetter';
 import { createWebPlayer } from './audio/player';
 import { Game } from './game/Game';
 import { Learn } from './game/Learn';
@@ -53,9 +54,12 @@ export function App() {
     markSeen,
   } = useSettings();
 
+  const { letter, nameLoaded } = useNameLetter();
+
   useEffect(() => {
     if (!loaded) return;
     const plan = preloadPlan(settings);
+    if (plan.pool.length > 0) void audio.holdClips(plan.pool);
     if (plan.audio.length > 0) void audio.preloadClips(plan.audio);
     for (const lang of plan.languages) void audio.preload(plan.entries, lang);
   }, [audio, loaded, settings]);
@@ -106,6 +110,8 @@ export function App() {
 
   const topic = settings.mode === 'learn' ? settings.learn.topic : null;
   const level = topic ? getLearnLevel(topic, settings.learn.age) : null;
+  // Ad yalnız 3 yaşta sırayı değiştirir: harfi değişince oyun baştan kurulur.
+  const ownLetter = level?.age === 3 ? letter : null;
   const screen = {
     audio,
     settings,
@@ -118,7 +124,8 @@ export function App() {
     <>
       {topic && level ? (
         <Learn
-          key={`${gameKey(settings)}|${round}`}
+          key={`${gameKey(settings)}|${ownLetter}|${round}`}
+          nameLetter={ownLetter}
           topic={topic}
           level={level}
           {...screen}
@@ -127,7 +134,7 @@ export function App() {
         <Game key={gameKey(settings)} {...screen} />
       )}
       {/* Saklanan ayar okunmadan başlatılırsa ilk öğe yanlış konudan gelirdi. */}
-      {phase === 'start' && loaded ? (
+      {phase === 'start' && loaded && nameLoaded ? (
         <StartScreen
           onStart={howToSeen ? start : () => setPhase('firstHowTo')}
           // Yeni cihazda ilk oyundan önce ayarlar kilitsiz (D-040).
