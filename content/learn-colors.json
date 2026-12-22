@@ -771,6 +771,97 @@
           ]
         }
       ]
+    },
+    {
+      "age": 3,
+      "lang": "tr",
+      "base": 2,
+      "instructionLetterTouch": {
+        "id": "instruction-letter-touch",
+        "text": "Ekrandaki harfe dokun."
+      },
+      "questions": {
+        "red": {
+          "id": "red-letter",
+          "letter": "Ç",
+          "other": "M",
+          "text": "{ad}, çilek Ç ile başlar. Ç tuşunu bulur musun?",
+          "yes": {
+            "id": "red-letter-yes",
+            "text": "Yaşasın, buldun! Ç, çilek!"
+          }
+        },
+        "orange": {
+          "id": "orange-letter",
+          "letter": "T",
+          "other": "O",
+          "text": "{ad}, top T ile başlar. T tuşunu bulur musun?",
+          "yes": {
+            "id": "orange-letter-yes",
+            "text": "Yaşasın, buldun! T, top!"
+          }
+        },
+        "yellow": {
+          "id": "yellow-letter",
+          "letter": "C",
+          "other": "K",
+          "text": "{ad}, civciv C ile başlar. C tuşunu bulur musun?",
+          "yes": {
+            "id": "yellow-letter-yes",
+            "text": "Yaşasın, buldun! C, civciv!"
+          }
+        },
+        "green": {
+          "id": "green-letter",
+          "letter": "K",
+          "other": "O",
+          "text": "{ad}, kurbağa K ile başlar. K tuşunu bulur musun?",
+          "yes": {
+            "id": "green-letter-yes",
+            "text": "Yaşasın, buldun! K, kurbağa!"
+          }
+        },
+        "blue": {
+          "id": "blue-letter",
+          "letter": "Y",
+          "other": "S",
+          "text": "{ad}, yunus Y ile başlar. Y tuşunu bulur musun?",
+          "yes": {
+            "id": "blue-letter-yes",
+            "text": "Yaşasın, buldun! Y, yunus!"
+          }
+        },
+        "purple": {
+          "id": "purple-letter",
+          "letter": "T",
+          "other": "O",
+          "text": "{ad}, tarak T ile başlar. T tuşunu bulur musun?",
+          "yes": {
+            "id": "purple-letter-yes",
+            "text": "Yaşasın, buldun! T, tarak!"
+          }
+        },
+        "pink": {
+          "id": "pink-letter",
+          "letter": "Ç",
+          "other": "L",
+          "text": "{ad}, çiçek Ç ile başlar. Ç tuşunu bulur musun?",
+          "yes": {
+            "id": "pink-letter-yes",
+            "text": "Yaşasın, buldun! Ç, çiçek!"
+          }
+        },
+        "brown": {
+          "id": "brown-letter",
+          "letter": "A",
+          "other": "O",
+          "text": "{ad}, at A ile başlar. A tuşunu bulur musun?",
+          "yes": {
+            "id": "brown-letter-yes",
+            "text": "Yaşasın, buldun! A, at!"
+          }
+        }
+      }
     }
   ]
 }

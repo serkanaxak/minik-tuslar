@@ -8,11 +8,12 @@ D-048, D-053: ayrı harf konusu; 3 yaşta önce birkaç harf. 29 harfin tamamı 
 - Alt konu = harf. Başlangıç grubu **A, B, K, M, T** (planlayıcı varsayımı, D-054; Serkan metin tablosuyla onaylar): her klavyede var, tanıdık sözcükleri çok, örnek görselleri repoda hazır.
 - Harf başına: harf tanıtımı → 5 örnek (tek satır: "Balık B ile başlar.") → harf bulma sorusu (F8-B yolu) → kısa özet. En az 5 örnek kuralı (D-045) korunur.
 - Aday sözcükler: A at, arı, araba, aslan, ayı · B balık, balon, balina, bisiklet, brokoli · K kedi, köpek, kuş, koyun, kelebek · M maymun, muz, metro, motosiklet, mandalina · T tavşan, tavuk, tren, tilki, tarak.
-- Okunuş: F8-B'de Serkan'ın dinleyip seçtiği biçim (harfin sesi ya da adı, D-053). Önce B harfi üretilir, dinlenir, sonra kalanlar.
+- Okunuş: harf geçen her satır iki biçimde (README "Harf okunuşu", D-057). Önce B harfi üretilir, dinlenir, sonra kalanlar.
 - Yeni görsel yalnız harf çizimi (özgün) gerekirse; örnekler var olan görseller.
+- Kendi adı sorusu (F8-E, D-055) bu konuda da aynı kuralla gelir; yeni metin ya da ses gerekmez.
 - Karışık sıra kuralı aynı: harf tanıtımı atlanır, örnekler iç içe.
 - Ayarlarda 5 harf + Karışık: var olan seçenek listesi yeter, yeni ızgara gerekmez.
-- ~47 Gemini çağrısı, yeniden denemeler dahil en çok 70 (konu başına 160 sınırı değişmez), ~1 gün. Boyut 4 MB sınırının altında.
+- ~47 satır, ~83 Gemini çağrısı (B, K, M, T iki biçim; A bir), en çok 110 (Serkan onayı 2026-12-22; konu başına 160 dosya sınırı değişmez), 1-2 gün. Boyut sınırı D-045.
 
 ## Sözleşmeler
 - `learn.topic` değeri `letters` olabilir; `docs/data-model.md` güncellenir. Eski sürüm bu değeri `colors`'a normalleştirir (var olan kural).
@@ -21,7 +22,7 @@ D-048, D-053: ayrı harf konusu; 3 yaşta önce birkaç harf. 29 harfin tamamı 
 
 ## Kabul ölçütleri
 1. Ayarlardan Harfler seçilir, seçilen harften başlar, sıradaki harfe geçer, sondan başa döner.
-2. İçerik testleri: harf başına ≥ 5 örnek, sözcüğün baş harfi, görsel ve lisans, her satırın sesi.
+2. İçerik testleri: harf başına ≥ 5 örnek, sözcüğün baş harfi, görsel ve lisans, her satırın sesi (harf geçenlerin iki biçimi).
 3. Serbest modda ve başlat ekranında değişiklik yok.
 4. Serkan harf grubunu, metin tablosunu ve sesleri onayladı.
 
@@ -31,4 +32,4 @@ D-048, D-053: ayrı harf konusu; 3 yaşta önce birkaç harf. 29 harfin tamamı 
 
 ## Dur ve sor
 - Serkan başka harf isterse (S, C gibi harflerde yeni görsel gerekir).
-- 70 çağrı aşılacaksa; 29 harf / 5 yaş işine Serkan demeden başlanmaz.
+- 110 çağrı aşılacaksa; 29 harf / 5 yaş işine Serkan demeden başlanmaz.

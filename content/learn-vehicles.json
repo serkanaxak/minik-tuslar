@@ -518,6 +518,67 @@
           ]
         }
       ]
+    },
+    {
+      "age": 3,
+      "lang": "tr",
+      "base": 2,
+      "instructionLetterTouch": {
+        "id": "instruction-letter-touch",
+        "text": "Ekrandaki harfe dokun."
+      },
+      "questions": {
+        "road": {
+          "id": "road-letter",
+          "letter": "A",
+          "other": "T",
+          "text": "{ad}, araba A ile başlar. A tuşunu bulur musun?",
+          "yes": {
+            "id": "road-letter-yes",
+            "text": "Yaşasın, buldun! A, araba!"
+          }
+        },
+        "rail": {
+          "id": "rail-letter",
+          "letter": "T",
+          "other": "O",
+          "text": "{ad}, tren T ile başlar. T tuşunu bulur musun?",
+          "yes": {
+            "id": "rail-letter-yes",
+            "text": "Yaşasın, buldun! T, tren!"
+          }
+        },
+        "air": {
+          "id": "air-letter",
+          "letter": "U",
+          "other": "K",
+          "text": "{ad}, uçak U ile başlar. U tuşunu bulur musun?",
+          "yes": {
+            "id": "air-letter-yes",
+            "text": "Yaşasın, buldun! U, uçak!"
+          }
+        },
+        "sea": {
+          "id": "sea-letter",
+          "letter": "G",
+          "other": "T",
+          "text": "{ad}, gemi G ile başlar. G tuşunu bulur musun?",
+          "yes": {
+            "id": "sea-letter-yes",
+            "text": "Yaşasın, buldun! G, gemi!"
+          }
+        },
+        "work": {
+          "id": "work-letter",
+          "letter": "K",
+          "other": "M",
+          "text": "{ad}, kepçe K ile başlar. K tuşunu bulur musun?",
+          "yes": {
+            "id": "work-letter-yes",
+            "text": "Yaşasın, buldun! K, kepçe!"
+          }
+        }
+      }
     }
   ]
 }

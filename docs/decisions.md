@@ -51,13 +51,29 @@
 **Gerekçe:** Uygun lisanslı hazır görsel yok; tarz tutarlı kalır, lisans riski olmaz.
 
 ### D-052 — Cevap yollarının biçimi (planlayıcı varsayımı, 2026-12-22)
-**Karar:** Klavye yarısı fiziksel yerle ayrılır (sol: 5/T/G/B ve solu; sağ: 6/Y/H/N ve sağı, oklar, Enter, sayı takımı); Boşluk ve Esc ikisi de değil. Yönerge söylenirken söz edilen hedef bir kez yavaşça belirginleşir; cevap yine ses bitince alınır (D-036). Yeşil hep evet, mavi hep hayır. 2 yaş soru dağılımı alt konu sırasıyla: yarılar, şekil, Boşluk/Enter, yarılar, üçgen, Boşluk/Enter. Dokunmatikte hep şekil (D-037).
+**Karar:** Klavye yarısı fiziksel yerle ayrılır (sol: 5/T/G/B ve solu; sağ: 6/Y/H/N ve sağı, oklar, Enter, sayı takımı); Boşluk ve Esc ikisi de değil. ControlLeft hiçbir yarıda değildir ve açık soruda/harekette basış sayılmaz (Windows'ta AltGr önce ControlLeft yollar). Yönerge söylenirken söz edilen hedef bir kez yavaşça belirginleşir; cevap yine ses bitince alınır (D-036). Yeşil hep evet, mavi hep hayır. 2 yaş soru dağılımı alt konu sırasıyla: yarılar, şekil, Boşluk/Enter, yarılar, üçgen, Boşluk/Enter. Dokunmatikte hep şekil (D-037).
 **Gerekçe:** D-048'i koda oturtur; 2 yaş sol/sağ sözcüğünü bilmez, görerek anlar. Ağırlık klavyede kalır.
 
-### D-053 — F8 cevapları (2026-12-22)
+### D-053 — F8 cevapları (2026-12-22; okunuş kısmı yerini aldı: D-057)
 **Karar (Serkan):** Üçgenli soruda evet yeşil üçgen, hayır mavi kare; iki yönerge metni onaylı (F8-A). 3 yaşta harf ekranda görünür ve harf bulma sorulur; 2 yaş anlatımı kalır, yalnız sorular değişir. Harf konusunda 3 yaşta önce birkaç harf, 29 harfin tamamı 5 yaş kısmında. Okunuşta önce harfin sesi ("b") denenir, iyi çıkmazsa harfin adı ("be"); Serkan ilk partiyi dinleyip seçer. Hareketler varsayılan açık, alt konu başına 1.
 **Gerekçe:** Serkan'ın F8 plan cevapları; plan onaylandı.
 
 ### D-054 — Başlangıç harfleri ve 5 yaş seviyesi (planlayıcı varsayımı, 2026-12-22)
 **Karar:** 3 yaş harf grubu A, B, K, M, T; harf başına ≥ 5 örnek (D-045). 5 yaş için 29 harf F8'de değildir; F9-A olarak bekletilir, Serkan demeden başlamaz.
 **Gerekçe:** Bu harfler her klavyede var, tanıdık sözcüklerinin görselleri hazır. Serkan 5 yaşın zamanını söylemedi; grubu metin tablosuyla onaylar.
+
+### D-055 — 3 yaşta kendi adından harf örneği (2026-12-22)
+**Karar (Serkan):** F8-B metin tablosu onaylandı. Çocuğun adı girilmişse 3 yaş harf sorularında kendi adından da örnek mutlaka verilir ve en az iki kez tekrarlanır.
+**Gerekçe:** Serkan'ın isteği; çocuk en çok kendi adının harfini tanır.
+
+### D-056 — Kendi adı sorusunun biçimi (planlayıcı varsayımı, 2026-12-22)
+**Karar:** Ayrı iş (F8-E). "En az iki kez" = konunun her turunda, ilk oynanan bölümde 2 soru; dört konuda da. Harf yazılı adın ilk harfinden cihazda bulunur (Ğ dışında 28 harf; Q, W, X ve harf olmayanda soru yok). Ad D-036'daki gibi cümleden önce kayıttan çalar, yoksa cümle adsız çalar; ad ekrana yazılmaz. Ses istekleri addan ve harften bağımsızdır (D-043 gibi).
+**Gerekçe:** İlk bölümde olunca kısa oyunda da iki kez duyulur; harfe özel istek adın harfini sunucuya söylerdi.
+
+### D-057 — İki harf okunuşu, yeni ses sınırı, F8-E metinleri (2026-12-22)
+**Karar (Serkan):** Harf satırları iki biçimde de üretilir ve ebeveyn ayarından seçilir: varsayılan harfin adı ("ke"), seçenek kısa sesi ("k"). F8-B Gemini sınırı 120. F8-E'nin iki metni ve turda 2 kez sorulması onaylandı; ad cihazdaki kayıttan çalar, cihazdan çıkmaz.
+**Gerekçe:** Serkan 4 deneme satırını (kısa sesle) dinledi; ad biçimi henüz üretilmedi. D-053'teki "birini dene, seç" kuralının yerine geçer.
+
+### D-058 — Okunuş ayarı ve ses yolu (planlayıcı varsayımı, 2026-12-22)
+**Karar:** `learn.letterSound`: `"name" | "sound"`, eksik/geçersiz → `"name"`. Ad biçimi D-032 yolunda, kısa ses aynı dizinde `<satır>-sound.mp3`. Ünlüler bir kez üretilip kopyalanır; yalnız seçili biçim önyüklenir. Çağrı sınırı: F8-E 70, F8-C 110 (Serkan 2026-12-22 onayladı).
+**Gerekçe:** Varsayılan biçim var olan yolu değiştirmez; ünlünün adı ve sesi aynıdır.

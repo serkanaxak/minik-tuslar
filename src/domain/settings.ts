@@ -19,6 +19,8 @@ export interface LearnSettings {
   onEnd: 'next' | 'stop';
   /** İsteğe bağlı hareket adımları (D-048, D-053) */
   moves: boolean;
+  /** 3 yaşta harfin okunuşu: adı ("ke") ya da kısa sesi ("k") (D-058) */
+  letterSound: 'name' | 'sound';
 }
 
 export interface ProfileSettings {
@@ -57,6 +59,7 @@ export const DEFAULT_SETTINGS: ProfileSettings = {
     age: 2,
     onEnd: 'next',
     moves: true,
+    letterSound: 'name',
   },
 };
 
@@ -108,7 +111,8 @@ function normalizeLearn(raw: unknown): LearnSettings {
   // Anlatımı olan konular
   const topic = oneOf(r.topic, Object.keys(LEARN) as TopicId[], d.topic);
   const ages = (LEARN[topic] ?? []).map((l) => l.age);
-  const age = oneOf(r.age, ages, d.age);
+  // Konuda o yaş yoksa var olan ilk yaş
+  const age = oneOf(r.age, ages, ages[0] ?? d.age);
   const level = getLearnLevel(topic, age);
   const subtopic =
     typeof r.subtopic === 'string' &&
@@ -121,7 +125,12 @@ function normalizeLearn(raw: unknown): LearnSettings {
     d.onEnd,
   );
   const moves = oneOf(r.moves, [true, false], d.moves);
-  return { topic, subtopic, age, onEnd, moves };
+  const letterSound = oneOf<LearnSettings['letterSound']>(
+    r.letterSound,
+    ['name', 'sound'],
+    d.letterSound,
+  );
+  return { topic, subtopic, age, onEnd, moves, letterSound };
 }
 
 export interface PlaylistEntry {

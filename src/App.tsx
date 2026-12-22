@@ -30,8 +30,8 @@ type Phase =
 
 /** Ebeveynin seçtikleri değişince oyun baştan kurulur. */
 function gameKey(s: ProfileSettings): string {
-  const { topic, subtopic, age, onEnd } = s.learn;
-  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}|${topic}|${subtopic}|${age}|${onEnd}`;
+  const { topic, subtopic, age, onEnd, moves, letterSound } = s.learn;
+  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}|${topic}|${subtopic}|${age}|${onEnd}|${moves}|${letterSound}`;
 }
 
 export function App() {

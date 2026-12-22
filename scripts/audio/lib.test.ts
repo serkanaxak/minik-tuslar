@@ -24,6 +24,7 @@ import {
   planJobs,
   planLearn,
   planLearnCopies,
+  sayLetters,
   planLook,
   planMoves,
   planName,
@@ -32,6 +33,7 @@ import {
   withinLearnLimit,
   withinLimit,
 } from './lib.ts';
+import type { LearnExtensionLike } from './lib.ts';
 
 describe('ses üretim betiği (saf parçalar)', () => {
   it('çıktı yolu', () => {
@@ -447,5 +449,127 @@ describe('hareket sesleri (F8-D)', () => {
       text: 'İnstruction-up.',
       dest: '/r/public/assets/audio/tr/learn/moves/instruction-up.mp3',
     });
+  });
+});
+
+describe('3 yaş harf satırları (F8-B)', () => {
+  const read = (topic: string) =>
+    (
+      JSON.parse(
+        readFileSync(
+          new URL(`../../content/learn-${topic}.json`, import.meta.url),
+          'utf8',
+        ),
+      ) as { levels: LearnExtensionLike[] }
+    ).levels[1]!;
+  const opts = { only: null, force: false, subtopic: null };
+  const none = () => false;
+
+  it('yalnız yeni satırlar üretilir: yönerge, soru, karşılık', () => {
+    const jobs = planLearn('/r', 'colors', read('colors'), opts, none);
+    expect(jobs).toHaveLength(17);
+    for (const j of jobs) {
+      expect(j.dest).toContain('/learn/colors/age3/');
+      expect(j.text).not.toMatch(/[{}]/);
+    }
+  });
+
+  it('dört konuda toplam 50 çağrı: ortak yönerge kopyalanır', () => {
+    const ref = { topic: 'colors', level: read('colors') };
+    const exists = (p: string) =>
+      p.endsWith('/colors/age3/instruction-letter-touch.mp3');
+    const total = ['colors', 'animals', 'vehicles', 'numbers'].reduce(
+      (n, topic) =>
+        n +
+        planLearn('/r', topic, read(topic), { ...opts, ref }, exists).length,
+      0,
+    );
+    // colors'un yönergesi burada var sayılır: ilk koşuda o da 1 çağrı
+    expect(total + 1).toBe(50);
+    const shared = planLearn(
+      '/r',
+      'animals',
+      read('animals'),
+      { ...opts, ref },
+      exists,
+    );
+    expect(shared.map((j) => j.id)).not.toContain('instruction-letter-touch');
+    expect(
+      planLearnCopies(
+        '/r',
+        'animals',
+        read('animals'),
+        { ...opts, ref },
+        exists,
+      ).map((c) => c.id),
+    ).toEqual(['instruction-letter-touch']);
+  });
+
+  it('harfin sesi: küçük harf ve ton eki; harfin adı: "ke"', () => {
+    const text = 'Kedi K ile başlar. K tuşunu bulur musun?';
+    const sound = sayLetters(text, 'sound');
+    expect(sound.text).toBe('Kedi k ile başlar. k tuşunu bulur musun?');
+    expect(sound.style).toContain('"k" harfini adıyla değil, kısa sesiyle');
+    expect(sayLetters(text, 'name')).toEqual({
+      text: 'Kedi ke ile başlar. Ke tuşunu bulur musun?',
+      style: '',
+    });
+    expect(sayLetters('Yaşasın, buldun! B, balık!', 'name').text).toBe(
+      'Yaşasın, buldun! Be, balık!',
+    );
+    // ünlü ve rakam olduğu gibi
+    expect(sayLetters('Araba A ile başlar. 3 tuşu.', 'sound')).toEqual({
+      text: 'Araba A ile başlar. 3 tuşu.',
+      style: '',
+    });
+  });
+
+  it('kısa ses -sound yoluna; ünlü ad dosyasından çağrısız kopyalanır', () => {
+    const sound = { ...opts, letterAs: 'sound' as const };
+    const dir = '/r/public/assets/audio/tr/learn/colors/age3';
+    const have = (p: string) =>
+      p === `${dir}/brown-letter.mp3` || p === `${dir}/red-letter.mp3`;
+    const jobs = planLearn('/r', 'colors', read('colors'), sound, have);
+    const dests = jobs.map((j) => j.dest);
+    expect(dests).toContain(`${dir}/red-letter-sound.mp3`);
+    expect(dests).not.toContain(`${dir}/brown-letter-sound.mp3`);
+    // harfsiz satır tek dosya
+    expect(dests).toContain(`${dir}/instruction-letter-touch.mp3`);
+    expect(
+      planLearnCopies('/r', 'colors', read('colors'), sound, have),
+    ).toEqual([
+      {
+        id: 'brown-letter',
+        src: `${dir}/brown-letter.mp3`,
+        dest: `${dir}/brown-letter-sound.mp3`,
+      },
+    ]);
+  });
+
+  it('iki biçim toplam 80 çağrı', () => {
+    const made = new Set<string>();
+    const exists = (p: string) => made.has(p);
+    const ref = { topic: 'colors', level: read('colors') };
+    let calls = 0;
+    for (const letterAs of ['name', 'sound'] as const) {
+      for (const topic of ['colors', 'animals', 'vehicles', 'numbers']) {
+        const o = { ...opts, ref, letterAs };
+        const level = read(topic);
+        for (const c of planLearnCopies('/r', topic, level, o, exists)) {
+          made.add(c.dest);
+        }
+        for (const j of planLearn('/r', topic, level, o, exists)) {
+          made.add(j.dest);
+          calls++;
+        }
+      }
+    }
+    expect(calls).toBe(80);
+  });
+
+  it('--letter-as sound|name', () => {
+    expect(parseArgs([]).letterAs).toBe('name');
+    expect(parseArgs(['--letter-as', 'sound']).letterAs).toBe('sound');
+    expect(() => parseArgs(['--letter-as', 'x'])).toThrow();
   });
 });

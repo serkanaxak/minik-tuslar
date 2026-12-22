@@ -12,6 +12,10 @@ import type { TopicId } from './index';
 export interface LearnText {
   id: string;
   text: string;
+  /** Üst seviyenin miras aldığı satır: sesi bu yaşın dizinindedir */
+  audioAge?: number;
+  /** Tek başına harf söylenir: iki okunuşun ayrı ses dosyası var (D-058) */
+  letterLine?: true;
 }
 
 export interface LearnLine extends LearnText {
@@ -20,8 +24,9 @@ export interface LearnLine extends LearnText {
 }
 
 /**
- * Cevap yolları (D-037, D-052). `onScreen`: seçim ekrandaki şekillerle (fare ya
- * da dokunma); değilse klavyeyle, çizimler yalnız gösterir.
+ * Cevap yolları (D-037, D-052, D-053). `onScreen`: seçim ekrandakilerle (fare ya
+ * da dokunma); değilse klavyeyle, ekrandakiler yalnız gösterir. Harf yollarında
+ * çizim yok: harf metin olarak çizilir.
  */
 export const ANSWER_PATHS = {
   shapes: {
@@ -44,6 +49,10 @@ export const ANSWER_PATHS = {
     yes: 'assets/img/learn/keys-left.svg',
     no: 'assets/img/learn/keys-right.svg',
   },
+  /** Harf ya da rakam tuşu */
+  letter: { onScreen: false, yes: null, no: null },
+  /** Dokunmatikte iki büyük harf */
+  letterTouch: { onScreen: true, yes: null, no: null },
 } as const;
 
 export type AnswerMode = keyof typeof ANSWER_PATHS;
@@ -58,12 +67,24 @@ export interface StepExtras {
   sound?: true;
 }
 
+/** Evet/hayır sorusunun cevap yolları */
+export type YesNoMode = Exclude<AnswerMode, 'letter' | 'letterTouch'>;
+
+export type Question =
+  | { kind: 'question'; answer: YesNoMode; yes: LearnText; no: LearnText }
+  | {
+      kind: 'question';
+      answer: 'letter';
+      /** Sorulan büyük harf ya da rakam */
+      letter: string;
+      /** Dokunmatikte yanındaki, farklı görünen harf */
+      other: string;
+      yes: LearnText;
+    };
+
 export type LearnStep = LearnLine &
   StepExtras &
-  (
-    | { kind: 'subject' | 'name' | 'fact' | 'recap' }
-    | { kind: 'question'; answer: AnswerMode; yes: LearnText; no: LearnText }
-  );
+  ({ kind: 'subject' | 'name' | 'fact' | 'recap' } | Question);
 
 export interface LearnSubtopic {
   /** Konudaki öğe id'si ya da grup id'si (ASCII, öğe id'leriyle çakışmaz) */
@@ -82,6 +103,8 @@ export interface LearnLevel {
   instructionKeys: LearnText;
   instructionTriangle: LearnText;
   instructionHalves: LearnText;
+  /** Yalnız harf soruları olan seviyede */
+  instructionLetterTouch?: LearnText;
   noAnswer: LearnText;
   outro: LearnLine;
   subtopics: readonly LearnSubtopic[];
@@ -115,11 +138,93 @@ export const ARROW_PATHS: Record<MoveDirection, string> = {
   down: 'assets/img/learn/key-down.svg',
 };
 
+/** Alt konunun harf sorusu; `image` yoksa temel sorunun örneğinde sorulur */
+export interface LetterQuestion extends LearnText {
+  letter: string;
+  other: string;
+  image?: string;
+  yes: LearnText;
+}
+
+/** Temel yaşın üstüne yalnız soruları değiştiren seviye (D-053). */
+export interface LevelExtension {
+  age: number;
+  lang: 'tr' | 'en';
+  base: number;
+  instructionLetterTouch: LearnText;
+  /** alt konu id → soru */
+  questions: Record<string, LetterQuestion>;
+}
+
+/** Tek başına duran büyük harf ("K tuşunu"); rakam sayılmaz */
+const LONE_LETTER = /(?<!\p{L})\p{Lu}(?![\p{L}'’])/u;
+
+/** Yalnız bu seviyenin kendi satırları işaretlenir, miras alınanlar değil. */
+const marked = <T extends LearnText>(line: T): T =>
+  LONE_LETTER.test(line.text) ? { ...line, letterLine: true } : line;
+
+/** Temel satırlar kopyalanmaz: kendi seslerini (`audioAge`) kullanır. */
+function extendLevel(base: LearnLevel, ext: LevelExtension): LearnLevel {
+  const inherit = <T extends LearnText>(line: T): T => ({
+    ...line,
+    audioAge: base.age,
+  });
+  return {
+    age: ext.age,
+    lang: ext.lang,
+    intro: inherit(base.intro),
+    instructionShapes: inherit(base.instructionShapes),
+    instructionKeys: inherit(base.instructionKeys),
+    instructionTriangle: inherit(base.instructionTriangle),
+    instructionHalves: inherit(base.instructionHalves),
+    instructionLetterTouch: ext.instructionLetterTouch,
+    noAnswer: inherit(base.noAnswer),
+    outro: inherit(base.outro),
+    subtopics: base.subtopics.map((sub) => {
+      const own = ext.questions[sub.id];
+      if (!own) return { ...sub, steps: sub.steps.map(inherit) };
+      const old = sub.steps.find((s) => s.kind === 'question')!;
+      const { image = old.image, ...question } = own;
+      const steps: LearnStep[] = sub.steps
+        .filter((s) => s !== old)
+        .map(inherit);
+      // Grup simgesi (tanıtım, özet) aynı görseli taşıyabilir: bilgi satırı aranır
+      const after = steps.findLastIndex(
+        (s) => s.kind === 'fact' && s.image === image,
+      );
+      steps.splice(after + 1, 0, {
+        ...marked(question),
+        yes: marked(question.yes),
+        kind: 'question',
+        answer: 'letter',
+        image,
+        ...(old.count ? { count: old.count } : {}),
+      });
+      return { ...sub, steps };
+    }),
+  };
+}
+
+function levelsOf(file: { levels: unknown[] }): LearnLevel[] {
+  const out: LearnLevel[] = [];
+  for (const raw of file.levels as (LearnLevel | LevelExtension)[]) {
+    out.push(
+      'base' in raw
+        ? extendLevel(
+            out.find((l) => l.age === raw.base)!,
+            raw,
+          )
+        : raw,
+    );
+  }
+  return out;
+}
+
 export const LEARN: Partial<Record<TopicId, readonly LearnLevel[]>> = {
-  animals: animals.levels as LearnLevel[],
-  colors: colors.levels as LearnLevel[],
-  vehicles: vehicles.levels as LearnLevel[],
-  numbers: numbers.levels as LearnLevel[],
+  animals: levelsOf(animals),
+  colors: levelsOf(colors),
+  vehicles: levelsOf(vehicles),
+  numbers: levelsOf(numbers),
 };
 
 export function getLearnLevel(topic: TopicId, age: number): LearnLevel | null {

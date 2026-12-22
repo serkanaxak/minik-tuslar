@@ -22,15 +22,8 @@ import type { View } from './learnRunner';
 
 const TOUCH_QUERY = '(pointer: coarse) and (hover: none)';
 
-type Props = Parameters<typeof LearnGame>[0];
-
-/** Hareket ayarı App'in oyun anahtarında yok: değişince oyun burada yeniden kurulur. */
-export function Learn(props: Props) {
-  return <LearnGame key={String(props.settings.learn.moves)} {...props} />;
-}
-
 /** Öğrenme modu (D-031..D-037): kurallar `domain/learn`, burada yalnız ekran. */
-function LearnGame({
+export function Learn({
   topic,
   level,
   settings,
@@ -120,7 +113,7 @@ function LearnGame({
       e.preventDefault();
       activityRef.current?.({ key: e.key });
       if (e.repeat) return;
-      runner.press({ source: 'key', code: e.code });
+      runner.press({ source: 'key', code: e.code, key: e.key });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -145,6 +138,8 @@ function LearnGame({
   const { step, mode, arrow, speaking } = view;
   const direction = step?.kind === 'move' ? step.direction : null;
   const tone = step ? tones.get(step.id) : undefined;
+  const question =
+    step?.kind === 'question' && step.answer === 'letter' ? step : null;
   // Bir arada çizilenler: grubun örnekleri (D-047) ya da sayım (D-044).
   const count = step?.count ?? 1;
   const pictures =
@@ -200,7 +195,16 @@ function LearnGame({
           <div className="shape" aria-hidden="true" />
         )}
       </div>
-      {mode ? (
+      {mode && question && (mode === 'letter' || mode === 'letterTouch') ? (
+        <LetterTargets
+          letter={question.letter}
+          other={question.other}
+          touch={mode === 'letterTouch'}
+          hints={view.hints}
+          className={`targets${speaking ? ' targets-waiting' : ''}${view.open ? '' : ' targets-closed'}`}
+          onPress={(e, answer) => press(e, { source: 'shape', answer })}
+        />
+      ) : mode && mode !== 'letter' && mode !== 'letterTouch' ? (
         <div
           className={`targets${speaking ? ' targets-waiting' : ''}${view.open ? '' : ' targets-closed'}`}
           data-testid="targets"
@@ -294,5 +298,70 @@ function LearnGame({
       />
       {active && onCornerHold ? <Corner onHold={onCornerHold} /> : null}
     </main>
+  );
+}
+
+/**
+ * Harf sorusu (D-053): masaüstünde sorulan harf yalnız gösterilir, dokunmatikte
+ * iki harften seçilir (sıra alfabetik: doğru harf hep aynı yanda durmaz). İpucu
+ * parlaması sorulan harftedir.
+ */
+function LetterTargets({
+  letter,
+  other,
+  touch,
+  hints,
+  className,
+  onPress,
+}: {
+  letter: string;
+  other: string;
+  touch: boolean;
+  hints: number;
+  className: string;
+  onPress: (e: React.PointerEvent, answer: 'yes' | 'no') => void;
+}) {
+  const shown = touch
+    ? [letter, other].sort((a, b) => a.localeCompare(b, 'tr'))
+    : [letter];
+  return (
+    <div
+      className={className}
+      data-testid="targets"
+      data-mode={touch ? 'letterTouch' : 'letter'}
+    >
+      {shown.map((char) => {
+        const answer = char === letter ? 'yes' : 'no';
+        const content = (
+          <>
+            {hints > 0 && answer === 'yes' ? (
+              <span key={hints} className="target-glow" />
+            ) : null}
+            <span className="target-letter">{char}</span>
+          </>
+        );
+        return touch ? (
+          <button
+            key={char}
+            type="button"
+            tabIndex={-1}
+            className="target"
+            data-testid={`target-${answer}`}
+            aria-label={char}
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              onPress(e, answer);
+            }}
+          >
+            {content}
+          </button>
+        ) : (
+          // Tuş gibi: harfe dokunulmaz, basış sahneye gider.
+          <span key={char} className="target" data-testid={`target-${answer}`}>
+            {content}
+          </span>
+        );
+      })}
+    </div>
   );
 }

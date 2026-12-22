@@ -9,7 +9,9 @@ import type {
   LearnStep,
   LearnText,
   MoveDirection,
+  Question,
 } from '../content/learn';
+import { matchesLetter } from './letter';
 import { MAX_COOLDOWN_MS } from './settings';
 import type { ProfileSettings } from './settings';
 
@@ -25,12 +27,7 @@ export type ScriptStep = LearnLine &
     path?: string;
   } & (
     | { kind: 'intro' | 'outro' | 'subject' | 'name' | 'fact' | 'recap' }
-    | {
-        kind: 'question';
-        answer: AnswerMode;
-        yes: LearnText;
-        no: LearnText;
-      }
+    | Question
     | { kind: 'move'; direction: MoveDirection; done: SpokenLine }
   );
 
@@ -44,7 +41,9 @@ export interface LearnScript {
   onEnd: 'next' | 'stop';
   outro: ScriptStep;
   noAnswer: LearnText;
-  instructions: Record<AnswerMode, LearnText>;
+  letterSound: ProfileSettings['learn']['letterSound'];
+  /** `letter` yolunda yönerge yok: soru zaten "K tuşunu" der */
+  instructions: Partial<Record<AnswerMode, LearnText>>;
   /** Sırayla dönen hareketler; ayar kapalıyken boş */
   moves: readonly MoveStep[];
   moveInstructions: Record<MoveDirection | 'touch', SpokenLine>;
@@ -95,7 +94,7 @@ function mixedRounds(level: LearnLevel): LearnStep[][] {
   const parts = level.subtopics.map((s) => exampleUnits(s.steps));
   const rounds = Math.max(0, ...parts.map((units) => units.length));
   return Array.from({ length: rounds }, (_, k) =>
-    parts.flatMap((units) => (units[k] ?? []).flat()),
+    parts.flatMap((units) => units[k] ?? []),
   );
 }
 
@@ -122,7 +121,7 @@ export function learnScript(
   level: LearnLevel,
   settings: Pick<ProfileSettings, 'learn'>,
 ): LearnScript {
-  const { subtopic, onEnd } = settings.learn;
+  const { subtopic, onEnd, letterSound } = settings.learn;
   const at = level.subtopics.findIndex((s) => s.id === subtopic);
   // Bölümler: karışıkta tur, değilse alt konu; her birinin ardından bir hareket
   let sections: readonly (readonly LearnStep[])[];
@@ -147,11 +146,13 @@ export function learnScript(
     onEnd,
     outro: { ...level.outro, kind: 'outro' },
     noAnswer: level.noAnswer,
+    letterSound,
     instructions: {
       shapes: level.instructionShapes,
       keys: level.instructionKeys,
       triangle: level.instructionTriangle,
       halves: level.instructionHalves,
+      letterTouch: level.instructionLetterTouch,
     },
     moves,
     moveInstructions: {
@@ -181,8 +182,8 @@ export interface LearnState {
 export const INITIAL_LEARN_STATE: LearnState = { index: null, shownAt: null };
 
 export interface LearnInput {
-  /** `done`: açık hareketin oku */
-  kind: 'yes' | 'no' | 'done' | 'other';
+  /** `done`: açık hareketin oku; `ignored`: açık soruda/harekette sayılmaz */
+  kind: 'yes' | 'no' | 'done' | 'other' | 'ignored';
 }
 
 export type LearnEffect =
@@ -231,6 +232,7 @@ export function learnPress(
   if (holding(state, now, settings)) return bubble;
 
   if (state.move) {
+    if (input.kind === 'ignored') return bubble;
     if (input.kind === 'done') {
       return {
         state: settled(state, now),
@@ -248,15 +250,21 @@ export function learnPress(
 
   const current = state.index === null ? null : script.steps[state.index];
   if (state.question && current?.kind === 'question') {
+    if (input.kind === 'ignored') return bubble;
     if (input.kind === 'yes' || input.kind === 'no') {
-      return {
-        state: settled(state, now),
-        effect: {
-          type: 'answer',
-          which: input.kind,
-          line: current[input.kind],
-        },
-      };
+      // Harf sorusunda "hayır" yanıtı yok (D-053): yalnız `yes` gelir.
+      const line =
+        input.kind === 'yes'
+          ? current.yes
+          : current.answer !== 'letter'
+            ? current.no
+            : null;
+      if (line) {
+        return {
+          state: settled(state, now),
+          effect: { type: 'answer', which: input.kind, line },
+        };
+      }
     }
     const others = state.question.others + 1;
     if (others >= MAX_OTHER_PRESSES) {
@@ -351,14 +359,16 @@ export function learnTick(
   };
 }
 
-/** D-037: dokunmatikte hep şekil; ekranda seçilen yol (üçgen) aynı kalır. */
+/**
+ * D-037: dokunmatikte hep ekranda seçim: harf sorusunda iki harf, klavye
+ * sorusunda şekil; ekranda seçilen yol (üçgen) aynı kalır.
+ */
 export function answerMode(
   question: { answer: AnswerMode },
   touch: boolean,
 ): AnswerMode {
-  return touch && !ANSWER_PATHS[question.answer].onScreen
-    ? 'shapes'
-    : question.answer;
+  if (!touch || ANSWER_PATHS[question.answer].onScreen) return question.answer;
+  return question.answer === 'letter' ? 'letterTouch' : 'shapes';
 }
 
 /**
@@ -378,16 +388,33 @@ export function keySide(code: string): 'left' | 'right' | null {
 
 export type RawPress =
   | { source: 'shape'; answer: 'yes' | 'no' }
-  | { source: 'key'; code: string }
+  /** `key`: `KeyboardEvent.key`, harf sorusu için */
+  | { source: 'key'; code: string; key?: string }
   /** Dokunmatikte ekrandaki ok düğmesi */
   | { source: 'arrow' }
   | { source: 'other' };
 
-export function inputKind(mode: AnswerMode, raw: RawPress): LearnInput {
+/**
+ * Windows'ta AltGr önce ControlLeft yollar (D-052): tek basış iki kez
+ * sayılmasın diye ControlLeft açık soruda/harekette sayılmaz.
+ */
+const isAltGrPrefix = (raw: RawPress) =>
+  raw.source === 'key' && raw.code === 'ControlLeft';
+
+export function inputKind(
+  mode: AnswerMode,
+  raw: RawPress,
+  letter = '',
+): LearnInput {
+  if (isAltGrPrefix(raw)) return { kind: 'ignored' };
   if (ANSWER_PATHS[mode].onScreen) {
     return { kind: raw.source === 'shape' ? raw.answer : 'other' };
   }
   if (raw.source !== 'key') return { kind: 'other' };
+  if (mode === 'letter') {
+    const found = matchesLetter({ key: raw.key ?? '', code: raw.code }, letter);
+    return { kind: found ? 'yes' : 'other' };
+  }
   if (mode === 'halves') {
     const side = keySide(raw.code);
     if (side) return { kind: side === 'left' ? 'yes' : 'no' };
@@ -404,6 +431,7 @@ export function moveInputKind(
   direction: MoveDirection,
   raw: RawPress,
 ): LearnInput {
+  if (isAltGrPrefix(raw)) return { kind: 'ignored' };
   const code = direction === 'up' ? 'ArrowUp' : 'ArrowDown';
   const done =
     raw.source === 'arrow' || (raw.source === 'key' && raw.code === code);
@@ -424,6 +452,22 @@ export function learnClipPath(
   lineId: string,
 ): string {
   return `assets/audio/${lang}/learn/${topic}/age${age}/${lineId}.mp3`;
+}
+
+/** Konu satırının sesi: miras alınan yaş ve seçili harf okunuşu (D-058). */
+export function lineClipPath(
+  topic: TopicId,
+  level: Pick<LearnLevel, 'lang' | 'age'>,
+  line: LearnText,
+  letterSound: LearnScript['letterSound'],
+): string {
+  const suffix = line.letterLine && letterSound === 'sound' ? '-sound' : '';
+  return learnClipPath(
+    level.lang,
+    topic,
+    line.audioAge ?? level.age,
+    `${line.id}${suffix}`,
+  );
 }
 
 /**
@@ -447,8 +491,8 @@ export function learnPreload(
 ): { images: string[]; audio: string[] } {
   const images: string[] = [];
   const audio: string[] = [];
-  const clip = (id: string) =>
-    audio.push(learnClipPath(level.lang, topic, level.age, id));
+  const clip = (line: LearnText) =>
+    audio.push(lineClipPath(topic, level, line, script.letterSound));
   const playMove = (move: MoveStep) => {
     images.push(move.image, ARROW_PATHS[move.direction]);
     const { touch } = script.moveInstructions;
@@ -459,19 +503,21 @@ export function learnPreload(
   const play = (step: ScriptStep) => {
     if (step.kind === 'move') return playMove(step);
     images.push(step.image, ...(step.group ?? []));
-    clip(step.id);
+    clip(step);
     const natural = stepSound(topic, step);
     if (natural) audio.push(natural);
     if (step.kind !== 'question') return;
     // Dokunmatikte klavye soruları şekille sorulur (D-037)
     for (const touch of [false, true]) {
       const mode = answerMode(step, touch);
-      images.push(ANSWER_PATHS[mode].yes, ANSWER_PATHS[mode].no);
-      clip(script.instructions[mode].id);
+      const { yes, no } = ANSWER_PATHS[mode];
+      if (yes && no) images.push(yes, no);
+      const instruction = script.instructions[mode];
+      if (instruction) clip(instruction);
     }
-    clip(step.yes.id);
-    clip(step.no.id);
-    if (!noAnswerDone) clip(script.noAnswer.id);
+    clip(step.yes);
+    if (step.answer !== 'letter') clip(step.no);
+    if (!noAnswerDone) clip(script.noAnswer);
     noAnswerDone = true;
   };
   script.steps.forEach(play);

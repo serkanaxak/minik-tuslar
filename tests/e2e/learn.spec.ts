@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { devices, expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import sharp from 'sharp';
 import { NO_LOCK, firstPlay, storedSettings } from './helpers';
 import type { Choice } from './helpers';
 
@@ -102,6 +103,45 @@ async function openParent(page: Page) {
   await page.keyboard.press('Enter');
 }
 
+/**
+ * İpucu parlaması gerçekten görünüyor mu: tepe anında durdurulup parlamalı ve
+ * parlamasız ekran karşılaştırılır (öğenin var olması yetmez: kart örtebilir).
+ */
+async function expectGlowVisible(page: Page) {
+  const target = page.getByTestId('target-yes');
+  // Soluk hâlden dönüş (CSS geçişi) bitmeden ölçülmez.
+  await expect(target).toHaveCSS('opacity', '1');
+  const glow = target.locator('.target-glow');
+  await glow.evaluate((el) =>
+    el.getAnimations().forEach((a) => {
+      a.pause();
+      a.currentTime = 800;
+    }),
+  );
+  const box = (await target.boundingBox())!;
+  const clip = {
+    x: box.x - 24,
+    y: box.y - 24,
+    width: box.width + 48,
+    height: box.height + 40,
+  };
+  const pixels = async () =>
+    sharp(await page.screenshot({ clip }))
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+  const lit = await pixels();
+  await glow.evaluate((el) => (el.style.visibility = 'hidden'));
+  const plain = await pixels();
+  await glow.evaluate((el) => (el.style.visibility = ''));
+  let changed = 0;
+  for (let i = 0; i < lit.length; i += 3) {
+    const diff = [0, 1, 2].map((c) => Math.abs(lit[i + c]! - plain[i + c]!));
+    if (Math.max(...diff) >= 40) changed++;
+  }
+  expect(changed).toBeGreaterThan(1000);
+}
+
 const blockAudio = (page: Page) =>
   page.route('**/*.mp3', (route) => route.abort());
 
@@ -111,6 +151,8 @@ test('anlatıcı konuşurken baloncuk; şekil sorusu; istekler aynı origin', as
   const urls: string[] = [];
   page.on('request', (r) => urls.push(r.url()));
   await setupLearn(page, 'turuncu');
+  // Gerçek zaman akarsa anlatım ya da baloncuk yük altında bitebilir.
+  await page.clock.pauseAt(60_000);
 
   await page.keyboard.press('a');
   await expect(item(page)).toHaveAttribute('data-step-id', 'intro');
@@ -444,6 +486,103 @@ test('hareket ayardan kapatılınca hiç gelmez', async ({ page }) => {
     learn: { moves: false },
   });
   await walkTo(page, ['intro', ...stepIds('yellow'), stepIds('green')[0]!]);
+});
+
+/** 3 yaş: aynı satırlar, sorunun yerinde harf sorusu (F8-B). */
+const letterSteps = (color: string) => {
+  const ids = stepIds(color);
+  return ids.slice(0, ids.indexOf(`${color}-question`));
+};
+const AGE_3: Choice = ['radio', '3 yaş'];
+
+async function setupLetters(page: Page, label: string) {
+  await page.goto('/');
+  await firstPlay(page, [['radio', 'Öğrenme'], ['radio', label], AGE_3]);
+  expect(await storedSettings(page)).toMatchObject({ learn: { age: 3 } });
+}
+
+test('3 yaş: başka tuş yalnız ipucu, ABD klavyesinde C "Ç" sorusunu geçer', async ({
+  page,
+}) => {
+  await blockAudio(page);
+  await setupLetters(page, 'kırmızı');
+  await walkTo(page, ['intro', ...letterSteps('red'), 'red-letter']);
+  const targets = page.getByTestId('targets');
+  await expect(targets).toHaveAttribute('data-mode', 'letter');
+  await expect(targets).toHaveText('Ç');
+  await expect(targets.getByRole('button')).toHaveCount(0);
+
+  await page.keyboard.press('m');
+  await expectGlowVisible(page);
+  await expect(stage(page)).toHaveAttribute('data-line', 'red-letter');
+  await page.keyboard.press('c');
+  await expect(stage(page)).toHaveAttribute('data-line', 'red-letter-yes');
+});
+
+const LETTERS = 'Harfler nasıl söylensin?';
+
+test('harf okunuşu ayarı istenen ses dosyasını değiştirir; 2 yaşta yok', async ({
+  page,
+}) => {
+  const urls: string[] = [];
+  page.on('request', (r) => urls.push(r.url()));
+  await blockAudio(page);
+  await page.goto('/');
+  await page.getByTestId('settings-button').click();
+  await page.getByRole('radio', { name: 'Öğrenme', exact: true }).click();
+  await page.getByRole('radio', { name: 'kırmızı', exact: true }).click();
+  const group = page.getByRole('group', { name: LETTERS });
+  await expect(group).toHaveCount(0);
+  await page.getByRole('radio', { name: '3 yaş' }).click();
+  await expect(
+    group.getByRole('radio', { name: 'Adıyla (be, ke)' }),
+  ).toBeChecked();
+  const asked = (file: string) => urls.some((u) => u.endsWith(`/age3/${file}`));
+  await expect.poll(() => asked('red-letter.mp3')).toBe(true);
+  expect(asked('red-letter-sound.mp3')).toBe(false);
+  await group.getByRole('radio', { name: 'Kısa sesiyle (b, k)' }).click();
+  await expect.poll(() => asked('red-letter-sound.mp3')).toBe(true);
+});
+
+test.describe('telefon, 3 yaş', () => {
+  const { viewport, hasTouch, isMobile, userAgent } = devices['Pixel 7'];
+  test.use({ viewport, hasTouch, isMobile, userAgent });
+
+  test('iki büyük harf sığar; öbürü ipucu, doğrusu karşılık getirir', async ({
+    page,
+  }) => {
+    await blockAudio(page);
+    await setupLetters(page, 'kırmızı');
+    for (const id of ['intro', ...letterSteps('red'), 'red-letter']) {
+      await page.touchscreen.tap(40, 200);
+      await expect(item(page)).toHaveAttribute('data-step-id', id);
+      await finishSpeaking(page);
+    }
+    await expect(page.getByTestId('targets')).toHaveAttribute(
+      'data-mode',
+      'letterTouch',
+    );
+    await page.evaluate(() => document.exitFullscreen().catch(() => {}));
+    for (const size of [
+      { width: 360, height: 640 },
+      { width: 844, height: 390 },
+    ]) {
+      await page.setViewportSize(size);
+      const yes = (await page.getByTestId('target-yes').boundingBox())!;
+      const no = (await page.getByTestId('target-no').boundingBox())!;
+      for (const box of [yes, no]) {
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(120);
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(size.width);
+        expect(box.y + box.height).toBeLessThanOrEqual(size.height);
+      }
+    }
+    await page.getByTestId('target-no').tap();
+    await expectGlowVisible(page);
+    await expect(stage(page)).toHaveAttribute('data-line', 'red-letter');
+    await page.getByTestId('target-yes').tap();
+    await expect(stage(page)).toHaveAttribute('data-line', 'red-letter-yes');
+  });
 });
 
 test.describe('telefon', () => {

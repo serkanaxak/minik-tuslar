@@ -683,6 +683,79 @@
           ]
         }
       ]
+    },
+    {
+      "age": 3,
+      "lang": "tr",
+      "base": 2,
+      "instructionLetterTouch": {
+        "id": "instruction-letter-touch",
+        "text": "Ekrandaki harfe dokun."
+      },
+      "questions": {
+        "farm": {
+          "id": "farm-letter",
+          "letter": "İ",
+          "other": "O",
+          "text": "{ad}, inek İ ile başlar. İ tuşunu bulur musun?",
+          "yes": {
+            "id": "farm-letter-yes",
+            "text": "Yaşasın, buldun! İ, inek!"
+          }
+        },
+        "home": {
+          "id": "home-letter",
+          "letter": "K",
+          "other": "S",
+          "text": "{ad}, kedi K ile başlar. K tuşunu bulur musun?",
+          "yes": {
+            "id": "home-letter-yes",
+            "text": "Yaşasın, buldun! K, kedi!"
+          }
+        },
+        "wild": {
+          "id": "wild-letter",
+          "letter": "M",
+          "other": "T",
+          "text": "{ad}, maymun M ile başlar. M tuşunu bulur musun?",
+          "image": "assets/img/animals/monkey.svg",
+          "yes": {
+            "id": "wild-letter-yes",
+            "text": "Yaşasın, buldun! M, maymun!"
+          }
+        },
+        "water": {
+          "id": "water-letter",
+          "letter": "B",
+          "other": "T",
+          "text": "{ad}, balık B ile başlar. B tuşunu bulur musun?",
+          "image": "assets/img/animals/fish.svg",
+          "yes": {
+            "id": "water-letter-yes",
+            "text": "Yaşasın, buldun! B, balık!"
+          }
+        },
+        "faraway": {
+          "id": "faraway-letter",
+          "letter": "P",
+          "other": "M",
+          "text": "{ad}, panda P ile başlar. P tuşunu bulur musun?",
+          "yes": {
+            "id": "faraway-letter-yes",
+            "text": "Yaşasın, buldun! P, panda!"
+          }
+        },
+        "tiny": {
+          "id": "tiny-letter",
+          "letter": "K",
+          "other": "A",
+          "text": "{ad}, kelebek K ile başlar. K tuşunu bulur musun?",
+          "yes": {
+            "id": "tiny-letter-yes",
+            "text": "Yaşasın, buldun! K, kelebek!"
+          }
+        }
+      }
     }
   ]
 }
