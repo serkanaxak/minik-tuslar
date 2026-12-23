@@ -9,7 +9,11 @@ const stage = (page: Page) => page.getByRole('main');
 const item = (page: Page) => page.getByTestId('item');
 
 /** 3 yaş, kırmızı; ad yazılır, sayfa yenilenir (ad cihazdan okunur). */
-async function setup(page: Page, name: string) {
+async function setup(
+  page: Page,
+  name: string,
+  beforeReload?: () => Promise<void>,
+) {
   await page.clock.install({ time: 0 });
   await page.goto('/');
   await page.getByTestId('settings-button').click();
@@ -18,6 +22,7 @@ async function setup(page: Page, name: string) {
   }
   await page.getByLabel('Ad', { exact: true }).fill(name);
   await page.getByRole('button', { name: 'Bitti' }).click();
+  await beforeReload?.();
   await page.reload();
   await page.getByTestId('start-button').click();
   await page.getByRole('button', { name: 'Atla' }).click();
@@ -128,6 +133,21 @@ test('ad yazılıysa harfi iki kez sorulur; doğru tuş karşılık getirir', as
   await expect(stage(page)).toHaveAttribute('data-line', 'name-yes');
 });
 
+// Önyükleme sırayla sürer; yarıda kesilen liste zamanlamaya göre değişir.
+async function quiet(urls: Set<string>) {
+  let seen = -1;
+  await expect
+    .poll(
+      () => {
+        const same = urls.size === seen;
+        seen = urls.size;
+        return same;
+      },
+      { intervals: [1000], timeout: 30_000 },
+    )
+    .toBe(true);
+}
+
 test('iki farklı adla ses istekleri aynı', async ({ browser, baseURL }) => {
   const asked: string[][] = [];
   for (const [name, id] of [
@@ -143,8 +163,9 @@ test('iki farklı adla ses istekleri aynı', async ({ browser, baseURL }) => {
     page.on('request', (r) => {
       if (r.url().endsWith('.mp3')) urls.add(r.url());
     });
-    await setup(page, name);
+    await setup(page, name, () => quiet(urls));
     await toOwnQuestion(page, id, () => page.keyboard.press('a'));
+    await quiet(urls);
     asked.push([...urls].sort());
     await context.close();
   }
