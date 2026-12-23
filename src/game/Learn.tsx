@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TOPICS } from '../content';
-import type { TopicId } from '../content';
 import { ANSWER_PATHS, ARROW_PATHS } from '../content/learn';
-import type { LearnLevel } from '../content/learn';
+import type { LearnLevel, LearnTopicId } from '../content/learn';
 import { NAME_CLIP } from '../audio/nameClip';
 import { noopAudio } from '../audio/port';
 import type { AudioPort } from '../audio/port';
@@ -33,7 +32,7 @@ export function Learn({
   onCornerHold,
   onActivity,
 }: {
-  topic: TopicId;
+  topic: LearnTopicId;
   level: LearnLevel;
   /** Ayar değişince bileşen yeniden kurulur. */
   settings: ProfileSettings;
@@ -46,7 +45,7 @@ export function Learn({
 }) {
   /** Adım id'si → zemin tonu (alt konunun rengi) */
   const tones = useMemo(() => {
-    const items = TOPICS.find((t) => t.id === topic)!.items;
+    const items = TOPICS.find((t) => t.id === topic)?.items ?? [];
     return new Map(
       level.subtopics.flatMap((sub) => {
         const item = items.find((i) => i.id === sub.id);
@@ -146,7 +145,7 @@ export function Learn({
   // Bir arada çizilenler: grubun örnekleri (D-047) ya da sayım (D-044).
   const count = step?.count ?? 1;
   const pictures =
-    step?.group ?? (count > 1 ? Array<string>(count).fill(step!.image) : null);
+    step?.group ?? (count > 1 ? Array<string>(count).fill(step!.image!) : null);
 
   return (
     <main
@@ -183,6 +182,17 @@ export function Learn({
                 draggable={false}
               />
             ))}
+          </div>
+        ) : step?.glyph ? (
+          <div
+            key={step.id}
+            className="item learn-glyph"
+            data-testid="item"
+            data-step-id={step.id}
+            role="img"
+            aria-label={step.text.replace('{ad}, ', '')}
+          >
+            {step.glyph}
           </div>
         ) : step ? (
           <img

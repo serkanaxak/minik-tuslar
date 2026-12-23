@@ -1,0 +1,903 @@
+{
+  "levels": [
+    {
+      "age": 3,
+      "lang": "tr",
+      "letters": true,
+      "intro": {
+        "id": "intro",
+        "text": "{ad}, şimdi harfleri öğrenmeye başlıyoruz.",
+        "glyph": "A"
+      },
+      "instructionLetterTouch": {
+        "id": "instruction-letter-touch",
+        "text": "Ekrandaki harfe dokun.",
+        "from": "colors/age3/instruction-letter-touch"
+      },
+      "noAnswer": {
+        "id": "no-answer",
+        "text": "Hadi devam edelim.",
+        "from": "colors/age2/no-answer"
+      },
+      "outro": {
+        "id": "outro",
+        "text": "Bugünlük bu kadar.",
+        "glyph": "A",
+        "from": "colors/age2/outro"
+      },
+      "subtopics": [
+        {
+          "id": "a",
+          "label": "A",
+          "steps": [
+            {
+              "id": "a-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bu A harfi.",
+              "glyph": "A"
+            },
+            {
+              "id": "a-ari-name",
+              "kind": "name",
+              "text": "Bu arı.",
+              "image": "assets/img/animals/bee.svg",
+              "from": "animals/age2/tiny-bee-name"
+            },
+            {
+              "id": "a-ari-fact",
+              "kind": "fact",
+              "text": "Arı A ile başlar. Vız vız!",
+              "image": "assets/img/animals/bee.svg"
+            },
+            {
+              "id": "a-araba-name",
+              "kind": "name",
+              "text": "Bu araba.",
+              "image": "assets/img/vehicles/car.svg",
+              "from": "vehicles/age2/road-car-name"
+            },
+            {
+              "id": "a-araba-fact",
+              "kind": "fact",
+              "text": "Araba A ile başlar. Düt düt!",
+              "image": "assets/img/vehicles/car.svg"
+            },
+            {
+              "id": "a-at-name",
+              "kind": "name",
+              "text": "Bu at.",
+              "image": "assets/img/animals/horse.svg",
+              "from": "colors/age2/brown-horse-name"
+            },
+            {
+              "id": "a-at-fact",
+              "kind": "fact",
+              "text": "At dıgıdık koşar. Hızlı mı hızlı!",
+              "image": "assets/img/animals/horse.svg",
+              "from": "animals/age2/farm-horse-fact"
+            },
+            {
+              "id": "a-question",
+              "kind": "question",
+              "text": "{ad}, at A ile başlar. A tuşunu bulur musun?",
+              "image": "assets/img/animals/horse.svg",
+              "from": "colors/age3/brown-letter",
+              "answer": "letter",
+              "letter": "A",
+              "other": "O",
+              "yes": {
+                "id": "a-question-yes",
+                "text": "Yaşasın, buldun! A, at!",
+                "from": "colors/age3/brown-letter-yes"
+              }
+            },
+            {
+              "id": "a-aslan-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu aslan!",
+              "image": "assets/img/animals/lion.svg",
+              "from": "animals/age2/wild-lion-name"
+            },
+            {
+              "id": "a-aslan-fact",
+              "kind": "fact",
+              "text": "Aslan A ile başlar. Yelesi kabarık!",
+              "image": "assets/img/animals/lion.svg"
+            },
+            {
+              "id": "a-ayi-name",
+              "kind": "name",
+              "text": "Bu ayı.",
+              "image": "assets/img/animals/bear.svg",
+              "from": "animals/age2/wild-bear-name"
+            },
+            {
+              "id": "a-ayi-fact",
+              "kind": "fact",
+              "text": "Ayı A ile başlar. Bal sever!",
+              "image": "assets/img/animals/bear.svg"
+            },
+            {
+              "id": "a-recap",
+              "kind": "recap",
+              "text": "{ad}, A harfini öğrendik! Arı, araba, at, aslan, ayı; hepsi A ile başlar.",
+              "glyph": "A"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "label": "E",
+          "steps": [
+            {
+              "id": "e-subject",
+              "kind": "subject",
+              "text": "{ad}, bak! Bu E harfi.",
+              "glyph": "E"
+            },
+            {
+              "id": "e-esek-name",
+              "kind": "name",
+              "text": "Bu eşek.",
+              "image": "assets/img/animals/donkey.svg"
+            },
+            {
+              "id": "e-esek-fact",
+              "kind": "fact",
+              "text": "Eşek E ile başlar. Kulakları upuzun!",
+              "image": "assets/img/animals/donkey.svg"
+            },
+            {
+              "id": "e-elma-name",
+              "kind": "name",
+              "text": "Bu elma.",
+              "image": "assets/img/colors/red-object.svg",
+              "from": "colors/age2/red-apple-name"
+            },
+            {
+              "id": "e-elma-fact",
+              "kind": "fact",
+              "text": "Elma kırmızı. Kıtır kıtır yeriz, değil mi?",
+              "image": "assets/img/colors/red-object.svg",
+              "from": "colors/age2/red-apple-fact"
+            },
+            {
+              "id": "e-question",
+              "kind": "question",
+              "text": "{ad}, elma E ile başlar. E tuşunu bulur musun?",
+              "image": "assets/img/colors/red-object.svg",
+              "answer": "letter",
+              "letter": "E",
+              "other": "O",
+              "yes": {
+                "id": "e-question-yes",
+                "text": "Yaşasın, buldun! E, elma!"
+              }
+            },
+            {
+              "id": "e-el-name",
+              "kind": "name",
+              "text": "Bu el.",
+              "image": "assets/img/learn/hand.svg"
+            },
+            {
+              "id": "e-el-fact",
+              "kind": "fact",
+              "text": "El E ile başlar. El sallarız!",
+              "image": "assets/img/learn/hand.svg"
+            },
+            {
+              "id": "e-ekmek-name",
+              "kind": "name",
+              "text": "Bu ekmek.",
+              "image": "assets/img/learn/bread.svg"
+            },
+            {
+              "id": "e-ekmek-fact",
+              "kind": "fact",
+              "text": "Ekmek E ile başlar. Sıcacık!",
+              "image": "assets/img/learn/bread.svg"
+            },
+            {
+              "id": "e-ev-name",
+              "kind": "name",
+              "text": "Bu ev.",
+              "image": "assets/img/learn/house.svg"
+            },
+            {
+              "id": "e-ev-fact",
+              "kind": "fact",
+              "text": "Ev E ile başlar. İçinde otururuz!",
+              "image": "assets/img/learn/house.svg"
+            },
+            {
+              "id": "e-recap",
+              "kind": "recap",
+              "text": "{ad}, E harfini öğrendik! Eşek, elma, el, ekmek, ev; hepsi E ile başlar.",
+              "glyph": "E"
+            }
+          ]
+        },
+        {
+          "id": "o",
+          "label": "O",
+          "steps": [
+            {
+              "id": "o-subject",
+              "kind": "subject",
+              "text": "{ad}, gel bakalım! Bu O harfi.",
+              "glyph": "O"
+            },
+            {
+              "id": "o-orman-name",
+              "kind": "name",
+              "text": "Bu orman.",
+              "image": "assets/img/learn/tree.svg",
+              "count": 5
+            },
+            {
+              "id": "o-orman-fact",
+              "kind": "fact",
+              "text": "Orman O ile başlar. Bir sürü ağaç!",
+              "image": "assets/img/learn/tree.svg",
+              "count": 5
+            },
+            {
+              "id": "o-oyuncak-name",
+              "kind": "name",
+              "text": "Bu oyuncak.",
+              "image": "assets/img/learn/teddy-bear.svg"
+            },
+            {
+              "id": "o-oyuncak-fact",
+              "kind": "fact",
+              "text": "Oyuncak O ile başlar. Ona sarılırız!",
+              "image": "assets/img/learn/teddy-bear.svg"
+            },
+            {
+              "id": "o-okul-name",
+              "kind": "name",
+              "text": "Bu okul.",
+              "image": "assets/img/learn/school.svg"
+            },
+            {
+              "id": "o-okul-fact",
+              "kind": "fact",
+              "text": "Okul O ile başlar. Arkadaşlarla oynarız!",
+              "image": "assets/img/learn/school.svg"
+            },
+            {
+              "id": "o-otobus-name",
+              "kind": "name",
+              "text": "Bu otobüs.",
+              "image": "assets/img/vehicles/bus.svg",
+              "from": "vehicles/age2/road-bus-name"
+            },
+            {
+              "id": "o-otobus-fact",
+              "kind": "fact",
+              "text": "Otobüs kocaman. İçinde çok insan var!",
+              "image": "assets/img/vehicles/bus.svg",
+              "from": "vehicles/age2/road-bus-fact"
+            },
+            {
+              "id": "o-question",
+              "kind": "question",
+              "text": "{ad}, otobüs O ile başlar. O tuşunu bulur musun?",
+              "image": "assets/img/vehicles/bus.svg",
+              "answer": "letter",
+              "letter": "O",
+              "other": "T",
+              "yes": {
+                "id": "o-question-yes",
+                "text": "Yaşasın, buldun! O, otobüs!"
+              }
+            },
+            {
+              "id": "o-ot-name",
+              "kind": "name",
+              "text": "Bu ot.",
+              "image": "assets/img/learn/herb.svg"
+            },
+            {
+              "id": "o-ot-fact",
+              "kind": "fact",
+              "text": "Ot O ile başlar. Koyun ot yer!",
+              "image": "assets/img/learn/herb.svg"
+            },
+            {
+              "id": "o-recap",
+              "kind": "recap",
+              "text": "{ad}, O harfini öğrendik! Orman, oyuncak, okul, otobüs, ot; hepsi O ile başlar.",
+              "glyph": "O"
+            }
+          ]
+        },
+        {
+          "id": "oe",
+          "label": "Ö",
+          "steps": [
+            {
+              "id": "oe-subject",
+              "kind": "subject",
+              "text": "Bak, yeni bir harf! Bu Ö harfi.",
+              "glyph": "Ö"
+            },
+            {
+              "id": "oe-orumcek-name",
+              "kind": "name",
+              "text": "Bu örümcek.",
+              "image": "assets/img/learn/spider.svg"
+            },
+            {
+              "id": "oe-orumcek-fact",
+              "kind": "fact",
+              "text": "Örümcek Ö ile başlar. Ağ örer!",
+              "image": "assets/img/learn/spider.svg"
+            },
+            {
+              "id": "oe-ogretmen-name",
+              "kind": "name",
+              "text": "Bu öğretmen.",
+              "image": "assets/img/learn/teacher.svg"
+            },
+            {
+              "id": "oe-ogretmen-fact",
+              "kind": "fact",
+              "text": "Öğretmen Ö ile başlar. Bize şarkı öğretir!",
+              "image": "assets/img/learn/teacher.svg"
+            },
+            {
+              "id": "oe-ordek-name",
+              "kind": "name",
+              "text": "Bu ördek.",
+              "image": "assets/img/animals/duck.svg",
+              "from": "animals/age2/farm-duck-name"
+            },
+            {
+              "id": "oe-ordek-fact",
+              "kind": "fact",
+              "text": "Ördek vak vak der. Suda yüzer, görüyor musun?",
+              "image": "assets/img/animals/duck.svg",
+              "from": "animals/age2/farm-duck-fact"
+            },
+            {
+              "id": "oe-question",
+              "kind": "question",
+              "text": "{ad}, ördek Ö ile başlar. Ö tuşunu bulur musun?",
+              "image": "assets/img/animals/duck.svg",
+              "answer": "letter",
+              "letter": "Ö",
+              "other": "K",
+              "yes": {
+                "id": "oe-question-yes",
+                "text": "Yaşasın, buldun! Ö, ördek!"
+              }
+            },
+            {
+              "id": "oe-opucuk-name",
+              "kind": "name",
+              "text": "Bu öpücük.",
+              "image": "assets/img/learn/kiss.svg"
+            },
+            {
+              "id": "oe-opucuk-fact",
+              "kind": "fact",
+              "text": "Öpücük Ö ile başlar. Yanağına bir tane!",
+              "image": "assets/img/learn/kiss.svg"
+            },
+            {
+              "id": "oe-orgu-name",
+              "kind": "name",
+              "text": "Bu örgü.",
+              "image": "assets/img/learn/yarn.svg"
+            },
+            {
+              "id": "oe-orgu-fact",
+              "kind": "fact",
+              "text": "Örgü Ö ile başlar. Yumuşacık!",
+              "image": "assets/img/learn/yarn.svg"
+            },
+            {
+              "id": "oe-recap",
+              "kind": "recap",
+              "text": "{ad}, Ö harfini öğrendik! Örümcek, öğretmen, ördek, öpücük, örgü; hepsi Ö ile başlar.",
+              "glyph": "Ö"
+            }
+          ]
+        },
+        {
+          "id": "k",
+          "label": "K",
+          "steps": [
+            {
+              "id": "k-subject",
+              "kind": "subject",
+              "text": "Bak, yeni bir harf! Bu K harfi.",
+              "glyph": "K"
+            },
+            {
+              "id": "k-kopek-name",
+              "kind": "name",
+              "text": "Bu köpek.",
+              "image": "assets/img/animals/dog.svg",
+              "from": "animals/age2/home-dog-name"
+            },
+            {
+              "id": "k-kopek-fact",
+              "kind": "fact",
+              "text": "Köpek K ile başlar. Hav hav!",
+              "image": "assets/img/animals/dog.svg"
+            },
+            {
+              "id": "k-kus-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu kuş!",
+              "image": "assets/img/animals/bird.svg",
+              "from": "animals/age2/home-bird-name"
+            },
+            {
+              "id": "k-kus-fact",
+              "kind": "fact",
+              "text": "Kuş K ile başlar. Cik cik!",
+              "image": "assets/img/animals/bird.svg"
+            },
+            {
+              "id": "k-koyun-name",
+              "kind": "name",
+              "text": "Bu koyun.",
+              "image": "assets/img/animals/sheep.svg",
+              "from": "animals/age2/farm-sheep-name"
+            },
+            {
+              "id": "k-koyun-fact",
+              "kind": "fact",
+              "text": "Koyun K ile başlar. Yünü yumuşacık!",
+              "image": "assets/img/animals/sheep.svg"
+            },
+            {
+              "id": "k-kedi-name",
+              "kind": "name",
+              "text": "Bu kedi.",
+              "image": "assets/img/animals/cat.svg",
+              "from": "animals/age2/home-cat-name"
+            },
+            {
+              "id": "k-kedi-fact",
+              "kind": "fact",
+              "text": "Kedi miyav der. Tüyü yumuşacık!",
+              "image": "assets/img/animals/cat.svg",
+              "from": "animals/age2/home-cat-fact"
+            },
+            {
+              "id": "k-question",
+              "kind": "question",
+              "text": "{ad}, kedi K ile başlar. K tuşunu bulur musun?",
+              "image": "assets/img/animals/cat.svg",
+              "from": "animals/age3/home-letter",
+              "answer": "letter",
+              "letter": "K",
+              "other": "S",
+              "yes": {
+                "id": "k-question-yes",
+                "text": "Yaşasın, buldun! K, kedi!",
+                "from": "animals/age3/home-letter-yes"
+              }
+            },
+            {
+              "id": "k-kelebek-name",
+              "kind": "name",
+              "text": "Bu kelebek.",
+              "image": "assets/img/animals/butterfly.svg",
+              "from": "animals/age2/tiny-butterfly-name"
+            },
+            {
+              "id": "k-kelebek-fact",
+              "kind": "fact",
+              "text": "Kelebek K ile başlar. Kanatları rengârenk!",
+              "image": "assets/img/animals/butterfly.svg"
+            },
+            {
+              "id": "k-recap",
+              "kind": "recap",
+              "text": "{ad}, K harfini öğrendik! Köpek, kuş, koyun, kedi, kelebek; hepsi K ile başlar.",
+              "glyph": "K"
+            }
+          ]
+        },
+        {
+          "id": "m",
+          "label": "M",
+          "steps": [
+            {
+              "id": "m-subject",
+              "kind": "subject",
+              "text": "Şimdi yeni harfe bakalım. Bu M harfi.",
+              "glyph": "M"
+            },
+            {
+              "id": "m-muz-name",
+              "kind": "name",
+              "text": "Bu muz.",
+              "image": "assets/img/colors/yellow-object.svg",
+              "from": "colors/age2/yellow-banana-name"
+            },
+            {
+              "id": "m-muz-fact",
+              "kind": "fact",
+              "text": "Muz M ile başlar. Muzu soyar, yeriz!",
+              "image": "assets/img/colors/yellow-object.svg"
+            },
+            {
+              "id": "m-metro-name",
+              "kind": "name",
+              "text": "Bu metro.",
+              "image": "assets/img/learn/metro.svg",
+              "from": "vehicles/age2/rail-metro-name"
+            },
+            {
+              "id": "m-metro-fact",
+              "kind": "fact",
+              "text": "Metro M ile başlar. Vız vız gider!",
+              "image": "assets/img/learn/metro.svg"
+            },
+            {
+              "id": "m-maymun-name",
+              "kind": "name",
+              "text": "Bu maymun.",
+              "image": "assets/img/animals/monkey.svg",
+              "from": "animals/age2/wild-monkey-name"
+            },
+            {
+              "id": "m-maymun-fact",
+              "kind": "fact",
+              "text": "Maymun ağaca tırmanır. Muz sever!",
+              "image": "assets/img/animals/monkey.svg",
+              "from": "animals/age2/wild-monkey-fact"
+            },
+            {
+              "id": "m-question",
+              "kind": "question",
+              "text": "{ad}, maymun M ile başlar. M tuşunu bulur musun?",
+              "image": "assets/img/animals/monkey.svg",
+              "from": "animals/age3/wild-letter",
+              "answer": "letter",
+              "letter": "M",
+              "other": "T",
+              "yes": {
+                "id": "m-question-yes",
+                "text": "Yaşasın, buldun! M, maymun!",
+                "from": "animals/age3/wild-letter-yes"
+              }
+            },
+            {
+              "id": "m-motosiklet-name",
+              "kind": "name",
+              "text": "Bu motosiklet.",
+              "image": "assets/img/vehicles/motorcycle.svg",
+              "from": "vehicles/age2/road-motorcycle-name"
+            },
+            {
+              "id": "m-motosiklet-fact",
+              "kind": "fact",
+              "text": "Motosiklet M ile başlar. Brım brım!",
+              "image": "assets/img/vehicles/motorcycle.svg"
+            },
+            {
+              "id": "m-mandalina-name",
+              "kind": "name",
+              "text": "Bu mandalina.",
+              "image": "assets/img/colors/orange-object.svg",
+              "from": "colors/age2/orange-tangerine-name"
+            },
+            {
+              "id": "m-mandalina-fact",
+              "kind": "fact",
+              "text": "Mandalina M ile başlar. Mis gibi kokar!",
+              "image": "assets/img/colors/orange-object.svg"
+            },
+            {
+              "id": "m-recap",
+              "kind": "recap",
+              "text": "{ad}, M harfini öğrendik! Muz, metro, maymun, motosiklet, mandalina; hepsi M ile başlar.",
+              "glyph": "M"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "steps": [
+            {
+              "id": "b-subject",
+              "kind": "subject",
+              "text": "{ad}, gel bakalım! Bu B harfi.",
+              "glyph": "B"
+            },
+            {
+              "id": "b-balina-name",
+              "kind": "name",
+              "text": "Bu balina.",
+              "image": "assets/img/animals/whale.svg",
+              "from": "colors/age2/blue-whale-name"
+            },
+            {
+              "id": "b-balina-fact",
+              "kind": "fact",
+              "text": "Balina B ile başlar. Kocaman!",
+              "image": "assets/img/animals/whale.svg"
+            },
+            {
+              "id": "b-balik-name",
+              "kind": "name",
+              "text": "Bu balık.",
+              "image": "assets/img/animals/fish.svg",
+              "from": "animals/age2/water-fish-name"
+            },
+            {
+              "id": "b-balik-fact",
+              "kind": "fact",
+              "text": "Balık suda yüzer. Baloncuk çıkarır!",
+              "image": "assets/img/animals/fish.svg",
+              "from": "animals/age2/water-fish-fact"
+            },
+            {
+              "id": "b-question",
+              "kind": "question",
+              "text": "{ad}, balık B ile başlar. B tuşunu bulur musun?",
+              "image": "assets/img/animals/fish.svg",
+              "from": "animals/age3/water-letter",
+              "answer": "letter",
+              "letter": "B",
+              "other": "T",
+              "yes": {
+                "id": "b-question-yes",
+                "text": "Yaşasın, buldun! B, balık!",
+                "from": "animals/age3/water-letter-yes"
+              }
+            },
+            {
+              "id": "b-baykus-name",
+              "kind": "name",
+              "text": "Bu baykuş.",
+              "image": "assets/img/animals/owl.svg"
+            },
+            {
+              "id": "b-baykus-fact",
+              "kind": "fact",
+              "text": "Baykuş B ile başlar. Gece uçar!",
+              "image": "assets/img/animals/owl.svg"
+            },
+            {
+              "id": "b-balon-name",
+              "kind": "name",
+              "text": "{ad}, bu ne? Bu balon!",
+              "image": "assets/img/learn/balloon.svg",
+              "from": "vehicles/age2/air-balloon-name"
+            },
+            {
+              "id": "b-balon-fact",
+              "kind": "fact",
+              "text": "Balon B ile başlar. Havada süzülür!",
+              "image": "assets/img/learn/balloon.svg"
+            },
+            {
+              "id": "b-bisiklet-name",
+              "kind": "name",
+              "text": "Bu bisiklet.",
+              "image": "assets/img/vehicles/bicycle.svg"
+            },
+            {
+              "id": "b-bisiklet-fact",
+              "kind": "fact",
+              "text": "Bisiklet B ile başlar. Pedal çevir, çevir!",
+              "image": "assets/img/vehicles/bicycle.svg"
+            },
+            {
+              "id": "b-recap",
+              "kind": "recap",
+              "text": "{ad}, B harfini öğrendik! Balina, balık, baykuş, balon, bisiklet; hepsi B ile başlar.",
+              "glyph": "B"
+            }
+          ]
+        },
+        {
+          "id": "t",
+          "label": "T",
+          "steps": [
+            {
+              "id": "t-subject",
+              "kind": "subject",
+              "text": "{ad}, yeni harfe bak! Bu T harfi.",
+              "glyph": "T"
+            },
+            {
+              "id": "t-tavsan-name",
+              "kind": "name",
+              "text": "Bu tavşan.",
+              "image": "assets/img/animals/rabbit.svg",
+              "from": "animals/age2/home-rabbit-name"
+            },
+            {
+              "id": "t-tavsan-fact",
+              "kind": "fact",
+              "text": "Tavşan T ile başlar. Zıp zıp zıplar!",
+              "image": "assets/img/animals/rabbit.svg"
+            },
+            {
+              "id": "t-tavuk-name",
+              "kind": "name",
+              "text": "Bu tavuk.",
+              "image": "assets/img/animals/chicken.svg",
+              "from": "animals/age2/farm-chicken-name"
+            },
+            {
+              "id": "t-tavuk-fact",
+              "kind": "fact",
+              "text": "Tavuk T ile başlar. Gıt gıt!",
+              "image": "assets/img/animals/chicken.svg"
+            },
+            {
+              "id": "t-tilki-name",
+              "kind": "name",
+              "text": "Bu tilki.",
+              "image": "assets/img/animals/fox.svg",
+              "from": "animals/age2/wild-fox-name"
+            },
+            {
+              "id": "t-tilki-fact",
+              "kind": "fact",
+              "text": "Tilki T ile başlar. Kuyruğu pofuduk!",
+              "image": "assets/img/animals/fox.svg"
+            },
+            {
+              "id": "t-tren-name",
+              "kind": "name",
+              "text": "Bu tren.",
+              "image": "assets/img/vehicles/train.svg",
+              "from": "vehicles/age2/rail-train-name"
+            },
+            {
+              "id": "t-tren-fact",
+              "kind": "fact",
+              "text": "Tren çuf çuf der. Rayların üstünde gider!",
+              "image": "assets/img/vehicles/train.svg",
+              "from": "vehicles/age2/rail-train-fact"
+            },
+            {
+              "id": "t-question",
+              "kind": "question",
+              "text": "{ad}, tren T ile başlar. T tuşunu bulur musun?",
+              "image": "assets/img/vehicles/train.svg",
+              "from": "vehicles/age3/rail-letter",
+              "answer": "letter",
+              "letter": "T",
+              "other": "O",
+              "yes": {
+                "id": "t-question-yes",
+                "text": "Yaşasın, buldun! T, tren!",
+                "from": "vehicles/age3/rail-letter-yes"
+              }
+            },
+            {
+              "id": "t-tarak-name",
+              "kind": "name",
+              "text": "Bu tarak.",
+              "image": "assets/img/learn/comb.svg",
+              "from": "colors/age2/purple-comb-name"
+            },
+            {
+              "id": "t-tarak-fact",
+              "kind": "fact",
+              "text": "Tarak T ile başlar. Saçımızı tararız!",
+              "image": "assets/img/learn/comb.svg"
+            },
+            {
+              "id": "t-recap",
+              "kind": "recap",
+              "text": "{ad}, T harfini öğrendik! Tavşan, tavuk, tilki, tren, tarak; hepsi T ile başlar.",
+              "glyph": "T"
+            }
+          ]
+        },
+        {
+          "id": "s",
+          "label": "S",
+          "steps": [
+            {
+              "id": "s-subject",
+              "kind": "subject",
+              "text": "{ad}, sırada yeni harf var. Bu S harfi.",
+              "glyph": "S"
+            },
+            {
+              "id": "s-sandalye-name",
+              "kind": "name",
+              "text": "Bu sandalye.",
+              "image": "assets/img/learn/chair.svg",
+              "from": "colors/age2/brown-chair-name"
+            },
+            {
+              "id": "s-sandalye-fact",
+              "kind": "fact",
+              "text": "Sandalye S ile başlar. Üstüne otururuz!",
+              "image": "assets/img/learn/chair.svg"
+            },
+            {
+              "id": "s-salyangoz-name",
+              "kind": "name",
+              "text": "Bu salyangoz.",
+              "image": "assets/img/animals/snail.svg",
+              "from": "animals/age2/tiny-snail-name"
+            },
+            {
+              "id": "s-salyangoz-fact",
+              "kind": "fact",
+              "text": "Salyangoz yavaş gider. Evi sırtında!",
+              "image": "assets/img/animals/snail.svg",
+              "from": "animals/age2/tiny-snail-fact"
+            },
+            {
+              "id": "s-question",
+              "kind": "question",
+              "text": "{ad}, salyangoz S ile başlar. S tuşunu bulur musun?",
+              "image": "assets/img/animals/snail.svg",
+              "answer": "letter",
+              "letter": "S",
+              "other": "T",
+              "yes": {
+                "id": "s-question-yes",
+                "text": "Yaşasın, buldun! S, salyangoz!"
+              }
+            },
+            {
+              "id": "s-sari-name",
+              "kind": "name",
+              "text": "{ad}, bak! Bu sarı.",
+              "image": "assets/img/colors/yellow.svg",
+              "from": "colors/age2/yellow-color"
+            },
+            {
+              "id": "s-sari-fact",
+              "kind": "fact",
+              "text": "Sarı S ile başlar. Muz gibi!",
+              "image": "assets/img/colors/yellow.svg"
+            },
+            {
+              "id": "s-salatalik-name",
+              "kind": "name",
+              "text": "Bu salatalık.",
+              "image": "assets/img/learn/cucumber.svg",
+              "from": "colors/age2/green-cucumber-name"
+            },
+            {
+              "id": "s-salatalik-fact",
+              "kind": "fact",
+              "text": "Salatalık S ile başlar. Kütür kütür!",
+              "image": "assets/img/learn/cucumber.svg"
+            },
+            {
+              "id": "s-su-damlasi-name",
+              "kind": "name",
+              "text": "Bu su damlası.",
+              "image": "assets/img/learn/droplet.svg",
+              "from": "colors/age2/blue-droplet-name"
+            },
+            {
+              "id": "s-su-damlasi-fact",
+              "kind": "fact",
+              "text": "Su damlası S ile başlar. Şıp şıp!",
+              "image": "assets/img/learn/droplet.svg"
+            },
+            {
+              "id": "s-recap",
+              "kind": "recap",
+              "text": "{ad}, S harfini öğrendik! Sandalye, salyangoz, sarı, salatalık, su damlası; hepsi S ile başlar.",
+              "glyph": "S"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

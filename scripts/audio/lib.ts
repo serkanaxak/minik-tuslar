@@ -372,15 +372,20 @@ export const LEARN_RECAP_MAX_SECONDS = 10.5;
 interface LearnTextLike {
   id: string;
   text: string;
+  /** Başka konunun hazır sesi: üretilmez (D-059) */
+  from?: string;
 }
 export interface LearnLevelLike {
   age: number;
   lang: Lang;
   intro: LearnTextLike;
-  instructionShapes: LearnTextLike;
-  instructionKeys: LearnTextLike;
-  instructionTriangle: LearnTextLike;
-  instructionHalves: LearnTextLike;
+  /** Harfler konusu (F8-C): satırlar harf okunuşuyla üretilir */
+  letters?: boolean;
+  instructionShapes?: LearnTextLike;
+  instructionKeys?: LearnTextLike;
+  instructionTriangle?: LearnTextLike;
+  instructionHalves?: LearnTextLike;
+  instructionLetterTouch?: LearnTextLike;
   noAnswer: LearnTextLike;
   outro: LearnTextLike;
   subtopics: readonly {
@@ -424,7 +429,11 @@ export interface LearnJob {
   dest: string;
 }
 
-/** Seviyenin bütün satırları: önce ortak, sonra alt konu sırasıyla (cevaplar dahil). */
+/**
+ * Seviyenin üretilecek satırları: önce ortak, sonra alt konu sırasıyla
+ * (cevaplar dahil). Hazır sesli satırlar (`from`) listede yok. Harfler
+ * konusunda alt konu seçilince ortak satırlar da gelmez: parti yalnız o harftir.
+ */
 export function learnLines(
   level: LearnLevelLike | LearnExtensionLike,
   subtopic: string | null,
@@ -450,20 +459,28 @@ export function learnLines(
     : level.subtopics;
   if (subtopic && subs.length === 0)
     throw new Error(`Alt konu yok: ${subtopic}`);
-  const lines = [
-    level.intro,
-    level.instructionShapes,
-    level.instructionKeys,
-    level.instructionTriangle,
-    level.instructionHalves,
-    level.noAnswer,
-    level.outro,
-  ].map(plain);
+  const own = (l: LearnTextLike | undefined) =>
+    l && !l.from ? [plain(l)] : [];
+  const lines =
+    level.letters && subtopic
+      ? []
+      : [
+          level.intro,
+          level.instructionShapes,
+          level.instructionKeys,
+          level.instructionTriangle,
+          level.instructionHalves,
+          level.instructionLetterTouch,
+          level.noAnswer,
+          level.outro,
+        ].flatMap(own);
   for (const s of subs) {
     for (const step of s.steps) {
-      lines.push({ ...plain(step), recap: step.kind === 'recap' });
-      if (step.kind === 'question' && step.yes && step.no)
-        lines.push(plain(step.yes), plain(step.no));
+      lines.push(
+        ...own(step).map((l) => ({ ...l, recap: step.kind === 'recap' })),
+      );
+      if (step.kind === 'question')
+        lines.push(...own(step.yes), ...own(step.no));
     }
   }
   return lines;
@@ -572,7 +589,7 @@ function sharedLines(
     level.instructionHalves,
     level.noAnswer,
     level.outro,
-  ];
+  ].flatMap((l) => (l && !l.from ? [l] : []));
 }
 
 function copySources(
@@ -600,13 +617,20 @@ function copySources(
   return out;
 }
 
-/** Harf satırı mı (yalnız 3 yaşın kendi satırları): okunuşa göre yol. */
+/** Satırlarında harf söylenen seviye: 3 yaşın soruları ve Harfler konusu. */
+function saysLetters(level: LearnLevelLike | LearnExtensionLike): boolean {
+  return 'base' in level || level.letters === true;
+}
+
+/** Harf satırı mı: okunuşa göre yol. */
 function variantId(
   level: LearnLevelLike | LearnExtensionLike,
   line: LearnTextLike,
   letterAs: LetterAs,
 ): string {
-  return 'base' in level && letterAs === 'sound' && LONE_LETTER.test(line.text)
+  return saysLetters(level) &&
+    letterAs === 'sound' &&
+    LONE_LETTER.test(line.text)
     ? `${line.id}${SOUND_SUFFIX}`
     : line.id;
 }
@@ -623,7 +647,7 @@ function vowelSources(
   exists: (path: string) => boolean,
 ): Map<string, string> {
   const out = new Map<string, string>();
-  if (!('base' in level) || opts.letterAs !== 'sound') return out;
+  if (!saysLetters(level) || opts.letterAs !== 'sound') return out;
   for (const l of learnLines(level, opts.subtopic)) {
     const bare = learnSpokenText(l.text);
     if (!LONE_LETTER.test(bare) || sayLetters(bare, 'name').text !== bare) {
@@ -685,10 +709,9 @@ export function planLearn(
     .filter((l) => !copied.has(l.id))
     .map((l) => {
       const bare = learnSpokenText(l.text);
-      const { text, style } =
-        'base' in level
-          ? sayLetters(bare, opts.letterAs ?? 'name')
-          : { text: bare, style: '' };
+      const { text, style } = saysLetters(level)
+        ? sayLetters(bare, opts.letterAs ?? 'name')
+        : { text: bare, style: '' };
       return {
         id: l.id,
         text,

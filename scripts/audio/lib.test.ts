@@ -34,7 +34,7 @@ import {
   withinLearnLimit,
   withinLimit,
 } from './lib.ts';
-import type { LearnExtensionLike } from './lib.ts';
+import type { LearnExtensionLike, LearnLevelLike } from './lib.ts';
 
 describe('ses üretim betiği (saf parçalar)', () => {
   it('çıktı yolu', () => {
@@ -604,5 +604,51 @@ describe('kendi adının harfi üretimi (F8-E)', () => {
   it('var olan atlanır', () => {
     const plan = planOwnName('/r', content, { force: false }, () => true);
     expect(plan).toEqual({ jobs: [], copies: [] });
+  });
+});
+
+describe('Harfler konusu üretim planı (F8-C)', () => {
+  const level = JSON.parse(
+    readFileSync(
+      new URL('../../content/learn-letters.json', import.meta.url),
+      'utf8',
+    ),
+  ).levels[0] as LearnLevelLike;
+
+  /** İki koşu (ad, sonra kısa ses): her koşunun ürettikleri var sayılır. */
+  function run(subtopic: string | null) {
+    const have = new Set<string>();
+    const exists = (p: string) => have.has(p);
+    const jobs = (['name', 'sound'] as const).flatMap((letterAs) => {
+      const opts = { force: false, only: null, subtopic, letterAs };
+      const planned = planLearn('/r', 'letters', level, opts, exists);
+      const copies = planLearnCopies('/r', 'letters', level, opts, exists);
+      for (const x of [...planned, ...copies]) have.add(x.dest);
+      return planned;
+    });
+    return { jobs, files: have };
+  }
+
+  it('toplam 109 çağrı, 139 dosya; hazır sesli satır üretilmez', () => {
+    const { jobs, files } = run(null);
+    expect(jobs).toHaveLength(109);
+    expect(files.size).toBe(139);
+    expect([...files].some((f) => f.includes('b-balina-name'))).toBe(false);
+  });
+
+  it('ilk parti B: 14 çağrı, ortak satırsız', () => {
+    const { jobs, files } = run('b');
+    expect(jobs).toHaveLength(14);
+    expect(files.size).toBe(14);
+    for (const j of jobs) expect(j.id, j.id).toMatch(/^b-/);
+  });
+
+  it('metin adsız gider; ünsüz iki okunuşla', () => {
+    const { jobs } = run('b');
+    const texts = jobs.filter((j) => j.id === 'b-subject').map((j) => j.text);
+    expect(texts).toEqual([
+      'Gel bakalım! Bu be harfi.',
+      'Gel bakalım! Bu b harfi.',
+    ]);
   });
 });

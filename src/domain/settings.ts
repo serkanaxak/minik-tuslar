@@ -1,6 +1,7 @@
 import { TOPICS } from '../content';
 import type { Item, TopicId } from '../content';
 import { LEARN, getLearnLevel } from '../content/learn';
+import type { LearnTopicId } from '../content/learn';
 import { learnPreload, learnScript } from './learn';
 
 export type GameMode = 'next' | 'letter' | 'levels' | 'learn';
@@ -11,7 +12,7 @@ export type TopicOrder = 'mixed' | 'byTopic';
 /** Öğrenme modu ayarları (D-033) */
 export interface LearnSettings {
   /** Öğrenme konusu; serbest modun `topics`'inden bağımsız (D-040) */
-  topic: TopicId;
+  topic: LearnTopicId;
   /** Konudaki öğe id'si (ör. renk); null = karışık */
   subtopic: string | null;
   age: number;
@@ -109,7 +110,7 @@ function normalizeLearn(raw: unknown): LearnSettings {
     Record<keyof LearnSettings, unknown>
   >;
   // Anlatımı olan konular
-  const topic = oneOf(r.topic, Object.keys(LEARN) as TopicId[], d.topic);
+  const topic = oneOf(r.topic, Object.keys(LEARN) as LearnTopicId[], d.topic);
   const ages = (LEARN[topic] ?? []).map((l) => l.age);
   // Konuda o yaş yoksa var olan ilk yaş
   const age = oneOf(r.age, ages, ages[0] ?? d.age);

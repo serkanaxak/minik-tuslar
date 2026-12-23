@@ -25,6 +25,7 @@ export const tr = {
   topicColors: 'Renkler',
   topicVehicles: 'Taşıtlar',
   topicNumbers: 'Sayılar',
+  topicLetters: 'Harfler',
   orderLegend: 'Sıra',
   orderMixed: 'Karışık',
   orderByTopic: 'Konu konu',

@@ -521,6 +521,105 @@ test('3 yaş: başka tuş yalnız ipucu, ABD klavyesinde C "Ç" sorusunu geçer'
 
 const LETTERS = 'Harfler nasıl söylensin?';
 
+const letterIds = (id: string) =>
+  (
+    JSON.parse(
+      readFileSync(
+        new URL('../../content/learn-letters.json', import.meta.url),
+        'utf8',
+      ),
+    ) as { levels: { subtopics: Sub[] }[] }
+  ).levels[0]!.subtopics.find((s) => s.id === id)!.steps.map((s) => s.id);
+
+/** Ayarlar: Öğrenme → Harfler → harf; konu yalnız 3 yaşta. */
+async function setupAlphabet(page: Page, letter: string) {
+  await page.goto('/');
+  await firstPlay(page, [
+    ['radio', 'Öğrenme'],
+    ['radio', 'Harfler'],
+    ['radio', letter],
+  ]);
+  expect(await storedSettings(page)).toMatchObject({
+    learn: {
+      topic: 'letters',
+      age: 3,
+      subtopic: letter === 'Ö' ? 'oe' : letter.toLowerCase(),
+    },
+  });
+}
+
+/** Yazıyla çizilen harf gerçekten görünüyor mu: koyu pikselleri sayılır. */
+async function expectLetterVisible(page: Page, letter: string) {
+  await expect(item(page)).toHaveText(letter);
+  // Giriş canlandırması bitmeden ölçülmez.
+  await item(page).evaluate((el) =>
+    el.getAnimations().forEach((a) => a.finish()),
+  );
+  const { data, info } = await sharp(await item(page).screenshot())
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const dark = data.filter((v) => v < 100).length;
+  expect(dark).toBeGreaterThan(info.width * info.height * 0.03);
+}
+
+test('Harfler: tanıtımdan özete, sonra sıradaki harf; örnekler tek tek', async ({
+  page,
+}) => {
+  await blockAudio(page);
+  await setupAlphabet(page, 'B');
+  await advance(page, 'intro');
+  await expectLetterVisible(page, 'A');
+  await advance(page, 'b-subject');
+  await expectLetterVisible(page, 'B');
+  await expect(page.getByTestId('group-image')).toHaveCount(0);
+
+  const ids = letterIds('b');
+  const at = ids.indexOf('b-question');
+  await walkTo(page, ids.slice(1, at + 1));
+  const targets = page.getByTestId('targets');
+  await expect(targets).toHaveAttribute('data-mode', 'letter');
+  await expect(targets).toHaveText('B');
+  await page.keyboard.press('m');
+  await expectGlowVisible(page);
+  await page.keyboard.press('b');
+  await expect(stage(page)).toHaveAttribute('data-line', 'b-question-yes');
+  await finishSpeaking(page);
+
+  await walkTo(page, ids.slice(at + 1));
+  await expectLetterVisible(page, 'B');
+  // Bölümün ardından hareket adımı, sonra sıradaki harf (T)
+  await advance(page, 'jump-request');
+  await page.keyboard.press('ArrowUp');
+  await finishSpeaking(page);
+  await advance(page, 't-subject');
+  await expectLetterVisible(page, 'T');
+});
+
+test('Harfler: okunuş ayarı hazır ve yeni sesin dosyasını değiştirir', async ({
+  page,
+}) => {
+  const urls: string[] = [];
+  page.on('request', (r) => urls.push(r.url()));
+  await blockAudio(page);
+  await page.goto('/');
+  await page.getByTestId('settings-button').click();
+  await page.getByRole('radio', { name: 'Öğrenme', exact: true }).click();
+  await page.getByRole('radio', { name: 'Harfler', exact: true }).click();
+  await expect(page.getByRole('radio', { name: '3 yaş' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: '2 yaş' })).toHaveCount(0);
+  await page.getByRole('radio', { name: 'B', exact: true }).click();
+  const asked = (file: string) =>
+    urls.some((u) => u.endsWith(`/learn/${file}`));
+  await expect.poll(() => asked('animals/age3/water-letter.mp3')).toBe(true);
+  expect(asked('animals/age3/water-letter-sound.mp3')).toBe(false);
+  await page.getByRole('radio', { name: 'Kısa sesiyle (b, k)' }).click();
+  await expect
+    .poll(() => asked('animals/age3/water-letter-sound.mp3'))
+    .toBe(true);
+  await expect.poll(() => asked('letters/age3/b-recap-sound.mp3')).toBe(true);
+});
+
 test('harf okunuşu ayarı istenen ses dosyasını değiştirir; 2 yaşta yok', async ({
   page,
 }) => {
@@ -582,6 +681,35 @@ test.describe('telefon, 3 yaş', () => {
     await expect(stage(page)).toHaveAttribute('data-line', 'red-letter');
     await page.getByTestId('target-yes').tap();
     await expect(stage(page)).toHaveAttribute('data-line', 'red-letter-yes');
+  });
+});
+
+test.describe('telefon, Harfler', () => {
+  const { viewport, hasTouch, isMobile, userAgent } = devices['Pixel 7'];
+  test.use({ viewport, hasTouch, isMobile, userAgent });
+
+  test('Ö tanıtımı sığar; soruda iki büyük harften seçilir', async ({
+    page,
+  }) => {
+    await blockAudio(page);
+    await setupAlphabet(page, 'Ö');
+    const ids = letterIds('oe');
+    const tap = async (id: string) => {
+      await page.touchscreen.tap(40, 200);
+      await expect(item(page)).toHaveAttribute('data-step-id', id);
+      await finishSpeaking(page);
+    };
+    await tap('intro');
+    await tap('oe-subject');
+    await expectLetterVisible(page, 'Ö');
+    for (const id of ids.slice(1, ids.indexOf('oe-question') + 1)) {
+      await tap(id);
+    }
+    const targets = page.getByTestId('targets');
+    await expect(targets).toHaveAttribute('data-mode', 'letterTouch');
+    await expect(targets.getByRole('button')).toHaveText(['K', 'Ö']);
+    await page.getByTestId('target-yes').tap();
+    await expect(stage(page)).toHaveAttribute('data-line', 'oe-question-yes');
   });
 });
 
