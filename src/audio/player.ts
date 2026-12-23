@@ -68,6 +68,11 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   preload(entries: readonly PlaylistEntry[], lang: 'tr' | 'en'): Promise<void>;
   /** Oynama sırasıyla: ilk parçalar birlikte, kalanı arka planda tek tek. */
   preloadClips(paths: readonly string[]): Promise<void>;
+  /**
+   * Sesleri ister ve çözmeden bekletir; çalınırken yeni istek atılmaz (F8-E:
+   * istek hangi sesin gerektiğini ele vermez).
+   */
+  holdClips(paths: readonly string[]): Promise<void>;
   /** Kullanıcı dokunuşunda ses bağlamını açar. */
   unlock(): void;
 } {
@@ -91,6 +96,19 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     return ctx;
   }
 
+  async function download(path: string): Promise<ArrayBuffer | null> {
+    try {
+      const res = await deps.fetchFn(`${deps.baseUrl}${path}`);
+      return res.ok ? await res.arrayBuffer() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** `holdClips` ile istenen yollar ve ham sesleri. */
+  const heldPaths = new Set<string>();
+  const held = new Map<string, Promise<ArrayBuffer | null>>();
+
   async function load(path: string): Promise<BufferLike | null> {
     const hit = buffers.get(path);
     if (hit) return hit;
@@ -99,9 +117,12 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     const c = ensure();
     if (!c) return null;
     try {
-      const res = await deps.fetchFn(`${deps.baseUrl}${path}`);
-      if (!res.ok) return null;
-      const buf = await c.decodeAudioData(await res.arrayBuffer());
+      // Bekletilen ses gelmediyse çalarken yeniden istenmez.
+      const raw = heldPaths.has(path)
+        ? (await held.get(path))?.slice(0)
+        : await download(path);
+      if (!raw) return null;
+      const buf = await c.decodeAudioData(raw);
       buffers.set(path, buf);
       return buf;
     } catch {
@@ -204,6 +225,18 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     async preloadClips(paths) {
       await Promise.all(paths.slice(0, EAGER_CLIPS).map(load));
       for (const path of paths.slice(EAGER_CLIPS)) await load(path);
+    },
+    async holdClips(paths) {
+      await Promise.all(
+        paths.map(async (path) => {
+          heldPaths.add(path);
+          if (held.has(path)) return;
+          const raw = download(path);
+          held.set(path, raw);
+          // Gelmeyen sonraki önyüklemede yeniden istenir.
+          if (!(await raw)) held.delete(path);
+        }),
+      );
     },
     unlock() {
       try {

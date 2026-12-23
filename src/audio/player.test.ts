@@ -250,6 +250,46 @@ describe('anlatım parçaları (playClips)', () => {
   });
 });
 
+describe('bekletilen sesler (holdClips, F8-E)', () => {
+  it('hepsi istenir; çalarken yeni istek atılmaz', async () => {
+    const f = fakeCtx();
+    const fetchFn = vi.fn(byLang);
+    const p = player(f, fetchFn);
+    await p.holdClips(['a.mp3', 'en/b.mp3']);
+    await p.holdClips(['a.mp3', 'en/b.mp3']);
+    expect(await p.playClips(['en/b.mp3'])).toBe(2000);
+    expect(await p.playClips(['en/b.mp3'])).toBe(2000);
+    expect(fetchFn.mock.calls.map((c) => c[0])).toEqual([
+      '/a.mp3',
+      '/en/b.mp3',
+    ]);
+  });
+
+  it('istek sürerken çalma aynı isteği bekler', async () => {
+    const fetchFn = vi.fn(byLang);
+    const p = player(fakeCtx(), fetchFn);
+    void p.holdClips(['a.mp3']);
+    expect(await p.playClips(['a.mp3'])).toBe(1000);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('gelmeyen ses çalarken istenmez, sonraki önyüklemede istenir', async () => {
+    let ok = false;
+    const fetchFn = vi.fn(async (url: string) => ({
+      ...(await byLang(url)),
+      ok,
+    }));
+    const p = player(fakeCtx(), fetchFn);
+    await p.holdClips(['a.mp3']);
+    expect(await p.playClips(['a.mp3'])).toBeNull();
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    ok = true;
+    await p.holdClips(['a.mp3']);
+    expect(await p.playClips(['a.mp3'])).toBe(1000);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('cihaz kaydı (setClip)', () => {
   const recording = () => new Blob([new Uint8Array(8)]);
   it('istek atmadan çalar; silinince parça atlanır', async () => {

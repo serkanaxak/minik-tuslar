@@ -6,7 +6,9 @@ import {
   isSettingsLocked,
   loadSettings,
   markHowToSeen,
+  saveName,
   saveSettings,
+  watchName,
 } from './profile';
 
 describe('profil deposu', () => {
@@ -94,5 +96,52 @@ describe('profil deposu', () => {
     data.set('app/app', { setupDone: true });
     expect(await isSettingsLocked(store)).toBe(true);
     expect(await isHowToSeen(store)).toBe(false);
+  });
+});
+
+describe('ad bildirimi (F8-E)', () => {
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+
+  it('saklanan ad, sonra her yazım; abonelik biter', async () => {
+    const { store } = fakeStore();
+    await saveName(store, 'Ada', 1);
+    const seen: string[] = [];
+    const stop = watchName(
+      async () => store,
+      (name) => seen.push(name),
+    );
+    await tick();
+    await saveName(store, 'Deniz', 2);
+    stop();
+    await saveName(store, 'Elif', 3);
+    expect(seen).toEqual(['Ada', 'Deniz']);
+  });
+
+  it('süren okuma yeni adı ezmez; depo açılmazsa boş', async () => {
+    const { store } = fakeStore();
+    const seen: string[] = [];
+    watchName(
+      async () => store,
+      (name) => seen.push(name),
+    )();
+    const stop = watchName(
+      async () => store,
+      (name) => seen.push(name),
+    );
+    await saveName(store, 'Deniz', 1);
+    await tick();
+    expect(seen).toEqual(['Deniz']);
+    stop();
+    const failed: string[] = [];
+    watchName(
+      () => Promise.reject(new Error('x')),
+      (name) => failed.push(name),
+    )();
+    watchName(
+      () => Promise.reject(new Error('x')),
+      (name) => failed.push(name),
+    );
+    await tick();
+    expect(failed).toEqual(['']);
   });
 });

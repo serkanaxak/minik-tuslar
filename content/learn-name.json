@@ -1,0 +1,182 @@
+{
+  "age": 3,
+  "lang": "tr",
+  "instructionLetterTouch": {
+    "id": "instruction-letter-touch",
+    "text": "Ekrandaki harfe dokun."
+  },
+  "yes": {
+    "id": "name-yes",
+    "text": "Yaşasın, buldun! Bu senin adının ilk harfi!"
+  },
+  "questions": [
+    {
+      "id": "name-a",
+      "letter": "A",
+      "other": "S",
+      "text": "{ad}, senin adın A ile başlar. A tuşunu bulur musun?"
+    },
+    {
+      "id": "name-b",
+      "letter": "B",
+      "other": "T",
+      "text": "{ad}, senin adın B ile başlar. B tuşunu bulur musun?"
+    },
+    {
+      "id": "name-c",
+      "letter": "C",
+      "other": "K",
+      "text": "{ad}, senin adın C ile başlar. C tuşunu bulur musun?"
+    },
+    {
+      "id": "name-c-cedilla",
+      "letter": "Ç",
+      "other": "M",
+      "text": "{ad}, senin adın Ç ile başlar. Ç tuşunu bulur musun?"
+    },
+    {
+      "id": "name-d",
+      "letter": "D",
+      "other": "M",
+      "text": "{ad}, senin adın D ile başlar. D tuşunu bulur musun?"
+    },
+    {
+      "id": "name-e",
+      "letter": "E",
+      "other": "O",
+      "text": "{ad}, senin adın E ile başlar. E tuşunu bulur musun?"
+    },
+    {
+      "id": "name-f",
+      "letter": "F",
+      "other": "O",
+      "text": "{ad}, senin adın F ile başlar. F tuşunu bulur musun?"
+    },
+    {
+      "id": "name-g",
+      "letter": "G",
+      "other": "T",
+      "text": "{ad}, senin adın G ile başlar. G tuşunu bulur musun?"
+    },
+    {
+      "id": "name-h",
+      "letter": "H",
+      "other": "O",
+      "text": "{ad}, senin adın H ile başlar. H tuşunu bulur musun?"
+    },
+    {
+      "id": "name-i-dotless",
+      "letter": "I",
+      "other": "S",
+      "text": "{ad}, senin adın I ile başlar. I tuşunu bulur musun?"
+    },
+    {
+      "id": "name-i-dotted",
+      "letter": "İ",
+      "other": "O",
+      "text": "{ad}, senin adın İ ile başlar. İ tuşunu bulur musun?"
+    },
+    {
+      "id": "name-j",
+      "letter": "J",
+      "other": "A",
+      "text": "{ad}, senin adın J ile başlar. J tuşunu bulur musun?"
+    },
+    {
+      "id": "name-k",
+      "letter": "K",
+      "other": "S",
+      "text": "{ad}, senin adın K ile başlar. K tuşunu bulur musun?"
+    },
+    {
+      "id": "name-l",
+      "letter": "L",
+      "other": "O",
+      "text": "{ad}, senin adın L ile başlar. L tuşunu bulur musun?"
+    },
+    {
+      "id": "name-m",
+      "letter": "M",
+      "other": "O",
+      "text": "{ad}, senin adın M ile başlar. M tuşunu bulur musun?"
+    },
+    {
+      "id": "name-n",
+      "letter": "N",
+      "other": "O",
+      "text": "{ad}, senin adın N ile başlar. N tuşunu bulur musun?"
+    },
+    {
+      "id": "name-o",
+      "letter": "O",
+      "other": "T",
+      "text": "{ad}, senin adın O ile başlar. O tuşunu bulur musun?"
+    },
+    {
+      "id": "name-o-umlaut",
+      "letter": "Ö",
+      "other": "K",
+      "text": "{ad}, senin adın Ö ile başlar. Ö tuşunu bulur musun?"
+    },
+    {
+      "id": "name-p",
+      "letter": "P",
+      "other": "M",
+      "text": "{ad}, senin adın P ile başlar. P tuşunu bulur musun?"
+    },
+    {
+      "id": "name-r",
+      "letter": "R",
+      "other": "O",
+      "text": "{ad}, senin adın R ile başlar. R tuşunu bulur musun?"
+    },
+    {
+      "id": "name-s",
+      "letter": "S",
+      "other": "T",
+      "text": "{ad}, senin adın S ile başlar. S tuşunu bulur musun?"
+    },
+    {
+      "id": "name-s-cedilla",
+      "letter": "Ş",
+      "other": "K",
+      "text": "{ad}, senin adın Ş ile başlar. Ş tuşunu bulur musun?"
+    },
+    {
+      "id": "name-t",
+      "letter": "T",
+      "other": "O",
+      "text": "{ad}, senin adın T ile başlar. T tuşunu bulur musun?"
+    },
+    {
+      "id": "name-u",
+      "letter": "U",
+      "other": "K",
+      "text": "{ad}, senin adın U ile başlar. U tuşunu bulur musun?"
+    },
+    {
+      "id": "name-u-umlaut",
+      "letter": "Ü",
+      "other": "K",
+      "text": "{ad}, senin adın Ü ile başlar. Ü tuşunu bulur musun?"
+    },
+    {
+      "id": "name-v",
+      "letter": "V",
+      "other": "O",
+      "text": "{ad}, senin adın V ile başlar. V tuşunu bulur musun?"
+    },
+    {
+      "id": "name-y",
+      "letter": "Y",
+      "other": "S",
+      "text": "{ad}, senin adın Y ile başlar. Y tuşunu bulur musun?"
+    },
+    {
+      "id": "name-z",
+      "letter": "Z",
+      "other": "O",
+      "text": "{ad}, senin adın Z ile başlar. Z tuşunu bulur musun?"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { getTopic } from '../content';
 import type { TopicId } from '../content';
-import { ANSWER_PATHS, ARROW_PATHS, MOVES } from '../content/learn';
+import { ANSWER_PATHS, ARROW_PATHS, MOVES, OWN_NAME } from '../content/learn';
 import type {
   AnswerMode,
   StepExtras,
@@ -25,6 +25,12 @@ export type ScriptStep = LearnLine &
     /** Grup tanıtımında bir arada çizilen örnek görselleri (D-047) */
     group?: readonly string[];
     path?: string;
+    /** Kendi adı sorusu (F8-E): önyüklemesi ada bağlı olmayan `pool`da */
+    own?: true;
+    /** Zemin tonu bu adımdan alınır */
+    toneId?: string;
+    /** Dokunmatikte seviyeninki yerine söylenen yönerge */
+    instruction?: SpokenLine;
   } & (
     | { kind: 'intro' | 'outro' | 'subject' | 'name' | 'fact' | 'recap' }
     | Question
@@ -116,10 +122,74 @@ function moveSteps(): MoveStep[] {
   }));
 }
 
+export function nameClipPath(
+  lang: 'tr' | 'en',
+  age: number,
+  lineId: string,
+): string {
+  return `assets/audio/${lang}/learn/name/age${age}/${lineId}.mp3`;
+}
+
+/** Harf satırının seçili okunuştaki dosya adı (D-058). */
+function variantId(
+  line: LearnText,
+  letterSound: LearnScript['letterSound'],
+): string {
+  return line.letterLine && letterSound === 'sound'
+    ? `${line.id}-sound`
+    : line.id;
+}
+
+function ownLine(
+  line: LearnText,
+  letterSound: LearnScript['letterSound'],
+): LearnText & { path: string } {
+  const { lang, age } = OWN_NAME;
+  return {
+    ...line,
+    path: nameClipPath(lang, age, variantId(line, letterSound)),
+  };
+}
+
+/**
+ * Kendi adı soruları (D-055, D-056): bölümün ilk ve son sorusuz örneğinin
+ * ardından, örneğin görseliyle.
+ */
+function withOwnName(
+  section: readonly LearnStep[],
+  letter: string,
+  letterSound: LearnScript['letterSound'],
+): ScriptStep[] {
+  const found = OWN_NAME.questions.find((q) => q.letter === letter);
+  const free = section.flatMap((step, i) =>
+    step.kind === 'fact' && section[i + 1]?.kind !== 'question' ? [i] : [],
+  );
+  const at = new Set([free[0], free.at(-1)]);
+  return section.flatMap((step, i): ScriptStep[] => {
+    if (!found || !at.has(i)) return [step];
+    const question: ScriptStep = {
+      ...ownLine(found, letterSound),
+      kind: 'question',
+      answer: 'letter',
+      letter: found.letter,
+      other: found.other,
+      yes: ownLine(OWN_NAME.yes, letterSound),
+      instruction: ownLine(OWN_NAME.instructionLetterTouch, letterSound),
+      image: step.image,
+      ...(step.count ? { count: step.count } : {}),
+      toneId: step.id,
+      own: true,
+    };
+    return [step, question];
+  });
+}
+
 /** Oyun sırası (D-034): rastgelelik yok, giriş bir kez. */
 export function learnScript(
   level: LearnLevel,
   settings: Pick<ProfileSettings, 'learn'>,
+  /** Çocuğun adının ilk harfi; yoksa kendi adı sorusu gelmez */
+  letter: string | null = null,
 ): LearnScript {
   const { subtopic, onEnd, letterSound } = settings.learn;
   const at = level.subtopics.findIndex((s) => s.id === subtopic);
@@ -135,8 +205,10 @@ export function learnScript(
     sections = ordered.map((s) => s.steps);
   }
   const moves = settings.learn.moves ? moveSteps() : [];
+  const own = level.age === OWN_NAME.age ? letter : null;
   const body = sections.flatMap((section, i): ScriptStep[] => [
-    ...section,
+    // Yalnız konunun ilk oynanan bölümünde
+    ...(i === 0 && own ? withOwnName(section, own, letterSound) : section),
     // Yer tutucu: söylenecek hareket oynarken sırayla seçilir
     ...(moves.length > 0 ? [moves[i % moves.length]!] : []),
   ]);
@@ -461,12 +533,11 @@ export function lineClipPath(
   line: LearnText,
   letterSound: LearnScript['letterSound'],
 ): string {
-  const suffix = line.letterLine && letterSound === 'sound' ? '-sound' : '';
   return learnClipPath(
     level.lang,
     topic,
     line.audioAge ?? level.age,
-    `${line.id}${suffix}`,
+    variantId(line, letterSound),
   );
 }
 
@@ -483,12 +554,27 @@ export function lineClips(
     : [line.clip];
 }
 
-/** Önyükleme: oynama sırasıyla görseller ve sesler (yinelenmez). */
+/**
+ * Kendi adı sesleri: hangi harf sorulacaksa sorulsun (ad olmasa da) seçili
+ * biçimin hepsi aynı sırayla istenir, istek harfi ele vermez.
+ */
+function ownNamePool(level: LearnLevel, script: LearnScript): string[] {
+  if (level.age !== OWN_NAME.age) return [];
+  const { questions, yes, instructionLetterTouch } = OWN_NAME;
+  return [...questions, yes, instructionLetterTouch].map(
+    (line) => ownLine(line, script.letterSound).path,
+  );
+}
+
+/**
+ * Önyükleme: oynama sırasıyla görseller ve sesler (yinelenmez). `pool` yalnız
+ * istenir, gereken çalınırken çözülür.
+ */
 export function learnPreload(
   topic: TopicId,
   level: LearnLevel,
   script: LearnScript,
-): { images: string[]; audio: string[] } {
+): { images: string[]; audio: string[]; pool: string[] } {
   const images: string[] = [];
   const audio: string[] = [];
   const clip = (line: LearnText) =>
@@ -502,6 +588,8 @@ export function learnPreload(
   let noAnswerDone = false;
   const play = (step: ScriptStep) => {
     if (step.kind === 'move') return playMove(step);
+    // Görseli örneğinden, sesleri `pool`dan: liste ada göre değişmez
+    if (step.own) return;
     images.push(step.image, ...(step.group ?? []));
     clip(step);
     const natural = stepSound(topic, step);
@@ -525,5 +613,9 @@ export function learnPreload(
   if (script.onEnd === 'next') script.moves.forEach(playMove);
   if (script.onEnd === 'stop') play(script.outro);
   const unique = (list: string[]) => [...new Set(list)];
-  return { images: unique(images), audio: unique(audio) };
+  return {
+    images: unique(images),
+    audio: unique(audio),
+    pool: ownNamePool(level, script),
+  };
 }

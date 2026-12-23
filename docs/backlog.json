@@ -63,7 +63,8 @@
       "goal": "Çocuk soruyu nasıl cevaplayacağını duyar ve görür; 3 yaşta harf soruları ve ilk harfler; isteğe bağlı hareket adımları",
       "exit": [
         "her soru yolu anlatılıyor (şekil, üçgen, tuş, sol/sağ)",
-        "3 yaşta harf bulma soruları ve başlangıç harfleriyle harf konusu (29 harf F9-A)",
+        "3 yaşta harf bulma soruları ve 9 harfle harf konusu (29 harf F9-A)",
+        "ad başka harfle başlıyorsa o harfin de tam bölümü var (F8-F)",
         "ad girilmişse 3 yaşta kendi adının harfi her turda en az iki kez soruluyor",
         "hareket adımı atlanabiliyor ve kapatılabiliyor",
         "Serkan cihazda denedi"
@@ -1181,7 +1182,7 @@
       "id": "F8-E",
       "phase": "F8",
       "title": "Kendi adının harfi: 3 yaşta çocuğun adından harf sorusu (en az iki kez)",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-B"
@@ -1214,7 +1215,7 @@
     {
       "id": "F8-C",
       "phase": "F8",
-      "title": "Harf öğrenme konusu, 3 yaş: başlangıç harfleri (A, B, K, M, T)",
+      "title": "Harf öğrenme konusu, 3 yaş: A, E, O, Ö, K, M, B, T, S",
       "status": "planned",
       "owner": "claude",
       "deps": [
@@ -1223,15 +1224,17 @@
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-048, D-053, D-054. Plan docs/plans/F8/F8-C.md. Harf grubu ve metinler Serkan onayı. İki okunuş (D-057). ~83 Gemini çağrısı (en çok 110, Serkan onayı 2026-12-22). 29 harf F9-A.",
+      "note": "D-048, D-053, D-057, D-059..D-061. Plan docs/plans/F8/F8-C.md, metin tablosu F8-C-taslak.md. Metinler onaylı. 9 yeni görsel Fluent (MIT) deposundan, ≤ 50 KB. 109 Gemini çağrısı (en çok 150, Serkan onayı 2026-12-22), önce B partisi dinletilir. Öbür harfler F8-F. 29 harf F9-A.",
       "touches": [
         "content/learn-letters.json",
         "src/content/learn.ts",
         "src/content/learn.test.ts",
+        "src/domain/learn.ts",
         "src/domain/settings.ts",
+        "src/game/learnRunner.ts",
         "src/game/Learn.tsx",
         "src/parent/SettingsForm.tsx",
-        "src/parent/parent.css",
+        "src/style.css",
         "src/i18n/",
         "public/assets/img/learn/",
         "public/assets/audio/tr/learn/letters/",
@@ -1254,7 +1257,21 @@
       ],
       "risk": "low",
       "pr": null,
-      "note": "Kontrol listesi docs/plans/F8/F8-S1.md."
+      "note": "Kontrol listesi docs/plans/F8/F8-S1.md. F8-F'yi beklemez (varsayım, D-062)."
+    },
+    {
+      "id": "F8-F",
+      "phase": "F8",
+      "title": "Öbür 19 harfe tam bölüm: çocuğun adının ilk harfi hep var",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F8-C"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-061, D-062. Not docs/plans/F8/F8-F.md; ayrıntılı plan yok. Açık: metin tablosu, çağrı sınırı (~260-305), 53 görsel, I/J/N/Ü örnekleri, hangi harf olağan listede. Ses ve görsel istekleri harfi ele vermez.",
+      "touches": []
     },
     {
       "id": "F9-A",
@@ -1263,11 +1280,11 @@
       "status": "parked",
       "owner": "claude",
       "deps": [
-        "F8-C"
+        "F8-F"
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-053, D-054. Serkan demeden başlamaz. Ğ sözcük içinde geçer; eksik harflere yeni görsel; örnek sayısı ve Gemini çağrısı (~210-400) o zaman kararlaştırılır."
+      "note": "D-053, D-054, D-062. Serkan demeden başlamaz. F8-F bitince içeriğin çoğu hazır olur, tahmin yeniden yapılır. Ğ sözcük içinde geçer; eksik harflere yeni görsel; örnek sayısı ve Gemini çağrısı (~210-400) o zaman kararlaştırılır."
     }
   ]
 }

@@ -23,6 +23,7 @@ import {
   planImitations,
   planJobs,
   planLearn,
+  planOwnName,
   planLearnCopies,
   sayLetters,
   planLook,
@@ -571,5 +572,37 @@ describe('3 yaş harf satırları (F8-B)', () => {
     expect(parseArgs([]).letterAs).toBe('name');
     expect(parseArgs(['--letter-as', 'sound']).letterAs).toBe('sound');
     expect(() => parseArgs(['--letter-as', 'x'])).toThrow();
+  });
+});
+
+describe('kendi adının harfi üretimi (F8-E)', () => {
+  const content = JSON.parse(
+    readFileSync(
+      new URL('../../content/learn-name.json', import.meta.url),
+      'utf8',
+    ),
+  ) as Parameters<typeof planOwnName>[1];
+
+  it('49 çağrı, 9 kopya; ad yer tutucusu gitmez', () => {
+    const { jobs, copies } = planOwnName(
+      '/r',
+      content,
+      { force: false },
+      () => false,
+    );
+    expect(jobs).toHaveLength(49);
+    expect(copies).toHaveLength(9);
+    expect(jobs.filter((j) => j.id.endsWith('-sound'))).toHaveLength(20);
+    for (const j of jobs) expect(j.text).not.toMatch(/[{}]/);
+    const dir = '/r/public/assets/audio/tr/learn';
+    expect(copies[0]).toMatchObject({
+      src: `${dir}/colors/age3/instruction-letter-touch.mp3`,
+      dest: `${dir}/name/age3/instruction-letter-touch.mp3`,
+    });
+  });
+
+  it('var olan atlanır', () => {
+    const plan = planOwnName('/r', content, { force: false }, () => true);
+    expect(plan).toEqual({ jobs: [], copies: [] });
   });
 });

@@ -27,6 +27,7 @@ export function Learn({
   topic,
   level,
   settings,
+  nameLetter = null,
   audio = noopAudio,
   active = true,
   onCornerHold,
@@ -36,6 +37,8 @@ export function Learn({
   level: LearnLevel;
   /** Ayar değişince bileşen yeniden kurulur. */
   settings: ProfileSettings;
+  /** Adın ilk harfi (F8-E); yalnız oyun kurulurken okunur */
+  nameLetter?: string | null;
   audio?: AudioPort;
   active?: boolean;
   onCornerHold?: () => void;
@@ -70,7 +73,7 @@ export function Learn({
     createLearnRunner({
       topic,
       level,
-      script: learnScript(level, settings),
+      script: learnScript(level, settings, nameLetter),
       cooldownMs: settings.cooldownMs,
       audio,
       isTouch: () => window.matchMedia(TOUCH_QUERY).matches,
@@ -137,7 +140,7 @@ export function Learn({
 
   const { step, mode, arrow, speaking } = view;
   const direction = step?.kind === 'move' ? step.direction : null;
-  const tone = step ? tones.get(step.id) : undefined;
+  const tone = step ? tones.get(step.toneId ?? step.id) : undefined;
   const question =
     step?.kind === 'question' && step.answer === 'letter' ? step : null;
   // Bir arada çizilenler: grubun örnekleri (D-047) ya da sayım (D-044).

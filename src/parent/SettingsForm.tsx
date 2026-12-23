@@ -102,8 +102,11 @@ function LearnFields({ settings, onChange }: FieldProps) {
   const level = getLearnLevel(topic, age);
   if (!level) return null;
   const items = TOPICS.find((t) => t.id === topic)!.items;
+  // Sayılarda da: kendi adının harfi orada da sorulur (F8-E).
   const hasLetters = level.subtopics.some((s) =>
-    s.steps.some((step) => step.letterLine),
+    s.steps.some(
+      (step) => step.kind === 'question' && step.answer === 'letter',
+    ),
   );
   const set = (learn: Partial<LearnSettings>) =>
     onChange({ ...settings, learn: { ...settings.learn, ...learn } });

@@ -1,5 +1,6 @@
 import animals from '../../content/learn-animals.json';
 import colors from '../../content/learn-colors.json';
+import ownName from '../../content/learn-name.json';
 import moves from '../../content/learn-moves.json';
 import numbers from '../../content/learn-numbers.json';
 import vehicles from '../../content/learn-vehicles.json';
@@ -146,6 +147,19 @@ export interface LetterQuestion extends LearnText {
   yes: LearnText;
 }
 
+/**
+ * Kendi adının harfi (D-055, D-056): konudan bağımsız. Sıraya oyun kurulurken,
+ * adın ilk harfine göre eklenir.
+ */
+export interface LearnName {
+  age: number;
+  lang: 'tr';
+  instructionLetterTouch: LearnText;
+  /** Bütün harflerde aynı karşılık */
+  yes: LearnText;
+  questions: readonly (LearnText & { letter: string; other: string })[];
+}
+
 /** Temel yaşın üstüne yalnız soruları değiştiren seviye (D-053). */
 export interface LevelExtension {
   age: number;
@@ -162,6 +176,11 @@ const LONE_LETTER = /(?<!\p{L})\p{Lu}(?![\p{L}'’])/u;
 /** Yalnız bu seviyenin kendi satırları işaretlenir, miras alınanlar değil. */
 const marked = <T extends LearnText>(line: T): T =>
   LONE_LETTER.test(line.text) ? { ...line, letterLine: true } : line;
+
+export const OWN_NAME: LearnName = {
+  ...(ownName as LearnName),
+  questions: (ownName as LearnName).questions.map(marked),
+};
 
 /** Temel satırlar kopyalanmaz: kendi seslerini (`audioAge`) kullanır. */
 function extendLevel(base: LearnLevel, ext: LevelExtension): LearnLevel {

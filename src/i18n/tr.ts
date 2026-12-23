@@ -60,6 +60,8 @@ export const tr = {
   nameLabel: 'Ad',
   nameHint:
     'Ad ve ses yalnız bu cihazda durur. Ad sesi yoksa anlatım adsız çalar.',
+  nameLetterHint:
+    '3 yaşta kendi adının ilk harfi de sorulsun diye adı yazın; yalnız ses kaydı yetmez.',
   nameImport: 'Ses dosyası seç',
   nameRecord: 'Sesinle kaydet (en çok 2 saniye)',
   nameRecordStop: 'Kaydı bitir',

@@ -279,6 +279,8 @@ export interface Args {
   names: boolean;
   /** hareket adımı satırları (F8-D): content/learn-moves.json */
   moves: boolean;
+  /** kendi adının harfi satırları (F8-E): content/learn-name.json */
+  ownName: boolean;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -301,6 +303,7 @@ export function parseArgs(argv: readonly string[]): Args {
     look: false,
     names: false,
     moves: false,
+    ownName: false,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -314,6 +317,7 @@ export function parseArgs(argv: readonly string[]): Args {
     else if (f === '--look') a.look = true;
     else if (f === '--names') a.names = true;
     else if (f === '--moves') a.moves = true;
+    else if (f === '--own-name') a.ownName = true;
     else if (f === '--name') {
       // Değer mesaja yazılmaz: ad loglara girmesin.
       const v = argv[i + 1];
@@ -733,6 +737,63 @@ export function planMoves(
       dest: `${root}/public/assets/audio/${content.lang}/learn/moves/${l.id}.mp3`,
     }))
     .filter((j) => !shouldSkip(exists(j.dest), opts.force));
+}
+
+/** İçerik tipinin üretim için gereken kısmı (content/learn-name.json). */
+export interface LearnNameLike {
+  age: number;
+  lang: Lang;
+  instructionLetterTouch: LearnTextLike;
+  yes: LearnTextLike;
+  questions: readonly LearnTextLike[];
+}
+
+/** F8-E çağrı sınırı (Serkan onayı): iki anahtar ve bütün koşular. */
+export const OWN_NAME_MAX_CALLS = 70;
+
+/**
+ * public/assets/audio/<lang>/learn/name/age<age>/: bütün harflerin iki
+ * okunuşu (D-058). Ünlünün kısa sesi ad dosyasından, dokunma yönergesi renk
+ * konusundan çağrısız kopyalanır. Var olanlar atlanır. Çocuğun adı gitmez.
+ */
+export function planOwnName(
+  root: string,
+  content: LearnNameLike,
+  opts: { force: boolean },
+  exists: (path: string) => boolean,
+): { jobs: LearnJob[]; copies: LearnCopy[] } {
+  const { lang, age } = content;
+  const path = (topic: string, id: string) =>
+    learnOutputPath(root, lang, topic, age, id);
+  const { id: touchId } = content.instructionLetterTouch;
+  const copies: LearnCopy[] = [
+    { id: touchId, src: path('colors', touchId), dest: path('name', touchId) },
+  ];
+  const jobs: LearnJob[] = [];
+  const add = (line: LearnTextLike, as: LetterAs, id: string) => {
+    const said = sayLetters(learnSpokenText(line.text), as);
+    jobs.push({
+      id,
+      text: said.text,
+      style:
+        (said.text.endsWith('?') ? LEARN_QUESTION_STYLE : LEARN_STYLE) +
+        said.style,
+      maxSeconds: LEARN_MAX_SECONDS,
+      dest: path('name', id),
+    });
+  };
+  add(content.yes, 'name', content.yes.id);
+  for (const q of content.questions) add(q, 'name', q.id);
+  for (const q of content.questions) {
+    const bare = learnSpokenText(q.text);
+    const id = `${q.id}${SOUND_SUFFIX}`;
+    if (sayLetters(bare, 'name').text === bare) {
+      copies.push({ id, src: path('name', q.id), dest: path('name', id) });
+    } else add(q, 'sound', id);
+  }
+  const wanted = (j: { dest: string }) =>
+    !shouldSkip(exists(j.dest), opts.force);
+  return { jobs: jobs.filter(wanted), copies: copies.filter(wanted) };
 }
 
 /** `--learn animals,vehicles,numbers`: konu döngüsü; alt konu yalnız tek konuyla. */

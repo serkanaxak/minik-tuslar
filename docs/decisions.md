@@ -58,7 +58,7 @@
 **Karar (Serkan):** Üçgenli soruda evet yeşil üçgen, hayır mavi kare; iki yönerge metni onaylı (F8-A). 3 yaşta harf ekranda görünür ve harf bulma sorulur; 2 yaş anlatımı kalır, yalnız sorular değişir. Harf konusunda 3 yaşta önce birkaç harf, 29 harfin tamamı 5 yaş kısmında. Okunuşta önce harfin sesi ("b") denenir, iyi çıkmazsa harfin adı ("be"); Serkan ilk partiyi dinleyip seçer. Hareketler varsayılan açık, alt konu başına 1.
 **Gerekçe:** Serkan'ın F8 plan cevapları; plan onaylandı.
 
-### D-054 — Başlangıç harfleri ve 5 yaş seviyesi (planlayıcı varsayımı, 2026-12-22)
+### D-054 — Başlangıç harfleri ve 5 yaş seviyesi (planlayıcı varsayımı, 2026-12-22; harf grubu yerini aldı: D-060)
 **Karar:** 3 yaş harf grubu A, B, K, M, T; harf başına ≥ 5 örnek (D-045). 5 yaş için 29 harf F8'de değildir; F9-A olarak bekletilir, Serkan demeden başlamaz.
 **Gerekçe:** Bu harfler her klavyede var, tanıdık sözcüklerinin görselleri hazır. Serkan 5 yaşın zamanını söylemedi; grubu metin tablosuyla onaylar.
 
@@ -74,6 +74,22 @@
 **Karar (Serkan):** Harf satırları iki biçimde de üretilir ve ebeveyn ayarından seçilir: varsayılan harfin adı ("ke"), seçenek kısa sesi ("k"). F8-B Gemini sınırı 120. F8-E'nin iki metni ve turda 2 kez sorulması onaylandı; ad cihazdaki kayıttan çalar, cihazdan çıkmaz.
 **Gerekçe:** Serkan 4 deneme satırını (kısa sesle) dinledi; ad biçimi henüz üretilmedi. D-053'teki "birini dene, seç" kuralının yerine geçer.
 
-### D-058 — Okunuş ayarı ve ses yolu (planlayıcı varsayımı, 2026-12-22)
+### D-058 — Okunuş ayarı ve ses yolu (planlayıcı varsayımı, 2026-12-22; F8-C sınırı yerini aldı: D-061)
 **Karar:** `learn.letterSound`: `"name" | "sound"`, eksik/geçersiz → `"name"`. Ad biçimi D-032 yolunda, kısa ses aynı dizinde `<satır>-sound.mp3`. Ünlüler bir kez üretilip kopyalanır; yalnız seçili biçim önyüklenir. Çağrı sınırı: F8-E 70, F8-C 110 (Serkan 2026-12-22 onayladı).
 **Gerekçe:** Varsayılan biçim var olan yolu değiştirmez; ünlünün adı ve sesi aynıdır.
+
+### D-059 — Harfler konusunun biçimi (planlayıcı varsayımı, 2026-12-22)
+**Karar:** Harf örneği iki adımdır ("Bu balina." → "Balina B ile başlar. …"); sorulu örnekte ikinci adım harfsiz hazır bilgi satırıdır. Var olan satırlar (F8-B soruları dahil) kopyalanmadan kaynak konunun sesinden çalar. `letters` yalnız öğrenme konusudur, serbest modun konu türüne girmez.
+**Gerekçe:** Karışık sıra ve kendi adı sorusu ad + bilgi çiftine dayanır; tek satırlık örnekte ad sorusu gelmezdi. Hazır sesler çağrı ve çevrimdışı boyut harcamaz.
+
+### D-060 — 3 yaş harf grubu (2026-12-22)
+**Karar (Serkan):** Harfler konusunda A, E, O, Ö, K, M, B, T, S; çocuğun kendi adının ilk harfi bunların arasında yoksa o da eklenir. A, B, K, M, T metinleri yazıldığı gibi onaylı; B'de brokoli yerine baykuş.
+**Gerekçe:** Serkan'ın F8-C cevapları; D-054'teki grubun yerine geçer.
+
+### D-061 — F8-C son cevapları ve F8-F (2026-12-22)
+**Karar (Serkan):** E, O, Ö, S ve baykuş metinleri onaylı; öküz yerine örgü. 9 harfin Gemini sınırı 150. Eksik görseller resmi Microsoft Fluent deposundan indirilir (MIT), ≤ 50 KB'a küçültülür, lisans listesine yazılır. Kendi adının harfi 9 harfte yoksa kısa bölüm değil, 5 örnekli tam bölüm (~260 çağrı, 53 görsel; I, J, N, Ü için örnek yetmediği bilinerek).
+**Gerekçe:** Serkan'ın seçimi; D-058'deki F8-C sınırının (110) yerine geçer.
+
+### D-062 — Tam bölümlerin yeri (planlayıcı varsayımı, 2026-12-22)
+**Karar:** Öbür 19 harf ayrı iştir (F8-F, F8-C'den sonra). Cihaz denemesi F8-S1 onu beklemez; faz F8-F bitince kapanır. F9-A, F8-F'nin içeriğini kullanır, ona Ğ ve 5 yaş anlatımı kalır.
+**Gerekçe:** ~260 çağrı ve 53 görselden önce harf biçimi cihazda denenmiş olur; o arada ad harfi F8-E sorularıyla gelir.

@@ -99,12 +99,19 @@ export function saveSettings(
   return patchProfile(store, { settings }, now);
 }
 
-/** Çocuğun adı yalnız cihazda, yalnız ekranda gösterilir. */
+type NameListener = (name: string) => void;
+const nameListeners = new Set<NameListener>();
+/** Eski bir okuma, sonradan yazılan adı ezmesin. */
+let nameVersion = 0;
+
+/** Çocuğun adı yalnız cihazda durur. */
 export function saveName(
   store: KeyValueStore,
   name: string,
   now: number,
 ): Promise<void> {
+  nameVersion++;
+  for (const listener of nameListeners) listener(name);
   return patchProfile(store, { name }, now);
 }
 
@@ -112,4 +119,25 @@ export async function loadName(store: KeyValueStore): Promise<string> {
   const profile = (await store.get('profiles', PROFILE_ID)) as
     { name?: unknown } | undefined;
   return typeof profile?.name === 'string' ? profile.name : '';
+}
+
+/**
+ * Adı şimdi ve her yazımda bildirir (okunamazsa boş); dönen işlev aboneliği
+ * bitirir.
+ */
+export function watchName(
+  open: () => Promise<KeyValueStore>,
+  listener: NameListener,
+): () => void {
+  nameListeners.add(listener);
+  const seen = nameVersion;
+  const first = (name: string) => {
+    if (seen === nameVersion && nameListeners.has(listener)) listener(name);
+  };
+  open()
+    .then(loadName)
+    .then(first, () => first(''));
+  return () => {
+    nameListeners.delete(listener);
+  };
 }

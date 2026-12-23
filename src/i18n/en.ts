@@ -63,6 +63,8 @@ export const en: Dict = {
   nameLabel: 'Name',
   nameHint:
     'The name and its audio stay on this device only. Without name audio the narration plays without it.',
+  nameLetterHint:
+    'Type the name so that at age 3 its first letter is also asked; audio alone is not enough.',
   nameImport: 'Choose an audio file',
   nameRecord: 'Record your voice (up to 2 seconds)',
   nameRecordStop: 'Finish recording',
