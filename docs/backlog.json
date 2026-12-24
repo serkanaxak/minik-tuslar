@@ -1216,7 +1216,7 @@
       "id": "F8-C",
       "phase": "F8",
       "title": "Harf öğrenme konusu, 3 yaş: A, E, O, Ö, K, M, B, T, S",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-B",
