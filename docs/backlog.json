@@ -66,7 +66,7 @@
         "3 yaşta harf bulma soruları ve 9 harfle harf konusu (29 harf F9-A)",
         "ad başka harfle başlıyorsa o harfin de tam bölümü var (F8-F)",
         "ad girilmişse 3 yaşta kendi adının harfi her turda en az iki kez soruluyor",
-        "hareket adımı atlanabiliyor ve kapatılabiliyor",
+        "hareket adımı bölümün kendi öğesiyle geliyor, atlanabiliyor ve kapatılabiliyor",
         "Serkan cihazda denedi"
       ]
     },
@@ -1260,17 +1260,47 @@
       "note": "Kontrol listesi docs/plans/F8/F8-S1.md. F8-F'yi beklemez (varsayım, D-062)."
     },
     {
+      "id": "F8-G",
+      "phase": "F8",
+      "title": "Konuya uygun hareket adımları: her bölüme kendi öğesiyle hareket",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F8-C",
+        "F8-D"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-064, D-065. Plan docs/plans/F8/F8-G.md, metin tablosu F8-G-taslak.md (Serkan onayladı). 60 Gemini çağrısı, onaylı sınır 85. Yeni görsel yok.",
+      "touches": [
+        "content/learn-moves.json",
+        "src/content/learn.ts",
+        "src/content/learn.test.ts",
+        "src/domain/learn.ts",
+        "src/domain/learn.test.ts",
+        "src/game/learnRunner.ts",
+        "src/game/Learn.tsx",
+        "src/style.css",
+        "src/i18n/",
+        "public/assets/audio/tr/learn/moves/",
+        "scripts/audio/",
+        "assets/LICENSES.md",
+        "tests/e2e/"
+      ]
+    },
+    {
       "id": "F8-F",
       "phase": "F8",
       "title": "Öbür 19 harfe tam bölüm: çocuğun adının ilk harfi hep var",
       "status": "todo",
       "owner": "claude",
       "deps": [
-        "F8-C"
+        "F8-C",
+        "F8-G"
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-061, D-062. Not docs/plans/F8/F8-F.md; ayrıntılı plan yok. Açık: metin tablosu, çağrı sınırı (~260-305), 53 görsel, I/J/N/Ü örnekleri, hangi harf olağan listede. Ses ve görsel istekleri harfi ele vermez.",
+      "note": "D-061, D-062, D-064. Not docs/plans/F8/F8-F.md; ayrıntılı plan yok. Açık: metin tablosu (hareketler dahil), çağrı sınırı (~300-345), 53 görsel, I/J/N/Ü örnekleri, hangi harf olağan listede. Ses ve görsel istekleri harfi ele vermez.",
       "touches": []
     },
     {
