@@ -1,14 +1,17 @@
 import { TOPICS } from '../content';
 import type { TopicId } from '../content';
 import { LEARN, getLearnLevel } from '../content/learn';
+import type { LearnTopicId } from '../content/learn';
+import { normalizeSettings } from '../domain/settings';
 import type { LearnSettings, ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
 
-const TOPIC_LABELS: Record<TopicId, string> = {
+const TOPIC_LABELS: Record<LearnTopicId, string> = {
   animals: tr.topicAnimals,
   colors: tr.topicColors,
   vehicles: tr.topicVehicles,
   numbers: tr.topicNumbers,
+  letters: tr.topicLetters,
 };
 
 interface FieldProps {
@@ -101,22 +104,29 @@ function LearnFields({ settings, onChange }: FieldProps) {
   const { topic, age } = settings.learn;
   const level = getLearnLevel(topic, age);
   if (!level) return null;
-  const items = TOPICS.find((t) => t.id === topic)!.items;
+  // Harfler konusunun öğesi yok: alt konular etiketli
+  const items = TOPICS.find((t) => t.id === topic)?.items ?? [];
   // Sayılarda da: kendi adının harfi orada da sorulur (F8-E).
   const hasLetters = level.subtopics.some((s) =>
     s.steps.some(
       (step) => step.kind === 'question' && step.answer === 'letter',
     ),
   );
+  // Konu değişince yaş ve alt konu o konuda geçerli olana iner (Harfler: 3 yaş)
   const set = (learn: Partial<LearnSettings>) =>
-    onChange({ ...settings, learn: { ...settings.learn, ...learn } });
+    onChange(
+      normalizeSettings({
+        ...settings,
+        learn: { ...settings.learn, ...learn },
+      }),
+    );
   return (
     <>
       <Radios
         legend={tr.learnTopicLegend}
         name="learnTopic"
         value={topic}
-        options={(Object.keys(LEARN) as TopicId[]).map(
+        options={(Object.keys(LEARN) as LearnTopicId[]).map(
           (id) => [id, TOPIC_LABELS[id]] as const,
         )}
         onSelect={(id) => set({ topic: id })}

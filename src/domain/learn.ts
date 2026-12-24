@@ -1,5 +1,4 @@
 import { getTopic } from '../content';
-import type { TopicId } from '../content';
 import { ANSWER_PATHS, ARROW_PATHS, MOVES, OWN_NAME } from '../content/learn';
 import type {
   AnswerMode,
@@ -8,6 +7,7 @@ import type {
   LearnLine,
   LearnStep,
   LearnText,
+  LearnTopicId,
   MoveDirection,
   Question,
 } from '../content/learn';
@@ -81,10 +81,11 @@ function withGroupImages(level: LearnLevel): LearnLevel {
   return {
     ...level,
     subtopics: level.subtopics.map((sub) => {
-      if (!sub.label) return sub;
-      const group = sub.steps
-        .filter((s) => s.kind === 'name')
-        .map((s) => s.image);
+      // Harf alt konusu da etiketli, ama örnekler toplu gösterilmez (D-059)
+      if (!sub.label || sub.steps[0]?.glyph) return sub;
+      const group = sub.steps.flatMap((s) =>
+        s.kind === 'name' ? [s.image!] : [],
+      );
       return {
         ...sub,
         steps: sub.steps.map((s) =>
@@ -511,28 +512,38 @@ export function moveInputKind(
 }
 
 /** `sound` adımında konu öğesinin doğal sesi; yoksa null (D-045). */
-export function stepSound(topic: TopicId, step: StepExtras): string | null {
-  if (!step.sound || !step.item) return null;
+export function stepSound(
+  topic: LearnTopicId,
+  step: StepExtras,
+): string | null {
+  if (!step.sound || !step.item || topic === 'letters') return null;
   return getTopic(topic).items.find((i) => i.id === step.item)?.sound ?? null;
 }
 
 /** Ses yolu sözleşmesi (D-032) */
 export function learnClipPath(
   lang: 'tr' | 'en',
-  topic: TopicId,
+  topic: LearnTopicId,
   age: number,
   lineId: string,
 ): string {
   return `assets/audio/${lang}/learn/${topic}/age${age}/${lineId}.mp3`;
 }
 
-/** Konu satırının sesi: miras alınan yaş ve seçili harf okunuşu (D-058). */
+/**
+ * Konu satırının sesi: miras alınan yaş, hazır ses (D-059) ve seçili harf
+ * okunuşu (D-058).
+ */
 export function lineClipPath(
-  topic: TopicId,
+  topic: LearnTopicId,
   level: Pick<LearnLevel, 'lang' | 'age'>,
   line: LearnText,
   letterSound: LearnScript['letterSound'],
 ): string {
+  if (line.from) {
+    const source = variantId({ ...line, id: line.from }, letterSound);
+    return `assets/audio/${level.lang}/learn/${source}.mp3`;
+  }
   return learnClipPath(
     level.lang,
     topic,
@@ -571,7 +582,7 @@ function ownNamePool(level: LearnLevel, script: LearnScript): string[] {
  * istenir, gereken çalınırken çözülür.
  */
 export function learnPreload(
-  topic: TopicId,
+  topic: LearnTopicId,
   level: LearnLevel,
   script: LearnScript,
 ): { images: string[]; audio: string[]; pool: string[] } {
@@ -580,7 +591,7 @@ export function learnPreload(
   const clip = (line: LearnText) =>
     audio.push(lineClipPath(topic, level, line, script.letterSound));
   const playMove = (move: MoveStep) => {
-    images.push(move.image, ARROW_PATHS[move.direction]);
+    images.push(move.image!, ARROW_PATHS[move.direction]);
     const { touch } = script.moveInstructions;
     const key = script.moveInstructions[move.direction];
     audio.push(move.path!, key.path!, touch.path!, move.done.path!);
@@ -590,7 +601,8 @@ export function learnPreload(
     if (step.kind === 'move') return playMove(step);
     // Görseli örneğinden, sesleri `pool`dan: liste ada göre değişmez
     if (step.own) return;
-    images.push(step.image, ...(step.group ?? []));
+    if (step.image) images.push(step.image);
+    images.push(...(step.group ?? []));
     clip(step);
     const natural = stepSound(topic, step);
     if (natural) audio.push(natural);

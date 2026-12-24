@@ -365,6 +365,17 @@ body {
   height: 15vmin;
 }
 
+/* Harf tanıtımı ve özet (F8-C): resim yerine büyük harf; Ö'nün noktaları sığar. */
+.learn-main .learn-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: min(46vmin, 40vh);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #2b211b;
+}
+
 /* Grup tanıtımı: en çok üçlü sıralar, ortalı (5 öğe: 3 + 2). */
 .learn-group {
   --picture: 26vmin;

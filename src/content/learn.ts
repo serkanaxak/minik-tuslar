@@ -1,10 +1,14 @@
 import animals from '../../content/learn-animals.json';
 import colors from '../../content/learn-colors.json';
+import letters from '../../content/learn-letters.json';
 import ownName from '../../content/learn-name.json';
 import moves from '../../content/learn-moves.json';
 import numbers from '../../content/learn-numbers.json';
 import vehicles from '../../content/learn-vehicles.json';
 import type { TopicId } from './index';
+
+/** Öğrenme konuları: serbest modunkiler ve yalnız öğrenmede olan Harfler (F8-C) */
+export type LearnTopicId = TopicId | 'letters';
 
 /**
  * Anlatım satırı (D-032). Ses yolu içerikte yok, sözleşmeyle kurulur.
@@ -17,11 +21,15 @@ export interface LearnText {
   audioAge?: number;
   /** Tek başına harf söylenir: iki okunuşun ayrı ses dosyası var (D-058) */
   letterLine?: true;
+  /** Başka konunun hazır sesi: `<konu>/age<yaş>/<satır>` (D-059) */
+  from?: string;
 }
 
 export interface LearnLine extends LearnText {
-  /** public/ altındaki yol */
-  image: string;
+  /** public/ altındaki yol; `glyph` olan satırda yok */
+  image?: string;
+  /** Resim yerine yazıyla çizilen büyük harf (D-059) */
+  glyph?: string;
 }
 
 /**
@@ -100,10 +108,11 @@ export interface LearnLevel {
   age: number;
   lang: 'tr' | 'en';
   intro: LearnLine;
-  instructionShapes: LearnText;
-  instructionKeys: LearnText;
-  instructionTriangle: LearnText;
-  instructionHalves: LearnText;
+  /** Evet/hayır yönergeleri yalnız o soruları soran seviyede */
+  instructionShapes?: LearnText;
+  instructionKeys?: LearnText;
+  instructionTriangle?: LearnText;
+  instructionHalves?: LearnText;
   /** Yalnız harf soruları olan seviyede */
   instructionLetterTouch?: LearnText;
   noAnswer: LearnText;
@@ -192,10 +201,10 @@ function extendLevel(base: LearnLevel, ext: LevelExtension): LearnLevel {
     age: ext.age,
     lang: ext.lang,
     intro: inherit(base.intro),
-    instructionShapes: inherit(base.instructionShapes),
-    instructionKeys: inherit(base.instructionKeys),
-    instructionTriangle: inherit(base.instructionTriangle),
-    instructionHalves: inherit(base.instructionHalves),
+    instructionShapes: inherit(base.instructionShapes!),
+    instructionKeys: inherit(base.instructionKeys!),
+    instructionTriangle: inherit(base.instructionTriangle!),
+    instructionHalves: inherit(base.instructionHalves!),
     instructionLetterTouch: ext.instructionLetterTouch,
     noAnswer: inherit(base.noAnswer),
     outro: inherit(base.outro),
@@ -239,13 +248,33 @@ function levelsOf(file: { levels: unknown[] }): LearnLevel[] {
   return out;
 }
 
-export const LEARN: Partial<Record<TopicId, readonly LearnLevel[]>> = {
+/** Harfler konusunda her satır bu seviyenindir: harf söylenenler işaretlenir. */
+function lettersLevel(level: LearnLevel): LearnLevel {
+  return {
+    ...level,
+    intro: marked(level.intro),
+    subtopics: level.subtopics.map((sub) => ({
+      ...sub,
+      steps: sub.steps.map((step) =>
+        step.kind === 'question' && step.answer === 'letter'
+          ? { ...marked(step), yes: marked(step.yes) }
+          : marked(step),
+      ),
+    })),
+  };
+}
+
+export const LEARN: Partial<Record<LearnTopicId, readonly LearnLevel[]>> = {
   animals: levelsOf(animals),
   colors: levelsOf(colors),
   vehicles: levelsOf(vehicles),
   numbers: levelsOf(numbers),
+  letters: levelsOf(letters).map(lettersLevel),
 };
 
-export function getLearnLevel(topic: TopicId, age: number): LearnLevel | null {
+export function getLearnLevel(
+  topic: LearnTopicId,
+  age: number,
+): LearnLevel | null {
   return LEARN[topic]?.find((l) => l.age === age) ?? null;
 }

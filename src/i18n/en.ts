@@ -28,6 +28,7 @@ export const en: Dict = {
   topicColors: 'Colours',
   topicVehicles: 'Vehicles',
   topicNumbers: 'Numbers',
+  topicLetters: 'Letters',
   orderLegend: 'Order',
   orderMixed: 'Mixed',
   orderByTopic: 'Topic by topic',

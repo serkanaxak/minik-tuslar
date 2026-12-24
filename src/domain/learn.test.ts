@@ -8,6 +8,7 @@ import {
   keySide,
   learnPreload,
   learnClipPath,
+  lineClipPath,
   learnPress,
   learnScript,
   learnTick,
@@ -1047,5 +1048,92 @@ describe('hareket adımları (F8-D, D-048)', () => {
     expect(normalizeSettings({ learn: { moves: false } }).learn.moves).toBe(
       false,
     );
+  });
+});
+
+describe('Harfler konusu (F8-C)', () => {
+  const letters = getLearnLevel('letters', 3)!;
+  const subs = letters.subtopics;
+  const stepsOf = (id: string) => subs.find((s) => s.id === id)!.steps;
+
+  it('seçilen harften başlar, sıradakine geçer, sondan başa döner', () => {
+    const s = learnScript(letters, learnOf({ subtopic: 't' }));
+    const order = s.steps.flatMap((x) => (x.kind === 'subject' ? [x.id] : []));
+    expect(order.slice(0, 2)).toEqual(['t-subject', 's-subject']);
+    expect(order[2]).toBe('a-subject');
+    expect(order).toHaveLength(subs.length);
+    // Örnekler toplu gösterilmez
+    expect(s.steps.some((x) => x.group)).toBe(false);
+  });
+
+  it('karışıkta tanıtım ve özet yok; her soru kendi örneğinden sonra', () => {
+    const s = learnScript(letters, learnOf({}));
+    expect(
+      s.steps.filter((x) => x.kind === 'subject' || x.kind === 'recap'),
+    ).toEqual([]);
+    for (const [i, step] of s.steps.entries()) {
+      if (step.kind === 'question') {
+        expect(s.steps[i - 1]!.image, step.id).toBe(step.image);
+      }
+    }
+  });
+
+  it('ad yazılıysa ilk harf bölümünde iki kendi adı sorusu', () => {
+    const s = learnScript(
+      letters,
+      learnOf({ subtopic: 'a', onEnd: 'stop' }),
+      'K',
+    );
+    expect(s.steps.filter((x) => x.own)).toHaveLength(2);
+  });
+
+  it('hazır ses kaynağından, seçili okunuşla çalınır', () => {
+    const [name] = stepsOf('b').filter((x) => x.id === 'b-balina-name');
+    const question = stepsOf('b').find((x) => x.kind === 'question')!;
+    const path = 'assets/audio/tr/learn';
+    for (const letterSound of ['name', 'sound'] as const) {
+      const tail = letterSound === 'sound' ? '-sound' : '';
+      expect(lineClipPath('letters', letters, name!, letterSound)).toBe(
+        `${path}/colors/age2/blue-whale-name.mp3`,
+      );
+      expect(lineClipPath('letters', letters, question, letterSound)).toBe(
+        `${path}/animals/age3/water-letter${tail}.mp3`,
+      );
+      expect(
+        lineClipPath('letters', letters, stepsOf('b')[0]!, letterSound),
+      ).toBe(`${path}/letters/age3/b-subject${tail}.mp3`);
+    }
+  });
+
+  it('önyükleme: görselsiz adım liste bozmaz; yönerge ve cevap hazır sesten', () => {
+    const settings = learnOf({ subtopic: 'b', onEnd: 'stop' });
+    const p = learnPreload('letters', letters, learnScript(letters, settings));
+    expect(p.images.every(Boolean)).toBe(true);
+    expect(p.images).toContain('assets/img/animals/whale.svg');
+    expect(p.audio).toEqual(
+      expect.arrayContaining(
+        [
+          'letters/age3/intro',
+          'colors/age3/instruction-letter-touch',
+          'colors/age2/no-answer',
+          'colors/age2/outro',
+        ].map((x) => `assets/audio/tr/learn/${x}.mp3`),
+      ),
+    );
+  });
+
+  it('2 yaş ayarından Harflere geçiş: yaş 3, alt konu karışık', () => {
+    const next = normalizeSettings({
+      learn: { topic: 'letters', age: 2, subtopic: 'red' },
+    });
+    expect(next.learn).toMatchObject({
+      topic: 'letters',
+      age: 3,
+      subtopic: null,
+    });
+    // Başka konuya dönünce yaş 3'te kalır
+    expect(
+      normalizeSettings({ learn: { topic: 'colors', age: 3 } }).learn.age,
+    ).toBe(3);
   });
 });

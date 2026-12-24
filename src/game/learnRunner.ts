@@ -1,5 +1,4 @@
-import type { TopicId } from '../content';
-import type { AnswerMode, LearnLevel } from '../content/learn';
+import type { AnswerMode, LearnLevel, LearnTopicId } from '../content/learn';
 import type { AudioPort } from '../audio/port';
 import {
   INITIAL_LEARN_STATE,
@@ -77,7 +76,7 @@ export function createLearnRunner({
   onView,
   onBubble,
 }: {
-  topic: TopicId;
+  topic: LearnTopicId;
   level: LearnLevel;
   script: LearnScript;
   cooldownMs: number;
