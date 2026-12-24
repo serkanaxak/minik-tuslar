@@ -4,13 +4,13 @@
 ## Şimdi
 - F7 kapandı: Serkan 2026-12-21'de Mac ve telefonda denedi (F7-S1) ve fazı kapattı.
 - F7 çıktısı: hayvan/taşıt/sayı öğrenmesi, hazır ad paketi, 39 hayvan, 17 taşıt, büyük imleç ve şekiller, imleç kilidi (#34-#51).
-- F8 sürüyor (plan: docs/plans/F8/, D-048..D-062). F8-A, F8-D, F8-B bitti: sol/sağ ve üçgen cevap yolları, hareket adımları, 3 yaş harf tuşlu sorular (okunuş ayardan: harfin adı ya da kısa sesi). F8-E bitti: 3 yaşta ad yazılıysa kendi adının harfi her turda iki kez sorulur (kayıtlar dinlenmedi; ad alanı altındaki ipucu metnini Serkan onayladı). F8-C bitti: 3 yaşta Harfler konusu (A, E, O, Ö, K, M, B, T, S; 117/150 ses çağrısı); seslerden yalnız B harfinin 14 kaydı dinlendi, cihazda denenmedi. Sonra F8-S1.
+- F8 sürüyor (plan: docs/plans/F8/, D-048..D-062). F8-A, F8-D, F8-B bitti: sol/sağ ve üçgen cevap yolları, hareket adımları, 3 yaş harf tuşlu sorular (okunuş ayardan: harfin adı ya da kısa sesi). F8-E bitti: 3 yaşta ad yazılıysa kendi adının harfi her turda iki kez sorulur (kayıtlar dinlenmedi; ad alanı altındaki ipucu metnini Serkan onayladı). F8-C bitti: 3 yaşta Harfler konusu (A, E, O, Ö, K, M, B, T, S; 117/150 ses çağrısı); B kayıtlarını, sınırı aşan 6 kaydı (D-063) ve örnekleri Serkan onayladı, cihazda denenmedi. Sonra F8-S1.
 - Ertelendi: listede olmayan ad için talep/admin/ücret (D-048).
 - Üretim adresi: https://minik-tuslar.pages.dev
 
 ## Bekleyen Serkan işleri
 - F8-E: yeni kayıtları dinle (F8-S1 ile birlikte olabilir).
-- F8-C: B dışındaki harf kayıtlarını dinle; `m-recap-sound`ta cümle arası duraklamalar kısaltıldı (F8-S1 ile birlikte olabilir).
+- F8-S1: cihaz denemesi (docs/plans/F8/F8-S1.md); kalan harf kayıtları da orada dinlenir.
 
 ## Engeller
 - Yok.

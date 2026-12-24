@@ -63,8 +63,8 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 ## İçerik (repoda, salt okunur)
 `content/<topic>.json`: `{ id, tr, en, letterTr, letterEn, image, sound? }` öğeleri; renkte ayrıca `hex` ve `altImage` (D-025), sayıda `value` (1-10). `sound` = `assets/sfx/<topic>/<id>.mp3` (D-022). Ses ve görsel dosyaları `public/assets/` altında, lisansları `assets/LICENSES.md` dosyasında. Yollar sözleşmeyle (D-014): görsel `assets/img/<topic>/<id>.<ext>`, kelime sesi `assets/audio/<lang>/<topic>/<id>.mp3`; öğe anahtarı `<topic>.<id>`.
 
+Harfler içeriği (`content/learn-letters.json`): tek seviye (`age` 3, `letters: true`), alt konu = harf (`label` büyük harf). Tanıtım, özet, giriş ve bitişte `image` yerine `glyph` (yazıyla çizilen harf). `from: "<konu>/age<yaş>/<satır>"` olan satır başka konunun sesini çalar (harf satırında seçili okunuşla), kendi dosyası yoktur. Yeni sesler `assets/audio/tr/learn/letters/age3/`.
+
 ## Erişim kuralları
 - Ebeveyn kilidi açılmadan `profiles`, `customLevels` ve `recordings` için yazma ekranı açılmaz. Tek istisna: ilk oyundan önce (`howToSeen` ve `setupDone` yokken) ayar ekranı kilitsiz açılır (D-040).
 - Dışa aktarma ya da ağ isteği yok. Service worker yalnızca kendi dosyalarını önbelleğe alır.
-
-Harfler içeriği (`content/learn-letters.json`): tek seviye (`age` 3, `letters: true`), alt konu = harf (`label` büyük harf). Tanıtım, özet, giriş ve bitişte `image` yerine `glyph` (yazıyla çizilen harf). `from: "<konu>/age<yaş>/<satır>"` olan satır başka konunun sesini çalar (harf satırında seçili okunuşla), kendi dosyası yoktur. Yeni sesler `assets/audio/tr/learn/letters/age3/`.

@@ -93,3 +93,7 @@
 ### D-062 — Tam bölümlerin yeri (planlayıcı varsayımı, 2026-12-22)
 **Karar:** Öbür 19 harf ayrı iştir (F8-F, F8-C'den sonra). Cihaz denemesi F8-S1 onu beklemez; faz F8-F bitince kapanır. F9-A, F8-F'nin içeriğini kullanır, ona Ğ ve 5 yaş anlatımı kalır.
 **Gerekçe:** ~260 çağrı ve 53 görselden önce harf biçimi cihazda denenmiş olur; o arada ad harfi F8-E sorularıyla gelir.
+
+### D-063 — Harf kayıtlarında süre istisnası (2026-12-24)
+**Karar (Serkan):** Dinlenip kabul edildi: `m-recap`, `m-recap-sound`, `s-recap`, `s-recap-sound`, `t-recap-sound` (10,8-11,4 sn) ve `k-kelebek-fact` (6,1 sn). `m-recap-sound`ta duraklamaların toplam 1 sn kısaltılması da kabul. Diğer satırlarda D-039 sınırları sürer.
+**Gerekçe:** Beş örnekli özet onaylanan tonda doğal olarak uzun (B özeti ve D-046 gibi).
