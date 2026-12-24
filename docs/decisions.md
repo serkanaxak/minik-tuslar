@@ -97,3 +97,11 @@
 ### D-063 — Harf kayıtlarında süre istisnası (2026-12-24)
 **Karar (Serkan):** Dinlenip kabul edildi: `m-recap`, `m-recap-sound`, `s-recap`, `s-recap-sound`, `t-recap-sound` (10,8-11,4 sn) ve `k-kelebek-fact` (6,1 sn). `m-recap-sound`ta duraklamaların toplam 1 sn kısaltılması da kabul. Diğer satırlarda D-039 sınırları sürer.
 **Gerekçe:** Beş örnekli özet onaylanan tonda doğal olarak uzun (B özeti ve D-046 gibi).
+
+### D-064 — Konuya uygun hareketler (2026-12-24)
+**Karar (Serkan):** Her bölümün (33 alt konu) kendi hareketi olur, o bölümde görülen bir öğeyle. Hareketler: zıpla, çömel, kolları kaldır/indir/yana aç, alkışla/el salla, yerinde yürü, sağa sola sallan. Yönü olanlar (zıpla, kaldır; çömel, indir) yukarı/aşağı ok, diğerleri Boşluk. F8-F'den önce yapılır; F8-F'nin 19 harfinin hareketleri de bu biçimde yazılır.
+**Gerekçe:** Cihaz denemesi: taşıtta kanguru ve kaplumbağa anlamsız. F8-D'nin "konudan bağımsız 4 hareket" kısmının yerine geçer; D-048 ve D-053 (açık, bölüm başına 1, atlanabilir) sürer.
+
+### D-065 — Hareketlerin biçimi (planlayıcı varsayımı, 2026-12-24)
+**Karar:** Boşluk yalnız açık Boşluk hareketinde tamamlar; ses sürerken basış ve basılı tutma sayılmaz, ek bekleme yok. Boşluk'a alışkanlıkla basılabilir: o kapanışlar öğeyi anlatır, çocuğu övmez. Dokunmatikte okun yerinde yeşil yuvarlak (`answer-yes.svg`, ≥ 120 px) ve "Sonra yeşil yuvarlağa dokun." Karışıkta o konunun hareketleri sırayla. Animasyon bir kez, 1600-2400 ms, azaltılmış harekette yok. Eski 4 hareketin kayıtları kendi bölümlerinde kullanılır.
+**Gerekçe:** Yeşil yuvarlağı Serkan onayladı (2026-12-24). Yeşil zaten olumlu cevabın rengi (D-052), çocuk tanır, yeni görsel gerekmez. Ayrıntı: `docs/plans/F8/F8-G-taslak.md`.
