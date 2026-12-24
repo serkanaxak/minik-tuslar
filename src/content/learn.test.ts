@@ -589,7 +589,8 @@ describe('öğrenme içeriği: Harfler, 3 yaş (F8-C)', () => {
     for (const image of images) {
       total += statSync(join(root, 'public', image)).size;
     }
-    expect(total).toBeLessThanOrEqual(4.5 * 1024 * 1024);
+    // D-045: konu başına sınır gerekirse yükseltilir; iki okunuş, 139 dosya
+    expect(total).toBeLessThanOrEqual(6.5 * 1024 * 1024);
   });
 });
 
