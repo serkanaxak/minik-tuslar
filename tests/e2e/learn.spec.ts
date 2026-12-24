@@ -449,34 +449,84 @@ test('hayvanlar: grup etiketi ayarlarda görünür, seçilen grup oynar', async 
   await expect(pictures).toHaveCount(0);
 });
 
-test('hareket: yukarı ok kapanışı söyler; yapılmazsa 15 sn sonra sürer; "oyun bitsin"', async ({
+const VEHICLES = { label: 'Taşıtlar', id: 'vehicles' };
+const STOP: Choice = ['radio', 'Oyun bitsin'];
+const request = 'vehicles-rail-request';
+
+test('taşıtta tren: Boşluk kapanışı söyler; yapılmazsa 15 sn sonra sürer', async ({
   page,
 }) => {
   test.setTimeout(90000);
   await blockAudio(page);
-  await setupLearn(page, 'sarı', undefined, [['radio', 'Oyun bitsin']]);
-  const ids = stepIds('yellow');
-  await walkTo(page, ['intro', ...ids, 'jump-request']);
-  await expect(item(page)).toHaveAttribute('src', /kangaroo\.svg/);
+  await setupLearn(page, 'Raylarda gidenler', VEHICLES, [STOP]);
+  const ids = stepIds('rail', 'vehicles');
+  await walkTo(page, ['intro', ...ids, request]);
+  await expect(item(page)).toHaveAttribute('src', /train\.svg/);
   const targets = page.getByTestId('targets');
-  await expect(targets).toHaveAttribute('data-mode', 'arrow-up');
-  await expect(targets.locator('img')).toHaveAttribute('src', /key-up\.svg/);
+  await expect(targets).toHaveAttribute('data-mode', 'move-space');
+  await expect(targets.locator('img')).toHaveAttribute('src', /key-space\.svg/);
   await expect(targets.getByRole('button')).toHaveCount(0);
   await page.keyboard.press('ArrowUp');
-  await expect(stage(page)).toHaveAttribute('data-line', 'jump-done');
-  await expect(item(page)).toHaveClass(/item-up/);
+  await expect(stage(page)).toHaveAttribute('data-line', request);
+  await page.keyboard.press('Space');
+  await expect(stage(page)).toHaveAttribute('data-line', 'vehicles-rail-done');
+  await expect(item(page)).toHaveClass(/item-march/);
   // Tamamlandıktan sonra kendiliğinden ilerlemez.
   await finishSpeaking(page);
   await page.clock.runFor(20000);
-  await expect(item(page)).toHaveAttribute('data-step-id', 'jump-request');
-  await advance(page, 'outro');
+  await expect(item(page)).toHaveAttribute('data-step-id', request);
+  await page.keyboard.press('Space');
+  await expect(item(page)).toHaveAttribute('data-step-id', 'outro');
 
   // Yapılmazsa: aynı oyunda yeniden, 15 sn sonra yorumsuz kapanış.
   await page.reload();
   await page.getByTestId('start-button').click();
-  await walkTo(page, ['intro', ...ids, 'jump-request']);
+  await walkTo(page, ['intro', ...ids, request]);
   await page.clock.runFor(16000);
   await expect(item(page)).toHaveAttribute('data-step-id', 'outro');
+});
+
+test('basılı Boşluk hareketi tamamlamaz; azaltılmış harekette oynamaz', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await blockAudio(page);
+  await setupLearn(page, 'Raylarda gidenler', VEHICLES, [STOP]);
+  await walkTo(page, ['intro', ...stepIds('rail', 'vehicles')]);
+  await page.keyboard.press('a');
+  await expect(item(page)).toHaveAttribute('data-step-id', request);
+  // Konuşurken basılıp bırakılmayan tuş, sonradan yalnız yinelenir.
+  await page.keyboard.down('Space');
+  await finishSpeaking(page);
+  await page.keyboard.down('Space');
+  await expect(stage(page)).toHaveAttribute('data-line', request);
+  await page.keyboard.up('Space');
+  await page.keyboard.press('Space');
+  await expect(stage(page)).toHaveAttribute('data-line', 'vehicles-rail-done');
+  await expect(item(page)).toHaveCSS('animation-name', 'none');
+});
+
+test('taşıtta vinç: yukarı ok; Boşluk tamamlamaz', async ({ page }) => {
+  test.setTimeout(90000);
+  await blockAudio(page);
+  await setupLearn(page, 'İş araçları', VEHICLES, [STOP]);
+  await walkTo(page, [
+    'intro',
+    ...stepIds('work', 'vehicles'),
+    'vehicles-work-request',
+  ]);
+  await expect(item(page)).toHaveAttribute('src', /crane\.svg/);
+  const targets = page.getByTestId('targets');
+  await expect(targets).toHaveAttribute('data-mode', 'arrow-up');
+  await expect(targets.locator('img')).toHaveAttribute('src', /key-up\.svg/);
+  await page.keyboard.press('Space');
+  await expect(stage(page)).toHaveAttribute(
+    'data-line',
+    'vehicles-work-request',
+  );
+  await page.keyboard.press('ArrowUp');
+  await expect(stage(page)).toHaveAttribute('data-line', 'vehicles-work-done');
+  await expect(item(page)).toHaveClass(/item-up/);
 });
 
 test('hareket ayardan kapatılınca hiç gelmez', async ({ page }) => {
@@ -589,7 +639,7 @@ test('Harfler: tanıtımdan özete, sonra sıradaki harf; örnekler tek tek', as
   await walkTo(page, ids.slice(at + 1));
   await expectLetterVisible(page, 'B');
   // Bölümün ardından hareket adımı, sonra sıradaki harf (T)
-  await advance(page, 'jump-request');
+  await advance(page, 'letters-b-request');
   await page.keyboard.press('ArrowUp');
   await finishSpeaking(page);
   await advance(page, 't-subject');
@@ -788,35 +838,45 @@ test.describe('telefon', () => {
     });
   }
 
-  test('hareket adımı: büyük ok düğmesiyle tamamlanır', async ({ page }) => {
-    await blockAudio(page);
-    await setupLearn(page, 'sarı');
-    const tap = async (id: string) => {
-      await page.touchscreen.tap(40, 200);
-      await expect(item(page)).toHaveAttribute('data-step-id', id);
-      await finishSpeaking(page);
-    };
-    for (const id of ['intro', ...stepIds('yellow'), 'jump-request']) {
-      await tap(id);
-      if (id.endsWith('-question')) {
-        await page.getByTestId('target-yes').tap();
+  for (const [color, move, name, image] of [
+    ['sarı', 'colors-yellow', 'Yeşil yuvarlak', /answer-yes\.svg/],
+    ['kahverengi', 'arms-up', 'Yukarı ok', /key-up\.svg/],
+  ] as const) {
+    test(`hareket adımı, ${color}: büyük düğmeyle tamamlanır`, async ({
+      page,
+    }) => {
+      const sub = color === 'sarı' ? 'yellow' : 'brown';
+      await blockAudio(page);
+      await setupLearn(page, color);
+      const tap = async (id: string) => {
+        await page.touchscreen.tap(40, 200);
+        await expect(item(page)).toHaveAttribute('data-step-id', id);
         await finishSpeaking(page);
+      };
+      for (const id of ['intro', ...stepIds(sub), `${move}-request`]) {
+        await tap(id);
+        if (id.endsWith('-question')) {
+          await page.getByTestId('target-yes').tap();
+          await finishSpeaking(page);
+        }
       }
-    }
-    const arrow = page.getByRole('button', { name: 'Yukarı ok' });
-    await page.evaluate(() => document.exitFullscreen().catch(() => {}));
-    for (const size of [
-      { width: 360, height: 640 },
-      { width: 844, height: 390 },
-    ]) {
-      await page.setViewportSize(size);
-      const box = (await arrow.boundingBox())!;
-      const image = (await item(page).boundingBox())!;
-      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(120);
-      expect(image.y + image.height).toBeLessThanOrEqual(box.y);
-      expect(box.y + box.height).toBeLessThanOrEqual(size.height);
-    }
-    await arrow.tap();
-    await expect(stage(page)).toHaveAttribute('data-line', 'jump-done');
-  });
+      const button = page.getByRole('button', { name });
+      await expect(button).toHaveText('');
+      await expect(button.locator('img')).toHaveAttribute('src', image);
+      await page.evaluate(() => document.exitFullscreen().catch(() => {}));
+      for (const size of [
+        { width: 360, height: 640 },
+        { width: 844, height: 390 },
+      ]) {
+        await page.setViewportSize(size);
+        const box = (await button.boundingBox())!;
+        const picture = (await item(page).boundingBox())!;
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(120);
+        expect(picture.y + picture.height).toBeLessThanOrEqual(box.y);
+        expect(box.y + box.height).toBeLessThanOrEqual(size.height);
+      }
+      await button.tap();
+      await expect(stage(page)).toHaveAttribute('data-line', `${move}-done`);
+    });
+  }
 });

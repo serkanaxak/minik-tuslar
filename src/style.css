@@ -416,9 +416,75 @@ body {
   }
 }
 
+/* Boşluk hareketleri (D-065): yalnız konum, boyut, açı; bir kez */
+.learn-main .item-arms-open {
+  animation: move-open 1600ms ease-in-out;
+}
+
+.learn-main .item-clap {
+  animation: move-clap 1600ms ease-in-out;
+}
+
+.learn-main .item-wave {
+  animation: move-wave 2000ms ease-in-out;
+}
+
+.learn-main .item-march {
+  animation: move-march 2400ms ease-in-out;
+}
+
+.learn-main .item-sway {
+  animation: move-sway 2400ms ease-in-out;
+}
+
+@keyframes move-open {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes move-clap {
+  50% {
+    transform: scale(0.9);
+  }
+}
+
+@keyframes move-wave {
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes move-march {
+  25%,
+  75% {
+    transform: translateY(-5%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes move-sway {
+  25% {
+    transform: translateX(-8%);
+  }
+  75% {
+    transform: translateX(8%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .learn-main .item-up,
-  .learn-main .item-down {
+  .learn-main .item-down,
+  .learn-main .item-arms-open,
+  .learn-main .item-clap,
+  .learn-main .item-wave,
+  .learn-main .item-march,
+  .learn-main .item-sway {
     animation: none;
   }
 }

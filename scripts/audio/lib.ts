@@ -736,10 +736,25 @@ export interface LearnMovesLike {
   instructionUp: LearnTextLike;
   instructionDown: LearnTextLike;
   instructionTouch: LearnTextLike;
-  moves: readonly { request: LearnTextLike; done: LearnTextLike }[];
+  instructionSpace: LearnTextLike;
+  instructionCircle: LearnTextLike;
+  topics: Record<
+    string,
+    Record<string, { request: LearnTextLike; done: LearnTextLike }>
+  >;
 }
 
-/** public/assets/audio/<lang>/learn/moves/<lineId>.mp3; var olanlar atlanır. */
+/** F8-G çağrı sınırı (Serkan onayı): iki anahtar ve bütün koşular. */
+export const MOVES_MAX_CALLS = 85;
+
+export function remainingMoveCalls(used: number): number {
+  return Math.max(0, MOVES_MAX_CALLS - used);
+}
+
+/**
+ * public/assets/audio/<lang>/learn/moves/<lineId>.mp3; var olanlar atlanır.
+ * Önce yönergeler, sonra içerikteki konu sırasıyla (taşıtlar başta).
+ */
 export function planMoves(
   root: string,
   content: LearnMovesLike,
@@ -750,7 +765,11 @@ export function planMoves(
     content.instructionUp,
     content.instructionDown,
     content.instructionTouch,
-    ...content.moves.flatMap((m) => [m.request, m.done]),
+    content.instructionSpace,
+    content.instructionCircle,
+    ...Object.values(content.topics).flatMap((subs) =>
+      Object.values(subs).flatMap((m) => [m.request, m.done]),
+    ),
   ]
     .map((l) => ({
       id: l.id,

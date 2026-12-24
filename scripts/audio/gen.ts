@@ -39,6 +39,7 @@ import {
   planLearnCopies,
   planLook,
   planMoves,
+  remainingMoveCalls,
   planName,
   planOwnName,
   spokenText,
@@ -257,7 +258,7 @@ async function generateLearn(
   console.log(`Çağrı (toplam): ${request.calls()}.`);
 }
 
-/** Hareket adımı satırları (F8-D): konudan ve yaştan bağımsız. */
+/** Hareket adımı satırları (F8-D, F8-G): yaştan bağımsız. */
 async function generateMoves(
   args: ReturnType<typeof parseArgs>,
 ): Promise<void> {
@@ -265,8 +266,16 @@ async function generateMoves(
     readFileSync(join(ROOT, 'content', 'learn-moves.json'), 'utf8'),
   ) as LearnMovesLike;
   const jobs = planMoves(ROOT, content, args, existsSync);
-  const request = webRequester(LEARN_RUN_MAX_CALLS);
-  console.log(`Model ${MODEL}, ses ${args.voice}, ${jobs.length} dosya.`);
+  // Sınır koşular arasında toplamdır: her istek gönderilmeden önce sayılır.
+  const counter = join(ROOT, '.private', 'moves-calls.txt');
+  let used = existsSync(counter) ? Number(readFileSync(counter, 'utf8')) : 0;
+  mkdirSync(dirname(counter), { recursive: true });
+  const request = webRequester(remainingMoveCalls(used), () =>
+    writeFileSync(counter, String(++used)),
+  );
+  console.log(
+    `Model ${MODEL}, ses ${args.voice}, ${jobs.length} dosya, harcanan çağrı ${used}.`,
+  );
   for (const [i, j] of jobs.entries()) {
     if (i > 0) await setTimeout(REQUEST_GAP_MS);
     toMp3(
@@ -285,7 +294,7 @@ async function generateMoves(
       console.warn(`UYARI: ${j.id} süre sınırını aşıyor.`);
     console.log(`yazıldı: ${j.dest} (${sec.toFixed(1)} sn)`);
   }
-  console.log(`Çağrı: ${request.calls()}.`);
+  console.log(`Çağrı: ${request.calls()} (toplam ${used}).`);
 }
 
 /** Kendi adının harfi satırları (F8-E): ad yok, bütün harfler. */

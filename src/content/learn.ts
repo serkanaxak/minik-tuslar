@@ -105,6 +105,7 @@ export interface LearnSubtopic {
 }
 
 export interface LearnLevel {
+  topic: LearnTopicId;
   age: number;
   lang: 'tr' | 'en';
   intro: LearnLine;
@@ -120,30 +121,41 @@ export interface LearnLevel {
   subtopics: readonly LearnSubtopic[];
 }
 
-export type MoveDirection = 'up' | 'down';
+export type MoveType =
+  | 'jump'
+  | 'crouch'
+  | 'arms-up'
+  | 'arms-down'
+  | 'arms-open'
+  | 'clap'
+  | 'wave'
+  | 'march'
+  | 'sway';
 
+/** Tuş içerikte yazılmaz: türden çıkar (`domain/learn`, D-064) */
 export interface LearnMove {
-  id: string;
-  /** Cevap oku: yukarı ya da aşağı */
-  direction: MoveDirection;
+  type: MoveType;
   image: string;
   request: LearnText;
   done: LearnText;
 }
 
-/** İsteğe bağlı hareket adımları (D-048): konudan ve yaştan bağımsız. */
+/** İsteğe bağlı hareket adımları (D-048, D-064): bölüm başına bir, yaştan bağımsız. */
 export interface LearnMoves {
   lang: 'tr';
   instructionUp: LearnText;
   instructionDown: LearnText;
   instructionTouch: LearnText;
-  moves: readonly LearnMove[];
+  instructionSpace: LearnText;
+  instructionCircle: LearnText;
+  /** konu → alt konu id → hareket */
+  topics: Record<LearnTopicId, Record<string, LearnMove>>;
 }
 
 export const MOVES = moves as LearnMoves;
 
 /** Ok tuşu çizimleri (dokunmatikte aynısı düğme) */
-export const ARROW_PATHS: Record<MoveDirection, string> = {
+export const ARROW_PATHS: Record<'up' | 'down', string> = {
   up: 'assets/img/learn/key-up.svg',
   down: 'assets/img/learn/key-down.svg',
 };
@@ -191,8 +203,11 @@ export const OWN_NAME: LearnName = {
   questions: (ownName as LearnName).questions.map(marked),
 };
 
+/** İçerik dosyasındaki seviye: konusu yüklenirken eklenir */
+type RawLevel = Omit<LearnLevel, 'topic'>;
+
 /** Temel satırlar kopyalanmaz: kendi seslerini (`audioAge`) kullanır. */
-function extendLevel(base: LearnLevel, ext: LevelExtension): LearnLevel {
+function extendLevel(base: RawLevel, ext: LevelExtension): RawLevel {
   const inherit = <T extends LearnText>(line: T): T => ({
     ...line,
     audioAge: base.age,
@@ -233,9 +248,12 @@ function extendLevel(base: LearnLevel, ext: LevelExtension): LearnLevel {
   };
 }
 
-function levelsOf(file: { levels: unknown[] }): LearnLevel[] {
-  const out: LearnLevel[] = [];
-  for (const raw of file.levels as (LearnLevel | LevelExtension)[]) {
+function levelsOf(
+  topic: LearnTopicId,
+  file: { levels: unknown[] },
+): LearnLevel[] {
+  const out: RawLevel[] = [];
+  for (const raw of file.levels as (RawLevel | LevelExtension)[]) {
     out.push(
       'base' in raw
         ? extendLevel(
@@ -245,7 +263,7 @@ function levelsOf(file: { levels: unknown[] }): LearnLevel[] {
         : raw,
     );
   }
-  return out;
+  return out.map((level) => ({ ...level, topic }));
 }
 
 /** Harfler konusunda her satır bu seviyenindir: harf söylenenler işaretlenir. */
@@ -265,11 +283,11 @@ function lettersLevel(level: LearnLevel): LearnLevel {
 }
 
 export const LEARN: Partial<Record<LearnTopicId, readonly LearnLevel[]>> = {
-  animals: levelsOf(animals),
-  colors: levelsOf(colors),
-  vehicles: levelsOf(vehicles),
-  numbers: levelsOf(numbers),
-  letters: levelsOf(letters).map(lettersLevel),
+  animals: levelsOf('animals', animals),
+  colors: levelsOf('colors', colors),
+  vehicles: levelsOf('vehicles', vehicles),
+  numbers: levelsOf('numbers', numbers),
+  letters: levelsOf('letters', letters).map(lettersLevel),
 };
 
 export function getLearnLevel(
