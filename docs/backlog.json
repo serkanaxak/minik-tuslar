@@ -1263,7 +1263,7 @@
       "id": "F8-G",
       "phase": "F8",
       "title": "Konuya uygun hareket adımları: her bölüme kendi öğesiyle hareket",
-      "status": "planned",
+      "status": "in_progress",
       "owner": "claude",
       "deps": [
         "F8-C",
