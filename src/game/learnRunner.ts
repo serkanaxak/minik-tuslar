@@ -36,9 +36,9 @@ export interface View {
   line: string | null;
   /** Soru adımında cevap yolu; diğer adımlarda null */
   mode: AnswerMode | null;
-  /** Hareket adımında ok: masaüstünde tuş çizimi, dokunmatikte düğme */
-  arrow: 'key' | 'button' | null;
-  /** Hareket yapıldı: görsel bir kez yükselir ya da alçalır */
+  /** Hareket adımında hedef: masaüstünde tuş çizimi, dokunmatikte düğme */
+  control: 'key' | 'button' | null;
+  /** Hareket yapıldı: görsel bir kez oynar */
   moved: boolean;
   /** Cevap ya da hareket bekleniyor */
   open: boolean;
@@ -52,7 +52,7 @@ export const EMPTY_VIEW: View = {
   step: null,
   line: null,
   mode: null,
-  arrow: null,
+  control: null,
   moved: false,
   open: false,
   hints: 0,
@@ -185,9 +185,9 @@ export function createLearnRunner({
         const touch = isTouch();
         const mode = step.kind === 'question' ? answerMode(step, touch) : null;
         const move = step.kind === 'move' ? step : null;
-        const arrow = move ? (touch ? 'button' : 'key') : null;
+        const control = move ? (touch ? 'button' : 'key') : null;
         const open = mode !== null || move !== null;
-        show({ step, mode, arrow, moved: false, open, hints: 0 });
+        show({ step, mode, control, moved: false, open, hints: 0 });
         const natural = stepSound(topic, step);
         // Kendi adı sorusu dokunmatikte her konuda "harfe dokun" der
         const ownInstruction =
@@ -197,9 +197,7 @@ export function createLearnRunner({
           [step, ...(natural ? [{ naturalPath: natural }] : [])],
           mode
             ? (ownInstruction ?? script.instructions[mode])
-            : move
-              ? script.moveInstructions[touch ? 'touch' : move.direction]
-              : undefined,
+            : move?.instructions[touch ? 'touch' : 'key'],
         );
         break;
       }
@@ -234,7 +232,7 @@ export function createLearnRunner({
     },
     press(raw: RawPress, at?: Point) {
       const input = state.move
-        ? moveInputKind(state.move.direction, raw)
+        ? moveInputKind(state.move.key, raw)
         : view.mode
           ? inputKind(
               view.mode,

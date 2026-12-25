@@ -12,58 +12,420 @@
     "id": "instruction-touch",
     "text": "Sonra oka dokun."
   },
-  "moves": [
-    {
-      "id": "jump",
-      "direction": "up",
-      "image": "assets/img/animals/kangaroo.svg",
-      "request": {
-        "id": "jump-request",
-        "text": "Hadi kanguru gibi zıpla!"
+  "instructionSpace": {
+    "id": "instruction-space",
+    "text": "Sonra boşluk tuşuna bas."
+  },
+  "instructionCircle": {
+    "id": "instruction-circle",
+    "text": "Sonra yeşil yuvarlağa dokun."
+  },
+  "topics": {
+    "vehicles": {
+      "road": {
+        "type": "wave",
+        "image": "assets/img/vehicles/bus.svg",
+        "request": {
+          "id": "vehicles-road-request",
+          "text": "Hadi otobüse el salla!"
+        },
+        "done": {
+          "id": "vehicles-road-done",
+          "text": "Güle güle otobüs, yine gel!"
+        }
       },
-      "done": {
-        "id": "jump-done",
-        "text": "Hop! Ne güzel zıpladın."
+      "rail": {
+        "type": "march",
+        "image": "assets/img/vehicles/train.svg",
+        "request": {
+          "id": "vehicles-rail-request",
+          "text": "Hadi tren gibi yerinde yürü! Çuf çuf!"
+        },
+        "done": {
+          "id": "vehicles-rail-done",
+          "text": "Çuf çuf! Tren istasyona geldi."
+        }
+      },
+      "air": {
+        "type": "arms-open",
+        "image": "assets/img/vehicles/airplane.svg",
+        "request": {
+          "id": "vehicles-air-request",
+          "text": "Hadi uçak gibi kollarını yana aç!"
+        },
+        "done": {
+          "id": "vehicles-air-done",
+          "text": "Vııızz! Uçak bulutlara çıktı."
+        }
+      },
+      "sea": {
+        "type": "sway",
+        "image": "assets/img/vehicles/ship.svg",
+        "request": {
+          "id": "vehicles-sea-request",
+          "text": "Hadi gemi gibi sağa sola sallan!"
+        },
+        "done": {
+          "id": "vehicles-sea-done",
+          "text": "Düüüt! Gemi dalgalarda sallanıyor."
+        }
+      },
+      "work": {
+        "type": "arms-up",
+        "image": "assets/img/vehicles/crane.svg",
+        "request": {
+          "id": "vehicles-work-request",
+          "text": "Hadi vinç gibi kollarını yukarı kaldır!"
+        },
+        "done": {
+          "id": "vehicles-work-done",
+          "text": "Hop! Vinç yükü havaya kaldırdı."
+        }
       }
     },
-    {
-      "id": "crouch",
-      "direction": "down",
-      "image": "assets/img/animals/turtle.svg",
-      "request": {
-        "id": "crouch-request",
-        "text": "Hadi kaplumbağa gibi çömel!"
+    "animals": {
+      "farm": {
+        "type": "march",
+        "image": "assets/img/animals/horse.svg",
+        "request": {
+          "id": "animals-farm-request",
+          "text": "Hadi at gibi yerinde yürü! Dıgıdık, dıgıdık!"
+        },
+        "done": {
+          "id": "animals-farm-done",
+          "text": "Dıgıdık, dıgıdık! At ne güzel yürüyor."
+        }
       },
-      "done": {
-        "id": "crouch-done",
-        "text": "Ne güzel çömeldin, küçücük oldun."
+      "home": {
+        "type": "crouch",
+        "image": "assets/img/animals/turtle.svg",
+        "request": {
+          "id": "crouch-request",
+          "text": "Hadi kaplumbağa gibi çömel!"
+        },
+        "done": {
+          "id": "crouch-done",
+          "text": "Ne güzel çömeldin, küçücük oldun."
+        }
+      },
+      "wild": {
+        "type": "sway",
+        "image": "assets/img/animals/bear.svg",
+        "request": {
+          "id": "animals-wild-request",
+          "text": "Hadi ayı gibi sağa sola sallan!"
+        },
+        "done": {
+          "id": "animals-wild-done",
+          "text": "Sallan, sallan! Koca ayı dans ediyor."
+        }
+      },
+      "water": {
+        "type": "arms-down",
+        "image": "assets/img/animals/penguin.svg",
+        "request": {
+          "id": "arms-down-request",
+          "text": "Hadi penguen gibi kollarını indir!"
+        },
+        "done": {
+          "id": "arms-down-done",
+          "text": "Oh, ne güzel indirdin."
+        }
+      },
+      "faraway": {
+        "type": "jump",
+        "image": "assets/img/animals/kangaroo.svg",
+        "request": {
+          "id": "jump-request",
+          "text": "Hadi kanguru gibi zıpla!"
+        },
+        "done": {
+          "id": "jump-done",
+          "text": "Hop! Ne güzel zıpladın."
+        }
+      },
+      "tiny": {
+        "type": "arms-open",
+        "image": "assets/img/animals/butterfly.svg",
+        "request": {
+          "id": "animals-tiny-request",
+          "text": "Hadi kelebek gibi kollarını yana aç!"
+        },
+        "done": {
+          "id": "animals-tiny-done",
+          "text": "Kanatlar açıldı! Kelebek ne güzel uçuyor."
+        }
       }
     },
-    {
-      "id": "arms-up",
-      "direction": "up",
-      "image": "assets/img/learn/monkey.svg",
-      "request": {
-        "id": "arms-up-request",
-        "text": "Hadi maymun gibi kollarını kaldır!"
+    "colors": {
+      "red": {
+        "type": "clap",
+        "image": "assets/img/vehicles/firetruck.svg",
+        "request": {
+          "id": "colors-red-request",
+          "text": "Hadi itfaiye arabasını alkışla!"
+        },
+        "done": {
+          "id": "colors-red-done",
+          "text": "Nino nino! İtfaiye arabası çok sevindi."
+        }
       },
-      "done": {
-        "id": "arms-up-done",
-        "text": "Kollar havada! Ne güzel kaldırdın."
+      "orange": {
+        "type": "jump",
+        "image": "assets/img/learn/basketball.svg",
+        "request": {
+          "id": "colors-orange-request",
+          "text": "Hadi top gibi zıpla!"
+        },
+        "done": {
+          "id": "colors-orange-done",
+          "text": "Zıp, zıp! Tıpkı top gibi."
+        }
+      },
+      "yellow": {
+        "type": "march",
+        "image": "assets/img/learn/chick.svg",
+        "request": {
+          "id": "colors-yellow-request",
+          "text": "Hadi civciv gibi minik minik yerinde yürü!"
+        },
+        "done": {
+          "id": "colors-yellow-done",
+          "text": "Cik cik! Minik civciv yürüyüşe çıktı."
+        }
+      },
+      "green": {
+        "type": "sway",
+        "image": "assets/img/learn/leaf.svg",
+        "request": {
+          "id": "colors-green-request",
+          "text": "Hadi yaprak gibi sağa sola sallan!"
+        },
+        "done": {
+          "id": "colors-green-done",
+          "text": "Hışır hışır! Yaprak rüzgârda sallanıyor."
+        }
+      },
+      "blue": {
+        "type": "arms-down",
+        "image": "assets/img/learn/droplet.svg",
+        "request": {
+          "id": "colors-blue-request",
+          "text": "Hadi su damlası gibi kollarını aşağı indir!"
+        },
+        "done": {
+          "id": "colors-blue-done",
+          "text": "Şıp! Damla yere indi."
+        }
+      },
+      "purple": {
+        "type": "arms-open",
+        "image": "assets/img/learn/umbrella.svg",
+        "request": {
+          "id": "colors-purple-request",
+          "text": "Hadi şemsiye gibi kollarını yana aç!"
+        },
+        "done": {
+          "id": "colors-purple-done",
+          "text": "Şemsiye açıldı! Yağmur bizi ıslatmaz."
+        }
+      },
+      "pink": {
+        "type": "crouch",
+        "image": "assets/img/colors/pink-object.svg",
+        "request": {
+          "id": "colors-pink-request",
+          "text": "Hadi çömel, çiçeği koklayalım!"
+        },
+        "done": {
+          "id": "colors-pink-done",
+          "text": "Mmm, çiçek mis gibi kokuyor!"
+        }
+      },
+      "brown": {
+        "type": "arms-up",
+        "image": "assets/img/learn/monkey.svg",
+        "request": {
+          "id": "arms-up-request",
+          "text": "Hadi maymun gibi kollarını kaldır!"
+        },
+        "done": {
+          "id": "arms-up-done",
+          "text": "Kollar havada! Ne güzel kaldırdın."
+        }
       }
     },
-    {
-      "id": "arms-down",
-      "direction": "down",
-      "image": "assets/img/animals/penguin.svg",
-      "request": {
-        "id": "arms-down-request",
-        "text": "Hadi penguen gibi kollarını indir!"
+    "numbers": {
+      "one": {
+        "type": "arms-up",
+        "image": "assets/img/learn/tree.svg",
+        "request": {
+          "id": "numbers-one-request",
+          "text": "Hadi ağaç gibi kollarını yukarı kaldır!"
+        },
+        "done": {
+          "id": "numbers-one-done",
+          "text": "Kollar yukarıda! Kocaman bir ağaç oldun."
+        }
       },
-      "done": {
-        "id": "arms-down-done",
-        "text": "Oh, ne güzel indirdin."
+      "two": {
+        "type": "clap",
+        "image": "assets/img/learn/hand.svg",
+        "request": {
+          "id": "numbers-two-request",
+          "text": "Hadi ellerinle alkış yap! Şak, şak!"
+        },
+        "done": {
+          "id": "numbers-two-done",
+          "text": "Şak, şak! Eller ne güzel ses çıkarıyor."
+        }
+      },
+      "three": {
+        "type": "jump",
+        "image": "assets/img/learn/star.svg",
+        "request": {
+          "id": "numbers-three-request",
+          "text": "Hadi yıldıza doğru zıpla!"
+        },
+        "done": {
+          "id": "numbers-three-done",
+          "text": "Hop! Yıldıza biraz daha yaklaştın."
+        }
+      },
+      "four": {
+        "type": "crouch",
+        "image": "assets/img/learn/leaf.svg",
+        "request": {
+          "id": "numbers-four-request",
+          "text": "Hadi çömel, yaprak toplayalım!"
+        },
+        "done": {
+          "id": "numbers-four-done",
+          "text": "Hışır hışır! Yaprakları topladık."
+        }
+      },
+      "five": {
+        "type": "march",
+        "image": "assets/img/animals/duck.svg",
+        "request": {
+          "id": "numbers-five-request",
+          "text": "Hadi ördek gibi paytak paytak yerinde yürü!"
+        },
+        "done": {
+          "id": "numbers-five-done",
+          "text": "Vak vak! Ördek paytak paytak yürüyor."
+        }
+      }
+    },
+    "letters": {
+      "a": {
+        "type": "arms-open",
+        "image": "assets/img/animals/bee.svg",
+        "request": {
+          "id": "letters-a-request",
+          "text": "Hadi arı gibi kollarını yana aç!"
+        },
+        "done": {
+          "id": "letters-a-done",
+          "text": "Vız vız! Arı çiçeğe uçuyor."
+        }
+      },
+      "e": {
+        "type": "wave",
+        "image": "assets/img/learn/hand.svg",
+        "request": {
+          "id": "letters-e-request",
+          "text": "Hadi el sallayalım, merhaba diyelim!"
+        },
+        "done": {
+          "id": "letters-e-done",
+          "text": "Merhaba, merhaba! El sallamak ne güzel."
+        }
+      },
+      "o": {
+        "type": "march",
+        "image": "assets/img/learn/school.svg",
+        "request": {
+          "id": "letters-o-request",
+          "text": "Hadi okula gidelim, yerinde yürü!"
+        },
+        "done": {
+          "id": "letters-o-done",
+          "text": "Rap rap rap! İşte okula geldik."
+        }
+      },
+      "oe": {
+        "type": "arms-down",
+        "image": "assets/img/learn/spider.svg",
+        "request": {
+          "id": "letters-oe-request",
+          "text": "Örümcek aşağı iniyor! Hadi kollarını indir!"
+        },
+        "done": {
+          "id": "letters-oe-done",
+          "text": "Örümcek usulca aşağı indi."
+        }
+      },
+      "k": {
+        "type": "crouch",
+        "image": "assets/img/animals/cat.svg",
+        "request": {
+          "id": "letters-k-request",
+          "text": "Hadi kedi gibi yavaşça çömel!"
+        },
+        "done": {
+          "id": "letters-k-done",
+          "text": "Miyav! Kedi küçücük oldu."
+        }
+      },
+      "m": {
+        "type": "sway",
+        "image": "assets/img/animals/monkey.svg",
+        "request": {
+          "id": "letters-m-request",
+          "text": "Hadi maymun gibi sağa sola sallan!"
+        },
+        "done": {
+          "id": "letters-m-done",
+          "text": "Bir sağa, bir sola! Maymun çok neşeli."
+        }
+      },
+      "b": {
+        "type": "arms-up",
+        "image": "assets/img/learn/balloon.svg",
+        "request": {
+          "id": "letters-b-request",
+          "text": "Balon yükseliyor! Hadi kollarını yukarı kaldır!"
+        },
+        "done": {
+          "id": "letters-b-done",
+          "text": "Balon havada süzülüyor, ne güzel!"
+        }
+      },
+      "t": {
+        "type": "jump",
+        "image": "assets/img/animals/rabbit.svg",
+        "request": {
+          "id": "letters-t-request",
+          "text": "Hadi tavşan gibi zıpla!"
+        },
+        "done": {
+          "id": "letters-t-done",
+          "text": "Zıp zıp! Tıpkı tavşan gibi."
+        }
+      },
+      "s": {
+        "type": "crouch",
+        "image": "assets/img/learn/chair.svg",
+        "request": {
+          "id": "letters-s-request",
+          "text": "Hadi sandalyeye oturur gibi çömel!"
+        },
+        "done": {
+          "id": "letters-s-done",
+          "text": "Oh, ne güzel oturdun!"
+        }
       }
     }
-  ]
+  }
 }

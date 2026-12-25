@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { MOVES, getLearnLevel } from '../content/learn';
-import type { LearnLevel } from '../content/learn';
+import { LEARN, MOVES, getLearnLevel } from '../content/learn';
+import type { LearnLevel, LearnTopicId } from '../content/learn';
 import {
   INITIAL_LEARN_STATE,
+  MOVE_KEYS,
   answerMode,
   inputKind,
   keySide,
@@ -546,7 +547,7 @@ describe('yarı sorusu: Windows AltGr (ControlLeft + AltRight)', () => {
       ...INITIAL_LEARN_STATE,
       index: 1,
       shownAt: 0,
-      move: { others: 2, direction: 'up', done: script.moves[0]!.done },
+      move: { others: 2, key: 'up', done: script.moves[0]!.done },
     };
     state = learnPress(
       state,
@@ -712,6 +713,7 @@ describe('learnPress: kenar durumlar (F6-B incelemesi)', () => {
 /** Sahte seviye (content/ değil): grup alt konusu, sayım, doğal ses (D-044, D-045). */
 const text = (id: string) => ({ id, text: id });
 const fixture: LearnLevel = {
+  topic: 'animals',
   age: 2,
   lang: 'tr',
   intro: { ...text('intro'), image: 'i.svg' },
@@ -840,17 +842,77 @@ describe('hareket adımları (F8-D, D-048)', () => {
     learnScript(level, learnOf({ moves: true, ...o }));
   const off = (o: Partial<LearnSettings> = {}) =>
     learnScript(level, learnOf(o));
-  const moveIds = MOVES.moves.map((m) => m.request.id);
+  const colorMoves = level.subtopics.map((s) => MOVES.topics.colors[s.id]!);
+  const moveIds = colorMoves.map((m) => m.request.id);
   const withoutMoves = (s: LearnScript) =>
     s.steps.filter((x) => x.kind !== 'move').map((x) => x.id);
 
-  it('dört hareket: zıpla, çömel, kaldır, indir', () => {
-    expect(MOVES.moves.map((m) => [m.id, m.direction])).toEqual([
-      ['jump', 'up'],
-      ['crouch', 'down'],
-      ['arms-up', 'up'],
-      ['arms-down', 'down'],
+  it('tür → tuş tablosu (D-064)', () => {
+    expect(MOVE_KEYS).toEqual({
+      jump: 'up',
+      'arms-up': 'up',
+      crouch: 'down',
+      'arms-down': 'down',
+      'arms-open': 'space',
+      clap: 'space',
+      wave: 'space',
+      march: 'space',
+      sway: 'space',
+    });
+  });
+
+  const cases = Object.entries(LEARN).flatMap(([topic, levels]) =>
+    levels!.map((l) => [topic as LearnTopicId, l.age, l] as const),
+  );
+
+  it('beş konu, iki yaş: eşleme bütün seviyelerde var', () => {
+    expect(cases.map(([topic, age]) => `${topic}-${age}`)).toEqual([
+      'animals-2',
+      'animals-3',
+      'colors-2',
+      'colors-3',
+      'vehicles-2',
+      'vehicles-3',
+      'numbers-2',
+      'numbers-3',
+      'letters-3',
     ]);
+  });
+
+  it.each(cases)('%s yaş %i: her bölümün kendi hareketi', (topic, _, l) => {
+    for (const sub of l.subtopics) {
+      const s = learnScript(
+        l,
+        learnOf({ moves: true, subtopic: sub.id, onEnd: 'stop' }),
+      );
+      const move = MOVES.topics[topic][sub.id]!;
+      expect(s.steps.at(-1), sub.id).toMatchObject({
+        kind: 'move',
+        id: move.request.id,
+        image: move.image,
+        key: MOVE_KEYS[move.type],
+        done: { id: move.done.id },
+      });
+    }
+  });
+
+  it('taşıtta yalnız taşıt hareketi: alt konu, karışık, başa sarma', () => {
+    const vehicles = getLearnLevel('vehicles', 2)!;
+    const own = Object.values(MOVES.topics.vehicles).map((m) => m.request.id);
+    for (const subtopic of [null, 'sea']) {
+      const s = learnScript(vehicles, learnOf({ moves: true, subtopic }));
+      const seen: string[] = [];
+      let state = INITIAL_LEARN_STATE;
+      for (let t = 0; seen.length < 12; t += 2000) {
+        const kind = state.question ? 'yes' : state.move ? 'done' : 'other';
+        const r = learnPress(state, t, { kind }, cd, s);
+        state = r.state;
+        if (r.effect.type === 'showStep' && r.effect.step.kind === 'move') {
+          seen.push(r.effect.step.id);
+        }
+      }
+      expect(own).toEqual(expect.arrayContaining(seen));
+    }
   });
 
   it('alt konu: özetten hemen sonra bir hareket, sırayla', () => {
@@ -858,9 +920,11 @@ describe('hareket adımları (F8-D, D-048)', () => {
     const after = s.steps.flatMap((x, i) =>
       x.kind === 'recap' ? [s.steps[i + 1]!] : [],
     );
-    expect(after.map((x) => x.id)).toEqual(
-      level.subtopics.map((_, i) => moveIds[i % moveIds.length]),
-    );
+    const at = level.subtopics.findIndex((x) => x.id === 'yellow');
+    expect(after.map((x) => x.id)).toEqual([
+      ...moveIds.slice(at),
+      ...moveIds.slice(0, at),
+    ]);
     expect(s.steps.filter((x) => x.kind === 'move')).toHaveLength(
       level.subtopics.length,
     );
@@ -907,14 +971,15 @@ describe('hareket adımları (F8-D, D-048)', () => {
   const script = on({ subtopic: 'yellow' });
   const press = (s: LearnState, t: number, kind: 'done' | 'other') =>
     learnPress(s, t, { kind }, cd, script);
+  const yellow = MOVES.topics.colors['yellow']!;
 
   it('doğru ok: kapanış satırı; kendiliğinden ilerlemez, sonraki basış sürdürür', () => {
     const { state, t, step } = toMove(script);
-    expect(step.id).toBe('jump-request');
+    expect(step.id).toBe(yellow.request.id);
     const r = press(state, t + 2000, 'done');
     expect(r.effect).toMatchObject({
       type: 'moved',
-      line: { id: 'jump-done' },
+      line: { id: yellow.done.id },
     });
     expect(learnTick(r.state, t + 99000, cd, script).effect).toBeNull();
     expect(press(r.state, t + 3000, 'other').effect.type).toBe('bubble');
@@ -992,53 +1057,95 @@ describe('hareket adımları (F8-D, D-048)', () => {
     ).toBe('outro');
   });
 
+  const key = (code: string) => ({ source: 'key', code }) as const;
   it.each([
-    ['up', { source: 'key', code: 'ArrowUp' }, 'done'],
-    ['up', { source: 'key', code: 'ArrowDown' }, 'other'],
-    ['down', { source: 'key', code: 'ArrowDown' }, 'done'],
-    ['down', { source: 'key', code: 'ArrowUp' }, 'other'],
-    ['up', { source: 'key', code: 'Space' }, 'other'],
-    ['up', { source: 'arrow' }, 'done'],
-    ['down', { source: 'arrow' }, 'done'],
-    ['up', { source: 'other' }, 'other'],
-  ] as const)('moveInputKind %s + %o → %s', (direction, raw, kind) => {
-    expect(moveInputKind(direction, raw)).toEqual({ kind });
+    ['up', key('ArrowUp'), 'done'],
+    ['up', key('ArrowDown'), 'other'],
+    ['down', key('ArrowDown'), 'done'],
+    ['down', key('ArrowUp'), 'other'],
+    ['up', key('Space'), 'other'],
+    ['down', key('Space'), 'other'],
+    ['space', key('Space'), 'done'],
+    ['space', key('ArrowUp'), 'other'],
+    ['space', key('ArrowDown'), 'other'],
+    ['space', key('Enter'), 'other'],
+    ['space', key('ControlLeft'), 'ignored'],
+    ['up', { source: 'button' }, 'done'],
+    ['down', { source: 'button' }, 'done'],
+    ['space', { source: 'button' }, 'done'],
+    ['space', { source: 'other' }, 'other'],
+  ] as const)('moveInputKind %s + %o → %s', (k, raw, kind) => {
+    expect(moveInputKind(k, raw)).toEqual({ kind });
   });
 
-  it('önyükleme: görseller, ok çizimleri ve hareket sesleri; kapalıyken hiçbiri', () => {
-    const plan = learnPreload('colors', level, on());
-    const clip = (id: string) => `assets/audio/tr/learn/moves/${id}.mp3`;
-    for (const m of MOVES.moves) {
-      expect(plan.images).toContain(m.image);
-      expect(plan.audio).toContain(clip(m.request.id));
-      expect(plan.audio).toContain(clip(m.done.id));
-    }
-    for (const id of [
-      'instruction-up',
-      'instruction-down',
-      'instruction-touch',
-    ]) {
-      expect(plan.audio).toContain(clip(id));
-    }
-    expect(plan.images).toContain('assets/img/learn/key-up.svg');
-    expect(plan.images).toContain('assets/img/learn/key-down.svg');
+  it('Boşluk hareketi: kapanıştan sonraki Boşluk tek adım ilerletir', () => {
+    const { state, t, step } = toMove(script);
+    expect(step).toMatchObject({ key: 'space' });
+    const done = press(state, t + 2000, 'done');
+    expect(done.effect).toMatchObject({ type: 'moved' });
+    const next = press(done.state, t + 4000, 'other');
+    expect(next.effect).toMatchObject({
+      type: 'showStep',
+      step: { id: 'green-color' },
+    });
+    expect(press(next.state, t + 4100, 'other').effect.type).toBe('bubble');
+  });
 
+  const clip = (id: string) => `assets/audio/tr/learn/moves/${id}.mp3`;
+  const movesOf = (list: string[]) => list.filter((p) => p.includes('/moves/'));
+  const clipsOf = (moves: typeof colorMoves, instructions: readonly string[]) =>
+    [...moves.flatMap((m) => [m.request.id, m.done.id]), ...instructions]
+      .map(clip)
+      .sort();
+  const ALL = [
+    'instruction-up',
+    'instruction-down',
+    'instruction-touch',
+    'instruction-space',
+    'instruction-circle',
+  ];
+
+  it('önyükleme next: yalnız konunun hareketleri, yönergeler, görseller', () => {
+    for (const o of [{}, { subtopic: 'yellow' }]) {
+      const plan = learnPreload('colors', level, on(o));
+      expect(movesOf(plan.audio).sort()).toEqual(clipsOf(colorMoves, ALL));
+      for (const m of colorMoves) expect(plan.images).toContain(m.image);
+      for (const image of ['key-up', 'key-down', 'key-space', 'answer-yes']) {
+        expect(plan.images).toContain(`assets/img/learn/${image}.svg`);
+      }
+    }
+  });
+
+  it('önyükleme stop: yalnız gelecek hareket ve onun yönergeleri', () => {
+    const only = (subtopic: string) =>
+      movesOf(
+        learnPreload('colors', level, on({ subtopic, onEnd: 'stop' })).audio,
+      ).sort();
+    expect(only('yellow')).toEqual(
+      clipsOf(
+        [MOVES.topics.colors['yellow']!],
+        ['instruction-space', 'instruction-circle'],
+      ),
+    );
+    expect(only('pink')).toEqual(
+      clipsOf(
+        [MOVES.topics.colors['pink']!],
+        ['instruction-down', 'instruction-touch'],
+      ),
+    );
+  });
+
+  it('önyükleme karışık stop: yalnız oynanacak turların hareketleri', () => {
+    const s = on({ onEnd: 'stop' });
+    const rounds = s.steps.filter((x) => x.kind === 'move').length;
+    const ids = movesOf(learnPreload('colors', level, s).audio);
+    expect(ids.filter((p) => p.endsWith('-done.mp3'))).toHaveLength(rounds);
+  });
+
+  it('önyükleme kapalı: hiçbiri', () => {
     const none = learnPreload('colors', level, off());
-    expect(none.audio.filter((p) => p.includes('/moves/'))).toEqual([]);
-    expect(none.images.filter((p) => /key-(up|down)|kangaroo/.test(p))).toEqual(
-      [],
-    );
-  });
-
-  it('oyun bitsin tek alt konu: yalnız gelecek hareket yüklenir', () => {
-    const plan = learnPreload(
-      'colors',
-      level,
-      on({ subtopic: 'yellow', onEnd: 'stop' }),
-    );
-    expect(plan.audio.filter((p) => p.endsWith('-request.mp3'))).toEqual([
-      'assets/audio/tr/learn/moves/jump-request.mp3',
-    ]);
+    expect(movesOf(none.audio)).toEqual([]);
+    expect(none.images.filter((p) => /key-(up|down)/.test(p))).toEqual([]);
   });
 
   it('ayar: eksik ya da bozuk değer açık; false saklanır', () => {

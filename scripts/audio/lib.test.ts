@@ -28,13 +28,19 @@ import {
   sayLetters,
   planLook,
   planMoves,
+  MOVES_MAX_CALLS,
+  remainingMoveCalls,
   planName,
   shouldSkip,
   spokenText,
   withinLearnLimit,
   withinLimit,
 } from './lib.ts';
-import type { LearnExtensionLike, LearnLevelLike } from './lib.ts';
+import type {
+  LearnExtensionLike,
+  LearnLevelLike,
+  LearnMovesLike,
+} from './lib.ts';
 
 describe('ses üretim betiği (saf parçalar)', () => {
   it('çıktı yolu', () => {
@@ -423,33 +429,71 @@ describe('ortak satır kopyalama ve konu döngüsü (F7-D)', () => {
   });
 });
 
-describe('hareket sesleri (F8-D)', () => {
+describe('hareket sesleri (F8-D, F8-G)', () => {
   const text = (id: string) => ({ id, text: `${id}.` });
   const content = {
     lang: 'tr' as const,
     instructionUp: text('instruction-up'),
     instructionDown: text('instruction-down'),
     instructionTouch: text('instruction-touch'),
-    moves: [{ request: text('jump-request'), done: text('jump-done') }],
+    instructionSpace: text('instruction-space'),
+    instructionCircle: text('instruction-circle'),
+    topics: {
+      vehicles: {
+        road: { request: text('road-request'), done: text('road-done') },
+      },
+      animals: {
+        home: { request: text('crouch-request'), done: text('crouch-done') },
+      },
+    },
   };
 
-  it('--moves; konudan bağımsız yol, var olan atlanır', () => {
+  it('--moves; konudan bağımsız yol, var olan atlanır; yönergeler önce', () => {
     expect(parseArgs(['--moves']).moves).toBe(true);
     expect(parseArgs([]).moves).toBe(false);
     const jobs = planMoves('/r', content, { force: false }, (p) =>
-      p.endsWith('/jump-done.mp3'),
+      /\/(instruction-(up|down|touch)|crouch-\w+)\.mp3$/.test(p),
     );
     expect(jobs.map((j) => j.id)).toEqual([
-      'instruction-up',
-      'instruction-down',
-      'instruction-touch',
-      'jump-request',
+      'instruction-space',
+      'instruction-circle',
+      'road-request',
+      'road-done',
     ]);
     expect(jobs[0]).toMatchObject({
       // Türkçe büyük harf: i → İ
-      text: 'İnstruction-up.',
-      dest: '/r/public/assets/audio/tr/learn/moves/instruction-up.mp3',
+      text: 'İnstruction-space.',
+      dest: '/r/public/assets/audio/tr/learn/moves/instruction-space.mp3',
     });
+  });
+
+  it('gerçek içerik: 60 yeni satır, var olan 11 atlanır, önce taşıtlar', () => {
+    const real = JSON.parse(
+      readFileSync(
+        new URL('../../content/learn-moves.json', import.meta.url),
+        'utf8',
+      ),
+    ) as LearnMovesLike;
+    const old =
+      /\/(instruction-(up|down|touch)|(jump|crouch|arms-up|arms-down)-(request|done))\.mp3$/;
+    const jobs = planMoves('/r', real, { force: false }, (p) => old.test(p));
+    expect(jobs).toHaveLength(60);
+    expect(planMoves('/r', real, { force: false }, () => false)).toHaveLength(
+      71,
+    );
+    expect(jobs.slice(0, 4).map((j) => j.id)).toEqual([
+      'instruction-space',
+      'instruction-circle',
+      'vehicles-road-request',
+      'vehicles-road-done',
+    ]);
+  });
+
+  it('çağrı sınırı 85, koşular arasında toplam', () => {
+    expect(MOVES_MAX_CALLS).toBe(85);
+    expect(remainingMoveCalls(0)).toBe(85);
+    expect(remainingMoveCalls(60)).toBe(25);
+    expect(remainingMoveCalls(90)).toBe(0);
   });
 });
 

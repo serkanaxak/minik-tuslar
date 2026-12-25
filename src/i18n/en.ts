@@ -53,6 +53,7 @@ export const en: Dict = {
   movesLabel: 'Movement steps',
   arrowUp: 'Up arrow',
   arrowDown: 'Down arrow',
+  greenCircle: 'Green circle',
   languageLegend: 'Language',
   languageTr: 'Turkish',
   languageEn: 'English',

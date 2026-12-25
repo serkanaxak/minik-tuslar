@@ -85,6 +85,7 @@ describe('öğrenme yürütücüsü: doğal ses', () => {
   it('sound adımında ses dizisi satır + doğal ses; bekleme dizi bitişine kadar', async () => {
     const text = (id: string) => ({ id, text: id });
     const level = {
+      topic: 'animals' as const,
       age: 2,
       lang: 'tr' as const,
       intro: { ...text('intro'), image: 'i.svg' },
@@ -229,11 +230,10 @@ describe('öğrenme yürütücüsü: söylenirken gösterme', () => {
 
 describe('öğrenme yürütücüsü: hareket adımı', () => {
   const level = getLearnLevel('colors', 2)!;
-  const script = learnScript(level, {
-    learn: { ...DEFAULT_SETTINGS.learn, subtopic: 'red' },
-  });
+  const scriptOf = (subtopic: string) =>
+    learnScript(level, { learn: { ...DEFAULT_SETTINGS.learn, subtopic } });
 
-  async function toMove(touch = false) {
+  async function toMove(touch = false, subtopic = 'red') {
     const audio = {
       playItem: vi.fn(async () => null),
       playClips: vi.fn(async () => 3000),
@@ -244,7 +244,7 @@ describe('öğrenme yürütücüsü: hareket adımı', () => {
     const runner = createLearnRunner({
       topic: 'colors',
       level,
-      script,
+      script: scriptOf(subtopic),
       cooldownMs: 2000,
       audio,
       isTouch: () => touch,
@@ -268,27 +268,50 @@ describe('öğrenme yürütücüsü: hareket adımı', () => {
   const clip = (id: string) => `assets/audio/tr/learn/moves/${id}.mp3`;
 
   it('istek + tuş yönergesi; doğru ok kapanışı söyler', async () => {
-    const { runner, audio, now } = await toMove();
+    const { runner, audio, now } = await toMove(false, 'brown');
     expect(audio.playClips).toHaveBeenLastCalledWith([
-      clip('jump-request'),
+      clip('arms-up-request'),
       clip('instruction-up'),
     ]);
-    expect(now()).toMatchObject({ arrow: 'key', open: true, moved: false });
+    expect(now()).toMatchObject({ control: 'key', open: true, moved: false });
     await vi.advanceTimersByTimeAsync(3000);
     runner.press({ source: 'key', code: 'ArrowUp' });
-    expect(audio.playClips).toHaveBeenLastCalledWith([clip('jump-done')]);
+    expect(audio.playClips).toHaveBeenLastCalledWith([clip('arms-up-done')]);
     expect(now()).toMatchObject({ open: false, moved: true });
     runner.dispose();
   });
 
-  it('dokunmatikte ok düğmesi ve kısa yönerge', async () => {
-    const { runner, audio, now } = await toMove(true);
+  it('Boşluk hareketi: ses sürerken sayılmaz, sonra kapanış', async () => {
+    const { runner, audio, now } = await toMove();
     expect(audio.playClips).toHaveBeenLastCalledWith([
-      clip('jump-request'),
-      clip('instruction-touch'),
+      clip('colors-red-request'),
+      clip('instruction-space'),
     ]);
-    expect(now().arrow).toBe('button');
+    runner.press({ source: 'key', code: 'Space' });
+    expect(now()).toMatchObject({ open: true, moved: false });
+    await vi.advanceTimersByTimeAsync(3000);
+    runner.press({ source: 'key', code: 'Space' });
+    expect(audio.playClips).toHaveBeenLastCalledWith([clip('colors-red-done')]);
+    expect(now()).toMatchObject({ open: false, moved: true });
     runner.dispose();
+  });
+
+  it('dokunmatikte ok ya da yeşil yuvarlak ve kısa yönerge', async () => {
+    for (const [subtopic, id, instruction] of [
+      ['brown', 'arms-up', 'instruction-touch'],
+      ['red', 'colors-red', 'instruction-circle'],
+    ] as const) {
+      const { runner, audio, now } = await toMove(true, subtopic);
+      expect(audio.playClips).toHaveBeenLastCalledWith([
+        clip(`${id}-request`),
+        clip(instruction),
+      ]);
+      expect(now().control).toBe('button');
+      await vi.advanceTimersByTimeAsync(3000);
+      runner.press({ source: 'button' });
+      expect(audio.playClips).toHaveBeenLastCalledWith([clip(`${id}-done`)]);
+      runner.dispose();
+    }
   });
 
   it('ara verince süre durur; dönüşte 15 sn baştan', async () => {
@@ -302,7 +325,7 @@ describe('öğrenme yürütücüsü: hareket adımı', () => {
     expect(now().step!.kind).toBe('move');
     await vi.advanceTimersByTimeAsync(2000);
     expect(now().step!.id).toBe('orange-color');
-    expect(now()).toMatchObject({ arrow: null, moved: false });
+    expect(now()).toMatchObject({ control: null, moved: false });
     runner.dispose();
   });
 });

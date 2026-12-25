@@ -5,10 +5,11 @@ import type {
   StepExtras,
   LearnLevel,
   LearnLine,
+  LearnMove,
   LearnStep,
   LearnText,
   LearnTopicId,
-  MoveDirection,
+  MoveType,
   Question,
 } from '../content/learn';
 import { matchesLetter } from './letter';
@@ -34,10 +35,38 @@ export type ScriptStep = LearnLine &
   } & (
     | { kind: 'intro' | 'outro' | 'subject' | 'name' | 'fact' | 'recap' }
     | Question
-    | { kind: 'move'; direction: MoveDirection; done: SpokenLine }
+    | {
+        kind: 'move';
+        moveType: MoveType;
+        key: MoveKey;
+        done: SpokenLine;
+        /** İstekten sonra söylenen tuş ya da dokunma yönergesi */
+        instructions: Record<'key' | 'touch', SpokenLine>;
+      }
   );
 
-/** İstek satırı + görsel; `done` doğru oktan sonra söylenir */
+export type MoveKey = 'up' | 'down' | 'space';
+
+/** Yönü olan hareketler ok tuşuyla, diğerleri Boşluk'la (D-064) */
+export const MOVE_KEYS: Record<MoveType, MoveKey> = {
+  jump: 'up',
+  'arms-up': 'up',
+  crouch: 'down',
+  'arms-down': 'down',
+  'arms-open': 'space',
+  clap: 'space',
+  wave: 'space',
+  march: 'space',
+  sway: 'space',
+};
+
+/** Ekrandaki tuş çizimi; dokunmatikte Boşluk yerine yeşil yuvarlak (D-065) */
+export function moveImage(key: MoveKey, touch: boolean): string {
+  if (key !== 'space') return ARROW_PATHS[key];
+  return ANSWER_PATHS[touch ? 'shapes' : 'keys'].yes;
+}
+
+/** İstek satırı + görsel; `done` doğru tuştan sonra söylenir */
 export type MoveStep = Extract<ScriptStep, { kind: 'move' }>;
 
 export interface LearnScript {
@@ -50,9 +79,8 @@ export interface LearnScript {
   letterSound: ProfileSettings['learn']['letterSound'];
   /** `letter` yolunda yönerge yok: soru zaten "K tuşunu" der */
   instructions: Partial<Record<AnswerMode, LearnText>>;
-  /** Sırayla dönen hareketler; ayar kapalıyken boş */
+  /** Bölümlerin hareketleri, oynama sırasıyla döner; ayar kapalıyken boş */
   moves: readonly MoveStep[];
-  moveInstructions: Record<MoveDirection | 'touch', SpokenLine>;
 }
 
 /** Hint aralığı, cevapsızlık eşikleri (D-036) */
@@ -113,14 +141,24 @@ function moveLine(line: LearnText): SpokenLine & { path: string } {
   return { ...line, path: moveClipPath(MOVES.lang, line.id) };
 }
 
-function moveSteps(): MoveStep[] {
-  return MOVES.moves.map((m) => ({
+function moveStep(m: LearnMove): MoveStep {
+  const key = MOVE_KEYS[m.type];
+  const instruction = {
+    up: MOVES.instructionUp,
+    down: MOVES.instructionDown,
+    space: MOVES.instructionSpace,
+  }[key];
+  const touch =
+    key === 'space' ? MOVES.instructionCircle : MOVES.instructionTouch;
+  return {
     ...moveLine(m.request),
     image: m.image,
     kind: 'move',
-    direction: m.direction,
+    moveType: m.type,
+    key,
     done: moveLine(m.done),
-  }));
+    instructions: { key: moveLine(instruction), touch: moveLine(touch) },
+  };
 }
 
 export function nameClipPath(
@@ -196,6 +234,8 @@ export function learnScript(
   const at = level.subtopics.findIndex((s) => s.id === subtopic);
   // Bölümler: karışıkta tur, değilse alt konu; her birinin ardından bir hareket
   let sections: readonly (readonly LearnStep[])[];
+  // Hareketleri sırayla gelen alt konular: karışıkta konunun hepsi (D-065)
+  let movers = level.subtopics;
   if (at < 0) {
     sections = mixedRounds(level);
   } else {
@@ -204,8 +244,11 @@ export function learnScript(
     const ordered =
       onEnd === 'stop' ? [all[at]!] : [...all.slice(at), ...all.slice(0, at)];
     sections = ordered.map((s) => s.steps);
+    movers = ordered;
   }
-  const moves = settings.learn.moves ? moveSteps() : [];
+  const moves = settings.learn.moves
+    ? movers.map((s) => moveStep(MOVES.topics[level.topic][s.id]!))
+    : [];
   const own = level.age === OWN_NAME.age ? letter : null;
   const body = sections.flatMap((section, i): ScriptStep[] => [
     // Yalnız konunun ilk oynanan bölümünde
@@ -228,11 +271,6 @@ export function learnScript(
       letterTouch: level.instructionLetterTouch,
     },
     moves,
-    moveInstructions: {
-      up: moveLine(MOVES.instructionUp),
-      down: moveLine(MOVES.instructionDown),
-      touch: moveLine(MOVES.instructionTouch),
-    },
   };
 }
 
@@ -247,7 +285,7 @@ export interface LearnState {
   /** Açık soru (cevap bekleniyor) */
   question?: { others: number; lastHintAt: number | null };
   /** Açık hareket adımı (D-048) */
-  move?: { others: number; direction: MoveDirection; done: SpokenLine };
+  move?: { others: number; key: MoveKey; done: SpokenLine };
   /** Şimdiye dek gösterilen hareket sayısı: sıra başa sarınca da döner */
   moved?: number;
 }
@@ -255,7 +293,7 @@ export interface LearnState {
 export const INITIAL_LEARN_STATE: LearnState = { index: null, shownAt: null };
 
 export interface LearnInput {
-  /** `done`: açık hareketin oku; `ignored`: açık soruda/harekette sayılmaz */
+  /** `done`: açık hareketin tuşu; `ignored`: açık soruda/harekette sayılmaz */
   kind: 'yes' | 'no' | 'done' | 'other' | 'ignored';
 }
 
@@ -398,7 +436,7 @@ function advance(
         step.kind === 'question' ? { others: 0, lastHintAt: null } : undefined,
       move:
         step.kind === 'move'
-          ? { others: 0, direction: step.direction, done: step.done }
+          ? { others: 0, key: step.key, done: step.done }
           : undefined,
       moved: step.kind === 'move' ? moved + 1 : moved,
     },
@@ -463,8 +501,8 @@ export type RawPress =
   | { source: 'shape'; answer: 'yes' | 'no' }
   /** `key`: `KeyboardEvent.key`, harf sorusu için */
   | { source: 'key'; code: string; key?: string }
-  /** Dokunmatikte ekrandaki ok düğmesi */
-  | { source: 'arrow' }
+  /** Dokunmatikte ekrandaki hareket düğmesi: ok ya da yeşil yuvarlak */
+  | { source: 'button' }
   | { source: 'other' };
 
 /**
@@ -500,14 +538,17 @@ export function inputKind(
   return { kind: 'other' };
 }
 
-export function moveInputKind(
-  direction: MoveDirection,
-  raw: RawPress,
-): LearnInput {
+const MOVE_CODES: Record<MoveKey, string> = {
+  up: 'ArrowUp',
+  down: 'ArrowDown',
+  space: 'Space',
+};
+
+export function moveInputKind(key: MoveKey, raw: RawPress): LearnInput {
   if (isAltGrPrefix(raw)) return { kind: 'ignored' };
-  const code = direction === 'up' ? 'ArrowUp' : 'ArrowDown';
   const done =
-    raw.source === 'arrow' || (raw.source === 'key' && raw.code === code);
+    raw.source === 'button' ||
+    (raw.source === 'key' && raw.code === MOVE_CODES[key]);
   return { kind: done ? 'done' : 'other' };
 }
 
@@ -591,9 +632,12 @@ export function learnPreload(
   const clip = (line: LearnText) =>
     audio.push(lineClipPath(topic, level, line, script.letterSound));
   const playMove = (move: MoveStep) => {
-    images.push(move.image!, ARROW_PATHS[move.direction]);
-    const { touch } = script.moveInstructions;
-    const key = script.moveInstructions[move.direction];
+    images.push(
+      move.image!,
+      moveImage(move.key, false),
+      moveImage(move.key, true),
+    );
+    const { key, touch } = move.instructions;
     audio.push(move.path!, key.path!, touch.path!, move.done.path!);
   };
   let noAnswerDone = false;
@@ -621,7 +665,7 @@ export function learnPreload(
     noAnswerDone = true;
   };
   script.steps.forEach(play);
-  // Başa sarınca sıra ilerler: bütün hareketler gelebilir
+  // Başa sarınca sıra ilerler: konunun bütün hareketleri gelebilir
   if (script.onEnd === 'next') script.moves.forEach(playMove);
   if (script.onEnd === 'stop') play(script.outro);
   const unique = (list: string[]) => [...new Set(list)];

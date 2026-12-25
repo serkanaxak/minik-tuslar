@@ -13,9 +13,12 @@ import {
   getLearnLevel,
   OWN_NAME,
 } from './learn';
-import type { LearnStep, LearnText } from './learn';
+import type { LearnStep, LearnText, LearnTopicId } from './learn';
 
 const root = join(__dirname, '../..');
+const allMoves = Object.entries(MOVES.topics).flatMap(([topic, subs]) =>
+  Object.entries(subs).map(([sub, move]) => [topic, sub, move] as const),
+);
 const topics: TopicId[] = ['colors', 'animals', 'vehicles', 'numbers'];
 /** Sesi tamam ve sınır içindeki konular. */
 const withAudio: TopicId[] = ['colors', 'animals', 'vehicles', 'numbers'];
@@ -305,7 +308,7 @@ describe('öğrenme içeriği: konular arası', () => {
     const own: string[] = [
       ...answerImages,
       ...Object.values(ARROW_PATHS),
-      ...MOVES.moves.map((m) => m.image),
+      ...allMoves.map(([, , m]) => m.image),
     ];
     for (const f of readdirSync(join(root, 'public/assets/img/learn'))) {
       const path = `assets/img/learn/${f}`;
@@ -314,40 +317,97 @@ describe('öğrenme içeriği: konular arası', () => {
   });
 });
 
-describe('hareket içeriği (F8-D)', () => {
+describe('hareket içeriği (F8-G)', () => {
   const lines = [
     MOVES.instructionUp,
     MOVES.instructionDown,
     MOVES.instructionTouch,
-    ...MOVES.moves.flatMap((m) => [m.request, m.done]),
+    MOVES.instructionSpace,
+    MOVES.instructionCircle,
+    ...allMoves.flatMap(([, , m]) => [m.request, m.done]),
   ];
+  const levels = Object.entries(LEARN).flatMap(([topic, list]) =>
+    list!.map((level) => [topic as LearnTopicId, level] as const),
+  );
 
-  it('satır id benzersiz; metin kısa, yer tutucusuz (konudan bağımsız)', () => {
+  it('her konunun her bölümünde tam bir hareket', () => {
+    expect(Object.keys(MOVES.topics).sort()).toEqual(Object.keys(LEARN).sort());
+    for (const [topic, level] of levels) {
+      expect(Object.keys(MOVES.topics[topic]).sort(), topic).toEqual(
+        level.subtopics.map((s) => s.id).sort(),
+      );
+    }
+    expect(allMoves).toHaveLength(33);
+  });
+
+  it('görsel o bölümün adımlarında geçer', () => {
+    for (const [topic, level] of levels) {
+      for (const sub of level.subtopics) {
+        expect(
+          sub.steps.map((s) => s.image),
+          `${topic} ${level.age} ${sub.id}`,
+        ).toContain(MOVES.topics[topic][sub.id]!.image);
+      }
+    }
+  });
+
+  it('komşu bölümler (sondan başa dahil) aynı türde değil', () => {
+    for (const [topic, level] of levels) {
+      const types = level.subtopics.map((s) => MOVES.topics[topic][s.id]!.type);
+      types.forEach((type, i) => {
+        expect(type, `${topic} ${i}`).not.toBe(types[(i + 1) % types.length]);
+      });
+    }
+  });
+
+  it('satır id benzersiz; metin kısa, yer tutucusuz, tek harfsiz', () => {
     expect(MOVES.lang).toBe('tr');
     const ids = lines.map((l) => l.id);
     expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toHaveLength(71);
     for (const l of lines) {
       expect(l.id).toMatch(/^[a-z][a-z0-9-]*$/);
       expect(l.text, l.id).not.toMatch(/[{}]/);
+      expect(l.text, l.id).not.toMatch(/(?<!\p{L})\p{Lu}(?![\p{L}'’])/u);
       expect(words(l.text), l.id).toBeLessThanOrEqual(10);
     }
   });
 
-  it('her satırın sesi var, ≤ 60 KB; fazla dosya yok', () => {
+  it('yeni id `<konu>-<bölüm>-request|done`; eski 8 kayıt kendi adıyla', () => {
+    const old: string[] = [];
+    for (const [topic, sub, m] of allMoves) {
+      if (m.request.id === `${topic}-${sub}-request`) {
+        expect(m.done.id).toBe(`${topic}-${sub}-done`);
+      } else old.push(m.request.id, m.done.id);
+    }
+    expect(old.sort()).toEqual(
+      ['arms-down', 'arms-up', 'crouch', 'jump']
+        .flatMap((id) => [`${id}-done`, `${id}-request`])
+        .sort(),
+    );
+  });
+
+  it('her satırın sesi var, ≤ 6 sn, ≤ 60 KB; toplam ≤ 2 MB; fazla yok', () => {
     const dir = join(root, 'public/assets/audio/tr/learn/moves');
     const files = readdirSync(dir).filter((f) => f.endsWith('.mp3'));
     expect(files.sort()).toEqual(lines.map((l) => `${l.id}.mp3`).sort());
     const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
+    let total = 0;
     for (const f of files) {
-      expect(statSync(join(dir, f)).size, f).toBeLessThanOrEqual(60 * 1024);
+      const { size } = statSync(join(dir, f));
+      total += size;
+      expect(size, f).toBeLessThanOrEqual(60 * 1024);
+      // Sabit 64 kbps: 8000 bayt = 1 sn
+      expect(size / 8000, f).toBeLessThanOrEqual(6);
       expect(md, f).toContain(`\`public/assets/audio/tr/learn/moves/${f}\``);
     }
+    expect(total).toBeLessThanOrEqual(2 * 1024 * 1024);
   });
 
   it('görseller var, ≤ 50 KB, lisans listesinde', () => {
     const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
     for (const image of [
-      ...MOVES.moves.map((m) => m.image),
+      ...allMoves.map(([, , m]) => m.image),
       ...Object.values(ARROW_PATHS),
     ]) {
       const f = join(root, 'public', image);

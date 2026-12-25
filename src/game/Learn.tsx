@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TOPICS } from '../content';
-import { ANSWER_PATHS, ARROW_PATHS } from '../content/learn';
+import { ANSWER_PATHS } from '../content/learn';
 import type { LearnLevel, LearnTopicId } from '../content/learn';
 import { NAME_CLIP } from '../audio/nameClip';
 import { noopAudio } from '../audio/port';
 import type { AudioPort } from '../audio/port';
 import { lightTone } from '../domain/color';
-import { learnScript } from '../domain/learn';
+import { learnScript, moveImage } from '../domain/learn';
 import type { RawPress } from '../domain/learn';
 import { preloadPlan } from '../domain/settings';
 import type { ProfileSettings } from '../domain/settings';
@@ -137,8 +137,10 @@ export function Learn({
     );
   };
 
-  const { step, mode, arrow, speaking } = view;
-  const direction = step?.kind === 'move' ? step.direction : null;
+  const { step, mode, control, speaking } = view;
+  const move = step?.kind === 'move' ? step : null;
+  // Oklu hareketler yükselir ya da alçalır, diğerlerinin kendi canlandırması var
+  const motion = move && (move.key === 'space' ? move.moveType : move.key);
   const tone = step ? tones.get(step.toneId ?? step.id) : undefined;
   const question =
     step?.kind === 'question' && step.answer === 'letter' ? step : null;
@@ -197,7 +199,7 @@ export function Learn({
         ) : step ? (
           <img
             key={step.id}
-            className={`item${view.moved && direction ? ` item-${direction}` : ''}`}
+            className={`item${view.moved && motion ? ` item-${motion}` : ''}`}
             data-testid="item"
             data-step-id={step.id}
             src={`${import.meta.env.BASE_URL}${step.image}`}
@@ -265,25 +267,29 @@ export function Learn({
           })}
         </div>
       ) : null}
-      {arrow && direction ? (
+      {control && move ? (
         <div
           className={`targets${speaking ? ' targets-waiting' : ''}${view.open ? '' : ' targets-closed'}`}
           data-testid="targets"
-          data-mode={`arrow-${direction}`}
+          data-mode={move.key === 'space' ? 'move-space' : `arrow-${move.key}`}
         >
-          {arrow === 'button' ? (
+          {control === 'button' ? (
             <button
               type="button"
               tabIndex={-1}
               className={`target${view.cue ? ' target-cued' : ''}`}
-              aria-label={direction === 'up' ? tr.arrowUp : tr.arrowDown}
+              aria-label={
+                { up: tr.arrowUp, down: tr.arrowDown, space: tr.greenCircle }[
+                  move.key
+                ]
+              }
               onPointerDown={(e) => {
                 e.stopPropagation();
-                press(e, { source: 'arrow' });
+                press(e, { source: 'button' });
               }}
             >
               <img
-                src={`${import.meta.env.BASE_URL}${ARROW_PATHS[direction]}`}
+                src={`${import.meta.env.BASE_URL}${moveImage(move.key, true)}`}
                 alt=""
                 draggable={false}
               />
@@ -292,7 +298,7 @@ export function Learn({
             // Tuş çizimine dokunulmaz (D-037): basış sahneye gider.
             <span className={`target${view.cue ? ' target-cued' : ''}`}>
               <img
-                src={`${import.meta.env.BASE_URL}${ARROW_PATHS[direction]}`}
+                src={`${import.meta.env.BASE_URL}${moveImage(move.key, false)}`}
                 alt=""
                 draggable={false}
               />

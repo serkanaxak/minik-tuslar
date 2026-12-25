@@ -50,6 +50,7 @@ export const tr = {
   movesLabel: 'Hareket adımları',
   arrowUp: 'Yukarı ok',
   arrowDown: 'Aşağı ok',
+  greenCircle: 'Yeşil yuvarlak',
   languageLegend: 'Dil',
   languageTr: 'Türkçe',
   languageEn: 'İngilizce',
