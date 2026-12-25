@@ -788,6 +788,16 @@
 | `public/assets/audio/tr/learn/moves/letters-o-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
 | `public/assets/audio/tr/learn/moves/letters-oe-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
 | `public/assets/audio/tr/learn/moves/letters-oe-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-k-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-k-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-m-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-m-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-b-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-b-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-t-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-t-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-s-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/audio/tr/learn/moves/letters-s-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
 | `public/assets/audio/tr/learn/animals/age3/faraway-letter-sound.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/animals/age3/faraway-letter-yes-sound.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/animals/age3/faraway-letter-yes.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
