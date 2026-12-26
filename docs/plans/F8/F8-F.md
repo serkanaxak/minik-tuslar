@@ -1,33 +1,36 @@
-# F8-F — Öbür harflere tam bölüm (3 yaş, kendi adının harfi hep var)
-
-Durum: başlamadı, ayrıntılı planı yok. F8-C ve F8-G'den sonra; başlamadan önce metin taslağı ve aşağıdaki kararlar gerekir.
+# F8-F — Adının harfine tam bölüm: düzenek + C, Ç, D, F
 
 ## Ne ve neden
-Serkan (D-061): çocuğun adı F8-C'nin 9 harfinden biriyle başlamıyorsa o harf de 5 örnekli tam bölümle öğretilir. Kalan 19 harf: C Ç D F G H I İ J L N P R Ş U Ü V Y Z. O zamana dek bu harfler F8-E'nin iki sorusuyla gelir.
+Adı 9 harften biriyle başlamayan çocuğa o harf de tam bölümle öğretilir (D-061, D-066). Dört PR, her biri tek başına birleşir: **F8-F** kod + C Ç D F → **F8-H** G H I İ J → **F8-J** L N P R → **F8-K** Ş U Ü V Y Z. Metinler ve görseller: `F8-F-taslak.md`. Sırası gelmemiş harf bugünkü gibi yalnız F8-E sorularıyla gelir.
 
-## Bilinenler
-- Biçim, içerik ve ses kuralları F8-C ile aynı (`F8-C-taslak.md`).
-- Her harfin kendi hareketi de yazılır (D-064): o harfin bir örneğiyle, metin ve tuş kuralları `F8-G-taslak.md`. Harf adı söylenmez, tek dosya: harf başına 2 satır.
-- Tahmin ~300 Gemini çağrısı (~260 bölüm + 38 hareket), 53 yeni görsel (34'ü I, J, N, Ü dışındaki 15 harfe). Görseli şimdiden yeten: P, Y; bir eksiği olan: D, H.
-- Soru F8-E'nin "senin adın … ile başlar" sorusuysa ~300 çağrı yeter. Harf herkesin listesine de girerse kendi sorusu gerekir: ~+44.
+## Kapsam (D-067..D-069)
+- **Yer:** seçili harften sonra, ikinci bölüm. Karışıkta her turun ikinci örneği. "Oyun bitsin"de seçili harf + bu bölüm, sonra biter.
+- **Soru:** F8-E'nin iki sorusu bu bölüme taşınır (ilk ve son örnekten sonra); turda yine tam 2. Karışıkta ve öbür konularda yeri aynı.
+- **Değişmeyen:** ad yok, 9 harften biri, Ğ/Q/W/X ya da içerikte olmayan harf → sıra bugünkü gibi.
+- **Ayarlar:** liste aynı (9 harf + Karışık); harf ve ad yazılmaz. Harfler seçiliyken tek not: "Çocuğun adını yazarsanız adının ilk harfi de oyuna katılır." / "If you type your child's name, its first letter joins the game too."
+- **Ad değişir ya da silinirse:** sonraki oyunda geçerli; harf saklanmaz, kayıtlı alt konu (9 harf ya da karışık) etkilenmez.
+- **Hareket:** 9 harfte hazır kayıt aynı id'yle kullanılır, 10 harfte yeni (20 kayıt).
 
-## Serkan'ın karar vereceği açık noktalar
-1. Metin tablosu (19 harf, hareketleriyle).
-2. Çağrı sınırı: ~300-345 + yeniden üretim payı; konu başına 160 dosya sınırı da yükselmeli. En az 3-4 gün.
-3. Görseller: 53 sözcük ve kaynağı (Fluent/OpenMoji; yoksa özgün çizim, D-051).
-4. I, J, N, Ü: tanıdık ve resmi olan 5 sözcük bulunamadı. Seçenekler: daha az örnek (D-045'e istisna), özgün çizim, yalnız F8-E soruları. Ğ ile ad başlamaz: bölüm yok (F9-A).
-5. Hangi harf 3 yaşın olağan listesinde, hangisi yalnız kendi adının harfiyken görünür? Yalnız ad harfiyse ayarlarda nasıl yazılır, sırada nereye girer?
+## Sözleşmeler
+- İçerik `content/learn-own-letters.json`; ses `learn/own-letters/age3/`; hareket `learn-moves.json`'da `own-letters` altında. Seviyenin alt konu listesine girmez.
+- **Gizlilik:** Harfler + 3 yaşta içerikteki bütün ad harflerinin sesleri (hazır "Bu …" kayıtları, hareketler ve yönergeleri dahil, seçili okunuş) ve görselleri her çocukta aynı sırayla istenir; oyunda yeni istek olmaz. Gelmeyen ses yeniden istenmez.
+- **İlk yükleme:** havuz konunun ilk 18 sesinden sonra, az paralel istekle iner; ana listedeki yol havuzda yinelenmez.
+- **Bellek:** havuz çözülmeden durur (19 harfte ~6,5 MB, hesap); yalnız oynanan harf çözülür (~9 MB).
+- **Ünlüler:** tek dosya; `-sound` kopyaları silinir (46 dosya, −1,7 MB), kopyalama kodu kalkar (D-068).
+- Üretim sayacı bölüm + hareket için ortak, koşular arası; sınır 360. 160 dosya sınırı bu dizinde uygulanmaz.
 
-## Gizlilik ve maliyet
-- Kural F8-E gibi: ses ve görsel istekleri adı, harfi ya da harfin grupta olup olmadığını ele vermez. Harf yalnız ad harfiyken geliyorsa 19 harfin hepsi (seçili okunuş, hareketleri dahil) her çocukta aynı sırayla istenir.
-- Bedeli (hesap): ~325 dosya, çevrimdışı önbelleğe ~10 MB ses + ~1,5 MB görsel; her kurulumda iner. Bellek: yalnız oynanan harf çözülür (F8-E'deki bekletme düzeni), gerisi çözülmeden durur.
+## Kabul ölçütleri
+1. C, Ç, D, F adlarında bölüm ikinci gelir; hareketi kendi öğesiyle.
+2. Ad harfi 9'dan, 19'dan, desteklenmeyen ya da yok: ses **ve görsel** istekleri aynı küme, aynı sıra.
+3. Diğer konular, 2 yaş ve 9 harf değişmez; ünlüler iki okunuşta aynı dosyadan çalar.
+4. İçerikteki her harf tam: her satırın sesi, görseli, lisansı var; fazla dosya yok; cümle ≤ 6 sn, özet ≤ 10,5 sn. Örnek ≥ 5 (I, J ≥ 3; N ≥ 4; Ü ≥ 3).
+5. Sınırlar: `moves/` ≤ 2,5 MB; `own-letters/` + yeni görselleri ≤ 11 MB; `docs/data-model.md` güncel.
+6. Serkan C partisini, sonra grubun kalanını dinleyip onayladı.
 
-## F9-A ile ilişki
-F8-F bitince 29 harfin 28'i 3 yaş biçiminde hazır olur. F9-A'ya Ğ, 5 yaşa uygun anlatım ve soru kalır; görseller, sözcükler ve seslerin çoğu yeniden kullanılır. F9-A'nın ~210-400 çağrı tahmini F8-F'den sonra yeniden yapılır.
+## Testler (risk: high, önce test)
+- Birim: yerleştirme (9 seçim, karışık, `next`/`stop`, başa sarma), taşınan sorular, 3-4 örnekli bölüm karışıkta, ad değişimi, havuz eşitliği, ünlü yolu, sayaç.
+- İçerik: ölçüt 4, 5. E2E: uydurma adla bölüm; istek kümesi testi (ses + görsel); telefonda iki harf.
 
-## Kabul ölçütleri (taslak)
-1. 28 harfin herhangi biriyle başlayan adda o harfin bölümü gelir (4. maddede kararlaştırılan istisnalar dışında).
-2. Farklı adlarla ve adsız oyunda ses ve görsel istekleri aynı.
-3. F8-C'nin 9 harfi ve öbür konular değişmez.
-
-Risk: high.
+## Dur ve sor
+- Metin, görsel ve sınır onaylı (2026-12-26). Önce C (18 çağrı) dinletilir.
+- 360 aşılacaksa; bir özet 10,5 sn'yi aşarsa; Fluent çizimi 50 KB'a bozulmadan inmezse.

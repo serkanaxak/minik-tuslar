@@ -23,7 +23,7 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 4. **Öğrenme modu (D-031):** Anlatıcı ses seçilen konuyu tuşa basıldıkça, her basışta bir adım anlatır. Alt konu (örn. renk → sarı, ya da karışık) ve yaş seviyesi ayarlardan seçilir; seçilmeden de varsayılanlarla oynanır.
    - Karışık sırada alt konu adı söylenmez; grup tanıtımında gruptaki öğeler bir arada görünür (D-047). Masaüstünde imleç kilidi ayarı varsayılan açıktır.
    - Fareyle seçim ekranında büyük, sakin bir imleç görünür (2 yaş 10×, 3 yaş 6×, 4 yaş ve üstü 3×) ve cevap şekilleri büyüktür; amaç kolay seçim ve fare öğrenmek (D-049).
-   - F8 (D-048): cevap yolu anlatılır (şekil, tuş, klavyenin sol/sağ yarısı); 3 yaşta harf bulma soruları ve birkaç harflik harf konusu (29 harfin tamamı 5 yaş seviyesi, sonra; D-053); isteğe bağlı, atlanabilir hareket adımları; her bölümün hareketi o bölümün bir öğesiyledir (D-064).
+   - F8 (D-048): cevap yolu anlatılır (şekil, tuş, klavyenin sol/sağ yarısı); 3 yaşta harf bulma soruları ve birkaç harflik harf konusu, çocuğun adının ilk harfi de eklenir (D-066; 29 harfin tamamı 5 yaş seviyesi, sonra; D-053); isteğe bağlı, atlanabilir hareket adımları; her bölümün hareketi o bölümün bir öğesiyledir (D-064).
    - Bölüm bir girişle başlar ("Şimdi renkleri öğrenmeye başlıyoruz"). 2 yaş örneği: "Bu sarı." "Bu muz." "Muz sarı. Muzu çok severiz, değil mi?"
    - Alt konu başına, çocukların tanıdığı en az 5 gerçek hayat örneği (eşya, nesne) verilir.
    - Alt konu seçilmezse konunun alt konuları karışık anlatılır.

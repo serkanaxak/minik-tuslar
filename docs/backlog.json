@@ -64,7 +64,7 @@
       "exit": [
         "her soru yolu anlatılıyor (şekil, üçgen, tuş, sol/sağ)",
         "3 yaşta harf bulma soruları ve 9 harfle harf konusu (29 harf F9-A)",
-        "ad başka harfle başlıyorsa o harfin de tam bölümü var (F8-F)",
+        "ad başka harfle başlıyorsa o harfin de tam bölümü var (F8-F, F8-H, F8-J, F8-K)",
         "ad girilmişse 3 yaşta kendi adının harfi her turda en az iki kez soruluyor",
         "hareket adımı bölümün kendi öğesiyle geliyor, atlanabiliyor ve kapatılabiliyor",
         "Serkan cihazda denedi"
@@ -1248,7 +1248,7 @@
       "id": "F8-S1",
       "phase": "F8",
       "title": "F8 cihaz denemesi",
-      "status": "planned",
+      "status": "done",
       "owner": "serkan",
       "deps": [
         "F8-C",
@@ -1257,7 +1257,7 @@
       ],
       "risk": "low",
       "pr": null,
-      "note": "Kontrol listesi docs/plans/F8/F8-S1.md. F8-F'yi beklemez (varsayım, D-062)."
+      "note": "Kontrol listesi docs/plans/F8/F8-S1.md. F8-F'yi beklemez (varsayım, D-062). Serkan 2026-12-26: tamam (D-066)."
     },
     {
       "id": "F8-G",
@@ -1291,8 +1291,8 @@
     {
       "id": "F8-F",
       "phase": "F8",
-      "title": "Öbür 19 harfe tam bölüm: çocuğun adının ilk harfi hep var",
-      "status": "todo",
+      "title": "Adının harfine tam bölüm: düzenek + C, Ç, D, F",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F8-C",
@@ -1300,8 +1300,95 @@
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-061, D-062, D-064. Not docs/plans/F8/F8-F.md; ayrıntılı plan yok. Açık: metin tablosu (hareketler dahil), çağrı sınırı (~300-345), 53 görsel, I/J/N/Ü örnekleri, hangi harf olağan listede. Ses ve görsel istekleri harfi ele vermez.",
-      "touches": []
+      "note": "D-061, D-066..D-069. Plan docs/plans/F8/F8-F.md, metinler F8-F-taslak.md. 72 Gemini çağrısı; dört işin ortak onaylı sınırı 360. Metin ve görseller onaylı; önce C partisi dinletilir.",
+      "touches": [
+        "content/learn-own-letters.json",
+        "content/learn-moves.json",
+        "src/content/learn.ts",
+        "src/content/learn.test.ts",
+        "src/domain/learn.ts",
+        "src/domain/learn.test.ts",
+        "src/domain/ownName.test.ts",
+        "src/domain/settings.ts",
+        "src/game/Learn.tsx",
+        "src/App.tsx",
+        "src/audio/player.ts",
+        "src/audio/player.test.ts",
+        "src/parent/SettingsForm.tsx",
+        "src/i18n/",
+        "public/assets/img/learn/",
+        "public/assets/audio/tr/learn/",
+        "scripts/audio/",
+        "assets/LICENSES.md",
+        "docs/data-model.md",
+        "tests/e2e/"
+      ]
+    },
+    {
+      "id": "F8-H",
+      "phase": "F8",
+      "title": "Adının harfine tam bölüm: G, H, I, İ, J",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F8-F"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-066..D-069. Plan docs/plans/F8/F8-H.md; yalnız içerik ve ses. 69 çağrı, 11 görsel (1 özgün). Önce I ve İ dinletilir.",
+      "touches": [
+        "content/learn-own-letters.json",
+        "content/learn-moves.json",
+        "src/content/learn.test.ts",
+        "public/assets/img/learn/",
+        "public/assets/audio/tr/learn/own-letters/",
+        "public/assets/audio/tr/learn/moves/",
+        "assets/LICENSES.md"
+      ]
+    },
+    {
+      "id": "F8-J",
+      "phase": "F8",
+      "title": "Adının harfine tam bölüm: L, N, P, R",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F8-H"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-066..D-069. Plan docs/plans/F8/F8-J.md; yalnız içerik ve ses. 70 çağrı, 10 görsel.",
+      "touches": [
+        "content/learn-own-letters.json",
+        "content/learn-moves.json",
+        "src/content/learn.test.ts",
+        "public/assets/img/learn/",
+        "public/assets/audio/tr/learn/own-letters/",
+        "public/assets/audio/tr/learn/moves/",
+        "assets/LICENSES.md"
+      ]
+    },
+    {
+      "id": "F8-K",
+      "phase": "F8",
+      "title": "Adının harfine tam bölüm: Ş, U, Ü, V, Y, Z",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F8-J"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-066..D-069. Plan docs/plans/F8/F8-K.md; yalnız içerik ve ses. 86 çağrı, 13 görsel. Sonunda Serkan cihazda dener, F8 kapanır.",
+      "touches": [
+        "content/learn-own-letters.json",
+        "content/learn-moves.json",
+        "src/content/learn.test.ts",
+        "public/assets/img/learn/",
+        "public/assets/audio/tr/learn/own-letters/",
+        "public/assets/audio/tr/learn/moves/",
+        "assets/LICENSES.md"
+      ]
     },
     {
       "id": "F9-A",
@@ -1310,11 +1397,11 @@
       "status": "parked",
       "owner": "claude",
       "deps": [
-        "F8-F"
+        "F8-K"
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-053, D-054, D-062. Serkan demeden başlamaz. F8-F bitince içeriğin çoğu hazır olur, tahmin yeniden yapılır. Ğ sözcük içinde geçer; eksik harflere yeni görsel; örnek sayısı ve Gemini çağrısı (~210-400) o zaman kararlaştırılır."
+      "note": "D-053, D-054, D-062. Serkan demeden başlamaz. F8-K bitince içeriğin çoğu hazır olur, tahmin yeniden yapılır. Ğ sözcük içinde geçer; eksik harflere yeni görsel; örnek sayısı ve Gemini çağrısı (~210-400) o zaman kararlaştırılır."
     }
   ]
 }
