@@ -113,7 +113,9 @@ describe.each(letters)('adı %s ile başlayan', (letter, id) => {
       const dir = 'assets/audio/tr/learn/own-letters/age3';
       const by = (stepId: string) =>
         script.steps.find((s) => s.id === stepId)!.path;
-      expect(by(`${id}-subject`)).toBe(`${dir}/${id}-subject${suffix}.mp3`);
+      // Ünlü iki okunuşta aynı dosyadan çalar (D-068)
+      const own = 'Iİ'.includes(letter) ? '' : suffix;
+      expect(by(`${id}-subject`)).toBe(`${dir}/${id}-subject${own}.mp3`);
       for (const s of sectionOf(id).steps.filter((x) => x.from)) {
         expect(by(s.id)).toBe(`assets/audio/tr/learn/${s.from}.mp3`);
       }
@@ -155,7 +157,7 @@ describe.each([3, 4])('karışık: %i örnekli ad harfi bölümü', (count) => {
 });
 
 describe('ad harfi bölümü: kapsam', () => {
-  it.each([null, 'A', 'K', 'Ğ', 'Q', 'G', 'Z'])(
+  it.each([null, 'A', 'K', 'Ğ', 'Q', 'L', 'Z'])(
     '%s: sıra içerikte harf yoksa aynı',
     (letter) => {
       for (const subtopic of [null, 'k']) {

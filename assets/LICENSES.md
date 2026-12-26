@@ -1123,3 +1123,16 @@
 | `public/assets/audio/tr/learn/moves/own-letters-d-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
 | `public/assets/audio/tr/learn/moves/own-letters-f-request.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
 | `public/assets/audio/tr/learn/moves/own-letters-f-done.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | hareket adımı sesi (D-018) |
+| `public/assets/img/learn/guitar.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Guitar/Color | MIT | Fluent Emoji Color: Guitar |
+| `public/assets/img/learn/rainbow.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Rainbow/Color | MIT | Fluent Emoji Color: Rainbow |
+| `public/assets/img/learn/gift.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Wrapped%20gift/Color | MIT | Fluent Emoji Color: Wrapped gift |
+| `public/assets/img/learn/light-bulb.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Light%20bulb/Color | MIT | Fluent Emoji Color: Light bulb |
+| `public/assets/img/learn/spinach.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Leafy%20green/Color | MIT | Fluent Emoji Color: Leafy green |
+| `public/assets/img/learn/lobster.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Lobster/Color | MIT | Fluent Emoji Color: Lobster |
+| `public/assets/img/learn/thread.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Thread/Color | MIT | Fluent Emoji Color: Thread |
+| `public/assets/img/learn/firefighter.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Firefighter/Default/Color | MIT | Fluent Emoji Color: Firefighter, uyarlandı (balta silindi, küçültüldü) |
+| `public/assets/img/learn/token.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Coin/Color | MIT | Fluent Emoji Color: Coin |
+| `public/assets/img/learn/gymnastics.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Person%20cartwheeling/Default/Color | MIT | Fluent Emoji Color: Person cartwheeling |
+| `public/assets/img/learn/goldfish.svg` | kendi üretimimiz (özgün çizim, D-051 tarzı) | Tüm hakları saklıdır | özgün çizim: japon balığı; kaynaktan kopya ya da iz yok |
+| `public/assets/audio/tr/learn/own-letters/age3/i-dotless-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
+| `public/assets/audio/tr/learn/own-letters/age3/i-dotted-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
