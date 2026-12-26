@@ -753,13 +753,14 @@ export function learnPreload(
   if (script.onEnd === 'stop') play(script.outro);
   const unique = (list: string[]) => [...new Set(list)];
   const extra = ownLettersPool(level, script);
-  // Ana listedeki yol havuzda yinelenmez
-  const main = new Set(audio);
+  // Ad harfi bölümlerinin ortak sesleri (hareket yönergesi) ana listede
+  // kalmaz: yavaş ağda çalınırken sıra dışı istek yönü ele verirdi (D-068).
+  // Havuzun başında iner; yol iki listede yinelenmez.
+  const own = new Set(extra.audio);
+  const shared = audio.filter((path) => own.has(path));
   return {
     images: unique([...images, ...extra.images]),
-    audio: unique(audio),
-    pool: unique([...ownNamePool(level, script), ...extra.audio]).filter(
-      (path) => !main.has(path),
-    ),
+    audio: unique(audio.filter((path) => !own.has(path))),
+    pool: unique([...shared, ...ownNamePool(level, script), ...extra.audio]),
   };
 }

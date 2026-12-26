@@ -207,6 +207,9 @@ const kIds = lettersContent<{ levels: { subtopics: Sub[] }[] }>(
 )
   .levels[0]!.subtopics.find((s) => s.id === 'k')!
   .steps.map((s) => s.id);
+const mFirst = lettersContent<{ levels: { subtopics: Sub[] }[] }>(
+  'learn-letters.json',
+).levels[0]!.subtopics.find((s) => s.id === 'm')!.steps[0]!.id;
 const cIds = lettersContent<{ sections: Sub[] }>('learn-own-letters.json')
   .sections.find((s) => s.id === 'c')!
   .steps.map((s) => s.id);
@@ -253,7 +256,7 @@ test('Harfler: ses ve görsel istekleri addaki harften bağımsız', async ({
   browser,
   baseURL,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   const asked: string[][] = [];
   /** Havuz sırayla iner: yeniden açılıştan sonraki istek sırası da aynı */
   const orders: string[][] = [];
@@ -279,9 +282,18 @@ test('Harfler: ses ve görsel istekleri addaki harften bağımsız', async ({
       seen.clear();
     });
     await quiet(seen);
-    await walkTo(page, ['intro', ...kIds.slice(0, 3)], () =>
-      page.keyboard.press('m'),
-    );
+    // Giriş, K ve sonraki bölüm M'ye dek oynanır; Cibi'de araya C girer.
+    // Açık soru ve hareket üçüncü basışta geçilir.
+    const key = () => page.keyboard.press('m');
+    await walkTo(page, ['intro'], key);
+    const played: string[] = [];
+    for (let i = 0; i < 80 && played.at(-1) !== mFirst; i++) {
+      await key();
+      await finishSpeaking(page);
+      played.push((await item(page).getAttribute('data-step-id'))!);
+    }
+    expect(played.at(-1)).toBe(mFirst);
+    for (const id of cIds) expect(played.includes(id)).toBe(name === 'Cibi');
     await quiet(seen);
     // Yinelenen istek zamanlamadandır (yüklenmeden çalınan ses): küme
     asked.push([...seen].sort());

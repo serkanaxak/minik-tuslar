@@ -294,6 +294,20 @@ describe('bekletilen sesler (holdClips, F8-E)', () => {
     expect(await p.playClips(['a.mp3'])).toBe(1000);
     expect(fetchFn).toHaveBeenCalledTimes(2);
   });
+  it('havuzda inemeyen ses ana listeye girince yeniden istenir', async () => {
+    let ok = false;
+    const fetchFn = vi.fn(async (url: string) => ({
+      ...(await byLang(url)),
+      ok,
+    }));
+    const p = player(fakeCtx(), fetchFn);
+    await p.holdClips(['a.mp3']);
+    ok = true;
+    // Ayar değişti: ortak ses artık ana listede
+    await p.preloadClips(['a.mp3']);
+    expect(await p.playClips(['a.mp3'])).toBe(1000);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe('havuz indirme sırası (F8-F)', () => {

@@ -230,6 +230,8 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
       );
     },
     async preloadClips(paths) {
+      // Havuzda inemeyen ortak ses ana listede yeniden istenir (F8-F)
+      for (const path of paths) if (!held.has(path)) heldPaths.delete(path);
       eager = Promise.all(paths.slice(0, EAGER_CLIPS).map(load));
       await eager;
       for (const path of paths.slice(EAGER_CLIPS)) await load(path);

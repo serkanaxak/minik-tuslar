@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  GAP_MS,
-  dotStepMs,
-  dotsDurationMs,
-  scheduleSequence,
-  soundPlan,
-  nameCallDue,
-} from './sequence';
+import { GAP_MS, dotStepMs, dotsDurationMs, scheduleSequence, soundPlan, nameCallDue } from './sequence';
 
 const plain = {};
 const noisy = { sound: 'assets/sfx/animals/cow.mp3' };
@@ -90,14 +83,8 @@ describe('adla hitap (D-041)', () => {
       { kind: 'look', lang: 'tr' },
       ...soundPlan(item, 'both'),
     ]);
-    expect(soundPlan(item, 'tr', true)[1]).toEqual({
-      kind: 'look',
-      lang: 'tr',
-    });
-    expect(soundPlan(item, 'en', true)[1]).toEqual({
-      kind: 'look',
-      lang: 'en',
-    });
+    expect(soundPlan(item, 'tr', true)[1]).toEqual({ kind: 'look', lang: 'tr' });
+    expect(soundPlan(item, 'en', true)[1]).toEqual({ kind: 'look', lang: 'en' });
   });
 
   it('ad sesi yoksa dizi değişmez', () => {

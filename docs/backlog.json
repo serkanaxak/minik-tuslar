@@ -1292,7 +1292,7 @@
       "id": "F8-F",
       "phase": "F8",
       "title": "Adının harfine tam bölüm: düzenek + C, Ç, D, F",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-C",

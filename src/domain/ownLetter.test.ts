@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { LEARN, OWN_LETTERS, getLearnLevel } from '../content/learn';
+import { LEARN, MOVES, OWN_LETTERS, getLearnLevel } from '../content/learn';
 import { learnPreload, learnScript, lineClipPath } from './learn';
-import type { LearnScript, ScriptStep } from './learn';
+import type { LearnScript, ScriptStep, SpokenLine } from './learn';
 import { DEFAULT_SETTINGS, preloadPlan } from './settings';
 import type { LearnSettings } from './settings';
 
@@ -121,6 +121,39 @@ describe.each(letters)('adı %s ile başlayan', (letter, id) => {
   });
 });
 
+// I, J gibi harflerde örnek az (D-069): karışıkta kalan turlar onsuz sürer
+describe.each([3, 4])('karışık: %i örnekli ad harfi bölümü', (count) => {
+  it('turların ikinci örneği; bitince atlanır, iki soru sürer', () => {
+    const section = sectionOf('c');
+    const full = section.steps;
+    const short = full
+      .filter((s) => s.kind === 'name' || s.kind === 'fact')
+      .slice(0, count * 2);
+    Object.assign(section, { steps: short });
+    try {
+      const script = learnScript(level, learnOf(), 'C');
+      const plain = learnScript(level, learnOf());
+      const names = script.steps.filter((s) => s.kind === 'name');
+      const mine = short.filter((s) => s.kind === 'name');
+      expect(mine).toHaveLength(count);
+      const perRound = level.subtopics.length + 1;
+      mine.forEach((step, round) => {
+        expect(names[round * perRound + 1]!.id).toBe(step.id);
+      });
+      expect(ids(names.filter((s) => isOwnStep(s, 'c')))).toEqual(ids(mine));
+      // Sonraki turlar adsız oyunla aynı
+      expect(ids(names.slice(count * perRound))).toEqual(
+        ids(plain.steps.filter((s) => s.kind === 'name')).slice(
+          count * level.subtopics.length,
+        ),
+      );
+      expect(nameQuestions(script)).toHaveLength(2);
+    } finally {
+      Object.assign(section, { steps: full });
+    }
+  });
+});
+
 describe('ad harfi bölümü: kapsam', () => {
   it.each([null, 'A', 'K', 'Ğ', 'Q', 'G', 'Z'])(
     '%s: sıra içerikte harf yoksa aynı',
@@ -202,6 +235,41 @@ describe('önyükleme harfi ele vermez (D-068)', () => {
             expect(audio, path).toContain(path);
           }
         }
+      }
+    }
+  });
+
+  /**
+   * Yavaş ağda henüz inmemiş ana liste sesi çalınınca sıra dışı istenir;
+   * bekletilen ses istenmez. Ad harfi oynanırken ana listeden ses çalmamalı.
+   */
+  it('ad harfi bölümünde ve hareketinde yalnız bekletilen ses çalar', () => {
+    for (const settings of settingsCases) {
+      const { pool } = learnPreload(
+        'letters',
+        level,
+        learnScript(level, settings),
+      );
+      for (const [letter, id] of letters) {
+        const script = learnScript(level, settings, letter);
+        const spoken = script.steps.filter(
+          (s) => s.own || isOwnStep(s, id),
+        ) as (SpokenLine | ScriptStep)[];
+        const own = script.moves.find(
+          (m) => m.id === MOVES.topics['own-letters'][id]!.request.id,
+        );
+        if (own) {
+          const { key, touch } = own.instructions;
+          spoken.push(own, key, touch, own.done);
+        }
+        const open = spoken
+          .map(
+            (l) =>
+              l.path ??
+              lineClipPath('letters', level, l, settings.learn.letterSound),
+          )
+          .filter((path) => !pool.includes(path));
+        expect(open, letter).toEqual([]);
       }
     }
   });
