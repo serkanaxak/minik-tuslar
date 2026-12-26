@@ -66,7 +66,7 @@
 **Karar (Serkan):** F8-B metin tablosu onaylandı. Çocuğun adı girilmişse 3 yaş harf sorularında kendi adından da örnek mutlaka verilir ve en az iki kez tekrarlanır.
 **Gerekçe:** Serkan'ın isteği; çocuk en çok kendi adının harfini tanır.
 
-### D-056 — Kendi adı sorusunun biçimi (planlayıcı varsayımı, 2026-12-22)
+### D-056 — Kendi adı sorusunun biçimi (planlayıcı varsayımı, 2026-12-22; Harfler'deki yeri: D-067)
 **Karar:** Ayrı iş (F8-E). "En az iki kez" = konunun her turunda, ilk oynanan bölümde 2 soru; dört konuda da. Harf yazılı adın ilk harfinden cihazda bulunur (Ğ dışında 28 harf; Q, W, X ve harf olmayanda soru yok). Ad D-036'daki gibi cümleden önce kayıttan çalar, yoksa cümle adsız çalar; ad ekrana yazılmaz. Ses istekleri addan ve harften bağımsızdır (D-043 gibi).
 **Gerekçe:** İlk bölümde olunca kısa oyunda da iki kez duyulur; harfe özel istek adın harfini sunucuya söylerdi.
 
@@ -74,7 +74,7 @@
 **Karar (Serkan):** Harf satırları iki biçimde de üretilir ve ebeveyn ayarından seçilir: varsayılan harfin adı ("ke"), seçenek kısa sesi ("k"). F8-B Gemini sınırı 120. F8-E'nin iki metni ve turda 2 kez sorulması onaylandı; ad cihazdaki kayıttan çalar, cihazdan çıkmaz.
 **Gerekçe:** Serkan 4 deneme satırını (kısa sesle) dinledi; ad biçimi henüz üretilmedi. D-053'teki "birini dene, seç" kuralının yerine geçer.
 
-### D-058 — Okunuş ayarı ve ses yolu (planlayıcı varsayımı, 2026-12-22; F8-C sınırı yerini aldı: D-061)
+### D-058 — Okunuş ayarı ve ses yolu (planlayıcı varsayımı, 2026-12-22; F8-C sınırı yerini aldı: D-061; ünlü kopyası yerini aldı: D-068)
 **Karar:** `learn.letterSound`: `"name" | "sound"`, eksik/geçersiz → `"name"`. Ad biçimi D-032 yolunda, kısa ses aynı dizinde `<satır>-sound.mp3`. Ünlüler bir kez üretilip kopyalanır; yalnız seçili biçim önyüklenir. Çağrı sınırı: F8-E 70, F8-C 110 (Serkan 2026-12-22 onayladı).
 **Gerekçe:** Varsayılan biçim var olan yolu değiştirmez; ünlünün adı ve sesi aynıdır.
 
@@ -86,7 +86,7 @@
 **Karar (Serkan):** Harfler konusunda A, E, O, Ö, K, M, B, T, S; çocuğun kendi adının ilk harfi bunların arasında yoksa o da eklenir. A, B, K, M, T metinleri yazıldığı gibi onaylı; B'de brokoli yerine baykuş.
 **Gerekçe:** Serkan'ın F8-C cevapları; D-054'teki grubun yerine geçer.
 
-### D-061 — F8-C son cevapları ve F8-F (2026-12-22)
+### D-061 — F8-C son cevapları ve F8-F (2026-12-22; I, J, N, Ü örnek sayısı yerini aldı: D-066)
 **Karar (Serkan):** E, O, Ö, S ve baykuş metinleri onaylı; öküz yerine örgü. 9 harfin Gemini sınırı 150. Eksik görseller resmi Microsoft Fluent deposundan indirilir (MIT), ≤ 50 KB'a küçültülür, lisans listesine yazılır. Kendi adının harfi 9 harfte yoksa kısa bölüm değil, 5 örnekli tam bölüm (~260 çağrı, 53 görsel; I, J, N, Ü için örnek yetmediği bilinerek).
 **Gerekçe:** Serkan'ın seçimi; D-058'deki F8-C sınırının (110) yerine geçer.
 
@@ -105,3 +105,19 @@
 ### D-065 — Hareketlerin biçimi (planlayıcı varsayımı, 2026-12-24)
 **Karar:** Boşluk yalnız açık Boşluk hareketinde tamamlar; ses sürerken basış ve basılı tutma sayılmaz, ek bekleme yok. Boşluk'a alışkanlıkla basılabilir: o kapanışlar öğeyi anlatır, çocuğu övmez. Dokunmatikte okun yerinde yeşil yuvarlak (`answer-yes.svg`, ≥ 120 px) ve "Sonra yeşil yuvarlağa dokun." Karışıkta o konunun hareketleri sırayla. Animasyon bir kez, 1600-2400 ms, azaltılmış harekette yok. Eski 4 hareketin kayıtları kendi bölümlerinde kullanılır.
 **Gerekçe:** Yeşil yuvarlağı Serkan onayladı (2026-12-24). Yeşil zaten olumlu cevabın rengi (D-052), çocuk tanır, yeni görsel gerekmez. Ayrıntı: `docs/plans/F8/F8-G-taslak.md`.
+
+### D-066 — F8-F cevapları (2026-12-26)
+**Karar (Serkan):** 19 harf yalnız çocuğun adının ilk harfiyse gelir, olağan liste 9 harf kalır. I, J, N, Ü'de 3-4 iyi örnek yeter; öbür harflerde en az 5. Görselde sıra: repodaki, Microsoft Fluent (MIT), resmi olan başka sözcük, aynı tarzda basit özgün çizim; OpenMoji yok. F8-S1 tamam, harf biçimi değişmez. F8-G'de dinletilen 30 yeni kayıt onaylandı; öbür 30'u ona gönderilmedi.
+**Gerekçe:** Serkan'ın cevapları ("F8-S1 tamam, F8-F'ye geç"; F8-G için "İyi, birleştir").
+
+### D-067 — Ad harfi bölümünün yeri ve görünüşü (planlayıcı varsayımı, 2026-12-26)
+**Karar:** Harfler'de ad harfi bölümü hep ikincidir (karışıkta her turda ikinci örnek; "oyun bitsin"de seçilen harften sonra). F8-E'nin iki sorusu o bölüme taşınır, bölümün ayrı sorusu olmaz. Ayarlarda harf ve ad gösterilmez, tek genel not vardır; kayıtlı seçim yalnız 9 harf ya da karışıktır. Ad 9 harften biriyle başlıyorsa ya da yoksa sıra değişmez.
+**Gerekçe:** Ebeveynin seçtiği harf önce gelir, kısa oyunda da kendi harfine sıra gelir; aynı soru turda ikiden çok duyulmaz; ad değişince geçersiz ayar kalmaz.
+
+### D-068 — Ad harfinin gizliliği ve önbelleği (planlayıcı varsayımı, 2026-12-26)
+**Karar:** 19 harfin sesleri ve görselleri Harfler'de her çocukta aynı sırayla istenir, çözülmeden bekletilir, konunun ilk seslerinden sonra iner; hepsi çevrimdışı önbellektedir (D-045). Ünlü satırları tek dosyadır, `-sound` kopyaları silinir.
+**Gerekçe:** İstek harfi ele vermez (D-056). Kopyasız ünlü, ses kaybı olmadan ~1,7 MB kazandırır; net artış ~8,7 MB (hesap).
+
+### D-069 — Ad harfi içeriği ve bölünmesi (planlayıcı varsayımı, 2026-12-26)
+**Karar:** Özet üç örnek sayar. Dokuz harfin hareketi, öğesi aynı olan hazır kaydı kullanır; komşu bölüm aynı tür kuralı bu harflerde aranmaz. İş dört PR: F8-F (kod, C Ç D F), F8-H (G H I İ J), F8-J (L N P R), F8-K (Ş U Ü V Y Z); eksik harf birleşmez. 297 çağrı. Serkan 2026-12-26'da metinleri, ortak 360 sınırını, görselleri ve bölümün yerini onayladı; "Bak, jimnastik!" ve itfaiyecinin baltasız çizimi de.
+**Gerekçe:** Beş örnekli özetler süre sınırını aştı (D-063); hazır hareketler 18 çağrı kazandırır; her parti bir günlük Gemini sınırına sığar.
