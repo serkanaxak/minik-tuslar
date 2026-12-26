@@ -11,6 +11,7 @@ import {
   LEARN,
   MOVES,
   getLearnLevel,
+  OWN_LETTERS,
   OWN_NAME,
 } from './learn';
 import type { LearnStep, LearnText, LearnTopicId } from './learn';
@@ -29,6 +30,7 @@ const linesOf = (list: readonly LearnStep[]): LearnText[] => [
   ...list,
   ...questions(list).flatMap((q) => ('no' in q ? [q.yes, q.no] : [q.yes])),
 ];
+const VOWEL = /^[AEIİOÖUÜ]$/;
 const words = (text: string) => text.replace('{ad}, ', '').split(/\s+/).length;
 /** Harf yollarında çizim yok */
 const answerImages = Object.values(ANSWER_PATHS).flatMap((a) =>
@@ -306,6 +308,9 @@ describe('öğrenme içeriği: konular arası', () => {
       ),
     );
     const own: string[] = [
+      ...OWN_LETTERS.sections.flatMap((s) =>
+        s.steps.flatMap((x) => x.image ?? []),
+      ),
       ...answerImages,
       ...Object.values(ARROW_PATHS),
       ...allMoves.map(([, , m]) => m.image),
@@ -331,13 +336,19 @@ describe('hareket içeriği (F8-G)', () => {
   );
 
   it('her konunun her bölümünde tam bir hareket', () => {
-    expect(Object.keys(MOVES.topics).sort()).toEqual(Object.keys(LEARN).sort());
+    // `own-letters`: ad harfi bölümleri (F8-F), seviye değil
+    expect(Object.keys(MOVES.topics).sort()).toEqual(
+      [...Object.keys(LEARN), 'own-letters'].sort(),
+    );
     for (const [topic, level] of levels) {
       expect(Object.keys(MOVES.topics[topic]).sort(), topic).toEqual(
         level.subtopics.map((s) => s.id).sort(),
       );
     }
-    expect(allMoves).toHaveLength(33);
+    expect(Object.keys(MOVES.topics['own-letters'])).toEqual(
+      OWN_LETTERS.sections.map((s) => s.id),
+    );
+    expect(allMoves).toHaveLength(33 + OWN_LETTERS.sections.length);
   });
 
   it('görsel o bölümün adımlarında geçer', () => {
@@ -362,9 +373,15 @@ describe('hareket içeriği (F8-G)', () => {
 
   it('satır id benzersiz; metin kısa, yer tutucusuz, tek harfsiz', () => {
     expect(MOVES.lang).toBe('tr');
-    const ids = lines.map((l) => l.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toHaveLength(71);
+    // Ad harfi bölümü hazır kaydı aynı id ve metinle kullanabilir (F8-F)
+    const byId = new Map(lines.map((l) => [l.id, l.text]));
+    for (const l of lines) expect(l.text, l.id).toBe(byId.get(l.id));
+    const mine = allMoves.flatMap(([topic, , m]) =>
+      topic === 'own-letters' ? [] : [m.request.id, m.done.id],
+    );
+    expect(new Set(mine).size).toBe(mine.length);
+    // 71 eski + D ve F
+    expect(byId.size).toBe(75);
     for (const l of lines) {
       expect(l.id).toMatch(/^[a-z][a-z0-9-]*$/);
       expect(l.text, l.id).not.toMatch(/[{}]/);
@@ -376,6 +393,10 @@ describe('hareket içeriği (F8-G)', () => {
   it('yeni id `<konu>-<bölüm>-request|done`; eski 8 kayıt kendi adıyla', () => {
     const old: string[] = [];
     for (const [topic, sub, m] of allMoves) {
+      // Hazır kayıt aynı id'yle (F8-F)
+      if (topic === 'own-letters' && !m.request.id.startsWith(topic)) {
+        continue;
+      }
       if (m.request.id === `${topic}-${sub}-request`) {
         expect(m.done.id).toBe(`${topic}-${sub}-done`);
       } else old.push(m.request.id, m.done.id);
@@ -387,10 +408,12 @@ describe('hareket içeriği (F8-G)', () => {
     );
   });
 
-  it('her satırın sesi var, ≤ 6 sn, ≤ 60 KB; toplam ≤ 2 MB; fazla yok', () => {
+  it('her satırın sesi var, ≤ 6 sn, ≤ 60 KB; toplam ≤ 2,5 MB; fazla yok', () => {
     const dir = join(root, 'public/assets/audio/tr/learn/moves');
     const files = readdirSync(dir).filter((f) => f.endsWith('.mp3'));
-    expect(files.sort()).toEqual(lines.map((l) => `${l.id}.mp3`).sort());
+    expect(files.sort()).toEqual(
+      [...new Set(lines.map((l) => `${l.id}.mp3`))].sort(),
+    );
     const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
     let total = 0;
     for (const f of files) {
@@ -401,7 +424,7 @@ describe('hareket içeriği (F8-G)', () => {
       expect(size / 8000, f).toBeLessThanOrEqual(6);
       expect(md, f).toContain(`\`public/assets/audio/tr/learn/moves/${f}\``);
     }
-    expect(total).toBeLessThanOrEqual(2 * 1024 * 1024);
+    expect(total).toBeLessThanOrEqual(2.5 * 1024 * 1024);
   });
 
   it('görseller var, ≤ 50 KB, lisans listesinde', () => {
@@ -496,10 +519,14 @@ describe.each(topics)('harf soruları: %s, 3 yaş (F8-B)', (topic) => {
     }
   });
 
-  it('harf satırı işareti: harf söylenen satırlar; rakam ve yönerge değil', () => {
+  it('harf satırı işareti: ünsüz söylenen satırlar; ünlü tek dosya (D-068)', () => {
     const marked = own.filter((l) => l.letterLine).map((l) => l.id);
     expect(marked).toEqual(
-      topic === 'numbers' ? [] : asked.flatMap((q) => [q.id, q.yes.id]),
+      topic === 'numbers'
+        ? []
+        : asked
+            .filter((q) => !VOWEL.test(q.letter))
+            .flatMap((q) => [q.id, q.yes.id]),
     );
     const all = [level.intro, level.noAnswer, ...linesOf(steps), ...own];
     for (const l of all) expect(l.id).not.toMatch(/-sound$/);
@@ -657,14 +684,15 @@ describe('öğrenme içeriği: Harfler, 3 yaş (F8-C)', () => {
 describe('kendi adının harfi sesleri (F8-E)', () => {
   const dir = join(root, 'public/assets/audio/tr/learn/name/age3');
 
-  it('28 harfin iki biçimi, cevap ve yönerge; fazla dosya yok; ≤ 60 KB', () => {
+  it('28 harf (ünsüzde iki biçim), cevap ve yönerge; fazla dosya yok; ≤ 60 KB', () => {
     const wanted = [
       `${OWN_NAME.yes.id}.mp3`,
       `${OWN_NAME.instructionLetterTouch.id}.mp3`,
-      ...OWN_NAME.questions.flatMap((q) => [
-        `${q.id}.mp3`,
-        `${q.id}-sound.mp3`,
-      ]),
+      ...OWN_NAME.questions.flatMap((q) =>
+        VOWEL.test(q.letter)
+          ? [`${q.id}.mp3`]
+          : [`${q.id}.mp3`, `${q.id}-sound.mp3`],
+      ),
     ];
     const files = existsSync(dir)
       ? readdirSync(dir).filter((f) => f.endsWith('.mp3'))
@@ -673,5 +701,132 @@ describe('kendi adının harfi sesleri (F8-E)', () => {
     for (const f of files) {
       expect(statSync(join(dir, f)).size, f).toBeLessThanOrEqual(60 * 1024);
     }
+  });
+});
+
+describe('ad harfi bölümleri (F8-F)', () => {
+  const md = readFileSync(join(root, 'assets/LICENSES.md'), 'utf8');
+  const dir = join(root, 'public/assets/audio/tr/learn/own-letters/age3');
+  const own = (l: LearnText) => !l.from;
+  const wanted = (lines: readonly LearnText[]) =>
+    lines
+      .filter(own)
+      .flatMap((l) =>
+        l.letterLine ? [`${l.id}.mp3`, `${l.id}-sound.mp3`] : [`${l.id}.mp3`],
+      );
+  const all = OWN_LETTERS.sections.flatMap((s) => s.steps);
+
+  it('3 yaş, TR; 9 harfin dışında C Ç D F; id benzersiz', () => {
+    expect([OWN_LETTERS.age, OWN_LETTERS.lang]).toEqual([3, 'tr']);
+    expect(OWN_LETTERS.sections.map((s) => [s.id, s.letter])).toEqual([
+      ['c', 'C'],
+      ['c-cedilla', 'Ç'],
+      ['d', 'D'],
+      ['f', 'F'],
+    ]);
+    const nine = getLearnLevel('letters', 3)!.subtopics;
+    const taken = new Set(nine.flatMap((s) => s.steps.map((x) => x.id)));
+    const ids = all.map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) {
+      expect(id).toMatch(/^[a-z][a-z0-9-]*$/);
+      expect(id).not.toMatch(/-sound$/);
+      expect(taken.has(id), id).toBe(false);
+    }
+  });
+
+  it.each(OWN_LETTERS.sections)(
+    '$letter: tanıtım, ≥ 5 örnek o harfle, özet; soru yok',
+    ({ letter, steps }) => {
+      const [first, ...rest] = steps;
+      const last = rest.pop()!;
+      expect(first).toMatchObject({ kind: 'subject', glyph: letter });
+      expect(last).toMatchObject({ kind: 'recap', glyph: letter });
+      expect(rest.length).toBeGreaterThanOrEqual(10);
+      for (let i = 0; i < rest.length; i += 2) {
+        const [name, fact] = [rest[i]!, rest[i + 1]!];
+        expect([name.kind, fact.kind], name.id).toEqual(['name', 'fact']);
+        expect(fact.image, fact.id).toBe(name.image);
+        expect(fact.text.toLocaleUpperCase('tr')[0], fact.id).toBe(letter);
+        expect(name.letterLine, name.id).toBeUndefined();
+        expect(fact.letterLine, fact.id).toBe(true);
+      }
+      expect(first!.letterLine && last.letterLine).toBe(true);
+    },
+  );
+
+  it('hazır sesli satır kaynağıyla aynı metin ve görselde', () => {
+    for (const l of all.filter((x) => x.from)) {
+      const [topic, age, id] = l.from!.split('/');
+      const source = getLearnLevel(topic as TopicId, Number(age!.slice(3)))!;
+      const found = source.subtopics
+        .flatMap((s) => s.steps)
+        .find((x) => x.id === id);
+      expect(found, l.from).toMatchObject({ text: l.text, image: l.image });
+      expect(
+        existsSync(join(root, `public/assets/audio/tr/learn/${l.from}.mp3`)),
+        l.from,
+      ).toBe(true);
+    }
+  });
+
+  it('görseller var, ≤ 50 KB, lisans listesinde; hareket kendi bölümünden', () => {
+    for (const s of OWN_LETTERS.sections) {
+      expect(s.steps.map((x) => x.image)).toContain(
+        MOVES.topics['own-letters'][s.id]!.image,
+      );
+    }
+    for (const image of new Set(all.flatMap((s) => s.image ?? []))) {
+      const f = join(root, 'public', image);
+      expect(existsSync(f), image).toBe(true);
+      expect(statSync(f).size, image).toBeLessThanOrEqual(50 * 1024);
+      expect(md, image).toContain(`\`public/${image}\``);
+    }
+  });
+
+  it.each(OWN_LETTERS.sections)(
+    '$letter: her yeni satırın sesi var (harf satırında iki biçim), lisanslı',
+    ({ id, steps }) => {
+      const files = existsSync(dir) ? readdirSync(dir) : [];
+      const mine = files.filter(
+        (f) =>
+          f.startsWith(`${id}-`) && (id !== 'c' || !f.startsWith('c-cedilla-')),
+      );
+      expect(mine.sort()).toEqual(wanted(steps).sort());
+      for (const f of mine) {
+        const size = statSync(join(dir, f)).size;
+        expect(size, f).toBeLessThanOrEqual(
+          (/-recap/.test(f) ? 90 : 60) * 1024,
+        );
+        // Sabit 64 kbps: 8000 bayt = 1 sn
+        expect(size / 8000, f).toBeLessThanOrEqual(/-recap/.test(f) ? 10.5 : 6);
+        expect(md, f).toContain(
+          `\`public/assets/audio/tr/learn/own-letters/age3/${f}\``,
+        );
+      }
+    },
+  );
+
+  it('fazla dosya yok; sesler + yeni görseller ≤ 11 MB', () => {
+    const files = existsSync(dir) ? readdirSync(dir) : [];
+    const names = new Set(wanted(all));
+    for (const f of files) expect(names.has(f), f).toBe(true);
+    const nine = new Set(
+      Object.values(LEARN).flatMap((levels) =>
+        (levels ?? []).flatMap((l) =>
+          l.subtopics.flatMap((s) => s.steps.map((x) => x.image)),
+        ),
+      ),
+    );
+    const images = new Set(
+      all.flatMap((s) => (s.image && !nine.has(s.image) ? [s.image] : [])),
+    );
+    const total =
+      files.reduce((n, f) => n + statSync(join(dir, f)).size, 0) +
+      [...images].reduce(
+        (n, i) => n + statSync(join(root, 'public', i)).size,
+        0,
+      );
+    expect(total).toBeLessThanOrEqual(11 * 1024 * 1024);
   });
 });

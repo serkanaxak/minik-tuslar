@@ -24,6 +24,9 @@ import {
   planJobs,
   planLearn,
   planOwnName,
+  planOwnLetters,
+  remainingOwnLetterCalls,
+  OWN_LETTERS_MAX_CALLS,
   planLearnCopies,
   sayLetters,
   planLook,
@@ -40,6 +43,7 @@ import type {
   LearnExtensionLike,
   LearnLevelLike,
   LearnMovesLike,
+  OwnLettersLike,
 } from './lib.ts';
 
 describe('ses üretim betiği (saf parçalar)', () => {
@@ -569,7 +573,7 @@ describe('3 yaş harf satırları (F8-B)', () => {
     });
   });
 
-  it('kısa ses -sound yoluna; ünlü ad dosyasından çağrısız kopyalanır', () => {
+  it('kısa ses -sound yoluna; ünlü tek dosyadır, kopyalanmaz (D-068)', () => {
     const sound = { ...opts, letterAs: 'sound' as const };
     const dir = '/r/public/assets/audio/tr/learn/colors/age3';
     const have = (p: string) =>
@@ -580,15 +584,10 @@ describe('3 yaş harf satırları (F8-B)', () => {
     expect(dests).not.toContain(`${dir}/brown-letter-sound.mp3`);
     // harfsiz satır tek dosya
     expect(dests).toContain(`${dir}/instruction-letter-touch.mp3`);
+    expect(dests).not.toContain(`${dir}/brown-letter.mp3`);
     expect(
       planLearnCopies('/r', 'colors', read('colors'), sound, have),
-    ).toEqual([
-      {
-        id: 'brown-letter',
-        src: `${dir}/brown-letter.mp3`,
-        dest: `${dir}/brown-letter-sound.mp3`,
-      },
-    ]);
+    ).toEqual([]);
   });
 
   it('iki biçim toplam 80 çağrı', () => {
@@ -627,7 +626,7 @@ describe('kendi adının harfi üretimi (F8-E)', () => {
     ),
   ) as Parameters<typeof planOwnName>[1];
 
-  it('49 çağrı, 9 kopya; ad yer tutucusu gitmez', () => {
+  it('49 çağrı, 1 kopya (yönerge); ad yer tutucusu gitmez', () => {
     const { jobs, copies } = planOwnName(
       '/r',
       content,
@@ -635,7 +634,7 @@ describe('kendi adının harfi üretimi (F8-E)', () => {
       () => false,
     );
     expect(jobs).toHaveLength(49);
-    expect(copies).toHaveLength(9);
+    expect(copies).toHaveLength(1);
     expect(jobs.filter((j) => j.id.endsWith('-sound'))).toHaveLength(20);
     for (const j of jobs) expect(j.text).not.toMatch(/[{}]/);
     const dir = '/r/public/assets/audio/tr/learn';
@@ -673,10 +672,10 @@ describe('Harfler konusu üretim planı (F8-C)', () => {
     return { jobs, files: have };
   }
 
-  it('toplam 109 çağrı, 139 dosya; hazır sesli satır üretilmez', () => {
+  it('toplam 109 çağrı, 109 dosya; hazır sesli satır üretilmez', () => {
     const { jobs, files } = run(null);
     expect(jobs).toHaveLength(109);
-    expect(files.size).toBe(139);
+    expect(files.size).toBe(109);
     expect([...files].some((f) => f.includes('b-balina-name'))).toBe(false);
   });
 
@@ -694,5 +693,74 @@ describe('Harfler konusu üretim planı (F8-C)', () => {
       'Gel bakalım! Bu be harfi.',
       'Gel bakalım! Bu b harfi.',
     ]);
+  });
+});
+
+describe('ad harfi bölümleri üretimi (F8-F)', () => {
+  const read = (file: string) =>
+    JSON.parse(
+      readFileSync(
+        new URL(`../../content/${file}.json`, import.meta.url),
+        'utf8',
+      ),
+    ) as unknown;
+  const content = read('learn-own-letters') as OwnLettersLike;
+  const moves = read('learn-moves') as LearnMovesLike;
+  const plan = (
+    subtopic: string | null,
+    exists: (p: string) => boolean = (p) => p.includes('/moves/colors-'),
+  ) => planOwnLetters('/r', content, moves, { force: false, subtopic }, exists);
+
+  it('çağrı: C 18, Ç 16, D 19, F 19', () => {
+    expect(['c', 'c-cedilla', 'd', 'f'].map((id) => plan(id).length)).toEqual([
+      18, 16, 19, 19,
+    ]);
+    expect(plan(null)).toHaveLength(72);
+    expect(plan('c,d')).toHaveLength(37);
+  });
+
+  it('yalnız istenen harf; adsız metin; hazır satır üretilmez', () => {
+    const jobs = plan('c');
+    const dir = '/r/public/assets/audio/tr/learn/own-letters/age3';
+    for (const j of jobs) {
+      expect(j.dest.startsWith(`${dir}/c-`), j.dest).toBe(true);
+      expect(j.dest).not.toContain('c-cedilla');
+      expect(j.text).not.toMatch(/[{}]/);
+    }
+    expect(jobs.map((j) => j.dest)).not.toContain(`${dir}/c-civciv-name.mp3`);
+    expect(
+      jobs.filter((j) => j.id.startsWith('c-subject')).map((j) => j.text),
+    ).toEqual([
+      'Bak, senin harfin! Bu ce harfi.',
+      'Bak, senin harfin! Bu c harfi.',
+    ]);
+    expect(jobs.find((j) => j.id === 'c-recap')!.maxSeconds).toBe(10.5);
+    expect(jobs.find((j) => j.id === 'c-cip-name')!.maxSeconds).toBe(6);
+  });
+
+  it('yeni hareket kaydı moves/ altında; var olan atlanır', () => {
+    const moveJobs = plan('d').filter((j) => j.dest.includes('/moves/'));
+    expect(moveJobs.map((j) => j.id)).toEqual([
+      'own-letters-d-request',
+      'own-letters-d-done',
+    ]);
+    expect(plan(null, () => true)).toEqual([]);
+    expect(() => plan('z')).toThrow(/Harf yok/);
+  });
+
+  it('--moves ad harfi hareketlerini üretmez (ayrı bütçe)', () => {
+    const jobs = planMoves('/r', moves, { force: false }, () => false);
+    expect(jobs.some((j) => j.id.startsWith('own-letters'))).toBe(false);
+  });
+
+  it('--own-letters; sınır 360, koşular arasında toplam', () => {
+    expect(parseArgs(['--own-letters', '--subtopic', 'c'])).toMatchObject({
+      ownLetters: true,
+      subtopic: 'c',
+    });
+    expect(parseArgs([]).ownLetters).toBe(false);
+    expect(OWN_LETTERS_MAX_CALLS).toBe(360);
+    expect(remainingOwnLetterCalls(18)).toBe(342);
+    expect(remainingOwnLetterCalls(400)).toBe(0);
   });
 });

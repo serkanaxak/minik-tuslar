@@ -41,7 +41,9 @@ import {
   planMoves,
   remainingMoveCalls,
   planName,
+  planOwnLetters,
   planOwnName,
+  remainingOwnLetterCalls,
   spokenText,
   withinLearnLimit,
   withinLimit,
@@ -69,6 +71,7 @@ import type {
   LearnMovesLike,
   LearnNameLike,
   LearnRef,
+  OwnLettersLike,
 } from './lib.ts';
 import { createRequester, redact } from './request.ts';
 
@@ -347,6 +350,56 @@ async function generateOwnName(
   console.log(`Çağrı: ${request.calls()}.`);
 }
 
+/** Ad harfi bölümleri ve hareketleri (F8-F). */
+async function generateOwnLetters(
+  args: ReturnType<typeof parseArgs>,
+): Promise<void> {
+  const read = (file: string): unknown =>
+    JSON.parse(readFileSync(join(ROOT, 'content', file), 'utf8'));
+  const content = read('learn-own-letters.json') as OwnLettersLike;
+  const moves = read('learn-moves.json') as LearnMovesLike;
+  let jobs;
+  try {
+    jobs = planOwnLetters(ROOT, content, moves, args, existsSync);
+  } catch (e) {
+    fail((e as Error).message);
+  }
+  // Sınır koşular arasında toplamdır: her istek gönderilmeden önce sayılır.
+  const counter = join(ROOT, '.private', 'own-letters-calls.txt');
+  let used = existsSync(counter) ? Number(readFileSync(counter, 'utf8')) : 0;
+  mkdirSync(dirname(counter), { recursive: true });
+  const request = webRequester(remainingOwnLetterCalls(used), () =>
+    writeFileSync(counter, String(++used)),
+  );
+  console.log(
+    `Model ${MODEL}, ses ${args.voice}, ${jobs.length} dosya, harcanan çağrı ${used}.`,
+  );
+  const over: string[] = [];
+  for (const [i, j] of jobs.entries()) {
+    if (i > 0) await setTimeout(REQUEST_GAP_MS);
+    toMp3(
+      await synth(
+        request,
+        j.text,
+        args.voice,
+        content.lang,
+        args.languageCode,
+        j.style,
+      ),
+      j.dest,
+    );
+    const sec = durationSec(j.dest);
+    const size = readFileSync(j.dest).length;
+    const maxKb = j.maxSeconds > 6 ? 90 : 60;
+    if (sec > j.maxSeconds || size > maxKb * 1024)
+      over.push(`${j.id} ${sec.toFixed(1)} sn ${Math.ceil(size / 1024)} KB`);
+    console.log(`yazıldı: ${j.dest} (${sec.toFixed(1)} sn)`);
+  }
+  if (over.length)
+    console.warn(`UYARI: süre ya da boyut sınırını aşan: ${over.join(', ')}`);
+  console.log(`Çağrı: ${request.calls()} (toplam ${used}).`);
+}
+
 /** "Bak!" / "Look!" (D-041): ad Gemini'ye gitmez. */
 async function generateLook(args: ReturnType<typeof parseArgs>): Promise<void> {
   const request = webRequester(LOOK_MAX_CALLS);
@@ -475,6 +528,7 @@ async function main(): Promise<void> {
   if (args.look) return generateLook(args);
   if (args.moves) return generateMoves(args);
   if (args.ownName) return generateOwnName(args);
+  if (args.ownLetters) return generateOwnLetters(args);
   const dir = join(ROOT, 'content');
   const items = contentItems(readdirSync(dir), (file) =>
     readFileSync(join(dir, file), 'utf8'),

@@ -1,0 +1,326 @@
+{
+  "age": 3,
+  "lang": "tr",
+  "sections": [
+    {
+      "id": "c",
+      "letter": "C",
+      "steps": [
+        {
+          "id": "c-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu C harfi.",
+          "glyph": "C"
+        },
+        {
+          "id": "c-civciv-name",
+          "kind": "name",
+          "text": "Bu civciv.",
+          "image": "assets/img/learn/chick.svg",
+          "from": "colors/age2/yellow-chick-name"
+        },
+        {
+          "id": "c-civciv-fact",
+          "kind": "fact",
+          "text": "Civciv C ile başlar. Cik cik!",
+          "image": "assets/img/learn/chick.svg"
+        },
+        {
+          "id": "c-ceket-name",
+          "kind": "name",
+          "text": "Bu ceket.",
+          "image": "assets/img/learn/coat.svg"
+        },
+        {
+          "id": "c-ceket-fact",
+          "kind": "fact",
+          "text": "Ceket C ile başlar. Üşüyünce giyeriz!",
+          "image": "assets/img/learn/coat.svg"
+        },
+        {
+          "id": "c-cuzdan-name",
+          "kind": "name",
+          "text": "Bu cüzdan.",
+          "image": "assets/img/learn/purse.svg"
+        },
+        {
+          "id": "c-cuzdan-fact",
+          "kind": "fact",
+          "text": "Cüzdan C ile başlar. İçinde para durur!",
+          "image": "assets/img/learn/purse.svg"
+        },
+        {
+          "id": "c-cip-name",
+          "kind": "name",
+          "text": "Bu cip.",
+          "image": "assets/img/learn/jeep.svg"
+        },
+        {
+          "id": "c-cip-fact",
+          "kind": "fact",
+          "text": "Cip C ile başlar. Tozlu yollarda gider!",
+          "image": "assets/img/learn/jeep.svg"
+        },
+        {
+          "id": "c-can-simidi-name",
+          "kind": "name",
+          "text": "Bu can simidi.",
+          "image": "assets/img/learn/ring-buoy.svg"
+        },
+        {
+          "id": "c-can-simidi-fact",
+          "kind": "fact",
+          "text": "Can simidi C ile başlar. Suda yüzer!",
+          "image": "assets/img/learn/ring-buoy.svg"
+        },
+        {
+          "id": "c-recap",
+          "kind": "recap",
+          "text": "{ad}, C harfini öğrendik! Civciv, cip, ceket; hepsi C ile başlar.",
+          "glyph": "C"
+        }
+      ]
+    },
+    {
+      "id": "c-cedilla",
+      "letter": "Ç",
+      "steps": [
+        {
+          "id": "c-cedilla-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu Ç harfi.",
+          "glyph": "Ç"
+        },
+        {
+          "id": "c-cedilla-cilek-name",
+          "kind": "name",
+          "text": "Bu çilek.",
+          "image": "assets/img/learn/strawberry.svg",
+          "from": "colors/age2/red-strawberry-name"
+        },
+        {
+          "id": "c-cedilla-cilek-fact",
+          "kind": "fact",
+          "text": "Çilek Ç ile başlar. Tatlı mı tatlı!",
+          "image": "assets/img/learn/strawberry.svg"
+        },
+        {
+          "id": "c-cedilla-corap-name",
+          "kind": "name",
+          "text": "Bu çorap.",
+          "image": "assets/img/learn/socks.svg"
+        },
+        {
+          "id": "c-cedilla-corap-fact",
+          "kind": "fact",
+          "text": "Çorap Ç ile başlar. Ayağımıza giyeriz!",
+          "image": "assets/img/learn/socks.svg"
+        },
+        {
+          "id": "c-cedilla-cop-arabasi-name",
+          "kind": "name",
+          "text": "Bu çöp arabası.",
+          "image": "assets/img/vehicles/garbagetruck.svg",
+          "from": "vehicles/age2/work-garbagetruck-name"
+        },
+        {
+          "id": "c-cedilla-cop-arabasi-fact",
+          "kind": "fact",
+          "text": "Çöp arabası Ç ile başlar. Çöpleri toplar!",
+          "image": "assets/img/vehicles/garbagetruck.svg"
+        },
+        {
+          "id": "c-cedilla-canta-name",
+          "kind": "name",
+          "text": "Bu çanta.",
+          "image": "assets/img/learn/backpack.svg"
+        },
+        {
+          "id": "c-cedilla-canta-fact",
+          "kind": "fact",
+          "text": "Çanta Ç ile başlar. Sırtımıza takarız!",
+          "image": "assets/img/learn/backpack.svg"
+        },
+        {
+          "id": "c-cedilla-cicek-name",
+          "kind": "name",
+          "text": "Bu çiçek.",
+          "image": "assets/img/colors/pink-object.svg",
+          "from": "colors/age2/pink-blossom-name"
+        },
+        {
+          "id": "c-cedilla-cicek-fact",
+          "kind": "fact",
+          "text": "Çiçek Ç ile başlar. Mis gibi kokar!",
+          "image": "assets/img/colors/pink-object.svg"
+        },
+        {
+          "id": "c-cedilla-recap",
+          "kind": "recap",
+          "text": "{ad}, Ç harfini öğrendik! Çilek, çorap, çiçek; hepsi Ç ile başlar.",
+          "glyph": "Ç"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "letter": "D",
+      "steps": [
+        {
+          "id": "d-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu D harfi.",
+          "glyph": "D"
+        },
+        {
+          "id": "d-domates-name",
+          "kind": "name",
+          "text": "Peki bu ne? Bu domates!",
+          "image": "assets/img/learn/tomato.svg",
+          "from": "colors/age2/red-tomato-name"
+        },
+        {
+          "id": "d-domates-fact",
+          "kind": "fact",
+          "text": "Domates D ile başlar. Yusyuvarlak!",
+          "image": "assets/img/learn/tomato.svg"
+        },
+        {
+          "id": "d-davul-name",
+          "kind": "name",
+          "text": "Bu davul.",
+          "image": "assets/img/learn/drum.svg"
+        },
+        {
+          "id": "d-davul-fact",
+          "kind": "fact",
+          "text": "Davul D ile başlar. Güm güm!",
+          "image": "assets/img/learn/drum.svg"
+        },
+        {
+          "id": "d-deve-name",
+          "kind": "name",
+          "text": "Bu deve.",
+          "image": "assets/img/animals/camel.svg",
+          "from": "animals/age2/faraway-camel-name"
+        },
+        {
+          "id": "d-deve-fact",
+          "kind": "fact",
+          "text": "Deve D ile başlar. Sırtında hörgücü var!",
+          "image": "assets/img/animals/camel.svg"
+        },
+        {
+          "id": "d-dondurma-name",
+          "kind": "name",
+          "text": "Bu dondurma.",
+          "image": "assets/img/learn/ice-cream.svg"
+        },
+        {
+          "id": "d-dondurma-fact",
+          "kind": "fact",
+          "text": "Dondurma D ile başlar. Buz gibi!",
+          "image": "assets/img/learn/ice-cream.svg"
+        },
+        {
+          "id": "d-dinozor-name",
+          "kind": "name",
+          "text": "Bu dinozor.",
+          "image": "assets/img/learn/dinosaur.svg"
+        },
+        {
+          "id": "d-dinozor-fact",
+          "kind": "fact",
+          "text": "Dinozor D ile başlar. Çok eskiden yaşamış!",
+          "image": "assets/img/learn/dinosaur.svg"
+        },
+        {
+          "id": "d-recap",
+          "kind": "recap",
+          "text": "{ad}, D harfini öğrendik! Domates, davul, deve; hepsi D ile başlar.",
+          "glyph": "D"
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "letter": "F",
+      "steps": [
+        {
+          "id": "f-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu F harfi.",
+          "glyph": "F"
+        },
+        {
+          "id": "f-fil-name",
+          "kind": "name",
+          "text": "Bu fil.",
+          "image": "assets/img/animals/elephant.svg",
+          "from": "animals/age2/wild-elephant-name"
+        },
+        {
+          "id": "f-fil-fact",
+          "kind": "fact",
+          "text": "Fil F ile başlar. Hortumu upuzun!",
+          "image": "assets/img/animals/elephant.svg"
+        },
+        {
+          "id": "f-fare-name",
+          "kind": "name",
+          "text": "Bu fare.",
+          "image": "assets/img/learn/mouse.svg"
+        },
+        {
+          "id": "f-fare-fact",
+          "kind": "fact",
+          "text": "Fare F ile başlar. Minicik!",
+          "image": "assets/img/learn/mouse.svg"
+        },
+        {
+          "id": "f-flamingo-name",
+          "kind": "name",
+          "text": "{ad}, bak kim gelmiş! Bu flamingo.",
+          "image": "assets/img/learn/flamingo.svg",
+          "from": "colors/age2/pink-flamingo-name"
+        },
+        {
+          "id": "f-flamingo-fact",
+          "kind": "fact",
+          "text": "Flamingo F ile başlar. Pembe mi pembe!",
+          "image": "assets/img/learn/flamingo.svg"
+        },
+        {
+          "id": "f-firca-name",
+          "kind": "name",
+          "text": "Bu fırça.",
+          "image": "assets/img/learn/paintbrush.svg"
+        },
+        {
+          "id": "f-firca-fact",
+          "kind": "fact",
+          "text": "Fırça F ile başlar. Resmimizi boyarız!",
+          "image": "assets/img/learn/paintbrush.svg"
+        },
+        {
+          "id": "f-futbol-topu-name",
+          "kind": "name",
+          "text": "Bu futbol topu.",
+          "image": "assets/img/learn/soccer-ball.svg"
+        },
+        {
+          "id": "f-futbol-topu-fact",
+          "kind": "fact",
+          "text": "Futbol topu F ile başlar. Ayağımızla vururuz!",
+          "image": "assets/img/learn/soccer-ball.svg"
+        },
+        {
+          "id": "f-recap",
+          "kind": "recap",
+          "text": "{ad}, F harfini öğrendik! Fil, fare, fırça; hepsi F ile başlar.",
+          "glyph": "F"
+        }
+      ]
+    }
+  ]
+}

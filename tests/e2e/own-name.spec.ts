@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { devices, expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import sharp from 'sharp';
@@ -173,9 +174,141 @@ test('iki farklı adla ses istekleri aynı', async ({ browser, baseURL }) => {
   expect(asked[1]).toEqual(asked[0]);
 });
 
+/** Harfler, K seçili; uydurma ad yazılır. */
+async function setupLetters(
+  page: Page,
+  name: string,
+  beforeReload?: () => Promise<void>,
+) {
+  await page.clock.install({ time: 0 });
+  await page.goto('/');
+  await page.getByTestId('settings-button').click();
+  for (const radio of ['Öğrenme', 'Harfler', 'K']) {
+    await page.getByRole('radio', { name: radio, exact: true }).click();
+  }
+  await expect(
+    page.getByText('Çocuğun adını yazarsanız adının ilk harfi de oyuna'),
+  ).toBeVisible();
+  if (name) await page.getByLabel('Ad', { exact: true }).fill(name);
+  await page.getByRole('button', { name: 'Bitti' }).click();
+  await beforeReload?.();
+  await page.reload();
+  await page.getByTestId('start-button').click();
+  await page.getByRole('button', { name: 'Atla' }).click();
+}
+
+const lettersContent = <T>(file: string) =>
+  JSON.parse(
+    readFileSync(new URL(`../../content/${file}`, import.meta.url), 'utf8'),
+  ) as T;
+type Sub = { id: string; steps: { id: string }[] };
+const kIds = lettersContent<{ levels: { subtopics: Sub[] }[] }>(
+  'learn-letters.json',
+)
+  .levels[0]!.subtopics.find((s) => s.id === 'k')!
+  .steps.map((s) => s.id);
+const cIds = lettersContent<{ sections: Sub[] }>('learn-own-letters.json')
+  .sections.find((s) => s.id === 'c')!
+  .steps.map((s) => s.id);
+
+/** Giriş, K bölümü ve hareketi; soru cevaplanır, hareket yapılır. */
+async function passK(page: Page, press: () => Promise<void>) {
+  await walkTo(page, ['intro'], press);
+  for (const id of kIds) {
+    await press();
+    await expect(item(page)).toHaveAttribute('data-step-id', id);
+    await finishSpeaking(page);
+    if (id.endsWith('question')) {
+      await page.clock.runFor(16000);
+      await finishSpeaking(page);
+    }
+  }
+  await walkTo(page, ['letters-k-request'], press);
+}
+
+test('Harfler: adın harfi ikinci bölüm, sorusu o bölümde, kendi hareketi', async ({
+  page,
+}) => {
+  await setupLetters(page, 'Cibi');
+  const key = () => page.keyboard.press('m');
+  await passK(page, key);
+  await page.keyboard.press('ArrowDown');
+  await finishSpeaking(page);
+  await walkTo(page, cIds.slice(0, 3), key);
+  await expect(item(page)).toHaveAttribute('data-step-id', cIds[2]!);
+  await walkTo(page, ['name-c'], key);
+  await expect(page.getByTestId('targets')).toHaveText('C');
+  await expect(stage(page)).not.toContainText('Cibi');
+  await page.keyboard.press('c');
+  await expect(stage(page)).toHaveAttribute('data-line', 'name-yes');
+  await finishSpeaking(page);
+  await walkTo(page, [...cIds.slice(3, -1), 'name-c'], key);
+  await page.keyboard.press('c');
+  await finishSpeaking(page);
+  await walkTo(page, [cIds.at(-1)!], key);
+  await walkTo(page, ['colors-yellow-request'], key);
+});
+
+test('Harfler: ses ve görsel istekleri addaki harften bağımsız', async ({
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(120_000);
+  const asked: string[][] = [];
+  /** Havuz sırayla iner: yeniden açılıştan sonraki istek sırası da aynı */
+  const orders: string[][] = [];
+  // 19'dan biri, 9'dan biri, desteklenmeyen, ad yok
+  for (const name of ['Cibi', 'Kiko', 'Qubi', '']) {
+    const context = await browser.newContext({
+      baseURL,
+      serviceWorkers: 'block',
+    });
+    const page = await context.newPage();
+    const urls: string[] = [];
+    const seen = new Set<string>();
+    page.on('request', (r) => {
+      const path = new URL(r.url()).pathname;
+      if (!/\.(mp3|svg)$/.test(path)) return;
+      urls.push(path);
+      seen.add(path);
+    });
+    // Yalnız yeniden açılıştan sonrası: tek önyükleme
+    await setupLetters(page, name, async () => {
+      await quiet(seen);
+      urls.length = 0;
+      seen.clear();
+    });
+    await quiet(seen);
+    await walkTo(page, ['intro', ...kIds.slice(0, 3)], () =>
+      page.keyboard.press('m'),
+    );
+    await quiet(seen);
+    // Yinelenen istek zamanlamadandır (yüklenmeden çalınan ses): küme
+    asked.push([...seen].sort());
+    orders.push(urls.filter((u) => u.includes('/own-letters/')));
+    await context.close();
+  }
+  for (const list of asked.slice(1)) expect(list).toEqual(asked[0]);
+  for (const list of orders.slice(1)) expect(list).toEqual(orders[0]);
+  expect(asked[0]!.some((u) => u.includes('/own-letters/age3/f-'))).toBe(true);
+  expect(asked[0]!.some((u) => u.endsWith('/learn/ring-buoy.svg'))).toBe(true);
+});
+
 test.describe('telefon', () => {
   const { viewport, hasTouch, isMobile, userAgent } = devices['Pixel 7'];
   test.use({ viewport, hasTouch, isMobile, userAgent });
+
+  test('adın harfi bölümü: dokunarak gelir, harfi ekrandan seçilir', async ({
+    page,
+  }) => {
+    await setupLetters(page, 'cibi');
+    const tap = () => page.touchscreen.tap(40, 200);
+    await passK(page, tap);
+    await page.getByTestId('targets').getByRole('button').tap();
+    await finishSpeaking(page);
+    await walkTo(page, [...cIds.slice(0, 3), 'name-c'], tap);
+    await expect(page.getByTestId('target-yes')).toHaveText('C');
+  });
 
   test('iki büyük harf; öbürü ipucu, doğrusu karşılık getirir', async ({
     page,

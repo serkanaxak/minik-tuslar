@@ -147,6 +147,7 @@ function LearnFields({ settings, onChange }: FieldProps) {
         ]}
         onSelect={(id) => set({ subtopic: id || null })}
       />
+      {topic === 'letters' ? <p>{tr.ownLetterNote}</p> : null}
       <Radios
         legend={tr.ageLegend}
         name="age"
