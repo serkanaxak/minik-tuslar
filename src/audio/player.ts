@@ -11,6 +11,9 @@ export const MAX_GAIN = 0.7;
 /** Anlatımda beklemeden yüklenen ilk parça sayısı (~12 adım + cevaplar). */
 export const EAGER_CLIPS = 18;
 
+/** Havuz indirilirken aynı anda en çok bu kadar istek (F8-F). */
+export const HOLD_PARALLEL = 4;
+
 export function wordAudioPath(
   lang: 'tr' | 'en',
   topic: string,
@@ -70,7 +73,8 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   preloadClips(paths: readonly string[]): Promise<void>;
   /**
    * Sesleri ister ve çözmeden bekletir; çalınırken yeni istek atılmaz (F8-E:
-   * istek hangi sesin gerektiğini ele vermez).
+   * istek hangi sesin gerektiğini ele vermez). Ana listenin ilk parçalarından
+   * sonra, verilen sırayla iner; sırası gelmeden çalınan ses sırasını bekler.
    */
   holdClips(paths: readonly string[]): Promise<void>;
   /** Kullanıcı dokunuşunda ses bağlamını açar. */
@@ -108,6 +112,9 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   /** `holdClips` ile istenen yollar ve ham sesleri. */
   const heldPaths = new Set<string>();
   const held = new Map<string, Promise<ArrayBuffer | null>>();
+
+  /** Son ana listenin ilk parçaları: havuz bundan sonra iner. */
+  let eager: Promise<unknown> = Promise.resolve();
 
   async function load(path: string): Promise<BufferLike | null> {
     const hit = buffers.get(path);
@@ -223,20 +230,34 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
       );
     },
     async preloadClips(paths) {
-      await Promise.all(paths.slice(0, EAGER_CLIPS).map(load));
+      // Havuzda inemeyen ortak ses ana listede yeniden istenir (F8-F)
+      for (const path of paths) if (!held.has(path)) heldPaths.delete(path);
+      eager = Promise.all(paths.slice(0, EAGER_CLIPS).map(load));
+      await eager;
       for (const path of paths.slice(EAGER_CLIPS)) await load(path);
     },
     async holdClips(paths) {
-      await Promise.all(
-        paths.map(async (path) => {
-          heldPaths.add(path);
-          if (held.has(path)) return;
-          const raw = download(path);
-          held.set(path, raw);
+      const queue: { path: string; got: (raw: ArrayBuffer | null) => void }[] =
+        [];
+      for (const path of paths) {
+        heldPaths.add(path);
+        if (held.has(path)) continue;
+        held.set(path, new Promise((got) => queue.push({ path, got })));
+      }
+      const all = paths.map((path) => held.get(path));
+      await eager;
+      let next = 0;
+      const worker = async () => {
+        while (next < queue.length) {
+          const { path, got } = queue[next++]!;
+          const raw = await download(path);
           // Gelmeyen sonraki önyüklemede yeniden istenir.
-          if (!(await raw)) held.delete(path);
-        }),
-      );
+          if (!raw) held.delete(path);
+          got(raw);
+        }
+      };
+      await Promise.all(Array.from({ length: HOLD_PARALLEL }, worker));
+      await Promise.all(all);
     },
     unlock() {
       try {

@@ -59,8 +59,9 @@ export function App() {
   useEffect(() => {
     if (!loaded) return;
     const plan = preloadPlan(settings);
-    if (plan.pool.length > 0) void audio.holdClips(plan.pool);
     if (plan.audio.length > 0) void audio.preloadClips(plan.audio);
+    // Ana listeden sonra: havuz onun ilk parçalarını bekler (F8-F)
+    if (plan.pool.length > 0) void audio.holdClips(plan.pool);
     for (const lang of plan.languages) void audio.preload(plan.entries, lang);
   }, [audio, loaded, settings]);
 

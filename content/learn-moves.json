@@ -426,6 +426,56 @@
           "text": "Oh, ne güzel oturdun!"
         }
       }
+    },
+    "own-letters": {
+      "c": {
+        "type": "march",
+        "image": "assets/img/learn/chick.svg",
+        "request": {
+          "id": "colors-yellow-request",
+          "text": "Hadi civciv gibi minik minik yerinde yürü!"
+        },
+        "done": {
+          "id": "colors-yellow-done",
+          "text": "Cik cik! Minik civciv yürüyüşe çıktı."
+        }
+      },
+      "c-cedilla": {
+        "type": "crouch",
+        "image": "assets/img/colors/pink-object.svg",
+        "request": {
+          "id": "colors-pink-request",
+          "text": "Hadi çömel, çiçeği koklayalım!"
+        },
+        "done": {
+          "id": "colors-pink-done",
+          "text": "Mmm, çiçek mis gibi kokuyor!"
+        }
+      },
+      "d": {
+        "type": "march",
+        "image": "assets/img/learn/dinosaur.svg",
+        "request": {
+          "id": "own-letters-d-request",
+          "text": "Hadi dinozor gibi kocaman adımlarla yerinde yürü!"
+        },
+        "done": {
+          "id": "own-letters-d-done",
+          "text": "Güm, güm! Koca dinozor yürüyüşe çıktı."
+        }
+      },
+      "f": {
+        "type": "arms-up",
+        "image": "assets/img/animals/elephant.svg",
+        "request": {
+          "id": "own-letters-f-request",
+          "text": "Hadi fil hortumu gibi kollarını yukarı kaldır!"
+        },
+        "done": {
+          "id": "own-letters-f-done",
+          "text": "Hop! Fil hortumunu havaya kaldırdı."
+        }
+      }
     }
   }
 }

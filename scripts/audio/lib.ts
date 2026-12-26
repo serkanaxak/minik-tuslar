@@ -281,6 +281,8 @@ export interface Args {
   moves: boolean;
   /** kendi adının harfi satırları (F8-E): content/learn-name.json */
   ownName: boolean;
+  /** ad harfi bölümleri (F8-F): content/learn-own-letters.json */
+  ownLetters: boolean;
 }
 
 export const DEFAULT_VOICE = 'Vindemiatrix';
@@ -304,6 +306,7 @@ export function parseArgs(argv: readonly string[]): Args {
     names: false,
     moves: false,
     ownName: false,
+    ownLetters: false,
   };
   const val = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -318,6 +321,7 @@ export function parseArgs(argv: readonly string[]): Args {
     else if (f === '--names') a.names = true;
     else if (f === '--moves') a.moves = true;
     else if (f === '--own-name') a.ownName = true;
+    else if (f === '--own-letters') a.ownLetters = true;
     else if (f === '--name') {
       // Değer mesaja yazılmaz: ad loglara girmesin.
       const v = argv[i + 1];
@@ -525,10 +529,11 @@ const LETTER_NAMES: Record<string, string> = {
   Z: 'ze',
 };
 
-const LONE_LETTER = /(?<!\p{L})\p{Lu}(?![\p{L}'’])/u;
-
 /** Tek başına duran büyük ünsüz; ünlünün sesi ve adı aynıdır. */
 const LONE_CONSONANT = /(?<!\p{L})[BCÇDFGĞHJKLMNPRSŞTVYZ](?![\p{L}'’])/gu;
+
+/** İki okunuşun ayrı dosyası olan satır. */
+const twoWays = (text: string) => text.match(LONE_CONSONANT) !== null;
 
 /** Harf satırının Gemini'ye gidecek metni ve ton eki. */
 export function sayLetters(
@@ -622,41 +627,15 @@ function saysLetters(level: LearnLevelLike | LearnExtensionLike): boolean {
   return 'base' in level || level.letters === true;
 }
 
-/** Harf satırı mı: okunuşa göre yol. */
+/** Harf satırı mı: okunuşa göre yol. Ünlü tek dosyadır (D-068). */
 function variantId(
   level: LearnLevelLike | LearnExtensionLike,
   line: LearnTextLike,
   letterAs: LetterAs,
 ): string {
-  return saysLetters(level) &&
-    letterAs === 'sound' &&
-    LONE_LETTER.test(line.text)
+  return saysLetters(level) && letterAs === 'sound' && twoWays(line.text)
     ? `${line.id}${SOUND_SUFFIX}`
     : line.id;
-}
-
-/**
- * Ünlünün adı ve sesi aynıdır (D-058): ad dosyası varsa kısa ses ondan
- * kopyalanır.
- */
-function vowelSources(
-  root: string,
-  topic: string,
-  level: LearnLevelLike | LearnExtensionLike,
-  opts: LearnOpts,
-  exists: (path: string) => boolean,
-): Map<string, string> {
-  const out = new Map<string, string>();
-  if (!saysLetters(level) || opts.letterAs !== 'sound') return out;
-  for (const l of learnLines(level, opts.subtopic)) {
-    const bare = learnSpokenText(l.text);
-    if (!LONE_LETTER.test(bare) || sayLetters(bare, 'name').text !== bare) {
-      continue;
-    }
-    const src = learnOutputPath(root, level.lang, topic, level.age, l.id);
-    if (exists(src)) out.set(l.id, src);
-  }
-  return out;
 }
 
 /** Çağrısız kopyalanacak ortak satırlar; var olan hedef atlanır (--force atlamaz). */
@@ -674,17 +653,6 @@ export function planLearnCopies(
     const dest = learnOutputPath(root, level.lang, topic, level.age, id);
     if (!shouldSkip(exists(dest), opts.force)) copies.push({ id, src, dest });
   }
-  for (const [id, src] of vowelSources(root, topic, level, opts, exists)) {
-    if (opts.only && opts.only !== id) continue;
-    const dest = learnOutputPath(
-      root,
-      level.lang,
-      topic,
-      level.age,
-      `${id}${SOUND_SUFFIX}`,
-    );
-    if (!shouldSkip(exists(dest), opts.force)) copies.push({ id, src, dest });
-  }
   return copies;
 }
 
@@ -696,10 +664,7 @@ export function planLearn(
   opts: LearnOpts,
   exists: (path: string) => boolean,
 ): LearnJob[] {
-  const copied = new Map([
-    ...copySources(root, topic, level, opts, exists),
-    ...vowelSources(root, topic, level, opts, exists),
-  ]);
+  const copied = copySources(root, topic, level, opts, exists);
   const lines = learnLines(level, opts.subtopic).filter(
     (l) => !opts.only || opts.only === l.id,
   );
@@ -767,8 +732,11 @@ export function planMoves(
     content.instructionTouch,
     content.instructionSpace,
     content.instructionCircle,
-    ...Object.values(content.topics).flatMap((subs) =>
-      Object.values(subs).flatMap((m) => [m.request, m.done]),
+    // Ad harfi hareketleri kendi bütçesinden: `planOwnLetters`
+    ...Object.entries(content.topics).flatMap(([topic, subs]) =>
+      topic === 'own-letters'
+        ? []
+        : Object.values(subs).flatMap((m) => [m.request, m.done]),
     ),
   ]
     .map((l) => ({
@@ -794,9 +762,9 @@ export interface LearnNameLike {
 export const OWN_NAME_MAX_CALLS = 70;
 
 /**
- * public/assets/audio/<lang>/learn/name/age<age>/: bütün harflerin iki
- * okunuşu (D-058). Ünlünün kısa sesi ad dosyasından, dokunma yönergesi renk
- * konusundan çağrısız kopyalanır. Var olanlar atlanır. Çocuğun adı gitmez.
+ * public/assets/audio/<lang>/learn/name/age<age>/: ünsüzlerin iki okunuşu,
+ * ünlülerin tek dosyası (D-058, D-068). Dokunma yönergesi renk konusundan
+ * çağrısız kopyalanır. Var olanlar atlanır. Çocuğun adı gitmez.
  */
 export function planOwnName(
   root: string,
@@ -827,15 +795,86 @@ export function planOwnName(
   add(content.yes, 'name', content.yes.id);
   for (const q of content.questions) add(q, 'name', q.id);
   for (const q of content.questions) {
-    const bare = learnSpokenText(q.text);
-    const id = `${q.id}${SOUND_SUFFIX}`;
-    if (sayLetters(bare, 'name').text === bare) {
-      copies.push({ id, src: path('name', q.id), dest: path('name', id) });
-    } else add(q, 'sound', id);
+    if (twoWays(learnSpokenText(q.text))) {
+      add(q, 'sound', `${q.id}${SOUND_SUFFIX}`);
+    }
   }
   const wanted = (j: { dest: string }) =>
     !shouldSkip(exists(j.dest), opts.force);
   return { jobs: jobs.filter(wanted), copies: copies.filter(wanted) };
+}
+
+// --- Ad harfi bölümleri (F8-F) ---
+
+/** F8-F..K çağrı sınırı (Serkan onayı): bölüm + hareket, bütün koşular. */
+export const OWN_LETTERS_MAX_CALLS = 360;
+
+export function remainingOwnLetterCalls(used: number): number {
+  return Math.max(0, OWN_LETTERS_MAX_CALLS - used);
+}
+
+/** İçerik tipinin üretim için gereken kısmı (content/learn-own-letters.json). */
+export interface OwnLettersLike {
+  age: number;
+  lang: Lang;
+  sections: readonly {
+    id: string;
+    steps: readonly (LearnTextLike & { kind: string })[];
+  }[];
+}
+
+/**
+ * public/assets/audio/<lang>/learn/own-letters/age<age>/ ve yeni hareket
+ * kayıtları (moves/). `subtopic`: virgülle harf id'leri; yoksa hepsi. Hazır
+ * sesli satır (`from`) üretilmez, var olanlar atlanır. Çocuğun adı gitmez.
+ */
+export function planOwnLetters(
+  root: string,
+  content: OwnLettersLike,
+  moves: LearnMovesLike,
+  opts: { subtopic: string | null; force: boolean },
+  exists: (path: string) => boolean,
+): LearnJob[] {
+  const { lang, age } = content;
+  const ids = opts.subtopic?.split(',') ?? content.sections.map((s) => s.id);
+  const jobs = ids.flatMap((sectionId) => {
+    const section = content.sections.find((s) => s.id === sectionId);
+    if (!section) throw new Error(`Harf yok: ${sectionId}`);
+    const lines = section.steps
+      .filter((step) => !step.from)
+      .flatMap((step) => {
+        const bare = learnSpokenText(step.text);
+        const ways: LetterAs[] = twoWays(bare) ? ['name', 'sound'] : ['name'];
+        return ways.map((as): LearnJob => {
+          const said = sayLetters(bare, as);
+          const id = as === 'sound' ? `${step.id}${SOUND_SUFFIX}` : step.id;
+          return {
+            id,
+            text: said.text,
+            style:
+              (said.text.endsWith('?') ? LEARN_QUESTION_STYLE : LEARN_STYLE) +
+              said.style,
+            maxSeconds:
+              step.kind === 'recap'
+                ? LEARN_RECAP_MAX_SECONDS
+                : LEARN_MAX_SECONDS,
+            dest: learnOutputPath(root, lang, 'own-letters', age, id),
+          };
+        });
+      });
+    const move = moves.topics['own-letters']?.[sectionId];
+    const moveJobs = (move ? [move.request, move.done] : []).map(
+      (line): LearnJob => ({
+        id: line.id,
+        text: learnSpokenText(line.text),
+        style: LEARN_STYLE,
+        maxSeconds: LEARN_MAX_SECONDS,
+        dest: `${root}/public/assets/audio/${moves.lang}/learn/moves/${line.id}.mp3`,
+      }),
+    );
+    return [...lines, ...moveJobs];
+  });
+  return jobs.filter((j) => !shouldSkip(exists(j.dest), opts.force));
 }
 
 /** `--learn animals,vehicles,numbers`: konu döngüsü; alt konu yalnız tek konuyla. */

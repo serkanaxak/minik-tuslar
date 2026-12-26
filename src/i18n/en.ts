@@ -41,6 +41,8 @@ export const en: Dict = {
   subtopicMixed: 'Mixed',
   ageLegend: 'Age',
   ageUnit: 'years',
+  ownLetterNote:
+    "If you type your child's name, its first letter joins the game too.",
   letterSoundLegend: 'How should letters be said?',
   letterSoundName: 'By name (be, ke)',
   letterSoundShort: 'Short sound (b, k)',

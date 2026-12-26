@@ -1,12 +1,20 @@
 import { getTopic } from '../content';
-import { ANSWER_PATHS, ARROW_PATHS, MOVES, OWN_NAME } from '../content/learn';
+import {
+  ANSWER_PATHS,
+  ARROW_PATHS,
+  MOVES,
+  OWN_LETTERS,
+  OWN_NAME,
+} from '../content/learn';
 import type {
   AnswerMode,
+  ClipTopic,
   StepExtras,
   LearnLevel,
   LearnLine,
   LearnMove,
   LearnStep,
+  LearnSubtopic,
   LearnText,
   LearnTopicId,
   MoveType,
@@ -223,11 +231,39 @@ function withOwnName(
   });
 }
 
+/**
+ * Adın harfinin bölümü (F8-F, D-067): yalnız Harfler'de, harf içerikte varsa.
+ * 9 harf bu içerikte yoktur.
+ */
+function ownSection(
+  level: LearnLevel,
+  letter: string | null,
+  letterSound: LearnScript['letterSound'],
+): LearnSubtopic | null {
+  if (level.topic !== 'letters' || level.age !== OWN_LETTERS.age) return null;
+  const found = OWN_LETTERS.sections.find((s) => s.letter === letter);
+  if (!found) return null;
+  return {
+    id: found.id,
+    label: found.letter,
+    steps: found.steps.map((step) => ({
+      ...step,
+      path: lineClipPath('own-letters', OWN_LETTERS, step, letterSound),
+    })),
+  };
+}
+
+const insertSecond = <T>(list: readonly T[], item: T): T[] => [
+  ...list.slice(0, 1),
+  item,
+  ...list.slice(1),
+];
+
 /** Oyun sırası (D-034): rastgelelik yok, giriş bir kez. */
 export function learnScript(
   level: LearnLevel,
   settings: Pick<ProfileSettings, 'learn'>,
-  /** Çocuğun adının ilk harfi; yoksa kendi adı sorusu gelmez */
+  /** Çocuğun adının ilk harfi; yoksa kendi adı sorusu ve bölümü gelmez */
   letter: string | null = null,
 ): LearnScript {
   const { subtopic, onEnd, letterSound } = settings.learn;
@@ -235,24 +271,37 @@ export function learnScript(
   // Bölümler: karışıkta tur, değilse alt konu; her birinin ardından bir hareket
   let sections: readonly (readonly LearnStep[])[];
   // Hareketleri sırayla gelen alt konular: karışıkta konunun hepsi (D-065)
-  let movers = level.subtopics;
+  let movers: { topic: ClipTopic; id: string }[];
+  const extra = ownSection(level, letter, letterSound);
+  const moverOf = (s: LearnSubtopic) => ({
+    topic: s === extra ? ('own-letters' as const) : level.topic,
+    id: s.id,
+  });
   if (at < 0) {
-    sections = mixedRounds(level);
+    // Karışıkta ad harfi her turun ikinci örneği (D-067)
+    const subtopics = extra
+      ? insertSecond(level.subtopics, extra)
+      : level.subtopics;
+    sections = mixedRounds({ ...level, subtopics });
+    movers = subtopics.map(moverOf);
   } else {
     const all = withGroupImages(level).subtopics;
     // `next`: sıradaki alt konu, sondan başa
-    const ordered =
+    const rest =
       onEnd === 'stop' ? [all[at]!] : [...all.slice(at), ...all.slice(0, at)];
+    const ordered = extra ? insertSecond(rest, extra) : rest;
     sections = ordered.map((s) => s.steps);
-    movers = ordered;
+    movers = ordered.map(moverOf);
   }
   const moves = settings.learn.moves
-    ? movers.map((s) => moveStep(MOVES.topics[level.topic][s.id]!))
+    ? movers.map((m) => moveStep(MOVES.topics[m.topic][m.id]!))
     : [];
   const own = level.age === OWN_NAME.age ? letter : null;
+  // Sorular ilk bölümde; ad harfi bölümü varsa (karışık değilse) onda (D-067)
+  const asking = extra && at >= 0 ? 1 : 0;
   const body = sections.flatMap((section, i): ScriptStep[] => [
-    // Yalnız konunun ilk oynanan bölümünde
-    ...(i === 0 && own ? withOwnName(section, own, letterSound) : section),
+    // Yalnız tek bölümde: turda tam 2
+    ...(i === asking && own ? withOwnName(section, own, letterSound) : section),
     // Yer tutucu: söylenecek hareket oynarken sırayla seçilir
     ...(moves.length > 0 ? [moves[i % moves.length]!] : []),
   ]);
@@ -564,7 +613,7 @@ export function stepSound(
 /** Ses yolu sözleşmesi (D-032) */
 export function learnClipPath(
   lang: 'tr' | 'en',
-  topic: LearnTopicId,
+  topic: ClipTopic,
   age: number,
   lineId: string,
 ): string {
@@ -576,7 +625,7 @@ export function learnClipPath(
  * okunuşu (D-058).
  */
 export function lineClipPath(
-  topic: LearnTopicId,
+  topic: ClipTopic,
   level: Pick<LearnLevel, 'lang' | 'age'>,
   line: LearnText,
   letterSound: LearnScript['letterSound'],
@@ -619,8 +668,42 @@ function ownNamePool(level: LearnLevel, script: LearnScript): string[] {
 }
 
 /**
+ * Ad harfi bölümleri (F8-F, D-068): Harfler'de her çocukta bütün harflerin
+ * sesleri ve görselleri, içerik sırasıyla.
+ */
+function ownLettersPool(
+  level: LearnLevel,
+  script: LearnScript,
+): { images: string[]; audio: string[] } {
+  const images: string[] = [];
+  const audio: string[] = [];
+  if (level.topic !== 'letters' || level.age !== OWN_LETTERS.age) {
+    return { images, audio };
+  }
+  for (const section of OWN_LETTERS.sections) {
+    for (const step of section.steps) {
+      if (step.image) images.push(step.image);
+      audio.push(
+        lineClipPath('own-letters', OWN_LETTERS, step, script.letterSound),
+      );
+    }
+    if (script.moves.length === 0) continue;
+    const move = moveStep(MOVES.topics['own-letters'][section.id]!);
+    const { key, touch } = move.instructions;
+    images.push(
+      move.image!,
+      moveImage(move.key, false),
+      moveImage(move.key, true),
+    );
+    audio.push(move.path!, key.path!, touch.path!, move.done.path!);
+  }
+  return { images, audio };
+}
+
+/**
  * Önyükleme: oynama sırasıyla görseller ve sesler (yinelenmez). `pool` yalnız
- * istenir, gereken çalınırken çözülür.
+ * istenir, gereken çalınırken çözülür. `script` harfsiz kurulmalı: liste ada
+ * göre değişmez.
  */
 export function learnPreload(
   topic: LearnTopicId,
@@ -669,9 +752,15 @@ export function learnPreload(
   if (script.onEnd === 'next') script.moves.forEach(playMove);
   if (script.onEnd === 'stop') play(script.outro);
   const unique = (list: string[]) => [...new Set(list)];
+  const extra = ownLettersPool(level, script);
+  // Ad harfi bölümlerinin ortak sesleri (hareket yönergesi) ana listede
+  // kalmaz: yavaş ağda çalınırken sıra dışı istek yönü ele verirdi (D-068).
+  // Havuzun başında iner; yol iki listede yinelenmez.
+  const own = new Set(extra.audio);
+  const shared = audio.filter((path) => own.has(path));
   return {
-    images: unique(images),
-    audio: unique(audio),
-    pool: ownNamePool(level, script),
+    images: unique([...images, ...extra.images]),
+    audio: unique(audio.filter((path) => !own.has(path))),
+    pool: unique([...shared, ...ownNamePool(level, script), ...extra.audio]),
   };
 }

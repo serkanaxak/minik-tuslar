@@ -2,6 +2,7 @@ import animals from '../../content/learn-animals.json';
 import colors from '../../content/learn-colors.json';
 import letters from '../../content/learn-letters.json';
 import ownName from '../../content/learn-name.json';
+import ownLetters from '../../content/learn-own-letters.json';
 import moves from '../../content/learn-moves.json';
 import numbers from '../../content/learn-numbers.json';
 import vehicles from '../../content/learn-vehicles.json';
@@ -9,6 +10,9 @@ import type { TopicId } from './index';
 
 /** Öğrenme konuları: serbest modunkiler ve yalnız öğrenmede olan Harfler (F8-C) */
 export type LearnTopicId = TopicId | 'letters';
+
+/** `own-letters`: ad harfi bölümlerinin ses ve hareket dizini (F8-F); seviye değil */
+export type ClipTopic = LearnTopicId | 'own-letters';
 
 /**
  * Anlatım satırı (D-032). Ses yolu içerikte yok, sözleşmeyle kurulur.
@@ -19,7 +23,7 @@ export interface LearnText {
   text: string;
   /** Üst seviyenin miras aldığı satır: sesi bu yaşın dizinindedir */
   audioAge?: number;
-  /** Tek başına harf söylenir: iki okunuşun ayrı ses dosyası var (D-058) */
+  /** Tek başına ünsüz söylenir: iki okunuşun ayrı ses dosyası var (D-058, D-068) */
   letterLine?: true;
   /** Başka konunun hazır sesi: `<konu>/age<yaş>/<satır>` (D-059) */
   from?: string;
@@ -149,7 +153,7 @@ export interface LearnMoves {
   instructionSpace: LearnText;
   instructionCircle: LearnText;
   /** konu → alt konu id → hareket */
-  topics: Record<LearnTopicId, Record<string, LearnMove>>;
+  topics: Record<ClipTopic, Record<string, LearnMove>>;
 }
 
 export const MOVES = moves as LearnMoves;
@@ -181,6 +185,20 @@ export interface LearnName {
   questions: readonly (LearnText & { letter: string; other: string })[];
 }
 
+/** Adın ilk harfi 9 harfte yoksa eklenen bölüm (F8-F); soruları F8-E'nindir. */
+export interface OwnLetterSection {
+  id: string;
+  letter: string;
+  /** subject, örnek çiftleri (name + fact), sonda recap */
+  steps: readonly LearnStep[];
+}
+
+export interface OwnLetters {
+  age: number;
+  lang: 'tr';
+  sections: readonly OwnLetterSection[];
+}
+
 /** Temel yaşın üstüne yalnız soruları değiştiren seviye (D-053). */
 export interface LevelExtension {
   age: number;
@@ -191,16 +209,27 @@ export interface LevelExtension {
   questions: Record<string, LetterQuestion>;
 }
 
-/** Tek başına duran büyük harf ("K tuşunu"); rakam sayılmaz */
-const LONE_LETTER = /(?<!\p{L})\p{Lu}(?![\p{L}'’])/u;
+/**
+ * Tek başına duran büyük ünsüz ("K tuşunu"). Ünlünün adı ve sesi aynıdır:
+ * tek dosya (D-068). Rakam sayılmaz.
+ */
+const LONE_CONSONANT = /(?<!\p{L})[BCÇDFGĞHJKLMNPRSŞTVYZ](?![\p{L}'’])/u;
 
 /** Yalnız bu seviyenin kendi satırları işaretlenir, miras alınanlar değil. */
 const marked = <T extends LearnText>(line: T): T =>
-  LONE_LETTER.test(line.text) ? { ...line, letterLine: true } : line;
+  LONE_CONSONANT.test(line.text) ? { ...line, letterLine: true } : line;
 
 export const OWN_NAME: LearnName = {
   ...(ownName as LearnName),
   questions: (ownName as LearnName).questions.map(marked),
+};
+
+export const OWN_LETTERS: OwnLetters = {
+  ...(ownLetters as OwnLetters),
+  sections: (ownLetters as OwnLetters).sections.map((section) => ({
+    ...section,
+    steps: section.steps.map(marked),
+  })),
 };
 
 /** İçerik dosyasındaki seviye: konusu yüklenirken eklenir */

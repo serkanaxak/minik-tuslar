@@ -38,6 +38,7 @@ export const tr = {
   subtopicMixed: 'Karışık',
   ageLegend: 'Yaş',
   ageUnit: 'yaş',
+  ownLetterNote: 'Çocuğun adını yazarsanız adının ilk harfi de oyuna katılır.',
   letterSoundLegend: 'Harfler nasıl söylensin?',
   letterSoundName: 'Adıyla (be, ke)',
   letterSoundShort: 'Kısa sesiyle (b, k)',

@@ -52,7 +52,10 @@ describe('nameLetter: yazılı addan harf (D-056)', () => {
       expect(q.text).toBe(
         `{ad}, senin adın ${q.letter} ile başlar. ${q.letter} tuşunu bulur musun?`,
       );
-      expect(q.letterLine, q.id).toBe(true);
+      // Ünlünün adı ve sesi aynı: tek dosya (D-068)
+      expect(q.letterLine, q.id).toBe(
+        /^[AEIİOÖUÜ]$/.test(q.letter) ? undefined : true,
+      );
       expect(q.other, q.id).not.toBe(q.letter);
       expect(q.id).toMatch(/^name-[a-z-]+$/);
       expect(q.id).not.toMatch(/-sound$/);
@@ -170,7 +173,10 @@ describe('önyükleme addan ve harften bağımsız (D-056)', () => {
         learnPreload(topic, level, learnScript(level, settings, letter));
       expect(plan('K')).toEqual(plan(null));
       expect(plan('Ş')).toEqual(plan(null));
-      expect(plan(null).pool).toHaveLength(30);
+      // Seçili okunuşta 28 soru, cevap, yönerge
+      expect(plan(null).pool.filter((p) => p.includes('/name/'))).toHaveLength(
+        30,
+      );
       expect(plan(null).audio.filter((p) => p.includes('/name/'))).toEqual([]);
     }
   });

@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { getTopic } from '../content';
 import { NAME_CLIP } from './nameClip';
-import { EAGER_CLIPS, MAX_GAIN, createPlayer, wordAudioPath } from './player';
+import {
+  EAGER_CLIPS,
+  HOLD_PARALLEL,
+  MAX_GAIN,
+  createPlayer,
+  wordAudioPath,
+} from './player';
 import type { AudioContextLike } from './player';
 
 const buffer = (samples: Float32Array, sampleRate: number) => ({
@@ -287,6 +293,66 @@ describe('bekletilen sesler (holdClips, F8-E)', () => {
     await p.holdClips(['a.mp3']);
     expect(await p.playClips(['a.mp3'])).toBe(1000);
     expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+  it('havuzda inemeyen ses ana listeye girince yeniden istenir', async () => {
+    let ok = false;
+    const fetchFn = vi.fn(async (url: string) => ({
+      ...(await byLang(url)),
+      ok,
+    }));
+    const p = player(fakeCtx(), fetchFn);
+    await p.holdClips(['a.mp3']);
+    ok = true;
+    // Ayar değişti: ortak ses artık ana listede
+    await p.preloadClips(['a.mp3']);
+    expect(await p.playClips(['a.mp3'])).toBe(1000);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('havuz indirme sırası (F8-F)', () => {
+  const list = (prefix: string, n: number) =>
+    Array.from({ length: n }, (_, i) => `${prefix}${i}.mp3`);
+  const flush = () => new Promise((r) => setTimeout(r, 0));
+
+  it('ilk 18 sesten sonra, az paralel istekle, verilen sırayla', async () => {
+    const asked: string[] = [];
+    const open: (() => void)[] = [];
+    const p = player(fakeCtx(), async (url: string) => {
+      asked.push(url);
+      await new Promise<void>((r) => open.push(r));
+      return byLang(url);
+    });
+    const main = list('m', EAGER_CLIPS);
+    const pool = list('p', 10);
+    void p.preloadClips(main);
+    const done = p.holdClips(pool);
+    await flush();
+    expect(asked).toEqual(main.map((x) => `/${x}`));
+    open.splice(0).forEach((r) => r());
+    await flush();
+    expect(asked.slice(EAGER_CLIPS)).toEqual(
+      pool.slice(0, HOLD_PARALLEL).map((x) => `/${x}`),
+    );
+    while (open.length > 0) {
+      open.splice(0).forEach((r) => r());
+      await flush();
+    }
+    await done;
+    expect(asked.slice(EAGER_CLIPS)).toEqual(pool.map((x) => `/${x}`));
+  });
+
+  it('sırası gelmeden çalınan ses öne alınmaz, sırasını bekler', async () => {
+    const asked: string[] = [];
+    const p = player(fakeCtx(), async (url: string) => {
+      asked.push(url);
+      return byLang(url);
+    });
+    const pool = list('p', 10);
+    const done = p.holdClips(pool);
+    expect(await p.playClips([pool[9]!])).not.toBeNull();
+    await done;
+    expect(asked).toEqual(pool.map((x) => `/${x}`));
   });
 });
 
