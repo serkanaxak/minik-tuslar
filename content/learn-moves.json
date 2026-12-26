@@ -475,6 +475,66 @@
           "id": "own-letters-f-done",
           "text": "Hop! Fil hortumunu havaya kaldırdı."
         }
+      },
+      "g": {
+        "type": "sway",
+        "image": "assets/img/vehicles/ship.svg",
+        "request": {
+          "id": "vehicles-sea-request",
+          "text": "Hadi gemi gibi sağa sola sallan!"
+        },
+        "done": {
+          "id": "vehicles-sea-done",
+          "text": "Düüüt! Gemi dalgalarda sallanıyor."
+        }
+      },
+      "h": {
+        "type": "arms-open",
+        "image": "assets/img/vehicles/helicopter.svg",
+        "request": {
+          "id": "own-letters-h-request",
+          "text": "Hadi helikopter gibi kollarını yana aç!"
+        },
+        "done": {
+          "id": "own-letters-h-done",
+          "text": "Pırrr! Helikopter havalandı."
+        }
+      },
+      "i-dotless": {
+        "type": "arms-up",
+        "image": "assets/img/learn/light-bulb.svg",
+        "request": {
+          "id": "own-letters-i-dotless-request",
+          "text": "Hadi ışığa doğru kollarını yukarı kaldır!"
+        },
+        "done": {
+          "id": "own-letters-i-dotless-done",
+          "text": "Kollar yukarıda! Işık pırıl pırıl parlıyor."
+        }
+      },
+      "i-dotted": {
+        "type": "clap",
+        "image": "assets/img/vehicles/firetruck.svg",
+        "request": {
+          "id": "colors-red-request",
+          "text": "Hadi itfaiye arabasını alkışla!"
+        },
+        "done": {
+          "id": "colors-red-done",
+          "text": "Nino nino! İtfaiye arabası çok sevindi."
+        }
+      },
+      "j": {
+        "type": "jump",
+        "image": "assets/img/learn/gymnastics.svg",
+        "request": {
+          "id": "own-letters-j-request",
+          "text": "Hadi jimnastik yapalım, zıpla!"
+        },
+        "done": {
+          "id": "own-letters-j-done",
+          "text": "Hop, hop! Ne güzel jimnastik yaptın."
+        }
       }
     }
   }

@@ -1328,7 +1328,7 @@
       "id": "F8-H",
       "phase": "F8",
       "title": "Adının harfine tam bölüm: G, H, I, İ, J",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-F"

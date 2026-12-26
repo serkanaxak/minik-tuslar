@@ -321,6 +321,356 @@
           "glyph": "F"
         }
       ]
+    },
+    {
+      "id": "g",
+      "letter": "G",
+      "steps": [
+        {
+          "id": "g-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu G harfi.",
+          "glyph": "G"
+        },
+        {
+          "id": "g-gemi-name",
+          "kind": "name",
+          "text": "Bu gemi.",
+          "image": "assets/img/vehicles/ship.svg",
+          "from": "vehicles/age2/sea-ship-name"
+        },
+        {
+          "id": "g-gemi-fact",
+          "kind": "fact",
+          "text": "Gemi G ile başlar. Düüüt!",
+          "image": "assets/img/vehicles/ship.svg"
+        },
+        {
+          "id": "g-gitar-name",
+          "kind": "name",
+          "text": "Bu gitar.",
+          "image": "assets/img/learn/guitar.svg"
+        },
+        {
+          "id": "g-gitar-fact",
+          "kind": "fact",
+          "text": "Gitar G ile başlar. Dın dın dın!",
+          "image": "assets/img/learn/guitar.svg"
+        },
+        {
+          "id": "g-gunes-name",
+          "kind": "name",
+          "text": "{ad}, bu ne? Bu güneş!",
+          "image": "assets/img/learn/sun.svg",
+          "from": "colors/age2/yellow-sun-name"
+        },
+        {
+          "id": "g-gunes-fact",
+          "kind": "fact",
+          "text": "Güneş G ile başlar. Bizi ısıtır!",
+          "image": "assets/img/learn/sun.svg"
+        },
+        {
+          "id": "g-goz-name",
+          "kind": "name",
+          "text": "Bu göz.",
+          "image": "assets/img/learn/eye.svg"
+        },
+        {
+          "id": "g-goz-fact",
+          "kind": "fact",
+          "text": "Göz G ile başlar. Kırp kırp yaparız!",
+          "image": "assets/img/learn/eye.svg"
+        },
+        {
+          "id": "g-gokkusagi-name",
+          "kind": "name",
+          "text": "Bu gökkuşağı.",
+          "image": "assets/img/learn/rainbow.svg"
+        },
+        {
+          "id": "g-gokkusagi-fact",
+          "kind": "fact",
+          "text": "Gökkuşağı G ile başlar. Rengârenk!",
+          "image": "assets/img/learn/rainbow.svg"
+        },
+        {
+          "id": "g-recap",
+          "kind": "recap",
+          "text": "{ad}, G harfini öğrendik! Gemi, gitar, güneş; hepsi G ile başlar.",
+          "glyph": "G"
+        }
+      ]
+    },
+    {
+      "id": "h",
+      "letter": "H",
+      "steps": [
+        {
+          "id": "h-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu H harfi.",
+          "glyph": "H"
+        },
+        {
+          "id": "h-havuc-name",
+          "kind": "name",
+          "text": "Bu havuç.",
+          "image": "assets/img/learn/carrot.svg",
+          "from": "colors/age2/orange-carrot-name"
+        },
+        {
+          "id": "h-havuc-fact",
+          "kind": "fact",
+          "text": "Havuç H ile başlar. Kıtır kıtır!",
+          "image": "assets/img/learn/carrot.svg"
+        },
+        {
+          "id": "h-horoz-name",
+          "kind": "name",
+          "text": "Bu horoz.",
+          "image": "assets/img/animals/rooster.svg"
+        },
+        {
+          "id": "h-horoz-fact",
+          "kind": "fact",
+          "text": "Horoz H ile başlar. Sabah erkenden öter!",
+          "image": "assets/img/animals/rooster.svg"
+        },
+        {
+          "id": "h-helikopter-name",
+          "kind": "name",
+          "text": "Bu helikopter.",
+          "image": "assets/img/vehicles/helicopter.svg",
+          "from": "vehicles/age2/air-helicopter-name"
+        },
+        {
+          "id": "h-helikopter-fact",
+          "kind": "fact",
+          "text": "Helikopter H ile başlar. Pervanesi döner!",
+          "image": "assets/img/vehicles/helicopter.svg"
+        },
+        {
+          "id": "h-hediye-name",
+          "kind": "name",
+          "text": "Bu hediye.",
+          "image": "assets/img/learn/gift.svg"
+        },
+        {
+          "id": "h-hediye-fact",
+          "kind": "fact",
+          "text": "Hediye H ile başlar. Kurdelesi kıpkırmızı!",
+          "image": "assets/img/learn/gift.svg"
+        },
+        {
+          "id": "h-hizli-tren-name",
+          "kind": "name",
+          "text": "{ad}, bu ne? Bu hızlı tren!",
+          "image": "assets/img/learn/bullet-train.svg",
+          "from": "vehicles/age2/rail-bullet-train-name"
+        },
+        {
+          "id": "h-hizli-tren-fact",
+          "kind": "fact",
+          "text": "Hızlı tren H ile başlar. Vuuu!",
+          "image": "assets/img/learn/bullet-train.svg"
+        },
+        {
+          "id": "h-recap",
+          "kind": "recap",
+          "text": "{ad}, H harfini öğrendik! Havuç, horoz, hediye; hepsi H ile başlar.",
+          "glyph": "H"
+        }
+      ]
+    },
+    {
+      "id": "i-dotless",
+      "letter": "I",
+      "steps": [
+        {
+          "id": "i-dotless-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu I harfi.",
+          "glyph": "I"
+        },
+        {
+          "id": "i-dotless-isik-name",
+          "kind": "name",
+          "text": "Bu ışık.",
+          "image": "assets/img/learn/light-bulb.svg"
+        },
+        {
+          "id": "i-dotless-isik-fact",
+          "kind": "fact",
+          "text": "Işık I ile başlar. Odamızı aydınlatır!",
+          "image": "assets/img/learn/light-bulb.svg"
+        },
+        {
+          "id": "i-dotless-ispanak-name",
+          "kind": "name",
+          "text": "Bu ıspanak.",
+          "image": "assets/img/learn/spinach.svg"
+        },
+        {
+          "id": "i-dotless-ispanak-fact",
+          "kind": "fact",
+          "text": "Ispanak I ile başlar. Yemyeşil!",
+          "image": "assets/img/learn/spinach.svg"
+        },
+        {
+          "id": "i-dotless-istakoz-name",
+          "kind": "name",
+          "text": "Bu ıstakoz.",
+          "image": "assets/img/learn/lobster.svg"
+        },
+        {
+          "id": "i-dotless-istakoz-fact",
+          "kind": "fact",
+          "text": "Istakoz I ile başlar. Kocaman kıskaçları var!",
+          "image": "assets/img/learn/lobster.svg"
+        },
+        {
+          "id": "i-dotless-recap",
+          "kind": "recap",
+          "text": "{ad}, I harfini öğrendik! Işık, ıspanak, ıstakoz; hepsi I ile başlar.",
+          "glyph": "I"
+        }
+      ]
+    },
+    {
+      "id": "i-dotted",
+      "letter": "İ",
+      "steps": [
+        {
+          "id": "i-dotted-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu İ harfi.",
+          "glyph": "İ"
+        },
+        {
+          "id": "i-dotted-inek-name",
+          "kind": "name",
+          "text": "Bu inek.",
+          "image": "assets/img/animals/cow.svg",
+          "from": "animals/age2/farm-cow-name"
+        },
+        {
+          "id": "i-dotted-inek-fact",
+          "kind": "fact",
+          "text": "İnek İ ile başlar. Möö!",
+          "image": "assets/img/animals/cow.svg"
+        },
+        {
+          "id": "i-dotted-ip-name",
+          "kind": "name",
+          "text": "Bu ip.",
+          "image": "assets/img/learn/thread.svg"
+        },
+        {
+          "id": "i-dotted-ip-fact",
+          "kind": "fact",
+          "text": "İp İ ile başlar. Upuzun!",
+          "image": "assets/img/learn/thread.svg"
+        },
+        {
+          "id": "i-dotted-itfaiye-arabasi-name",
+          "kind": "name",
+          "text": "Bu itfaiye arabası.",
+          "image": "assets/img/vehicles/firetruck.svg",
+          "from": "colors/age2/red-firetruck-name"
+        },
+        {
+          "id": "i-dotted-itfaiye-arabasi-fact",
+          "kind": "fact",
+          "text": "İtfaiye arabası İ ile başlar. Nino nino!",
+          "image": "assets/img/vehicles/firetruck.svg"
+        },
+        {
+          "id": "i-dotted-iki-name",
+          "kind": "name",
+          "text": "{ad}, bak! Bu iki.",
+          "image": "assets/img/numbers/two.svg",
+          "from": "numbers/age2/two-subject"
+        },
+        {
+          "id": "i-dotted-iki-fact",
+          "kind": "fact",
+          "text": "İki İ ile başlar. Bir, iki!",
+          "image": "assets/img/numbers/two.svg"
+        },
+        {
+          "id": "i-dotted-itfaiyeci-name",
+          "kind": "name",
+          "text": "Bu itfaiyeci.",
+          "image": "assets/img/learn/firefighter.svg"
+        },
+        {
+          "id": "i-dotted-itfaiyeci-fact",
+          "kind": "fact",
+          "text": "İtfaiyeci İ ile başlar. Yangını söndürür!",
+          "image": "assets/img/learn/firefighter.svg"
+        },
+        {
+          "id": "i-dotted-recap",
+          "kind": "recap",
+          "text": "{ad}, İ harfini öğrendik! İnek, ip, iki; hepsi İ ile başlar.",
+          "glyph": "İ"
+        }
+      ]
+    },
+    {
+      "id": "j",
+      "letter": "J",
+      "steps": [
+        {
+          "id": "j-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu J harfi.",
+          "glyph": "J"
+        },
+        {
+          "id": "j-jimnastik-name",
+          "kind": "name",
+          "text": "Bak, jimnastik!",
+          "image": "assets/img/learn/gymnastics.svg"
+        },
+        {
+          "id": "j-jimnastik-fact",
+          "kind": "fact",
+          "text": "Jimnastik J ile başlar. Hop, hop!",
+          "image": "assets/img/learn/gymnastics.svg"
+        },
+        {
+          "id": "j-jeton-name",
+          "kind": "name",
+          "text": "Bu jeton.",
+          "image": "assets/img/learn/token.svg"
+        },
+        {
+          "id": "j-jeton-fact",
+          "kind": "fact",
+          "text": "Jeton J ile başlar. Yuvarlacık!",
+          "image": "assets/img/learn/token.svg"
+        },
+        {
+          "id": "j-japon-baligi-name",
+          "kind": "name",
+          "text": "Bu japon balığı.",
+          "image": "assets/img/learn/goldfish.svg"
+        },
+        {
+          "id": "j-japon-baligi-fact",
+          "kind": "fact",
+          "text": "Japon balığı J ile başlar. Turuncu mu turuncu!",
+          "image": "assets/img/learn/goldfish.svg"
+        },
+        {
+          "id": "j-recap",
+          "kind": "recap",
+          "text": "{ad}, J harfini öğrendik! Jimnastik, jeton, japon balığı; hepsi J ile başlar.",
+          "glyph": "J"
+        }
+      ]
     }
   ]
 }

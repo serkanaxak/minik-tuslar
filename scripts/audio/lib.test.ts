@@ -708,14 +708,18 @@ describe('ad harfi bölümleri üretimi (F8-F)', () => {
   const moves = read('learn-moves') as LearnMovesLike;
   const plan = (
     subtopic: string | null,
-    exists: (p: string) => boolean = (p) => p.includes('/moves/colors-'),
+    exists: (p: string) => boolean = (p) =>
+      /\/moves\/(colors|vehicles)-/.test(p),
   ) => planOwnLetters('/r', content, moves, { force: false, subtopic }, exists);
 
-  it('çağrı: C 18, Ç 16, D 19, F 19', () => {
+  it('çağrı: C 18, Ç 16, D 19, F 19, G 17, H 18, I 10, İ 9, J 15', () => {
     expect(['c', 'c-cedilla', 'd', 'f'].map((id) => plan(id).length)).toEqual([
       18, 16, 19, 19,
     ]);
-    expect(plan(null)).toHaveLength(72);
+    expect(
+      ['g', 'h', 'i-dotless', 'i-dotted', 'j'].map((id) => plan(id).length),
+    ).toEqual([17, 18, 10, 9, 15]);
+    expect(plan(null)).toHaveLength(141);
     expect(plan('c,d')).toHaveLength(37);
   });
 
