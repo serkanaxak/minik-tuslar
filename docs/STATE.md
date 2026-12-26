@@ -7,8 +7,7 @@
 - F8 sürüyor (plan: docs/plans/F8/, D-048..D-069). Bitenler: F8-A, D, B, E, C, G ve cihaz denemesi F8-S1 (Serkan 2026-12-26: "tamam").
 - F8-G birleşti (#60): her bölümün kendi hareketi var; 60 yeni kaydın 30'unu Serkan dinleyip onayladı, öbür 30'u ona gönderilmedi.
 - F8-F birleşti (#62): ad harfi bölümü düzeneği + C, Ç, D, F. Serkan C'nin 18 ve Ç, D, F'nin 54 kaydını onayladı (2026-12-26).
-- F8-H YARIM, yerel dal `claude/f8-h-adinin-harfi` (push ve PR yok, tek kopya: silme, reset ve rebase yapma; `/devam` önce main'e geçmesin). İçerik, 11 görsel, G ve H sesleri hazır; I 9, İ 8, J 15 kayıt eksik. Serkan I, İ tanıtımlarını ve japon balığını onayladı; öbür 67 kaydı dinlemedi. Sayaç 113/360 (kesintideki başarısız istekler dahil).
-- F8-H kalan: `pnpm gen:audio --own-letters --subtopic g,h,i-dotless,i-dotted,j` (var olanı atlar, ~6 dk), lisans satırları, check.sh + e2e (`--workers 2`), backlog `done`, tek push, PR (2 commit var, 1 hak kaldı), 67 kaydı dinletme, birleştirme.
+- F8-H bitti, PR açık: G, H, I, İ, J. Serkan I, İ tanıtımlarını ve japon balığı çizimini onayladı; öbür 67 kaydı HENÜZ dinlemedi. Üretim sayacı 145/360 (kesintideki başarısız istekler dahil).
 - Sonra F8-J → F8-K (plan ve metinler onaylı, D-061..D-069).
 - Ertelendi: listede olmayan ad için talep/admin/ücret (D-048).
 - Üretim adresi: https://minik-tuslar.pages.dev
@@ -17,7 +16,7 @@
 - F8-H: kalan 67 kaydı dinleyip onaylamak (F8-H ölçüt 3).
 
 ## Engeller
-- F8-H üretimi Mac'in kapağı kapalıyken (uyku) duruyor; kapak açık olmalı.
+- Yok.
 
 ## Notlar
 - F8-H PR'ı birleşince yayını kontrol et.
