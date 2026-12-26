@@ -1134,6 +1134,16 @@
 | `public/assets/img/learn/token.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Coin/Color | MIT | Fluent Emoji Color: Coin |
 | `public/assets/img/learn/gymnastics.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Person%20cartwheeling/Default/Color | MIT | Fluent Emoji Color: Person cartwheeling |
 | `public/assets/img/learn/goldfish.svg` | kendi üretimimiz (özgün çizim, D-051 tarzı) | Tüm hakları saklıdır | özgün çizim: japon balığı; kaynaktan kopya ya da iz yok |
+| `public/assets/img/learn/lollipop.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Lollipop/Color | MIT | Fluent Emoji Color: Lollipop |
+| `public/assets/img/learn/leopard.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Leopard/Color | MIT | Fluent Emoji Color: Leopard |
+| `public/assets/img/learn/musical-note.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Musical%20note/Color | MIT | Fluent Emoji Color: Musical note |
+| `public/assets/img/learn/nazar.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Nazar%20amulet/Color | MIT | Fluent Emoji Color: Nazar amulet |
+| `public/assets/img/learn/water-lily.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Lotus/Color | MIT | Fluent Emoji Color: Lotus |
+| `public/assets/img/learn/grandmother.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Old%20woman/Default/Color | MIT | Fluent Emoji Color: Old woman |
+| `public/assets/img/learn/robot.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Robot/Color | MIT | Fluent Emoji Color: Robot |
+| `public/assets/img/learn/radio.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Radio/Color | MIT | Fluent Emoji Color: Radio |
+| `public/assets/img/learn/raccoon.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Raccoon/Color | MIT | Fluent Emoji Color: Raccoon |
+| `public/assets/img/learn/picture.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Framed%20picture/Color | MIT | Fluent Emoji Color: Framed picture |
 | `public/assets/audio/tr/learn/own-letters/age3/i-dotless-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/own-letters/age3/i-dotted-subject.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |
 | `public/assets/audio/tr/learn/own-letters/age3/g-gemi-fact-sound.mp3` | kendi üretimimiz, Gemini TTS gemini-3.8-flash-tts / Vindemiatrix | Tüm hakları saklıdır — Serkan Aksak | anlatım cümlesi sesi, adsız metinden (D-018, D-036) |

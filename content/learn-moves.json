@@ -535,6 +535,54 @@
           "id": "own-letters-j-done",
           "text": "Hop, hop! Ne güzel jimnastik yaptın."
         }
+      },
+      "l": {
+        "type": "sway",
+        "image": "assets/img/learn/tulip.svg",
+        "request": {
+          "id": "own-letters-l-request",
+          "text": "Hadi lale gibi sağa sola sallan!"
+        },
+        "done": {
+          "id": "own-letters-l-done",
+          "text": "Rüzgâr esti. Lale usul usul sallanıyor."
+        }
+      },
+      "n": {
+        "type": "clap",
+        "image": "assets/img/learn/musical-note.svg",
+        "request": {
+          "id": "own-letters-n-request",
+          "text": "Hadi müzik yapalım, alkışla!"
+        },
+        "done": {
+          "id": "own-letters-n-done",
+          "text": "Şak, şak! Notalar şarkı oldu."
+        }
+      },
+      "p": {
+        "type": "arms-down",
+        "image": "assets/img/animals/penguin.svg",
+        "request": {
+          "id": "arms-down-request",
+          "text": "Hadi penguen gibi kollarını indir!"
+        },
+        "done": {
+          "id": "arms-down-done",
+          "text": "Oh, ne güzel indirdin."
+        }
+      },
+      "r": {
+        "type": "march",
+        "image": "assets/img/learn/robot.svg",
+        "request": {
+          "id": "own-letters-r-request",
+          "text": "Hadi robot gibi yerinde yürü! Bip bop!"
+        },
+        "done": {
+          "id": "own-letters-r-done",
+          "text": "Bip bop, bip bop! Robot yürüyor."
+        }
       }
     }
   }
