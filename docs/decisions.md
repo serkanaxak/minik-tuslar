@@ -146,5 +146,6 @@
 
 ### D-075 — İsim ve logo (2026-12-28)
 **Karar (Serkan):** İsim "Minik Tuşlar" kalır. Logo gülen tuştur: açık mavi zeminde (`#cfe8f3`) somon renkli, yüzlü tek tuş; 48 px ve altında sade hali kullanılır. Başlat ekranında en üstte simge ve yazı yan yana, tek satır, küçük durur; oynat düğmesi en büyük öğe kalır (D-040 düzenine ek).
+**Karar (Serkan):** Logo ve simgelerin lisansı "Tüm hakları saklıdır" (D-018 logoya da uzanır; MIT kapsamında değil).
 **Gerekçe:** Tuş adla doğrudan örtüşüyor. Ayı logosu elendi: App Store'daki "Minik: Baby & Toddler Games" uygulamasının karakteri Minik adında bir ayı. Ayı oyunda rehber olarak kalır (D-073). Çizim ve harfler bizim, yazı tipi yok.
 **Açık:** Türk Patent marka kaydına bakılmadı. Yüzlü tuş kullanan başka uygulamalar var (ör. MyFidget), çizimleri farklı.
