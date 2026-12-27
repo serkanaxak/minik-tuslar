@@ -32,6 +32,23 @@ async function runUntil(page: Page, check: () => Promise<boolean>) {
     .toBe(true);
 }
 
+/**
+ * Basışın kendi yeni öğesini getirdiğini doğrular. Ses gerçek zamanda çözülür:
+ * yavaş makinede önceki sesin süresi saat ilerledikten sonra gelebilir ve basış
+ * beklemeye düşüp yalnız baloncuk olur; o zaman saat ilerler, yeniden basılır.
+ */
+async function pressForItem(page: Page, press: () => Promise<void>) {
+  await item(page).evaluateAll((all) =>
+    all.forEach((el) => el.setAttribute('data-seen', '')),
+  );
+  const fresh = page.locator('[data-testid="item"]:not([data-seen])');
+  await runUntil(page, async () => {
+    if ((await fresh.count()) > 0) return true;
+    await press();
+    return (await fresh.count()) > 0;
+  });
+}
+
 /** Parlayan tuşa `times` kez basar; her biri yeni öğe getirir. */
 async function playLevel(
   page: Page,
@@ -39,8 +56,7 @@ async function playLevel(
   times: number,
 ) {
   for (let i = 0; i < times; i++) {
-    await press();
-    await expect(item(page)).toHaveCount(1);
+    await pressForItem(page, press);
     if (i < times - 1) await page.clock.runFor(AFTER_SEQUENCE_MS);
   }
 }
@@ -102,16 +118,16 @@ test('B3 oklarla rehber yürür, B5 öğenin baş harfi', async ({ page }) => {
     await finishLevel(page, next);
   }
   const guide = page.getByTestId('guide');
-  await pressTarget();
+  await pressForItem(page, pressTarget);
   await expect(guide).toHaveAttribute('data-step', '1');
   await page.clock.runFor(AFTER_SEQUENCE_MS);
-  await pressTarget();
+  await pressForItem(page, pressTarget);
   await expect(guide).toHaveAttribute('data-step', '0');
   await page.clock.runFor(AFTER_SEQUENCE_MS);
   await playLevel(page, pressTarget, 3);
   await finishLevel(page, 'b4');
 
-  await pressTarget();
+  await pressForItem(page, pressTarget);
   await expect(item(page)).toHaveAttribute('data-item-id', 'one');
   await expect(page.getByTestId('dot')).toHaveCount(1);
   await page.clock.runFor(AFTER_SEQUENCE_MS);
@@ -120,7 +136,7 @@ test('B3 oklarla rehber yürür, B5 öğenin baş harfi', async ({ page }) => {
 
   // Konunun sırası B4'te ilerlemedi: sıradaki hayvanın harfi parlar.
   const letter = await page.locator('[data-target="true"]').textContent();
-  await pressTarget();
+  await pressForItem(page, pressTarget);
   await expect(item(page)).toHaveCount(1);
   const name = await item(page).getAttribute('alt');
   expect(name!.toLocaleUpperCase('tr').startsWith(letter!)).toBe(true);
@@ -171,7 +187,7 @@ test.describe('dokunmatik', () => {
     await circles.and(page.locator(':not([data-target])')).tap();
     await expect(page.getByTestId('bubble')).toHaveCount(1);
     await expect(item(page)).toHaveCount(0);
-    await tapTarget();
+    await pressForItem(page, tapTarget);
     await expect(item(page)).toHaveCount(1);
   });
 });
