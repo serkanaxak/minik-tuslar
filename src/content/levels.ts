@@ -1,3 +1,5 @@
+import type { TopicId } from '.';
+
 /** Hazır ve özel bölüm aynı tür (`customLevels`: `keys`, `goal`). */
 export interface Level {
   id: string;
@@ -5,6 +7,8 @@ export interface Level {
   keys: readonly string[];
   /** Geçmek için doğru basış */
   goal: number;
+  /** Özel bölümün konusu; hazır bölümde ayardaki konular */
+  topic?: TopicId;
 }
 
 /** Tuş yerine: gelecek öğenin baş harfi (B5) */

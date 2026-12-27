@@ -30,6 +30,9 @@ export async function openStore(): Promise<KeyValueStore> {
     async get(store, key) {
       return done(db.transaction(store).objectStore(store).get(key));
     },
+    async getAll(store) {
+      return done(db.transaction(store).objectStore(store).getAll());
+    },
     put(store, value, key) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(store, 'readwrite');

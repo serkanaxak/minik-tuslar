@@ -1,16 +1,17 @@
-import { ITEM_LETTER_KEY } from '../content/levels';
+import { ITEM_LETTER_KEY, LEVELS } from '../content/levels';
 import type { Level } from '../content/levels';
 import type { AudioPort } from '../audio/port';
 import { matchesLetter } from '../domain/letter';
 import type { KeyInput } from '../domain/letter';
 import {
+  advanceLevel,
   levelPress,
   levelTarget,
-  nextLevel,
   startLevel,
 } from '../domain/levels';
 import type { LevelEffect, LevelTarget } from '../domain/levels';
 import { dotsDurationMs } from '../domain/sequence';
+import { playlist } from '../domain/settings';
 import type {
   Language,
   PlaylistEntry,
@@ -69,7 +70,8 @@ function otherLetter(
  */
 export function createLevelRunner({
   level,
-  entries,
+  levels = LEVELS,
+  entries: chosen,
   settings,
   audio,
   onView,
@@ -77,6 +79,9 @@ export function createLevelRunner({
   onLevelDone,
 }: {
   level: Level;
+  /** Oynanan bölümler, sırayla */
+  levels?: readonly Level[];
+  /** Ayardaki konuların listesi; konulu (özel) bölümde kullanılmaz */
   entries: readonly PlaylistEntry[];
   settings: Pick<ProfileSettings, 'cooldownMs' | 'everyKeyNew' | 'language'>;
   audio: AudioPort;
@@ -86,7 +91,10 @@ export function createLevelRunner({
   onLevelDone?: (level: Level) => void;
 }) {
   const { language } = settings;
+  const entriesOf = ({ topic }: Level) =>
+    topic ? playlist({ topics: [topic], order: 'byTopic' }) : chosen;
   let state = startLevel(level);
+  let entries = entriesOf(level);
   let active = false;
   /** Bölüm bitti: önce öğe ve sesi, sonra kutlama */
   let phase: 'playing' | 'finishing' | 'celebrating' = 'playing';
@@ -118,7 +126,8 @@ export function createLevelRunner({
   const emit = () => onView(view());
 
   function advance() {
-    state = startLevel(nextLevel(state.level), state.game);
+    state = advanceLevel(state, levels);
+    entries = entriesOf(state.level);
     phase = 'playing';
     shown = null;
     guide = CENTER;

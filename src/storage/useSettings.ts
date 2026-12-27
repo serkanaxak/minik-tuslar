@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LEVELS } from '../content/levels';
 import type { Level } from '../content/levels';
+import type { CustomLevel } from '../domain/customLevels';
 import { DEFAULT_SETTINGS } from '../domain/settings';
 import type { ProfileSettings } from '../domain/settings';
+import {
+  deleteCustomLevel,
+  loadCustomLevels,
+  saveCustomLevel,
+} from './customLevels';
 import { openStore } from './idb';
 import {
   isHowToSeen,
@@ -16,13 +23,14 @@ import type { KeyValueStore } from './profile';
 import { clearProgress, loadPassed, resumeLevel, savePassed } from './progress';
 
 /**
- * Ayarlar, rehber ve bölüm ilerlemesi: okunana dek varsayılan. Depo hata verirse ayar o oturumda bellekte
+ * Ayarlar, rehber, özel bölümler ve ilerleme: okunana dek varsayılan. Depo hata verirse ayar o oturumda bellekte
  * kalır ve `storageFailed` olur.
  */
 export function useSettings() {
   const [settings, setSettings] = useState<ProfileSettings>(DEFAULT_SETTINGS);
   const [companion, setCompanion] = useState('');
   const [passed, setPassed] = useState<readonly string[]>([]);
+  const [customLevels, setCustomLevels] = useState<CustomLevel[]>([]);
   const [howToSeen, setHowToSeen] = useState(false);
   const [settingsLocked, setSettingsLocked] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -40,10 +48,12 @@ export function useSettings() {
         const seen = await isHowToSeen(s);
         const locked = await isSettingsLocked(s);
         const guide = await loadCompanion(s);
-        const done = await loadPassed(s);
+        const custom = await loadCustomLevels(s);
+        const done = await loadPassed(s, [...LEVELS, ...custom]);
         if (!alive) return;
         // Ayarla birlikte: bölüm oyunu doğru bölümden kurulsun.
         setCompanion(guide);
+        setCustomLevels(custom);
         setPassed(done);
         setSettings(value);
         setHowToSeen(seen);
@@ -94,8 +104,32 @@ export function useSettings() {
 
   const resetProgress = useCallback(() => {
     setPassed([]);
-    write(clearProgress);
+    write(async (s) =>
+      clearProgress(s, [...LEVELS, ...(await loadCustomLevels(s))]),
+    );
   }, [write]);
+
+  /** Yeni ya da düzenlenen bölüm; kimlik sırası eklenme sırasıdır. */
+  const saveLevel = useCallback(
+    (level: CustomLevel) => {
+      setCustomLevels((all) =>
+        [...all.filter((l) => l.id !== level.id), level].sort((a, b) =>
+          a.id < b.id ? -1 : 1,
+        ),
+      );
+      write((s) => saveCustomLevel(s, level));
+    },
+    [write],
+  );
+
+  const deleteLevel = useCallback(
+    (id: string) => {
+      setCustomLevels((all) => all.filter((l) => l.id !== id));
+      setPassed((ids) => ids.filter((passedId) => passedId !== id));
+      write((s) => deleteCustomLevel(s, id));
+    },
+    [write],
+  );
 
   const markSeen = useCallback(() => {
     setHowToSeen(true);
@@ -106,7 +140,14 @@ export function useSettings() {
   return {
     settings,
     companion,
-    startLevel: resumeLevel(passed),
+    customLevels,
+    // Özel bölüm varsa yalnız onlar oynanır (D-074).
+    startLevel: resumeLevel(
+      passed,
+      customLevels.length > 0 ? customLevels : LEVELS,
+    ),
+    saveLevel,
+    deleteLevel,
     howToSeen,
     settingsLocked,
     loaded,

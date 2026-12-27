@@ -6,15 +6,10 @@ import { LEARN, getLearnLevel } from '../content/learn';
 import type { LearnTopicId } from '../content/learn';
 import { normalizeSettings } from '../domain/settings';
 import type { LearnSettings, ProfileSettings } from '../domain/settings';
+import type { CustomLevel } from '../domain/customLevels';
 import { tr } from '../i18n/tr';
-
-const TOPIC_LABELS: Record<LearnTopicId, string> = {
-  animals: tr.topicAnimals,
-  colors: tr.topicColors,
-  vehicles: tr.topicVehicles,
-  numbers: tr.topicNumbers,
-  letters: tr.topicLetters,
-};
+import { CustomLevels } from './CustomLevels';
+import { TOPIC_LABELS } from './topicLabels';
 
 interface FieldProps {
   settings: ProfileSettings;
@@ -28,6 +23,10 @@ export interface LevelOptions {
   onCompanion: (id: string) => void;
   /** Bölüm ilerlemesini siler */
   onRestart: () => void;
+  /** Ebeveynin bölümleri, eklenme sırasıyla (D-074) */
+  custom: readonly CustomLevel[];
+  onSaveLevel: (level: CustomLevel) => void;
+  onDeleteLevel: (id: string) => void;
 }
 
 /** Bütün ayarlar tek sayfa: mod en üstte, alanlar moda göre (D-040). */
@@ -35,6 +34,9 @@ export function SettingsForm({
   levels,
   ...props
 }: FieldProps & { levels: LevelOptions }) {
+  // Özel bölüm kendi konusuyla oynanır: ayardaki konu o zaman boşa olurdu.
+  const ownTopics =
+    props.settings.mode === 'levels' && levels.custom.length > 0;
   return (
     <>
       <ModeField {...props} />
@@ -46,11 +48,19 @@ export function SettingsForm({
         </>
       ) : (
         <>
-          <TopicField {...props} />
-          {props.settings.topics.length > 1 ? <OrderField {...props} /> : null}
+          {ownTopics ? null : <TopicField {...props} />}
+          {!ownTopics && props.settings.topics.length > 1 ? (
+            <OrderField {...props} />
+          ) : null}
           <LanguageField {...props} />
           {props.settings.mode === 'levels' ? (
             <>
+              <CustomLevels
+                levels={levels.custom}
+                language={props.settings.language}
+                onSave={levels.onSaveLevel}
+                onDelete={levels.onDeleteLevel}
+              />
               <GuideField {...levels} />
               <WrongKeySoundField {...props} />
               <RestartField onRestart={levels.onRestart} />

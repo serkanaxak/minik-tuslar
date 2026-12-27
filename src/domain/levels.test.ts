@@ -5,6 +5,7 @@ import type { Level } from '../content/levels';
 import type { KeyInput } from './letter';
 import {
   WRONG_LIMIT,
+  advanceLevel,
   levelPress,
   levelTarget,
   nextLevel,
@@ -241,5 +242,52 @@ describe('boş liste', () => {
     const p = player({ id: 'bos', keys: [], goal: 1 });
     expect(p.target()).toBeNull();
     expect(p.press(space)).toEqual({ type: 'bubble' });
+  });
+});
+
+describe('bölümden bölüme geçiş: konu (F3-C)', () => {
+  const custom = (id: string, topic: 'animals' | 'colors'): Level => ({
+    id,
+    keys: ['Space'],
+    goal: 1,
+    topic,
+  });
+  const after = (from: Level, to: Level) => {
+    const first = player(from);
+    first.correct();
+    first.press(space);
+    return { before: first.state, next: advanceLevel(first.state, [from, to]) };
+  };
+
+  it('aynı konuda sıra sürer', () => {
+    const { before, next } = after(
+      custom('a', 'animals'),
+      custom('b', 'animals'),
+    );
+    expect(next).toMatchObject({ level: { id: 'b' }, correct: 0, wrong: 0 });
+    expect(next.game).toEqual(before.game);
+    expect(next.game.index).not.toBeNull();
+  });
+
+  it('konu değişince sıra başa döner, bekleme sürer', () => {
+    const { before, next } = after(
+      custom('a', 'animals'),
+      custom('b', 'colors'),
+    );
+    expect(next.game).toEqual({ ...before.game, index: null });
+    const colors = playlist({ topics: ['colors'], order: 'byTopic' });
+    const at = before.game.shownAt!;
+    expect(levelPress(next, space, at + 100, s, colors).effect.type).toBe(
+      'bubble',
+    );
+    const r = levelPress(next, space, at + 5000, s, colors);
+    expect(r.effect).toMatchObject({ entry: colors[0] });
+  });
+
+  it('sonuncu yinelenir', () => {
+    const last = custom('a', 'colors');
+    const { before, next } = after(last, last);
+    expect(next.level.id).toBe('a');
+    expect(next.game).toEqual(before.game);
   });
 });

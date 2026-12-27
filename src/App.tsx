@@ -52,6 +52,9 @@ export function App() {
     settings,
     companion,
     startLevel,
+    customLevels,
+    saveLevel,
+    deleteLevel,
     howToSeen,
     settingsLocked,
     loaded,
@@ -65,14 +68,23 @@ export function App() {
 
   const { letter, nameLoaded } = useNameLetter();
 
+  // Özel bölüm varsa sesleri onların konularından hazırlanır.
+  const played = useMemo(
+    () =>
+      settings.mode === 'levels' && customLevels.length > 0
+        ? { ...settings, topics: customLevels.map((l) => l.topic) }
+        : settings,
+    [settings, customLevels],
+  );
+
   useEffect(() => {
     if (!loaded) return;
-    const plan = preloadPlan(settings);
+    const plan = preloadPlan(played);
     if (plan.audio.length > 0) void audio.preloadClips(plan.audio);
     // Ana listeden sonra: havuz onun ilk parçalarını bekler (F8-F)
     if (plan.pool.length > 0) void audio.holdClips(plan.pool);
     for (const lang of plan.languages) void audio.preload(plan.entries, lang);
-  }, [audio, loaded, settings]);
+  }, [audio, loaded, played]);
 
   // Oyun etkinken (kilit açılana dek) sekme/pencere kapatma uyarısı.
   useEffect(() => {
@@ -142,8 +154,12 @@ export function App() {
         />
       ) : settings.mode === 'levels' ? (
         <Levels
-          key={`${gameKey(settings)}|${round}|${resets}`}
+          // Adı değişen bölüm oyunu yeniden kurmaz.
+          key={`${gameKey(settings)}|${round}|${resets}|${JSON.stringify(
+            customLevels.map((l) => [l.id, l.topic, l.keys, l.goal]),
+          )}`}
           level={startLevel}
+          levels={customLevels.length > 0 ? customLevels : undefined}
           guide={guideById(companion).image}
           onLevelDone={levelDone}
           {...screen}
@@ -177,6 +193,9 @@ export function App() {
           settings={settings}
           onChange={update}
           levels={{
+            custom: customLevels,
+            onSaveLevel: saveLevel,
+            onDeleteLevel: deleteLevel,
             companion,
             onCompanion: updateCompanion,
             onRestart: () => {
