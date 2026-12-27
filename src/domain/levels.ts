@@ -58,6 +58,21 @@ export function nextLevel(
   return (at >= 0 && levels[at + 1]) || level;
 }
 
+/**
+ * Geçilen bölümden sonraki. Bekleme ve sayaçlar taşınır; konu değiştiyse öğe
+ * sırası başa döner (eski listedeki yer yeni listede anlamsız).
+ */
+export function advanceLevel(
+  { level, game }: LevelState,
+  levels: readonly Level[] = LEVELS,
+): LevelState {
+  const next = nextLevel(level, levels);
+  return startLevel(
+    next,
+    next.topic === level.topic ? game : { ...game, index: null },
+  );
+}
+
 /** Şu anki hedef; tuş ya da öğe yoksa null. */
 export function levelTarget(
   { level, game, correct }: LevelState,

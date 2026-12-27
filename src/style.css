@@ -848,3 +848,10 @@ body {
     animation: none;
   }
 }
+
+/* Dar dik ekranda dört tuş 2×2 durur (3+1 değil). */
+@media (orientation: portrait) and (max-width: 560px) {
+  .circles:has(> :nth-child(4)) {
+    width: calc(var(--size) * 2 + clamp(6px, 4vmin, 48px));
+  }
+}

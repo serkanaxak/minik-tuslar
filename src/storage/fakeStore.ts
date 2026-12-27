@@ -7,6 +7,12 @@ export function fakeStore() {
     async get(name, key) {
       return data.get(`${name}/${String(key)}`);
     },
+    async getAll(name) {
+      return [...data]
+        .filter(([k]) => k.startsWith(`${name}/`))
+        .sort(([a], [b]) => (a < b ? -1 : 1))
+        .map(([, v]) => v);
+    },
     async put(name, value, key) {
       const v = value as Record<string, string | undefined>;
       const k =

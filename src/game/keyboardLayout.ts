@@ -1,6 +1,7 @@
 import { ITEM_LETTER_KEY } from '../content/levels';
 import type { LevelTarget } from '../domain/levels';
 import type { Language } from '../domain/settings';
+import { tr } from '../i18n/tr';
 
 /** Klavye çiziminin bir kutusu; genişlik tuş birimiyle. */
 export interface Cap {
@@ -60,10 +61,52 @@ const US = layout(
   [...letters(BOTTOM, 'ZXCVBNM'), cap('Comma'), cap('Period'), cap('Slash')],
 );
 
+/**
+ * Yukarı ok yalnız bölümde geçince çizilir: sağ Shift daralır, ok aşağı okun
+ * üstüne gelir.
+ */
+const withUp = (rows: Cap[][]) =>
+  rows.map((row) =>
+    row.flatMap((c) =>
+      c.code === 'ShiftRight'
+        ? [cap('ShiftRight', 0.75), cap('ArrowUp'), cap('ShiftEnd')]
+        : [c],
+    ),
+  );
+
 /** Dil "en" ise ABD, yoksa Türkçe Q. */
-export function keyboardRows(language: Language): readonly (readonly Cap[])[] {
-  return language === 'en' ? US : TR_Q;
+export function keyboardRows(
+  language: Language,
+  arrowUp = false,
+): readonly (readonly Cap[])[] {
+  const rows = language === 'en' ? US : TR_Q;
+  return arrowUp ? withUp(rows) : rows;
 }
+
+/** Harf ve rakam tuşlarının yazısı; dilin klavyesinde yoksa TR Q'daki. */
+export function keyLabel(code: string, language: Language): string {
+  const find = (rows: readonly (readonly Cap[])[]) =>
+    rows.flat().find((c) => c.code === code)?.letter;
+  return (
+    find(keyboardRows(language)) ??
+    find(TR_Q) ??
+    code.replace(/^(Digit|Numpad(?=[0-9])|Key)/, '')
+  );
+}
+
+/** Harf ve rakam kendi adıyla okunur; öbür tuşların adı i18n'den. */
+const NAMES: Record<string, string> = {
+  Space: tr.keySpace,
+  Enter: tr.keyEnter,
+  NumpadEnter: tr.keyEnter,
+  ArrowLeft: tr.arrowLeft,
+  ArrowRight: tr.arrowRight,
+  ArrowUp: tr.arrowUp,
+  ArrowDown: tr.arrowDown,
+};
+
+export const keyName = (code: string, language: Language): string =>
+  NAMES[code] ?? keyLabel(code, language);
 
 /** Hedefin çizimdeki kutusu: baş harfte harfle, rakamda üst sıradan. */
 export function isCapOf(box: Cap, { code, key }: LevelTarget): boolean {

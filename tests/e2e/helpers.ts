@@ -51,6 +51,31 @@ export async function storedHowToSeen(page: Page) {
   return (app as { howToSeen?: boolean } | undefined)?.howToSeen === true;
 }
 
+/** Cihazdaki özel bölümler. */
+export async function storedCustomLevels(page: Page) {
+  return page.evaluate(
+    () =>
+      new Promise<{ id: string; name: string; keys: string[] }[]>(
+        (resolve, reject) => {
+          const open = indexedDB.open('minik-tuslar');
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result;
+            const get = db
+              .transaction('customLevels')
+              .objectStore('customLevels')
+              .getAll();
+            get.onerror = () => reject(get.error);
+            get.onsuccess = () => {
+              db.close();
+              resolve(get.result);
+            };
+          };
+        },
+      ),
+  );
+}
+
 export type Choice = [role: 'checkbox' | 'radio', name: string];
 
 /**

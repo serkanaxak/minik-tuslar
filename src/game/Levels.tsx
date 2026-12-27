@@ -13,7 +13,7 @@ import { tr } from '../i18n/tr';
 import { Corner } from './Corner';
 import { Figure } from './Figure';
 import { KeyFace } from './KeyFace';
-import { isCapOf, keyboardRows } from './keyboardLayout';
+import { isCapOf, keyboardRows, keyLabel, keyName } from './keyboardLayout';
 import { createLevelRunner } from './levelRunner';
 import type { LevelView } from './levelRunner';
 import { usePointerLock } from './pointerLock';
@@ -24,16 +24,6 @@ const TEDDY = 'assets/img/learn/teddy-bear.svg';
 const STAR = 'assets/img/learn/star.svg';
 /** Rehberin hedefe bakışı bu kadar sürer. */
 const LOOK_MS = 2200;
-/** Harf ve rakam kendi adıyla okunur; öbür tuşların adı i18n'den. */
-const KEY_NAMES: Record<string, string> = {
-  Space: tr.keySpace,
-  Enter: tr.keyEnter,
-  NumpadEnter: tr.keyEnter,
-  ArrowLeft: tr.arrowLeft,
-  ArrowRight: tr.arrowRight,
-  ArrowUp: tr.arrowUp,
-  ArrowDown: tr.arrowDown,
-};
 /** Ekrana dokunma ya da fare: hiçbir tuş değildir (D-037). */
 const NOT_A_KEY: KeyInput = { code: '', key: '' };
 
@@ -41,6 +31,7 @@ const NOT_A_KEY: KeyInput = { code: '', key: '' };
 export function Levels({
   settings = DEFAULT_SETTINGS,
   level = LEVELS[0]!,
+  levels = LEVELS,
   guide = TEDDY,
   onLevelDone,
   audio = noopAudio,
@@ -52,6 +43,8 @@ export function Levels({
   settings?: ProfileSettings;
   /** Başlangıç bölümü; bu ve `onLevelDone` yalnız oyun kurulurken okunur */
   level?: Level;
+  /** Oynanan bölümler: hazırlar ya da ebeveynin kurdukları (D-074) */
+  levels?: readonly Level[];
   /** Rehber görseli (public/ altında) */
   guide?: string;
   onLevelDone?: (level: Level) => void;
@@ -74,6 +67,7 @@ export function Levels({
   const [runner] = useState(() =>
     createLevelRunner({
       level,
+      levels,
       entries,
       settings,
       audio,
@@ -92,14 +86,16 @@ export function Levels({
   });
 
   useEffect(() => {
-    preloaded.current = [...preloadPlan(settings).images, guide, STAR].map(
-      (path) => {
-        const img = new Image();
-        img.src = `${import.meta.env.BASE_URL}${path}`;
-        return img;
-      },
+    const own = levels.flatMap((l) => l.topic ?? []);
+    const { images } = preloadPlan(
+      own.length > 0 ? { ...settings, topics: own } : settings,
     );
-  }, [settings, guide]);
+    preloaded.current = [...images, guide, STAR].map((path) => {
+      const img = new Image();
+      img.src = `${import.meta.env.BASE_URL}${path}`;
+      return img;
+    });
+  }, [settings, levels, guide]);
 
   useEffect(() => () => runner.dispose(), [runner]);
 
@@ -176,7 +172,11 @@ export function Levels({
         />
       </div>
       {touch ? (
-        <Circles view={shownView} onPress={press} />
+        <Circles
+          view={shownView}
+          language={settings.language}
+          onPress={press}
+        />
       ) : (
         <Keyboard view={shownView} language={settings.language} />
       )}
@@ -253,7 +253,7 @@ function Keyboard({
 }) {
   return (
     <div className="keyboard" data-testid="keyboard" aria-hidden="true">
-      {keyboardRows(language).map((row, i) => (
+      {keyboardRows(language, level.keys.includes('ArrowUp')).map((row, i) => (
         <div key={i} className="keyboard-row">
           {row.map((cap) => {
             const lit = target !== null && isCapOf(cap, target);
@@ -263,7 +263,7 @@ function Keyboard({
                 (code) =>
                   code !== ITEM_LETTER_KEY && isCapOf(cap, { code, key: '' }),
               );
-            const label = cap.letter ?? cap.code.replace('Digit', '');
+            const label = cap.letter ?? keyLabel(cap.code, language);
             return (
               <span
                 key={cap.code}
@@ -286,9 +286,11 @@ function Keyboard({
 /** Dokunmatik: bölümün tuşları büyük daireler; baş harfte iki harf (D-053). */
 function Circles({
   view: { level, target, other },
+  language,
   onPress,
 }: {
   view: LevelView;
+  language: ProfileSettings['language'];
   onPress: (e: PointerEvent, input: KeyInput) => void;
 }) {
   let keys: KeyInput[];
@@ -306,7 +308,7 @@ function Circles({
       .map((code) =>
         code === target?.code
           ? target
-          : { code, key: code.replace(/^(Digit|Numpad(?=[0-9])|Key)/, '') },
+          : { code, key: keyLabel(code, language) },
       );
   }
   return (
@@ -322,14 +324,25 @@ function Circles({
             className={`circle${lit ? ' circle-target' : ''}`}
             data-testid={`key-${id}`}
             data-target={lit || undefined}
-            aria-label={KEY_NAMES[input.code] ?? input.key}
+            aria-label={
+              input.code === ITEM_LETTER_KEY
+                ? input.key
+                : keyName(input.code, language)
+            }
             onPointerDown={(e) => {
               e.stopPropagation();
               onPress(e, input);
             }}
           >
             {lit ? <span className="key-glow" /> : null}
-            <KeyFace code={input.code} label={input.key} />
+            <KeyFace
+              code={input.code}
+              label={
+                input.code === ITEM_LETTER_KEY
+                  ? input.key
+                  : keyLabel(input.code, language)
+              }
+            />
           </button>
         );
       })}

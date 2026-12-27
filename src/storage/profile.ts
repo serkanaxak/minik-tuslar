@@ -7,6 +7,8 @@ export type StoreName =
 export interface KeyValueStore {
   /** Dizi anahtar: bileşik anahtarlı depolar (`recordings`). */
   get(store: StoreName, key: string | string[]): Promise<unknown>;
+  /** Depodaki bütün kayıtlar, anahtar sırasıyla. */
+  getAll(store: StoreName): Promise<unknown[]>;
   /** `key` yalnız anahtarı kayıt dışında olan `app` deposunda verilir. */
   put(store: StoreName, value: unknown, key?: string): Promise<void>;
   delete(store: StoreName, key: string | string[]): Promise<void>;

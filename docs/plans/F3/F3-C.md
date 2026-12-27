@@ -16,6 +16,6 @@ README çıkış ölçütü 5. Tuşsuz ya da geçersiz sayılı bölüm kaydedil
 - Birim: doğrulama ve normalleştirme; listeleme.
 - E2E: bölüm kur, oyna, geç, sil.
 
-## Dur ve sor (işe başlarken, ekran taslağıyla)
-- Özel bölümler hazır bölümlerden sonra mı, önce mi, yoksa onların yerine mi oynanır.
-- Harf tuşu fiziksel yer (`code`) mi, yazılan harf mi: veri modeli `code` diyor; TR/ABD klavyesinde fark eder. Şema değişecekse sorulur.
+## Açık noktalar (kapandı, D-074)
+- Sıra: özel bölüm varsa hazır bölümlerin yerine oynanır (Serkan: "Yerine oynansın").
+- Harf tuşu fiziksel yerdir (`code`); şema değişmez (varsayım).
