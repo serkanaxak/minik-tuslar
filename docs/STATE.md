@@ -9,6 +9,7 @@
 - F3-B bitti: bölüm ekranı (klavye çizimi, daireler, rehber, kutlama). Serkan görünümü onayladı (2026-12-27): rehber büyütüldü, B4 daireleri dar telefonda iki sıra.
 - F3-D bitti: ilerleme kaydı ve sürdürme, "Baştan başla", altı rehber, isteğe bağlı "pıt" (varsayılan kapalı; kodla üretilir, Serkan henüz dinlemedi).
 - F3-C bitti: ebeveynin özel bölümleri (ekle, düzenle, sil; en çok 4 tuş). Varsa yalnız onlar oynanır (D-074). Serkan ekranı onayladı (2026-12-27).
+- F3-E eklendi (todo): gülen tuş logosu, simgeler ve başlat ekranı (D-075); F3-S1'den önce, F8-K beklenmeden (`/planla F3-E`; `next` önce F8-K'yı gösterir). Çizimler docs/plans/F3/logo/.
 - F8 sürüyor (plan: docs/plans/F8/, D-048..D-069). Bitenler: F8-A, D, B, E, C, G ve cihaz denemesi F8-S1 (Serkan 2026-12-26: "tamam").
 - F8-G birleşti (#60): her bölümün kendi hareketi var; 60 yeni kaydın 30'unu Serkan dinleyip onayladı, öbür 30'u ona gönderilmedi.
 - F8-F birleşti (#62): ad harfi bölümü düzeneği + C, Ç, D, F. Serkan C'nin 18 ve Ç, D, F'nin 54 kaydını onayladı (2026-12-26).

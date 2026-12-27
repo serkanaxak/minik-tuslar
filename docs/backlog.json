@@ -584,13 +584,33 @@
       "note": "D-071: F4-A'yı beklemez. Başlarken özel bölümlerin sırası ve ekran taslağı sorulur."
     },
     {
+      "id": "F3-E",
+      "phase": "F3",
+      "title": "Gülen tuş logosu: sekme ve ana ekran simgeleri, başlat ekranında logo",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "touches": [
+        "public/icons/",
+        "index.html",
+        "vite.config.ts",
+        "src/",
+        "tests/e2e/",
+        "assets/LICENSES.md"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-075. Önce plan (docs/plans/F3/F3-E.md). Çizimler docs/plans/F3/logo/: sekme simge-sade.svg, PWA 192/512 ve maskable simge.svg, başlat ekranı logo-yan.svg (tek satır). Oynat düğmesi en büyük öğe kalır, 375×667'de kaydırma olmaz. Animasyon yok."
+    },
+    {
       "id": "F3-S1",
       "phase": "F3",
       "title": "Bölüm modu cihaz denemesi (Mac ve telefon)",
       "status": "planned",
       "owner": "serkan",
       "deps": [
-        "F3-C"
+        "F3-C",
+        "F3-E"
       ],
       "risk": "low",
       "pr": null,

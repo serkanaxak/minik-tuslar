@@ -57,7 +57,7 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 - Varsayılan "favori renk + karakter" seçimidir. İsteğe bağlı cinsiyet seçeneği yalnızca hitabı ve karakteri etkiler ya da (ayrı bir seçenekle) konu önerilerini değiştirir.
 
 ### İlk açılış ve ayarlar
-- Kurulum sihirbazı yoktur (D-040). Başlat ekranı tek ve kaydırmasızdır: üstte büyük yuvarlak oynat düğmesi ve "Oyuna başla", altında "Ayarlar" ve "Nasıl oynanır".
+- Kurulum sihirbazı yoktur (D-040). Başlat ekranı tek ve kaydırmasızdır: en üstte tek satır küçük logo (gülen tuş ve "Minik Tuşlar", D-075), altında büyük yuvarlak oynat düğmesi ve "Oyuna başla", altında "Ayarlar" ve "Nasıl oynanır".
 - İlk "Oyuna başla"da "Nasıl oynanır" kendiliğinden açılır ("Atla" ile geçilir); sonraki açılışlarda oyun doğrudan başlar.
 - Ayarlar tek sayfadır; mod en üsttedir ve öğrenme modu ek seçim istemeden makul varsayılanlarla oynanır. İlk oyundan önce ayarlar kilitsiz açılır, sonra kilit sorusunun arkasındadır; eski kurulumu tamamlamış cihazda hep kilitlidir.
 - Birden çok konu seçilirse varsayılan olarak karışık sırayla gelir; ayardan konu konu seçilebilir.
