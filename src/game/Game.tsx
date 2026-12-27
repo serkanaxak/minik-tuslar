@@ -6,9 +6,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { CSSProperties } from 'react';
 import { NUMBERS } from '../content';
-import type { Item, TopicId } from '../content';
+import type { TopicId } from '../content';
 import { NAME_CLIP } from '../audio/nameClip';
 import { lookAudioPath } from '../audio/player';
 import { noopAudio } from '../audio/port';
@@ -24,6 +23,8 @@ import { dotStepMs, dotsDurationMs, nameCallDue } from '../domain/sequence';
 import { CENTER, WALK_STEPS, isWalkable, walk } from '../domain/walk';
 import { Bubbles, useBubbles } from './useBubbles';
 import { Corner } from './Corner';
+import { Figure } from './Figure';
+import type { Shown } from './Figure';
 import { usePointerLock } from './pointerLock';
 import { tr } from '../i18n/tr';
 import { watchNameRecording } from '../storage/nameClip';
@@ -33,12 +34,7 @@ const NUMBER_ENTRIES: readonly PlaylistEntry[] = NUMBERS.map((item) => ({
   item,
 }));
 
-interface Shown {
-  item: Item;
-  topic: TopicId;
-  /** Renk: bu gelişte nesne görseli. */
-  alt: boolean;
-}
+type ShownItem = Shown & { topic: TopicId };
 
 export function Game({
   audio = noopAudio,
@@ -66,8 +62,8 @@ export function Game({
   const { bubbles, pop } = useBubbles();
   const lockOnPress = usePointerLock(settings.pointerLock, active);
   const preloaded = useRef<HTMLImageElement[]>([]);
-  const currentRef = useRef<Shown | null>(null);
-  const [current, setCurrent] = useState<Shown | null>(null);
+  const currentRef = useRef<ShownItem | null>(null);
+  const [current, setCurrent] = useState<ShownItem | null>(null);
   const [position, setPosition] = useState(CENTER);
   const [shownCount, setShownCount] = useState(0);
   const shownRef = useRef(0);
@@ -231,53 +227,5 @@ export function Game({
       <Bubbles list={bubbles} />
       {active && onCornerHold ? <Corner onHold={onCornerHold} /> : null}
     </main>
-  );
-}
-
-/** Tek ana öğe; sayıda altında birer birer beliren yuvarlaklar. */
-function Figure({
-  shown: { item, alt },
-  x,
-  y,
-  stepMs,
-}: {
-  shown: Shown;
-  /** -1..1: ekran kenarlarına göre konum. */
-  x: number;
-  y: number;
-  stepMs: number;
-}) {
-  const image = alt && 'altImage' in item ? (item.altImage as string) : null;
-  const count = 'value' in item ? (item.value as number) : 0;
-  return (
-    <div
-      className={count ? 'figure figure-count' : 'figure'}
-      style={{ '--x': x, '--y': y } as CSSProperties}
-    >
-      <img
-        className="item"
-        data-testid="item"
-        data-item-id={item.id}
-        src={`${import.meta.env.BASE_URL}${image ?? item.image}`}
-        alt={item.tr}
-        draggable={false}
-      />
-      {count ? (
-        <div
-          className="dots"
-          style={{ '--columns': Math.min(count, 5) } as CSSProperties}
-          aria-hidden="true"
-        >
-          {Array.from({ length: count }, (_, i) => (
-            <span
-              key={i}
-              className="dot"
-              data-testid="dot"
-              style={{ animationDelay: `${i * stepMs}ms` }}
-            />
-          ))}
-        </div>
-      ) : null}
-    </div>
   );
 }

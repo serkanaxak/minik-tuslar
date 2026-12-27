@@ -92,6 +92,7 @@ function ModeField({ settings, onChange }: FieldProps) {
       options={[
         ['next', tr.modeNext],
         ['letter', tr.modeLetter],
+        ['levels', tr.modeLevels],
         ['learn', tr.modeLearn],
       ]}
       onSelect={(mode) => onChange({ ...settings, mode })}

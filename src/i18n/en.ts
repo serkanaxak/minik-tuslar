@@ -8,7 +8,8 @@ export const en: Dict = {
   start: 'Start playing',
   howToTitle: 'How to play',
   howToPlay: 'Press any key or touch the screen: one item appears.',
-  howToModes: 'Modes: in order, by the pressed letter, or narrated learning.',
+  howToModes:
+    'Modes: in order, by the pressed letter, find-the-glowing-key levels, or narrated learning.',
   howToExit:
     'Then answer the question shown. If the pointer is hidden, press Esc first.',
   howToSettings:
@@ -35,6 +36,7 @@ export const en: Dict = {
   modeLegend: 'Mode',
   modeNext: 'Next in order',
   modeLetter: 'By letter',
+  modeLevels: 'Levels',
   modeLearn: 'Learning',
   learnTopicLegend: 'Learning topic',
   subtopicLegend: 'Subtopic',

@@ -7,6 +7,7 @@ import { useNameLetter } from './storage/useNameLetter';
 import { createWebPlayer } from './audio/player';
 import { Game } from './game/Game';
 import { Learn } from './game/Learn';
+import { Levels } from './game/Levels';
 import { StartScreen } from './game/StartScreen';
 import { enterFullscreen, exitFullscreen } from './game/fullscreen';
 import { requestLock } from './game/pointerLock';
@@ -131,6 +132,9 @@ export function App() {
           level={level}
           {...screen}
         />
+      ) : settings.mode === 'levels' ? (
+        // Başlangıç bölümü, rehber ve ilerleme F3-D'de bağlanır.
+        <Levels key={`${gameKey(settings)}|${round}`} {...screen} />
       ) : (
         <Game key={gameKey(settings)} {...screen} />
       )}
