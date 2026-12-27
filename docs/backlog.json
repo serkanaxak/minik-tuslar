@@ -522,7 +522,7 @@
       "id": "F3-B",
       "phase": "F3",
       "title": "Bölüm ekranı: klavye çizimi ve parlayan tuş, dokunma daireleri, rehber, bölüm sonu",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F3-A"

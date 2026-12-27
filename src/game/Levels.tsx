@@ -23,7 +23,17 @@ const TOUCH_QUERY = '(pointer: coarse) and (hover: none)';
 const TEDDY = 'assets/img/learn/teddy-bear.svg';
 const STAR = 'assets/img/learn/star.svg';
 /** Rehberin hedefe bakışı bu kadar sürer. */
-const LOOK_MS = 1600;
+const LOOK_MS = 2200;
+/** Harf ve rakam kendi adıyla okunur; öbür tuşların adı i18n'den. */
+const KEY_NAMES: Record<string, string> = {
+  Space: tr.keySpace,
+  Enter: tr.keyEnter,
+  NumpadEnter: tr.keyEnter,
+  ArrowLeft: tr.arrowLeft,
+  ArrowRight: tr.arrowRight,
+  ArrowUp: tr.arrowUp,
+  ArrowDown: tr.arrowDown,
+};
 /** Ekrana dokunma ya da fare: hiçbir tuş değildir (D-037). */
 const NOT_A_KEY: KeyInput = { code: '', key: '' };
 
@@ -55,6 +65,9 @@ export function Levels({
   const preloaded = useRef<HTMLImageElement[]>([]);
   const { bubbles, pop } = useBubbles();
   const lockOnPress = usePointerLock(settings.pointerLock, active);
+  const [touch, setTouch] = useState(
+    () => window.matchMedia(TOUCH_QUERY).matches,
+  );
   const entries = useMemo(() => playlist(settings), [settings]);
   const [view, setView] = useState<LevelView | null>(null);
   // Ayar değişince bileşen yeniden kurulur: yürütücü bir kez yaratılır.
@@ -105,6 +118,12 @@ export function Levels({
   const press = (e: PointerEvent, input: KeyInput) => {
     if (!activeRef.current) return;
     activityRef.current?.({});
+    // Üzerine gelme de bildiren dokunmatik: ilk dokunuş yalnız daireleri açar
+    // (çizime tıklanmaz, D-037); basış sayılmaz.
+    if (!touch && e.pointerType !== 'mouse') {
+      setTouch(true);
+      return;
+    }
     lockOnPress(e);
     // Kilitliyken fare konumu donuk: baloncuk rastgele yerde.
     runner.press(
@@ -119,8 +138,6 @@ export function Levels({
   };
 
   const { shown, count, celebrating, wrongs } = shownView;
-  const [touch] = useState(() => window.matchMedia(TOUCH_QUERY).matches);
-
   return (
     <main
       className="stage levels"
@@ -254,7 +271,7 @@ function Keyboard({
                 data-testid={used ? `key-${cap.code}` : undefined}
                 data-target={lit || undefined}
               >
-                {lit ? <span key={label} className="key-glow" /> : null}
+                {lit ? <span className="key-glow" /> : null}
                 {used ? <KeyFace code={cap.code} label={label} /> : null}
               </span>
             );
@@ -304,7 +321,7 @@ function Circles({
             className={`circle${lit ? ' circle-target' : ''}`}
             data-testid={`key-${id}`}
             data-target={lit || undefined}
-            aria-label={input.key.trim() || input.code}
+            aria-label={KEY_NAMES[input.code] ?? input.key}
             onPointerDown={(e) => {
               e.stopPropagation();
               onPress(e, input);

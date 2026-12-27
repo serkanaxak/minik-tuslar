@@ -682,31 +682,43 @@ body {
   }
 }
 
+.level-main {
+  --guide: clamp(108px, min(27vmin, 17vw), 250px);
+}
+
 .guide {
-  --size: clamp(72px, 18vmin, 170px);
   position: absolute;
-  bottom: 8px;
+  /* Eğilirken köşesi aşağı taşmasın. */
+  bottom: calc(var(--guide) * 0.12);
   /* Sola dört adımlık yer. */
-  left: calc(12vmin + 8px);
-  width: var(--size);
-  height: var(--size);
+  left: calc(8vmin + 8px);
+  width: var(--guide);
+  height: var(--guide);
   pointer-events: none;
-  translate: calc(var(--step) * 3vmin);
+  translate: calc(var(--step) * 2vmin);
   transition: translate 600ms ease-in-out;
+}
+
+/* Dik ekranda rehberin yeri öğeden ayrılır. */
+@media (orientation: portrait) {
+  .level-main {
+    --guide: clamp(108px, 27vmin, 200px);
+    box-sizing: border-box;
+    padding-bottom: calc(var(--guide) * 1.12);
+  }
+
+  .level-main .figure {
+    bottom: calc(var(--guide) * 1.12);
+  }
 }
 
 .guide-look {
   width: 100%;
   height: 100%;
-  transform-origin: 50% 90%;
-  transform: translate(
-      calc(var(--look-x, 0) * 18%),
-      calc(var(--look-y, 0) * 8%)
-    )
-    rotate(calc(var(--look-x, 0) * 18deg));
-  transition:
-    transform 800ms ease-in-out,
-    opacity 800ms ease-in-out;
+  transform-origin: 50% 60%;
+  transform: translateX(calc(var(--look-x, 0) * 28%))
+    rotate(calc(var(--look-x, 0) * 24deg));
+  transition: transform 1000ms ease-in-out;
 }
 
 .guide img {
@@ -761,8 +773,7 @@ body {
   box-shadow: inset 0 0 0 3px #2b2b2b;
 }
 
-.cap-target,
-.circle-target {
+.cap-target {
   background: #ffc83d;
 }
 
@@ -832,10 +843,6 @@ body {
   }
   .guide-look {
     transform: none;
-  }
-  /* Bakış yerine yalnız opaklık. */
-  .guide[data-looking] .guide-look {
-    opacity: 0.5;
   }
   .guide-clapping img {
     animation: none;

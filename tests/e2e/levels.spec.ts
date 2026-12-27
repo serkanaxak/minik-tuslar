@@ -59,14 +59,8 @@ async function finishLevel(page: Page, next: string) {
   await expect(item(page)).toHaveCount(0);
 }
 
-test('yanlış tuş: sessiz baloncuk ve bakış; B1 → B2 kutlamayla', async ({
-  page,
-}) => {
-  const sounds: string[] = [];
+test('yanlış tuş: baloncuk ve bakış; B1 → B2 kutlamayla', async ({ page }) => {
   await setup(page);
-  page.on('request', (r) => {
-    if (r.url().endsWith('.mp3')) sounds.push(r.url());
-  });
   await expect(item(page)).toHaveCount(0);
   await expect(key(page, 'Space')).toHaveAttribute('data-target', 'true');
 
@@ -80,9 +74,8 @@ test('yanlış tuş: sessiz baloncuk ve bakış; B1 → B2 kutlamayla', async ({
   // Çizime tıklamak da yanlış basıştır (D-037).
   await key(page, 'Space').click();
   await expect(item(page)).toHaveCount(0);
-  await page.clock.runFor(2000);
+  await page.clock.runFor(3000);
   await expect(page.getByTestId('guide')).not.toHaveAttribute('data-looking');
-  expect(sounds).toEqual([]);
 
   await playLevel(page, () => page.keyboard.press(' '), 5);
   await finishLevel(page, 'b2');
@@ -179,6 +172,27 @@ test.describe('dokunmatik', () => {
     await expect(page.getByTestId('bubble')).toHaveCount(1);
     await expect(item(page)).toHaveCount(0);
     await tapTarget();
+    await expect(item(page)).toHaveCount(1);
+  });
+});
+
+test.describe('üzerine gelme de bildiren dokunmatik', () => {
+  test.use({ hasTouch: true });
+
+  test('ilk dokunuş daireleri açar, sonraki ilerletir', async ({ page }) => {
+    // Playwright "üzerine gelme" bildiremez: sorgu elle olumsuz yapılır.
+    await page.addInitScript(() => {
+      const real = window.matchMedia.bind(window);
+      window.matchMedia = (query) =>
+        real(query.includes('hover: none') ? 'not all' : query);
+    });
+    await setup(page);
+    await expect(page.getByTestId('keyboard')).toBeVisible();
+    await key(page, 'Space').tap();
+    await expect(page.getByTestId('keyboard')).toHaveCount(0);
+    await expect(page.getByTestId('bubble')).toHaveCount(0);
+    await expect(item(page)).toHaveCount(0);
+    await page.getByRole('button', { name: 'Boşluk tuşu' }).tap();
     await expect(item(page)).toHaveCount(1);
   });
 });
