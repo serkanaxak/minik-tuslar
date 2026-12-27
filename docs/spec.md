@@ -17,7 +17,7 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 2. **Serbest mod, "harfe göre":** Basılan harf o harfle başlayan bir öğeyi getirir (İ → İnek). Rakam tuşları sayılar konusunu tetikler. Karşılığı olmayan tuş "sıradaki" gibi davranır.
 3. **Bölüm modu:** Her bölümde yalnızca birkaç tuş aktiftir. Ekranın altında sade bir klavye çizimi vardır ve aktif tuş orada yumuşakça parlar. Mobilde aktif alanlar büyük dokunma daireleri olur. Bölümü geçince sıradaki açılır.
    - Hazır müfredat (varsayılan): B1 Boşluk → B2 Boşluk+Enter → B3 ok tuşları (karakter sağa sola yürür) → B4 rakamlar 1-3 → B5 öğenin baş harfi. Bölümler seçili konuyla iç içedir.
-   - Ebeveynin kurduğu özel bölüm: aktif tuşları ve geçmek için gereken doğru basış sayısını o seçer.
+   - Ebeveynin kurduğu özel bölüm: ad, konu, aktif tuşlar (en çok 4) ve geçmek için gereken doğru basış sayısını (1-20) o seçer. En az bir özel bölüm varsa yalnız onlar oynanır, hazır beş bölüm atlanır (D-074).
    - Aynı anda yalnız parlayan tek tuş geçerlidir. Oyun kaldığı bölümden sürer; ayarlardan baştan başlatılır (D-072).
    - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar; 5 yanlıştan sonra öğe yine gelir ama sayılmaz (D-072). Rehber varsayılan ayıdır, ebeveyn hazır görsellerden seçebilir (D-073). İsteğe bağlı nötr "pıt" sesi açılabilir.
    - Bölüm sonu: sakin bir kutlama (karakter alkışlar, tek yıldız), yanıp sönme yok.

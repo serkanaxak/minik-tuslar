@@ -36,7 +36,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 | completedAt | number \| null | |
 | bestCorrect | number | |
 
-Bölüm modu (F3-D): geçilen hazır bölümün kaydı `profileId: "default"`, `levelId: "b1".."b5"`. Oyun `completedAt`'i sayı olmayan ilk bölümden başlar, hepsi geçildiyse B5'ten. "Baştan başla" yalnız bu kayıtları siler.
+Bölüm modu (F3-D): geçilen hazır bölümün kaydı `profileId: "default"`, `levelId: "b1".."b5"`. Oyun `completedAt`'i sayı olmayan ilk bölümden başlar, hepsi geçildiyse B5'ten. "Baştan başla" yalnız ilerleme kayıtlarını (hazır ve özel) siler.
 
 ### `customLevels`
 | alan | tür | not |
@@ -47,6 +47,8 @@ Bölüm modu (F3-D): geçilen hazır bölümün kaydı `profileId: "default"`, `
 | topic | string | |
 | keys | string[] | `KeyboardEvent.code` değerleri |
 | goal | number | geçmek için doğru basış |
+
+Özel bölüm (F3-C, D-074): `id` = `custom-` + 36 tabanında zaman (anahtar sırası = eklenme sırası), `profileId: null`, `topic` = `animals|colors|vehicles|numbers`, `keys` 1-4 tuş, `goal` 1-20, `name` en çok 30 harf. Geçilince `progress`'e `profileId: "default"`, `levelId: id` yazılır. Bozuk kayıt okunurken atlanır; silme ilerlemeyi de siler.
 
 ### `recordings`
 | alan | tür | not |

@@ -138,3 +138,8 @@
 ### D-073 — Rehber ve eşlikçi tek ayar (planlayıcı varsayımı, 2026-12-27)
 **Karar:** Rehber = spec'teki "eşlik eden karakter"; profildeki `companion` alanında durur, seçimi F3-D'de yapılır, F4-B yeniden yapmaz. Liste: oyuncak ayı, kedi, köpek, tavşan, panda, robot; boş ya da bilinmeyen değer oyuncak ayıdır.
 **Gerekçe:** Aynı ayar iki kez kurulmasın; alan ilk sürümden beri şemada. Liste F3-S1'de değişebilir.
+
+### D-074 — Ebeveynin özel bölümleri (2026-12-27)
+**Karar (Serkan):** "Yerine oynansın": en az bir özel bölüm varsa yalnız özel bölümler oynanır, hazır beşi atlanır; hiç yoksa hazır bölümler eskisi gibi oynanır.
+**Karar (varsayım):** Harf tuşu fiziksel yerdir (`KeyboardEvent.code`, veri modeli aynen); ebeveyn ekran klavyesinin yazılarıyla seçer (Türkçe Q, dil "en" ise ABD). Bölümler eklenme sırasıyla oynanır, sonuncusu yinelenir; bölümde en çok 4 tuş (375×667'de ≥ 120 px daireler iki sırada sığar; altıda öğe 55 px'e iner), hedef 1-20, ad en çok 30 harf. Konu değişince öğe sırası baştan başlar, bekleme sürer. Düzenleme geçilmiş sayılmayı bozmaz; silme bölümün ilerlemesini de siler; "Baştan başla" hazır ve özel ilerlemeyi siler.
+**Gerekçe:** Serkan'ın F3-C cevabı; kalanı şema değiştirmeden en sade yol. F3-S1'de değişebilir.
