@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { firstPlay, NO_LOCK, storedSettings } from './helpers';
+import {
+  firstPlay,
+  NO_LOCK,
+  start,
+  storedCompanion,
+  storedPassed,
+  storedSettings,
+} from './helpers';
 import type { Choice } from './helpers';
 
 /** En uzun ses dizisinden ve beklemeden uzun. */
@@ -142,6 +149,54 @@ test('B3 oklarla rehber yürür, B5 öğenin baş harfi', async ({ page }) => {
   await expect(item(page)).toHaveCount(1);
   const name = await item(page).getAttribute('alt');
   expect(name!.toLocaleUpperCase('tr').startsWith(letter!)).toBe(true);
+});
+
+/** Oyunda köşeyi basılı tutup soruyu cevaplar (imleç kilidi kapalıyken). */
+async function openParent(page: Page) {
+  await page.mouse.move(page.viewportSize()!.width - 20, 20);
+  await page.mouse.down();
+  await page.clock.runFor(3000);
+  await page.mouse.up();
+  const label = await page
+    .getByTestId('lock-dialog')
+    .locator('label')
+    .innerText();
+  const m = /(\d+) \+ (\d+)/.exec(label)!;
+  await page.getByTestId('lock-answer').fill(String(+m[1]! + +m[2]!));
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('parent-home')).toBeVisible();
+}
+
+test('seçilen rehber oyunda görünür ve yenilemeden sonra kalır', async ({
+  page,
+}) => {
+  await setup(page, [NO_LOCK, ['radio', 'Kedi']]);
+  const image = page.getByTestId('guide').locator('img');
+  await expect(image).toHaveAttribute('src', /animals\/cat\.svg$/);
+  await expect.poll(() => storedCompanion(page)).toBe('cat');
+  await page.reload();
+  await start(page);
+  await expect(image).toHaveAttribute('src', /animals\/cat\.svg$/);
+});
+
+test('geçilen bölümden sürer; "Baştan başla" B1’e döndürür', async ({
+  page,
+}) => {
+  await setup(page, [NO_LOCK]);
+  await playLevel(page, () => page.keyboard.press(' '), 5);
+  await expect.poll(() => storedPassed(page, 'b1')).toBe(true);
+  await page.reload();
+  await start(page);
+  await expect(stage(page)).toHaveAttribute('data-level', 'b2');
+
+  await openParent(page);
+  await page.getByRole('button', { name: 'Baştan başla' }).click();
+  await expect(
+    page.getByRole('status').filter({ hasText: 'İlerleme silindi' }),
+  ).toBeVisible();
+  await expect.poll(() => storedPassed(page, 'b1')).toBe(false);
+  await page.getByRole('button', { name: 'Oyuna dön' }).click();
+  await expect(stage(page)).toHaveAttribute('data-level', 'b1');
 });
 
 test.describe('dokunmatik', () => {

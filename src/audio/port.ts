@@ -19,6 +19,8 @@ export interface AudioPort {
    */
   playClips(paths: readonly string[]): Promise<number | null>;
   stop(): void;
+  /** Yanlış tuşta hafif "pıt"; öğe sesi sürerken ve art arda çalmaz. */
+  playWrong?(): void;
   /** Yüklü parçanın süresi; yüklü değilse null. */
   clipMs?(path: string): number | null;
   unlock?(): void;

@@ -8,7 +8,7 @@ export async function start(page: Page) {
 }
 
 /** IndexedDB kaydı (yazma eşzamansız: yenilemeden önce `expect.poll` ile beklenir). */
-function stored(page: Page, store: string, key: string) {
+function stored(page: Page, store: string, key: string | string[]) {
   return page.evaluate(
     ([store, key]) =>
       new Promise<unknown>((resolve, reject) => {
@@ -32,6 +32,17 @@ function stored(page: Page, store: string, key: string) {
 export async function storedSettings(page: Page) {
   const profile = await stored(page, 'profiles', 'default');
   return (profile as { settings?: unknown } | undefined)?.settings;
+}
+
+/** Cihazdaki profilin rehberi. */
+export async function storedCompanion(page: Page) {
+  const profile = await stored(page, 'profiles', 'default');
+  return (profile as { companion?: string } | undefined)?.companion;
+}
+
+/** Bölüm geçildi olarak saklandı mı. */
+export async function storedPassed(page: Page, levelId: string) {
+  return (await stored(page, 'progress', ['default', levelId])) !== undefined;
 }
 
 /** Cihazdaki `app.howToSeen`. */
