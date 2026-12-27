@@ -143,3 +143,8 @@
 **Karar (Serkan):** "Yerine oynansın": en az bir özel bölüm varsa yalnız özel bölümler oynanır, hazır beşi atlanır; hiç yoksa hazır bölümler eskisi gibi oynanır.
 **Karar (varsayım):** Harf tuşu fiziksel yerdir (`KeyboardEvent.code`, veri modeli aynen); ebeveyn ekran klavyesinin yazılarıyla seçer (Türkçe Q, dil "en" ise ABD). Bölümler eklenme sırasıyla oynanır, sonuncusu yinelenir; bölümde en çok 4 tuş (375×667'de ≥ 120 px daireler iki sırada sığar; altıda öğe 55 px'e iner), hedef 1-20, ad en çok 30 harf. Konu değişince öğe sırası baştan başlar, bekleme sürer. Düzenleme geçilmiş sayılmayı bozmaz; silme bölümün ilerlemesini de siler; "Baştan başla" hazır ve özel ilerlemeyi siler.
 **Gerekçe:** Serkan'ın F3-C cevabı; kalanı şema değiştirmeden en sade yol. F3-S1'de değişebilir.
+
+### D-075 — İsim ve logo (2026-12-28)
+**Karar (Serkan):** İsim "Minik Tuşlar" kalır. Logo gülen tuştur: açık mavi zeminde (`#cfe8f3`) somon renkli, yüzlü tek tuş; 48 px ve altında sade hali kullanılır. Başlat ekranında en üstte simge ve yazı yan yana, tek satır, küçük durur; oynat düğmesi en büyük öğe kalır (D-040 düzenine ek).
+**Gerekçe:** Tuş adla doğrudan örtüşüyor. Ayı logosu elendi: App Store'daki "Minik: Baby & Toddler Games" uygulamasının karakteri Minik adında bir ayı. Ayı oyunda rehber olarak kalır (D-073). Çizim ve harfler bizim, yazı tipi yok.
+**Açık:** Türk Patent marka kaydına bakılmadı. Yüzlü tuş kullanan başka uygulamalar var (ör. MyFidget), çizimleri farklı.
