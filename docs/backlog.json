@@ -79,7 +79,9 @@
         "B1-B5 hazır müfredat oynanıyor",
         "ebeveyn özel bölüm kurabiliyor",
         "yanlış tuşta olumsuz geri bildirim yok, pıt opsiyonel",
-        "mobilde dokunma daireleri"
+        "mobilde dokunma daireleri",
+        "oyun kaldığı bölümden sürüyor, rehber ayarlardan değişiyor (F3-D)",
+        "Serkan cihazda denedi"
       ]
     },
     {
@@ -500,47 +502,99 @@
       "id": "F3-A",
       "phase": "F3",
       "title": "Bölüm motoru (saf fonksiyon) ve hazır müfredat B1-B5, testler",
-      "status": "todo",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F2-D"
       ],
       "touches": [
-        "src/domain/levels/"
+        "src/domain/levels.ts",
+        "src/domain/levels.test.ts",
+        "src/domain/press.ts",
+        "src/content/levels.ts",
+        "src/content/levels.test.ts"
       ],
-      "risk": "medium",
-      "pr": null
+      "risk": "low",
+      "pr": null,
+      "note": "D-070..D-072. Plan docs/plans/F3/F3-A.md. 0 Gemini çağrısı. F8-K dosyalarına dokunmaz."
     },
     {
       "id": "F3-B",
       "phase": "F3",
-      "title": "Ekran klavyesi ve parlayan tuş, mobil dokunma daireleri, karakter bakışı, opsiyonel pıt",
-      "status": "todo",
+      "title": "Bölüm ekranı: klavye çizimi ve parlayan tuş, dokunma daireleri, rehber, bölüm sonu",
+      "status": "planned",
       "owner": "claude",
       "deps": [
         "F3-A"
       ],
       "touches": [
-        "src/game/levels/"
+        "src/game/",
+        "src/App.tsx",
+        "src/style.css",
+        "src/domain/settings.ts",
+        "src/parent/SettingsForm.tsx",
+        "src/i18n/",
+        "tests/e2e/"
       ],
-      "risk": "medium",
-      "pr": null
+      "risk": "high",
+      "pr": null,
+      "note": "D-070, D-072. Rehber görseli dışarıdan verilir, varsayılan oyuncak ayı. 0 Gemini çağrısı."
+    },
+    {
+      "id": "F3-D",
+      "phase": "F3",
+      "title": "Bölüm ilerlemesi, rehber seçimi ve isteğe bağlı \"pıt\" sesi",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F3-B"
+      ],
+      "touches": [
+        "src/content/guides.ts",
+        "src/storage/",
+        "src/App.tsx",
+        "src/game/",
+        "src/audio/",
+        "src/parent/",
+        "src/i18n/",
+        "tests/e2e/"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-072, D-073. Rehber profildeki `companion` alanında. 0 Gemini çağrısı, yeni görsel yok."
     },
     {
       "id": "F3-C",
       "phase": "F3",
       "title": "Ebeveyn özel bölüm kurucu",
-      "status": "todo",
+      "status": "planned",
       "owner": "claude",
       "deps": [
-        "F3-A",
-        "F4-A"
+        "F3-D"
       ],
       "touches": [
-        "src/parent/levels/"
+        "src/parent/",
+        "src/storage/",
+        "src/game/",
+        "src/i18n/",
+        "tests/e2e/"
       ],
       "risk": "low",
-      "pr": null
+      "pr": null,
+      "note": "D-071: F4-A'yı beklemez. Başlarken özel bölümlerin sırası ve ekran taslağı sorulur."
+    },
+    {
+      "id": "F3-S1",
+      "phase": "F3",
+      "title": "Bölüm modu cihaz denemesi (Mac ve telefon)",
+      "status": "planned",
+      "owner": "serkan",
+      "deps": [
+        "F3-C"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "Kontrol listesi docs/plans/F3/F3-S1.md"
     },
     {
       "id": "F4-A",
@@ -556,12 +610,13 @@
         "src/parent/"
       ],
       "risk": "medium",
-      "pr": null
+      "pr": null,
+      "note": "F3-D ve F3-C'den sonra planlanır: `progress` \"default\" profille, `customLevels` `profileId: null` ile yazılmış olur; F4-A bu kimlikleri korur (D-071)."
     },
     {
       "id": "F4-B",
       "phase": "F4",
-      "title": "Ebeveyn ayar ekranı: mod, konu, dil, bekleme, renk/karakter, cinsiyet opsiyonları, gizli tuş",
+      "title": "Ebeveyn ayar ekranı: mod, konu, dil, bekleme, favori renk, cinsiyet opsiyonları, gizli tuş",
       "status": "todo",
       "owner": "claude",
       "deps": [
@@ -571,7 +626,8 @@
         "src/parent/"
       ],
       "risk": "low",
-      "pr": null
+      "pr": null,
+      "note": "D-073: karakter (eşlikçi) seçimi F3-D'de yapılır, burada yeniden kurulmaz. Cinsiyetin karaktere etkisi aynı `companion` alanını kullanır."
     },
     {
       "id": "F4-C",

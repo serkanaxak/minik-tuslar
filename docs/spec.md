@@ -18,7 +18,8 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 3. **Bölüm modu:** Her bölümde yalnızca birkaç tuş aktiftir. Ekranın altında sade bir klavye çizimi vardır ve aktif tuş orada yumuşakça parlar. Mobilde aktif alanlar büyük dokunma daireleri olur. Bölümü geçince sıradaki açılır.
    - Hazır müfredat (varsayılan): B1 Boşluk → B2 Boşluk+Enter → B3 ok tuşları (karakter sağa sola yürür) → B4 rakamlar 1-3 → B5 öğenin baş harfi. Bölümler seçili konuyla iç içedir.
    - Ebeveynin kurduğu özel bölüm: aktif tuşları ve geçmek için gereken doğru basış sayısını o seçer.
-   - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar. İsteğe bağlı nötr "pıt" sesi açılabilir.
+   - Aynı anda yalnız parlayan tek tuş geçerlidir. Oyun kaldığı bölümden sürer; ayarlardan baştan başlatılır (D-072).
+   - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar; 5 yanlıştan sonra öğe yine gelir ama sayılmaz (D-072). Rehber varsayılan ayıdır, ebeveyn hazır görsellerden seçebilir (D-073). İsteğe bağlı nötr "pıt" sesi açılabilir.
    - Bölüm sonu: sakin bir kutlama (karakter alkışlar, tek yıldız), yanıp sönme yok.
 4. **Öğrenme modu (D-031):** Anlatıcı ses seçilen konuyu tuşa basıldıkça, her basışta bir adım anlatır. Alt konu (örn. renk → sarı, ya da karışık) ve yaş seviyesi ayarlardan seçilir; seçilmeden de varsayılanlarla oynanır.
    - Karışık sırada alt konu adı söylenmez; grup tanıtımında gruptaki öğeler bir arada görünür (D-047). Masaüstünde imleç kilidi ayarı varsayılan açıktır.
