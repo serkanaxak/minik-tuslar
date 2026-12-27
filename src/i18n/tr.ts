@@ -6,7 +6,8 @@ export const tr = {
   start: 'Oyuna başla',
   howToTitle: 'Nasıl oynanır',
   howToPlay: 'Herhangi bir tuşa basın ya da ekrana dokunun: bir öğe görünür.',
-  howToModes: 'Modlar: sırayla, basılan harfe göre ya da anlatımlı öğrenme.',
+  howToModes:
+    'Modlar: sırayla, basılan harfe göre, parlayan tuşu bulmalı bölümler ya da anlatımlı öğrenme.',
   howToExit:
     'Ardından sorulan soruyu cevaplayın. İmleç gizliyse önce Esc’ye basın.',
   howToSettings: 'Ayarlar başlat ekranında; ilk oyundan sonra soruyla açılır.',
@@ -32,6 +33,7 @@ export const tr = {
   modeLegend: 'Mod',
   modeNext: 'Sıradaki',
   modeLetter: 'Harfe göre',
+  modeLevels: 'Bölümler',
   modeLearn: 'Öğrenme',
   learnTopicLegend: 'Öğrenme konusu',
   subtopicLegend: 'Alt konu',
@@ -51,6 +53,10 @@ export const tr = {
   movesLabel: 'Hareket adımları',
   arrowUp: 'Yukarı ok',
   arrowDown: 'Aşağı ok',
+  arrowLeft: 'Sol ok',
+  arrowRight: 'Sağ ok',
+  keySpace: 'Boşluk tuşu',
+  keyEnter: 'Enter tuşu',
   greenCircle: 'Yeşil yuvarlak',
   languageLegend: 'Dil',
   languageTr: 'Türkçe',

@@ -634,3 +634,217 @@ body {
 .learn-dim ~ .corner .corner-dot {
   background: rgba(255, 255, 255, 0.25);
 }
+
+/* Bölümler (F3-B): üstte tek ana öğe, altta klavye çizimi ya da daireler. */
+.levels {
+  flex-direction: column;
+}
+
+.level-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.level-main .figure {
+  padding: 2vmin 0;
+  box-sizing: border-box;
+}
+
+.level-main .item {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.level-main .dots {
+  flex: none;
+}
+
+/* Kutlama: tek yıldız yavaşça belirir; yalnız opaklık. */
+.level-star {
+  width: min(50vmin, 100%);
+  height: min(50vmin, 100%);
+  pointer-events: none;
+  animation: star-in 1500ms ease-in-out both;
+}
+
+@keyframes star-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.level-main {
+  --guide: clamp(108px, min(27vmin, 17vw), 250px);
+}
+
+.guide {
+  position: absolute;
+  /* Eğilirken köşesi aşağı taşmasın. */
+  bottom: calc(var(--guide) * 0.12);
+  /* Sola dört adımlık yer. */
+  left: calc(8vmin + 8px);
+  width: var(--guide);
+  height: var(--guide);
+  pointer-events: none;
+  translate: calc(var(--step) * 2vmin);
+  transition: translate 600ms ease-in-out;
+}
+
+/* Dik ekranda rehberin yeri öğeden ayrılır. */
+@media (orientation: portrait) {
+  .level-main {
+    --guide: clamp(108px, 27vmin, 200px);
+    box-sizing: border-box;
+    padding-bottom: calc(var(--guide) * 1.12);
+  }
+
+  .level-main .figure {
+    bottom: calc(var(--guide) * 1.12);
+  }
+}
+
+.guide-look {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 60%;
+  transform: translateX(calc(var(--look-x, 0) * 28%))
+    rotate(calc(var(--look-x, 0) * 24deg));
+  transition: transform 1000ms ease-in-out;
+}
+
+.guide img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Alkış gibi hafif sallanma; sessiz. */
+.guide-clapping img {
+  animation: guide-clap 1500ms ease-in-out 2;
+}
+
+@keyframes guide-clap {
+  25% {
+    transform: rotate(-7deg);
+  }
+  75% {
+    transform: rotate(7deg);
+  }
+}
+
+.keyboard {
+  --u: min(6.3vw, 72px, 7.4vh);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 20px;
+}
+
+.keyboard-row {
+  display: flex;
+}
+
+.cap {
+  position: relative;
+  width: calc(var(--w) * var(--u) - 6px);
+  height: calc(var(--u) - 6px);
+  margin: 3px;
+  border-radius: 8px;
+  background: rgba(43, 43, 43, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2b2b2b;
+  font-size: calc(var(--u) * 0.6);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cap-used {
+  background: #fff;
+  box-shadow: inset 0 0 0 3px #2b2b2b;
+}
+
+.cap-target {
+  background: #ffc83d;
+}
+
+.face {
+  position: relative;
+}
+
+.cap svg.face {
+  height: 80%;
+  width: 80%;
+}
+
+/* Hedefin yumuşak parlaması: 3 sn'de bir, yalnız opaklık. */
+.key-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 24px 12px #ffc83d;
+  opacity: 0;
+  pointer-events: none;
+  animation: glow 3s ease-in-out infinite;
+}
+
+.circles {
+  --size: clamp(120px, 26vmin, 200px);
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 4vmin, 48px);
+  min-height: var(--size);
+  padding: 16px 0 32px;
+}
+
+.circle {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  padding: 0;
+  border: 4px solid #2b2b2b;
+  border-radius: 50%;
+  background: #fff;
+  color: #2b2b2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: calc(var(--size) * 0.5);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.circle-target {
+  background: #ffc83d;
+}
+
+.circle svg.face {
+  width: 60%;
+  height: 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide {
+    transition: none;
+  }
+  .guide-look {
+    transform: none;
+  }
+  .guide-clapping img {
+    animation: none;
+  }
+}
