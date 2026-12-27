@@ -10,9 +10,10 @@ Yeni oyun modu "Bölümler" (spec, oyun modları 3): parlayan tuşu bulan çocuk
 4. Birim + e2e: sayfa yenilenince oyun kaldığı bölümden sürer, "Baştan başla" B1'e döndürür; seçilen rehber oyunda görünür ve kalır; "pıt" varsayılan kapalı, açılınca yanlış tuşta duyulur (F3-D).
 5. Birim + e2e: ebeveyn özel bölüm kurar, siler; çocuk oynar (F3-C).
 6. F3-S1: Serkan Mac ve telefonda denedi.
+7. E2E: başlat ekranında logo var, 375×667'de kaydırma yok; sekme ve ana ekran simgeleri gülen tuş (F3-E).
 
 ## Sıra
-**F3-A → F3-B → F3-D → F3-C → F3-S1.** F3-D ve F3-C ayar ekranına ve depoya dokunur, paralel yürümez.
+**F3-A → F3-B → F3-D → F3-C → F3-E → F3-S1.** F3-D ve F3-C ayar ekranına ve depoya dokunur, paralel yürümez.
 
 ## İşler
 | id | başlık | touches | sözleşmeler | risk |
@@ -21,6 +22,7 @@ Yeni oyun modu "Bölümler" (spec, oyun modları 3): parlayan tuşu bulan çocuk
 | F3-B | Bölüm ekranı: klavye çizimi, daireler, rehber, kutlama | `src/game/`, `src/App.tsx`, `src/style.css`, `src/domain/settings.ts`, `src/parent/SettingsForm.tsx`, `src/i18n/`, `tests/e2e/` | ekran başlangıç bölümünü ve rehberi dışarıdan alır, geçilen bölümü dışarı bildirir (F3-D bağlar) | high |
 | F3-D | İlerleme kaydı, rehber seçimi, "pıt" | `src/storage/`, `src/content/guides.ts`, `src/App.tsx`, `src/game/`, `src/audio/`, `src/parent/`, `src/i18n/`, `tests/e2e/` | `progress` kaydı `profileId: "default"` ile, F4-A bu kimliği korur; rehber profildeki `companion` alanında, F4-B ve F4-C aynısını kullanır | low |
 | F3-C | Ebeveynin özel bölümleri | `src/parent/`, `src/storage/`, `src/game/`, `src/i18n/`, `tests/e2e/` | `customLevels` kaydı `profileId: null` (bütün profiller); depoya "hepsini listele" eklenir, F4-A da kullanır | low |
+| F3-E | Gülen tuş logosu (D-075, sonradan eklendi) | `public/icons/`, `assets/logo/`, `scripts/gen-icons.mjs`, `index.html`, `src/game/StartScreen.tsx`, `src/style.css`, `tests/e2e/`, `assets/LICENSES.md`, `README.md`, `F3-S1.md` | simge dosya adları ve manifest değişmez; oynat düğmesi küçülmez | low |
 | F3-S1 | Cihaz denemesi (Serkan) | - | kontrol listesi | low |
 
 ## Faz sırası
