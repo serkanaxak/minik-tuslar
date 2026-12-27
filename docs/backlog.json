@@ -567,7 +567,7 @@
       "id": "F3-C",
       "phase": "F3",
       "title": "Ebeveyn özel bölüm kurucu",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F3-D"
