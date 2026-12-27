@@ -1350,7 +1350,7 @@
       "id": "F8-J",
       "phase": "F8",
       "title": "Adının harfine tam bölüm: L, N, P, R",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-H"

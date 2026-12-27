@@ -157,7 +157,7 @@ describe.each([3, 4])('karışık: %i örnekli ad harfi bölümü', (count) => {
 });
 
 describe('ad harfi bölümü: kapsam', () => {
-  it.each([null, 'A', 'K', 'Ğ', 'Q', 'L', 'Z'])(
+  it.each([null, 'A', 'K', 'Ğ', 'Q', 'Ş', 'Z'])(
     '%s: sıra içerikte harf yoksa aynı',
     (letter) => {
       for (const subtopic of [null, 'k']) {

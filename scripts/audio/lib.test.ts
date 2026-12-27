@@ -709,17 +709,20 @@ describe('ad harfi bölümleri üretimi (F8-F)', () => {
   const plan = (
     subtopic: string | null,
     exists: (p: string) => boolean = (p) =>
-      /\/moves\/(colors|vehicles)-/.test(p),
+      /\/moves\/(colors|vehicles|arms-down)-/.test(p),
   ) => planOwnLetters('/r', content, moves, { force: false, subtopic }, exists);
 
-  it('çağrı: C 18, Ç 16, D 19, F 19, G 17, H 18, I 10, İ 9, J 15', () => {
+  it('çağrı: C 18, Ç 16, D 19, F 19, G 17, H 18, I 10, İ 9, J 15, L 18, N 18, P 14, R 20', () => {
     expect(['c', 'c-cedilla', 'd', 'f'].map((id) => plan(id).length)).toEqual([
       18, 16, 19, 19,
     ]);
     expect(
       ['g', 'h', 'i-dotless', 'i-dotted', 'j'].map((id) => plan(id).length),
     ).toEqual([17, 18, 10, 9, 15]);
-    expect(plan(null)).toHaveLength(141);
+    expect(['l', 'n', 'p', 'r'].map((id) => plan(id).length)).toEqual([
+      18, 18, 14, 20,
+    ]);
+    expect(plan(null)).toHaveLength(211);
     expect(plan('c,d')).toHaveLength(37);
   });
 

@@ -671,6 +671,342 @@
           "glyph": "J"
         }
       ]
+    },
+    {
+      "id": "l",
+      "letter": "L",
+      "steps": [
+        {
+          "id": "l-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu L harfi.",
+          "glyph": "L",
+          "letterLine": true
+        },
+        {
+          "id": "l-limon-name",
+          "kind": "name",
+          "text": "Bu limon.",
+          "image": "assets/img/learn/lemon.svg",
+          "from": "colors/age2/yellow-lemon-name"
+        },
+        {
+          "id": "l-limon-fact",
+          "kind": "fact",
+          "text": "Limon L ile başlar. Ekşi mi ekşi!",
+          "image": "assets/img/learn/lemon.svg",
+          "letterLine": true
+        },
+        {
+          "id": "l-lolipop-name",
+          "kind": "name",
+          "text": "Bu lolipop.",
+          "image": "assets/img/learn/lollipop.svg"
+        },
+        {
+          "id": "l-lolipop-fact",
+          "kind": "fact",
+          "text": "Lolipop L ile başlar. Rengârenk!",
+          "image": "assets/img/learn/lollipop.svg",
+          "letterLine": true
+        },
+        {
+          "id": "l-lokomotif-name",
+          "kind": "name",
+          "text": "Bu lokomotif.",
+          "image": "assets/img/learn/locomotive.svg",
+          "from": "vehicles/age2/rail-locomotive-name"
+        },
+        {
+          "id": "l-lokomotif-fact",
+          "kind": "fact",
+          "text": "Lokomotif L ile başlar. Vagonları çeker!",
+          "image": "assets/img/learn/locomotive.svg",
+          "letterLine": true
+        },
+        {
+          "id": "l-leopar-name",
+          "kind": "name",
+          "text": "Bu leopar.",
+          "image": "assets/img/learn/leopard.svg"
+        },
+        {
+          "id": "l-leopar-fact",
+          "kind": "fact",
+          "text": "Leopar L ile başlar. Benek benek!",
+          "image": "assets/img/learn/leopard.svg",
+          "letterLine": true
+        },
+        {
+          "id": "l-lale-name",
+          "kind": "name",
+          "text": "Bu lale.",
+          "image": "assets/img/learn/tulip.svg",
+          "from": "colors/age2/pink-tulip-name"
+        },
+        {
+          "id": "l-lale-fact",
+          "kind": "fact",
+          "text": "Lale L ile başlar. Baharda açar!",
+          "image": "assets/img/learn/tulip.svg",
+          "letterLine": true
+        },
+        {
+          "id": "l-recap",
+          "kind": "recap",
+          "text": "{ad}, L harfini öğrendik! Limon, leopar, lale; hepsi L ile başlar.",
+          "glyph": "L",
+          "letterLine": true
+        }
+      ]
+    },
+    {
+      "id": "n",
+      "letter": "N",
+      "steps": [
+        {
+          "id": "n-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu N harfi.",
+          "glyph": "N",
+          "letterLine": true
+        },
+        {
+          "id": "n-nota-name",
+          "kind": "name",
+          "text": "Bu nota.",
+          "image": "assets/img/learn/musical-note.svg"
+        },
+        {
+          "id": "n-nota-fact",
+          "kind": "fact",
+          "text": "Nota N ile başlar. La la la!",
+          "image": "assets/img/learn/musical-note.svg",
+          "letterLine": true
+        },
+        {
+          "id": "n-nazar-boncugu-name",
+          "kind": "name",
+          "text": "Bu nazar boncuğu.",
+          "image": "assets/img/learn/nazar.svg"
+        },
+        {
+          "id": "n-nazar-boncugu-fact",
+          "kind": "fact",
+          "text": "Nazar boncuğu N ile başlar. Masmavi!",
+          "image": "assets/img/learn/nazar.svg",
+          "letterLine": true
+        },
+        {
+          "id": "n-nilufer-name",
+          "kind": "name",
+          "text": "Bu nilüfer.",
+          "image": "assets/img/learn/water-lily.svg"
+        },
+        {
+          "id": "n-nilufer-fact",
+          "kind": "fact",
+          "text": "Nilüfer N ile başlar. Suda açar!",
+          "image": "assets/img/learn/water-lily.svg",
+          "letterLine": true
+        },
+        {
+          "id": "n-nine-name",
+          "kind": "name",
+          "text": "Bu nine.",
+          "image": "assets/img/learn/grandmother.svg"
+        },
+        {
+          "id": "n-nine-fact",
+          "kind": "fact",
+          "text": "Nine N ile başlar. Bize masal anlatır!",
+          "image": "assets/img/learn/grandmother.svg",
+          "letterLine": true
+        },
+        {
+          "id": "n-recap",
+          "kind": "recap",
+          "text": "{ad}, N harfini öğrendik! Nota, nilüfer, nine; hepsi N ile başlar.",
+          "glyph": "N",
+          "letterLine": true
+        }
+      ]
+    },
+    {
+      "id": "p",
+      "letter": "P",
+      "steps": [
+        {
+          "id": "p-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu P harfi.",
+          "glyph": "P",
+          "letterLine": true
+        },
+        {
+          "id": "p-penguen-name",
+          "kind": "name",
+          "text": "Bu penguen.",
+          "image": "assets/img/animals/penguin.svg",
+          "from": "animals/age2/water-penguin-name"
+        },
+        {
+          "id": "p-penguen-fact",
+          "kind": "fact",
+          "text": "Penguen P ile başlar. Paytak paytak yürür!",
+          "image": "assets/img/animals/penguin.svg",
+          "letterLine": true
+        },
+        {
+          "id": "p-patlican-name",
+          "kind": "name",
+          "text": "Bu patlıcan.",
+          "image": "assets/img/learn/eggplant.svg",
+          "from": "colors/age2/purple-eggplant-name"
+        },
+        {
+          "id": "p-patlican-fact",
+          "kind": "fact",
+          "text": "Patlıcan P ile başlar. Mosmor!",
+          "image": "assets/img/learn/eggplant.svg",
+          "letterLine": true
+        },
+        {
+          "id": "p-panda-name",
+          "kind": "name",
+          "text": "Bu panda.",
+          "image": "assets/img/animals/panda.svg",
+          "from": "animals/age2/faraway-panda-name"
+        },
+        {
+          "id": "p-panda-fact",
+          "kind": "fact",
+          "text": "Panda P ile başlar. Siyah beyaz!",
+          "image": "assets/img/animals/panda.svg",
+          "letterLine": true
+        },
+        {
+          "id": "p-pantolon-name",
+          "kind": "name",
+          "text": "Bu pantolon.",
+          "image": "assets/img/learn/jeans.svg",
+          "from": "colors/age2/blue-jeans-name"
+        },
+        {
+          "id": "p-pantolon-fact",
+          "kind": "fact",
+          "text": "Pantolon P ile başlar. Bacaklarımıza giyeriz!",
+          "image": "assets/img/learn/jeans.svg",
+          "letterLine": true
+        },
+        {
+          "id": "p-pembe-name",
+          "kind": "name",
+          "text": "Şimdi pembeye bakalım. Bu pembe.",
+          "image": "assets/img/colors/pink.svg",
+          "from": "colors/age2/pink-color"
+        },
+        {
+          "id": "p-pembe-fact",
+          "kind": "fact",
+          "text": "Pembe P ile başlar. Flamingo gibi!",
+          "image": "assets/img/colors/pink.svg",
+          "letterLine": true
+        },
+        {
+          "id": "p-recap",
+          "kind": "recap",
+          "text": "{ad}, P harfini öğrendik! Penguen, panda, pembe; hepsi P ile başlar.",
+          "glyph": "P",
+          "letterLine": true
+        }
+      ]
+    },
+    {
+      "id": "r",
+      "letter": "R",
+      "steps": [
+        {
+          "id": "r-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu R harfi.",
+          "glyph": "R",
+          "letterLine": true
+        },
+        {
+          "id": "r-robot-name",
+          "kind": "name",
+          "text": "Bu robot.",
+          "image": "assets/img/learn/robot.svg"
+        },
+        {
+          "id": "r-robot-fact",
+          "kind": "fact",
+          "text": "Robot R ile başlar. Bip bop!",
+          "image": "assets/img/learn/robot.svg",
+          "letterLine": true
+        },
+        {
+          "id": "r-roket-name",
+          "kind": "name",
+          "text": "Bu roket.",
+          "image": "assets/img/learn/rocket.svg",
+          "from": "vehicles/age2/air-rocket-name"
+        },
+        {
+          "id": "r-roket-fact",
+          "kind": "fact",
+          "text": "Roket R ile başlar. Fışşş!",
+          "image": "assets/img/learn/rocket.svg",
+          "letterLine": true
+        },
+        {
+          "id": "r-radyo-name",
+          "kind": "name",
+          "text": "Bu radyo.",
+          "image": "assets/img/learn/radio.svg"
+        },
+        {
+          "id": "r-radyo-fact",
+          "kind": "fact",
+          "text": "Radyo R ile başlar. Müzik çalar!",
+          "image": "assets/img/learn/radio.svg",
+          "letterLine": true
+        },
+        {
+          "id": "r-rakun-name",
+          "kind": "name",
+          "text": "Bu rakun.",
+          "image": "assets/img/learn/raccoon.svg"
+        },
+        {
+          "id": "r-rakun-fact",
+          "kind": "fact",
+          "text": "Rakun R ile başlar. Yüzü maskeli gibi!",
+          "image": "assets/img/learn/raccoon.svg",
+          "letterLine": true
+        },
+        {
+          "id": "r-resim-name",
+          "kind": "name",
+          "text": "Bu resim.",
+          "image": "assets/img/learn/picture.svg"
+        },
+        {
+          "id": "r-resim-fact",
+          "kind": "fact",
+          "text": "Resim R ile başlar. Duvara asarız!",
+          "image": "assets/img/learn/picture.svg",
+          "letterLine": true
+        },
+        {
+          "id": "r-recap",
+          "kind": "recap",
+          "text": "{ad}, R harfini öğrendik! Robot, roket, resim; hepsi R ile başlar.",
+          "glyph": "R",
+          "letterLine": true
+        }
+      ]
     }
   ]
 }
