@@ -5,7 +5,8 @@
 - F7 kapandı: Serkan 2026-12-21'de Mac ve telefonda denedi (F7-S1) ve fazı kapattı.
 - F7 çıktısı: hayvan/taşıt/sayı öğrenmesi, hazır ad paketi, 39 hayvan, 17 taşıt, büyük imleç ve şekiller, imleç kilidi (#34-#51).
 - F3 (bölüm modu) F8'in yanında başladı: plan docs/plans/F3/, D-070..D-073. Sıra F3-A → B → D → C → S1; ses kaydı gerekmez.
-- F3-A bitti: bölüm motoru (`src/domain/levels.ts`) ve B1-B5 (`src/content/levels.ts`); ekran henüz yok. Sırada F3-B.
+- F3-A bitti: bölüm motoru (`src/domain/levels.ts`) ve B1-B5 (`src/content/levels.ts`).
+- F3-B ekranı yazıldı, yerelde (`claude/f3-b-bolum-ekrani`, gönderilmedi): Serkan görünümü ekran görüntüleriyle onaylayınca push ve PR. Sonra F3-D.
 - F8 sürüyor (plan: docs/plans/F8/, D-048..D-069). Bitenler: F8-A, D, B, E, C, G ve cihaz denemesi F8-S1 (Serkan 2026-12-26: "tamam").
 - F8-G birleşti (#60): her bölümün kendi hareketi var; 60 yeni kaydın 30'unu Serkan dinleyip onayladı, öbür 30'u ona gönderilmedi.
 - F8-F birleşti (#62): ad harfi bölümü düzeneği + C, Ç, D, F. Serkan C'nin 18 ve Ç, D, F'nin 54 kaydını onayladı (2026-12-26).
