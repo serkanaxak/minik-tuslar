@@ -587,20 +587,24 @@
       "id": "F3-E",
       "phase": "F3",
       "title": "Gülen tuş logosu: sekme ve ana ekran simgeleri, başlat ekranında logo",
-      "status": "todo",
+      "status": "planned",
       "owner": "claude",
       "deps": [],
       "touches": [
         "public/icons/",
+        "assets/logo/",
+        "scripts/gen-icons.mjs",
         "index.html",
-        "vite.config.ts",
-        "src/",
+        "src/game/StartScreen.tsx",
+        "src/style.css",
         "tests/e2e/",
-        "assets/LICENSES.md"
+        "assets/LICENSES.md",
+        "README.md",
+        "docs/plans/F3/F3-S1.md"
       ],
       "risk": "low",
       "pr": null,
-      "note": "D-075. Önce plan (docs/plans/F3/F3-E.md). Çizimler docs/plans/F3/logo/: sekme simge-sade.svg, PWA 192/512 ve maskable simge.svg, başlat ekranı logo-yan.svg (tek satır). Oynat düğmesi en büyük öğe kalır, 375×667'de kaydırma olmaz. Animasyon yok."
+      "note": "D-075. Plan docs/plans/F3/F3-E.md. Çizimler docs/plans/F3/logo/: sekme simge-sade.svg, PWA 192/512 ve maskable simge.svg, başlat ekranı logo-yan.svg (tek satır). Oynat düğmesi en büyük öğe kalır, 375×667'de kaydırma olmaz. Animasyon yok."
     },
     {
       "id": "F3-S1",
