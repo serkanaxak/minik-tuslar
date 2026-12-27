@@ -32,6 +32,27 @@ export function clampCooldown(ms: number): number {
   return Math.min(MAX_COOLDOWN_MS, Math.max(MIN_COOLDOWN_MS, ms));
 }
 
+/**
+ * Öğe ya da sesi sürüyor: basış yalnız baloncuk. Öğe max(bekleme, dizi bitişi)
+ * kadar kalır; everyKeyNew ikisini de yok sayar.
+ */
+export function isCooling(
+  state: GameState,
+  now: number,
+  settings: Pick<ProfileSettings, 'cooldownMs' | 'everyKeyNew'>,
+): boolean {
+  return (
+    !settings.everyKeyNew &&
+    state.shownAt !== null &&
+    now >= state.shownAt &&
+    now <
+      Math.max(
+        state.shownAt + clampCooldown(settings.cooldownMs),
+        state.holdUntil ?? 0,
+      )
+  );
+}
+
 export function press(
   state: GameState,
   now: number,
@@ -42,17 +63,9 @@ export function press(
 ): { state: GameState; effect: PressEffect } {
   if (items.length === 0) return { state, effect: { type: 'bubble' } };
 
-  // Öğe max(bekleme, dizi bitişi) kadar kalır; everyKeyNew ikisini de yok sayar.
-  const cooling =
-    !settings.everyKeyNew &&
-    state.shownAt !== null &&
-    now >= state.shownAt &&
-    now <
-      Math.max(
-        state.shownAt + clampCooldown(settings.cooldownMs),
-        state.holdUntil ?? 0,
-      );
-  if (cooling) return { state, effect: { type: 'bubble' } };
+  if (isCooling(state, now, settings)) {
+    return { state, effect: { type: 'bubble' } };
+  }
 
   let item: Item;
   let index = state.index;
