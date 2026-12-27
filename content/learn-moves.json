@@ -583,6 +583,78 @@
           "id": "own-letters-r-done",
           "text": "Bip bop, bip bop! Robot yürüyor."
         }
+      },
+      "s-cedilla": {
+        "type": "arms-open",
+        "image": "assets/img/learn/umbrella.svg",
+        "request": {
+          "id": "colors-purple-request",
+          "text": "Hadi şemsiye gibi kollarını yana aç!"
+        },
+        "done": {
+          "id": "colors-purple-done",
+          "text": "Şemsiye açıldı! Yağmur bizi ıslatmaz."
+        }
+      },
+      "u": {
+        "type": "arms-open",
+        "image": "assets/img/vehicles/airplane.svg",
+        "request": {
+          "id": "vehicles-air-request",
+          "text": "Hadi uçak gibi kollarını yana aç!"
+        },
+        "done": {
+          "id": "vehicles-air-done",
+          "text": "Vııızz! Uçak bulutlara çıktı."
+        }
+      },
+      "u-umlaut": {
+        "type": "crouch",
+        "image": "assets/img/colors/purple-object.svg",
+        "request": {
+          "id": "own-letters-u-umlaut-request",
+          "text": "Hadi çömel, üzüm toplayalım!"
+        },
+        "done": {
+          "id": "own-letters-u-umlaut-done",
+          "text": "Tane tane! Üzümleri topladık."
+        }
+      },
+      "v": {
+        "type": "arms-up",
+        "image": "assets/img/vehicles/crane.svg",
+        "request": {
+          "id": "vehicles-work-request",
+          "text": "Hadi vinç gibi kollarını yukarı kaldır!"
+        },
+        "done": {
+          "id": "vehicles-work-done",
+          "text": "Hop! Vinç yükü havaya kaldırdı."
+        }
+      },
+      "y": {
+        "type": "jump",
+        "image": "assets/img/learn/star.svg",
+        "request": {
+          "id": "numbers-three-request",
+          "text": "Hadi yıldıza doğru zıpla!"
+        },
+        "done": {
+          "id": "numbers-three-done",
+          "text": "Hop! Yıldıza biraz daha yaklaştın."
+        }
+      },
+      "z": {
+        "type": "arms-up",
+        "image": "assets/img/animals/giraffe.svg",
+        "request": {
+          "id": "own-letters-z-request",
+          "text": "Hadi zürafa gibi uzan, kollarını kaldır!"
+        },
+        "done": {
+          "id": "own-letters-z-done",
+          "text": "Upuzun oldun! Tıpkı zürafa gibi."
+        }
       }
     }
   }

@@ -380,8 +380,8 @@ describe('hareket içeriği (F8-G)', () => {
       topic === 'own-letters' ? [] : [m.request.id, m.done.id],
     );
     expect(new Set(mine).size).toBe(mine.length);
-    // 71 eski + D, F, H, I, J, L, N, R
-    expect(byId.size).toBe(87);
+    // 71 eski + D, F, H, I, J, L, N, R, Ü, Z
+    expect(byId.size).toBe(91);
     for (const l of lines) {
       expect(l.id).toMatch(/^[a-z][a-z0-9-]*$/);
       expect(l.text, l.id).not.toMatch(/[{}]/);
@@ -716,7 +716,7 @@ describe('ad harfi bölümleri (F8-F)', () => {
       );
   const all = OWN_LETTERS.sections.flatMap((s) => s.steps);
 
-  it('3 yaş, TR; 9 harfin dışında C Ç D F G H I İ J L N P R; id benzersiz', () => {
+  it('3 yaş, TR; 9 harfin dışında C Ç D F G H I İ J L N P R Ş U Ü V Y Z; id benzersiz', () => {
     expect([OWN_LETTERS.age, OWN_LETTERS.lang]).toEqual([3, 'tr']);
     expect(OWN_LETTERS.sections.map((s) => [s.id, s.letter])).toEqual([
       ['c', 'C'],
@@ -732,6 +732,12 @@ describe('ad harfi bölümleri (F8-F)', () => {
       ['n', 'N'],
       ['p', 'P'],
       ['r', 'R'],
+      ['s-cedilla', 'Ş'],
+      ['u', 'U'],
+      ['u-umlaut', 'Ü'],
+      ['v', 'V'],
+      ['y', 'Y'],
+      ['z', 'Z'],
     ]);
     const nine = getLearnLevel('letters', 3)!.subtopics;
     const taken = new Set(nine.flatMap((s) => s.steps.map((x) => x.id)));
@@ -745,7 +751,7 @@ describe('ad harfi bölümleri (F8-F)', () => {
   });
 
   it.each(OWN_LETTERS.sections)(
-    '$letter: tanıtım, ≥ 5 örnek (N ≥ 4; I, J ≥ 3) o harfle, özet; soru yok',
+    '$letter: tanıtım, ≥ 5 örnek (N ≥ 4; I, J, Ü ≥ 3) o harfle, özet; soru yok',
     ({ letter, steps }) => {
       const [first, ...rest] = steps;
       const last = rest.pop()!;
@@ -753,10 +759,10 @@ describe('ad harfi bölümleri (F8-F)', () => {
       expect(last).toMatchObject({ kind: 'recap', glyph: letter });
       // F8-F ölçüt 4: ad + bilgi çifti
       expect(rest.length).toBeGreaterThanOrEqual(
-        'IJ'.includes(letter) ? 6 : letter === 'N' ? 8 : 10,
+        'IJÜ'.includes(letter) ? 6 : letter === 'N' ? 8 : 10,
       );
       // Ünlü tek dosya (D-068): harf satırı işareti yalnız ünsüzde
-      const marked = 'Iİ'.includes(letter) ? undefined : true;
+      const marked = 'IİUÜ'.includes(letter) ? undefined : true;
       for (let i = 0; i < rest.length; i += 2) {
         const [name, fact] = [rest[i]!, rest[i + 1]!];
         expect([name.kind, fact.kind], name.id).toEqual(['name', 'fact']);
@@ -804,7 +810,9 @@ describe('ad harfi bölümleri (F8-F)', () => {
       const files = existsSync(dir) ? readdirSync(dir) : [];
       const mine = files.filter(
         (f) =>
-          f.startsWith(`${id}-`) && (id !== 'c' || !f.startsWith('c-cedilla-')),
+          f.startsWith(`${id}-`) &&
+          (id !== 'c' || !f.startsWith('c-cedilla-')) &&
+          (id !== 'u' || !f.startsWith('u-umlaut-')),
       );
       expect(mine.sort()).toEqual(wanted(steps).sort());
       for (const f of mine) {
