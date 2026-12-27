@@ -160,6 +160,22 @@ body {
   box-sizing: border-box;
 }
 
+/* Logo oynat dairesinden küçük kalır (D-075). */
+.start-logo {
+  flex: none;
+  width: auto;
+  height: clamp(32px, 6vmin, 48px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Sığmayan alçak ekranda logo gizlenir; düğmeler küçülmez. */
+@media (max-height: 359px) {
+  .start-logo {
+    display: none;
+  }
+}
+
 .start-main {
   flex: 1;
   display: flex;

@@ -4,7 +4,7 @@
 
 | dosya                                                                                                              | kaynak           | lisans | not                                                |
 | ------------------------------------------------------------------------------------------------------------------ | ---------------- | ------ | -------------------------------------------------- |
-| `public/icons/icon.svg`, `public/icons/icon-192.png`, `public/icons/icon-512.png`, `public/icons/maskable-512.png` | kendi üretimimiz | MIT    | basit SVG'den `scripts/gen-icons.mjs` ile üretildi |
+| `public/icons/icon.svg`, `public/icons/icon-192.png`, `public/icons/icon-512.png`, `public/icons/maskable-512.png`, `public/icons/apple-touch-icon.png`, `public/icons/logo.svg` | kendi üretimimiz (özgün çizim, D-075) | Tüm hakları saklıdır | gülen tuş; PNG'ler `assets/logo/simge.svg`'den `scripts/gen-icons.mjs` ile üretilir |
 | `public/assets/img/animals/cow.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cow%20face/Color | MIT | Fluent Emoji Color: Cow face |
 | `public/assets/img/animals/cat.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Cat%20face/Color | MIT | Fluent Emoji Color: Cat face |
 | `public/assets/img/animals/dog.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Dog%20face/Color | MIT | Fluent Emoji Color: Dog face |
