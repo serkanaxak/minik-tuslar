@@ -9,7 +9,7 @@
 - F8-F birleşti (#62): ad harfi bölümü düzeneği + C, Ç, D, F. Serkan C'nin 18 ve Ç, D, F'nin 54 kaydını onayladı (2026-12-26).
 - F8-H birleşti (#63): G, H, I, İ, J. Serkan bütün kayıtlarını onayladı (2026-12-26).
 - F8-J bitti: L, N, P, R; 10 görsel, 70 kayıt. Serkan bütün kayıtlarını onayladı (2026-12-27). Üretim sayacı 217/360.
-- Sonra F8-K (plan ve metinler onaylı, D-061..D-069).
+- F8-K yarım (dal `claude/f8-k-adinin-harfi`, gönderilmedi): içerik, 13 görsel, Ş U Ü V tam; Y'de 7, Z'de 19 kayıt eksik (günlük kota, 2026-12-27). Üretim sayacı 279/360. Kayıtlar henüz dinlenmedi; `u-umlaut-uc-fact` 6,1 sn (sınır 6).
 - Ertelendi: listede olmayan ad için talep/admin/ücret (D-048).
 - Üretim adresi: https://minik-tuslar.pages.dev
 
@@ -21,6 +21,7 @@
 
 ## Notlar
 - F8-J birleşince yayını kontrol et.
+- F8-K kota açılınca: `pnpm gen:audio --own-letters --subtopic u-umlaut,y,z` (önce 6 sn'yi aşan `u-umlaut-uc-fact.mp3` silinir), sonra lisans satırları ve Serkan'ın dinlemesi.
 - Bilinen: yavaş ilk ziyarette satır 30 sn'ye dek sessiz bekleyebilir (`src/game/learnRunner.ts:28`). Harfler'de 3 yaşta hareket yönergeleri havuzdadır: inemezse ayar değişene ya da sayfa yenilenene dek sessiz.
 - Gemini günlük sınırı anahtar başına ~100 (~11:00 TRT'de yenilenir). Çocuğun adı repoya girmez (D-036).
 - Dinlenmeyen kayıtlar: F8-B'nin deneme dışı satırları, F8-E, F8-G'nin 30'u. F8-S1 "tamam" dendi, maddeler tek tek cevaplanmadı.
