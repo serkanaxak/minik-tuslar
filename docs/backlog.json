@@ -544,7 +544,7 @@
       "id": "F3-D",
       "phase": "F3",
       "title": "Bölüm ilerlemesi, rehber seçimi ve isteğe bağlı \"pıt\" sesi",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F3-B"
