@@ -10,7 +10,7 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 | id | string (uuid) | anahtar |
 | name | string | çocuğun adı; kişisel veri, yalnızca ekranda (ebeveyn ekranı) gösterilir, en çok 40 karakter |
 | color | string | favori renk (token adı) |
-| companion | string | karakter kimliği |
+| companion | string | rehber/eşlikçi karakter kimliği (D-073): `teddy-bear`, `cat`, `dog`, `rabbit`, `panda`, `robot`; boş ya da bilinmeyen → `teddy-bear` |
 | gender | `null \| "girl" \| "boy"` | isteğe bağlı, varsayılan null |
 | genderAffects | `"none" \| "character" \| "suggestions"` | varsayılan "none" |
 | settings | ProfileSettings | aşağıda |
