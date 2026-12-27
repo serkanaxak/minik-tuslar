@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { firstPlay, storedSettings } from './helpers';
+import { firstPlay, NO_LOCK, storedSettings } from './helpers';
+import type { Choice } from './helpers';
 
 /** En uzun ses dizisinden ve beklemeden uzun. */
 const AFTER_SEQUENCE_MS = 15000;
@@ -9,12 +10,12 @@ const stage = (page: Page) => page.getByRole('main');
 const item = (page: Page) => page.getByTestId('item');
 const key = (page: Page, code: string) => page.getByTestId(`key-${code}`);
 
-async function setup(page: Page) {
+async function setup(page: Page, choices: Choice[] = []) {
   await page.clock.install({ time: 0 });
   await page.goto('/');
   // Saati durdur: süreler yalnız runFor ile aksın.
   await page.clock.pauseAt(60_000);
-  await firstPlay(page, [['radio', 'Bölümler']]);
+  await firstPlay(page, [['radio', 'Bölümler'], ...choices]);
   expect(await storedSettings(page)).toMatchObject({ mode: 'levels' });
   await expect(stage(page)).toHaveAttribute('data-level', 'b1');
 }
@@ -76,7 +77,8 @@ async function finishLevel(page: Page, next: string) {
 }
 
 test('yanlış tuş: baloncuk ve bakış; B1 → B2 kutlamayla', async ({ page }) => {
-  await setup(page);
+  // İmleç kilitliyken fare olayı sahneye gider, tuş çizimine tıklanamaz.
+  await setup(page, [NO_LOCK]);
   await expect(item(page)).toHaveCount(0);
   await expect(key(page, 'Space')).toHaveAttribute('data-target', 'true');
 
