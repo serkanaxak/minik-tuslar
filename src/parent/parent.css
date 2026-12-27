@@ -45,6 +45,32 @@
   outline-offset: 3px;
 }
 
+/* Rehber: küçük resim + ad, dar ekranda üç sütun. */
+.guide-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr));
+  gap: 4px 12px;
+}
+
+.guide-choices input[type='radio'],
+.guide-choices img {
+  flex: none;
+}
+
+.guide-choices img {
+  width: 40px;
+  height: 40px;
+}
+
+.restart-status {
+  width: 100%;
+  margin: 0;
+}
+
+.restart-status:empty {
+  height: 0;
+}
+
 .choices-hint {
   width: 100%;
   margin: 0 0 4px;

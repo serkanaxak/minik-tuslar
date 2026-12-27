@@ -96,6 +96,7 @@ export function createLevelRunner({
   let count = 0;
   let guide = CENTER;
   let wrongs = 0;
+  let wrongSound = false;
 
   function view(): LevelView {
     const target =
@@ -199,10 +200,17 @@ export function createLevelRunner({
       if (r.effect.type === 'showItem') {
         show(r.effect);
       } else {
-        if (r.effect.type === 'wrong') wrongs++;
+        if (r.effect.type === 'wrong') {
+          wrongs++;
+          if (wrongSound) audio.playWrong?.();
+        }
         onBubble(at);
       }
       emit();
+    },
+    /** Yanlış basışta "pıt" (`wrongKeySound`, varsayılan kapalı) */
+    setWrongSound(on: boolean) {
+      wrongSound = on;
     },
     /** Kilit/ebeveyn ekranında zaman durur; dönüşte kalan adım baştan sayılır. */
     setActive(next: boolean) {

@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { TOPICS } from '../content';
 import type { TopicId } from '../content';
+import { GUIDES, guideById } from '../content/guides';
 import { LEARN, getLearnLevel } from '../content/learn';
 import type { LearnTopicId } from '../content/learn';
 import { normalizeSettings } from '../domain/settings';
@@ -19,8 +21,20 @@ interface FieldProps {
   onChange: (next: ProfileSettings) => void;
 }
 
+/** Bölüm modunun ayar dışında tutulan seçimleri (F3-D). */
+export interface LevelOptions {
+  /** Profildeki rehber kimliği */
+  companion: string;
+  onCompanion: (id: string) => void;
+  /** Bölüm ilerlemesini siler */
+  onRestart: () => void;
+}
+
 /** Bütün ayarlar tek sayfa: mod en üstte, alanlar moda göre (D-040). */
-export function SettingsForm(props: FieldProps) {
+export function SettingsForm({
+  levels,
+  ...props
+}: FieldProps & { levels: LevelOptions }) {
   return (
     <>
       <ModeField {...props} />
@@ -35,6 +49,13 @@ export function SettingsForm(props: FieldProps) {
           <TopicField {...props} />
           {props.settings.topics.length > 1 ? <OrderField {...props} /> : null}
           <LanguageField {...props} />
+          {props.settings.mode === 'levels' ? (
+            <>
+              <GuideField {...levels} />
+              <WrongKeySoundField {...props} />
+              <RestartField onRestart={levels.onRestart} />
+            </>
+          ) : null}
         </>
       )}
       <PointerLockField {...props} />
@@ -226,6 +247,67 @@ function LanguageField({ settings, onChange }: FieldProps) {
       ]}
       onSelect={(language) => onChange({ ...settings, language })}
     />
+  );
+}
+
+function GuideField({ companion, onCompanion }: LevelOptions) {
+  return (
+    <fieldset className="choices guide-choices">
+      <legend>{tr.guideLegend}</legend>
+      {GUIDES.map((g) => (
+        <label key={g.id}>
+          <input
+            type="radio"
+            name="guide"
+            checked={guideById(companion).id === g.id}
+            onChange={() => onCompanion(g.id)}
+          />
+          <img src={`${import.meta.env.BASE_URL}${g.image}`} alt="" />
+          {tr[g.nameKey]}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+function WrongKeySoundField({ settings, onChange }: FieldProps) {
+  return (
+    <fieldset className="choices">
+      <legend>{tr.wrongKeyLegend}</legend>
+      <label>
+        <input
+          type="checkbox"
+          checked={settings.wrongKeySound}
+          onChange={() =>
+            onChange({ ...settings, wrongKeySound: !settings.wrongKeySound })
+          }
+        />
+        {tr.wrongKeyLabel}
+      </label>
+    </fieldset>
+  );
+}
+
+function RestartField({ onRestart }: { onRestart: () => void }) {
+  const [done, setDone] = useState(false);
+  return (
+    <fieldset className="choices">
+      <legend>{tr.progressLegend}</legend>
+      <button
+        type="button"
+        className="btn"
+        onClick={() => {
+          onRestart();
+          setDone(true);
+        }}
+      >
+        {tr.restart}
+      </button>
+      {/* Bölge hep sayfada durur ki metin gelince ekran okuyucu söylesin. */}
+      <p className="restart-status" role="status">
+        {done ? tr.restartDone : ''}
+      </p>
+    </fieldset>
   );
 }
 

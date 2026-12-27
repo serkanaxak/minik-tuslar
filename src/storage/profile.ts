@@ -13,7 +13,7 @@ export interface KeyValueStore {
 }
 
 /** F4'e kadar tek profil. */
-const PROFILE_ID = 'default';
+export const PROFILE_ID = 'default';
 
 function defaultProfile(now: number) {
   return {
@@ -97,6 +97,21 @@ export function saveSettings(
   now: number,
 ): Promise<void> {
   return patchProfile(store, { settings }, now);
+}
+
+/** Rehber kimliği (D-073); geçerliliği `guideById` belirler. */
+export async function loadCompanion(store: KeyValueStore): Promise<string> {
+  const profile = (await store.get('profiles', PROFILE_ID)) as
+    { companion?: unknown } | undefined;
+  return typeof profile?.companion === 'string' ? profile.companion : '';
+}
+
+export function saveCompanion(
+  store: KeyValueStore,
+  companion: string,
+  now: number,
+): Promise<void> {
+  return patchProfile(store, { companion }, now);
 }
 
 type NameListener = (name: string) => void;

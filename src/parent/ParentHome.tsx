@@ -4,6 +4,7 @@ import type { ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
 import { NameForm } from './NameForm';
 import { SettingsForm } from './SettingsForm';
+import type { LevelOptions } from './SettingsForm';
 import './parent.css';
 
 /**
@@ -13,11 +14,13 @@ import './parent.css';
 export function ParentHome({
   settings,
   onChange,
+  levels,
   storageFailed,
   actions,
 }: {
   settings: ProfileSettings;
   onChange: (next: ProfileSettings) => void;
+  levels: LevelOptions;
   storageFailed: boolean;
   actions: readonly { label: string; onClick: () => void }[];
 }) {
@@ -33,7 +36,7 @@ export function ParentHome({
         <h1 id="parent-title" ref={title} tabIndex={-1}>
           {tr.parentTitle}
         </h1>
-        <SettingsForm settings={settings} onChange={onChange} />
+        <SettingsForm settings={settings} onChange={onChange} levels={levels} />
         <NameForm />
         <Credits />
         {storageFailed ? <p role="status">{tr.storageFailed}</p> : null}

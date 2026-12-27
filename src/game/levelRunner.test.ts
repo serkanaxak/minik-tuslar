@@ -19,7 +19,9 @@ afterEach(() => {
 /** Ses süreleri elle çözülür: her `playItem` çağrısı bir `resolve` bırakır. */
 function setup({ level = 0 } = {}) {
   const sounds: ((ms: number | null) => void)[] = [];
+  const playWrong = vi.fn();
   const audio: AudioPort = {
+    playWrong,
     playItem: () => new Promise((resolve) => sounds.push(resolve)),
     playClips: () => Promise.resolve(null),
     stop: vi.fn(),
@@ -42,7 +44,15 @@ function setup({ level = 0 } = {}) {
     sounds.at(-1)!(ms);
     await vi.advanceTimersByTimeAsync(0);
   };
-  return { runner, sounds, sound, onBubble, onLevelDone, view: () => view };
+  return {
+    runner,
+    playWrong,
+    sounds,
+    sound,
+    onBubble,
+    onLevelDone,
+    view: () => view,
+  };
 }
 
 /** Bölümün ilk dört doğru basışı. */
@@ -61,6 +71,20 @@ describe('bölüm yürütücüsü', () => {
     expect(t.view()).toMatchObject({ wrongs: 1, shown: null });
     expect(t.onBubble).toHaveBeenCalledTimes(1);
     expect(t.sounds).toHaveLength(0);
+  });
+
+  it('"pıt" ayar kapalıyken çalmaz; açıkken yalnız sayılan yanlışta', async () => {
+    const t = setup();
+    const wrong = { code: 'KeyA', key: 'a' };
+    t.runner.press(wrong);
+    expect(t.playWrong).not.toHaveBeenCalled();
+    t.runner.setWrongSound(true);
+    t.runner.press(wrong);
+    expect(t.playWrong).toHaveBeenCalledTimes(1);
+    // Doğru basış ve beklemedeki basış "pıt" çıkarmaz
+    t.runner.press(SPACE);
+    t.runner.press(wrong);
+    expect(t.playWrong).toHaveBeenCalledTimes(1);
   });
 
   it('kutlama son ses bitince gelir, sonra sıradaki bölüm açılır', async () => {

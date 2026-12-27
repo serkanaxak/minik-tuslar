@@ -36,6 +36,8 @@ Sunucu yok. Bütün veri tarayıcıda, IndexedDB'de (veritabanı adı `minik-tus
 | completedAt | number \| null | |
 | bestCorrect | number | |
 
+Bölüm modu (F3-D): geçilen hazır bölümün kaydı `profileId: "default"`, `levelId: "b1".."b5"`. Oyun `completedAt`'i sayı olmayan ilk bölümden başlar, hepsi geçildiyse B5'ten. "Baştan başla" yalnız bu kayıtları siler.
+
 ### `customLevels`
 | alan | tür | not |
 |---|---|---|

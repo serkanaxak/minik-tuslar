@@ -1,22 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Level } from '../content/levels';
 import { DEFAULT_SETTINGS } from '../domain/settings';
 import type { ProfileSettings } from '../domain/settings';
 import { openStore } from './idb';
 import {
   isHowToSeen,
   isSettingsLocked,
+  loadCompanion,
   loadSettings,
   markHowToSeen,
+  saveCompanion,
   saveSettings,
 } from './profile';
 import type { KeyValueStore } from './profile';
+import { clearProgress, loadPassed, resumeLevel, savePassed } from './progress';
 
 /**
- * Ayarlar: okunana dek varsayılan. Depo hata verirse ayar o oturumda bellekte
+ * Ayarlar, rehber ve bölüm ilerlemesi: okunana dek varsayılan. Depo hata verirse ayar o oturumda bellekte
  * kalır ve `storageFailed` olur.
  */
 export function useSettings() {
   const [settings, setSettings] = useState<ProfileSettings>(DEFAULT_SETTINGS);
+  const [companion, setCompanion] = useState('');
+  const [passed, setPassed] = useState<readonly string[]>([]);
   const [howToSeen, setHowToSeen] = useState(false);
   const [settingsLocked, setSettingsLocked] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -33,7 +39,12 @@ export function useSettings() {
         const value = await loadSettings(s, Date.now());
         const seen = await isHowToSeen(s);
         const locked = await isSettingsLocked(s);
+        const guide = await loadCompanion(s);
+        const done = await loadPassed(s);
         if (!alive) return;
+        // Ayarla birlikte: bölüm oyunu doğru bölümden kurulsun.
+        setCompanion(guide);
+        setPassed(done);
         setSettings(value);
         setHowToSeen(seen);
         setSettingsLocked(locked);
@@ -65,6 +76,27 @@ export function useSettings() {
     [write],
   );
 
+  const updateCompanion = useCallback(
+    (id: string) => {
+      setCompanion(id);
+      write((s) => saveCompanion(s, id, Date.now()));
+    },
+    [write],
+  );
+
+  const levelDone = useCallback(
+    (level: Level) => {
+      setPassed((ids) => [...ids, level.id]);
+      write((s) => savePassed(s, level, Date.now()));
+    },
+    [write],
+  );
+
+  const resetProgress = useCallback(() => {
+    setPassed([]);
+    write(clearProgress);
+  }, [write]);
+
   const markSeen = useCallback(() => {
     setHowToSeen(true);
     setSettingsLocked(true);
@@ -73,11 +105,16 @@ export function useSettings() {
 
   return {
     settings,
+    companion,
+    startLevel: resumeLevel(passed),
     howToSeen,
     settingsLocked,
     loaded,
     storageFailed,
     update,
+    updateCompanion,
+    levelDone,
+    resetProgress,
     markSeen,
   };
 }

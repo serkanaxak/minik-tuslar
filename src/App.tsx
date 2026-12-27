@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { preloadPlan } from './domain/settings';
 import { getLearnLevel } from './content/learn';
+import { guideById } from './content/guides';
 import type { ProfileSettings } from './domain/settings';
 import { useSettings } from './storage/useSettings';
 import { useNameLetter } from './storage/useNameLetter';
@@ -44,14 +45,21 @@ export function App() {
   const lastRetry = useRef(0);
   // Öğrenmede her oyun baştan başlar: "Oyunu bitir" ekranı yeniden kurar.
   const [round, setRound] = useState(0);
+  // "Baştan başla" bölüm oyununu B1'den yeniden kurar.
+  const [resets, setResets] = useState(0);
 
   const {
     settings,
+    companion,
+    startLevel,
     howToSeen,
     settingsLocked,
     loaded,
     storageFailed,
     update,
+    updateCompanion,
+    levelDone,
+    resetProgress,
     markSeen,
   } = useSettings();
 
@@ -133,8 +141,13 @@ export function App() {
           {...screen}
         />
       ) : settings.mode === 'levels' ? (
-        // Başlangıç bölümü, rehber ve ilerleme F3-D'de bağlanır.
-        <Levels key={`${gameKey(settings)}|${round}`} {...screen} />
+        <Levels
+          key={`${gameKey(settings)}|${round}|${resets}`}
+          level={startLevel}
+          guide={guideById(companion).image}
+          onLevelDone={levelDone}
+          {...screen}
+        />
       ) : (
         <Game key={gameKey(settings)} {...screen} />
       )}
@@ -163,6 +176,14 @@ export function App() {
         <ParentHome
           settings={settings}
           onChange={update}
+          levels={{
+            companion,
+            onCompanion: updateCompanion,
+            onRestart: () => {
+              resetProgress();
+              setResets((n) => n + 1);
+            },
+          }}
           storageFailed={storageFailed}
           actions={
             phase === 'parent'

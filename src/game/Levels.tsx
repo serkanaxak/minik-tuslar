@@ -88,6 +88,7 @@ export function Levels({
     activeRef.current = active;
     activityRef.current = onActivity;
     runner.setActive(active);
+    runner.setWrongSound(settings.wrongKeySound);
   });
 
   useEffect(() => {
