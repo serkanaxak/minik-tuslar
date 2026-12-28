@@ -5,7 +5,7 @@
 - F8 kapandı (#53-#71, plan: docs/plans/F8/, D-048..D-069): cevap yolları, 3 yaş harf soruları, Harfler konusu, kendi adının harfi, hareketler, 28 harfe tam ad bölümü. Üretim sayacı 307/360.
 - F8-K birleşti (#71): Ş, U, Ü, V, Y, Z; 86 kayıt. Serkan kayıtların olduğu gibi kalmasını istedi (2026-12-28).
 - F3 (bölüm modu) sürüyor: plan docs/plans/F3/, D-070..D-075. F3-A..F3-E bitti (#64-#70): bölüm motoru, bölüm ekranı, ilerleme, özel bölümler, logo. Kalan: F3-S1.
-- F10, Hayat Bilgisi modu (D-076..D-079): plan docs/plans/F10/. F10-A (ağaç, kurallar) PR'da, bağımsız inceleme bekliyor; ekran ve bölüm yok. Sıra: A → B → C → S2 → D → S1. F3-S1 bunu beklemez.
+- F10, Hayat Bilgisi modu (D-076..D-079): plan docs/plans/F10/. F10-A (ağaç, kurallar, #76) ve F10-B (`/hayat-bilgisi` skill'i) bitti; ekran ve bölüm yok. Sırada F10-C, önce sahne taslağı Serkan'a. Sıra: C → S2 → D → S1. F3-S1 bunu beklemez.
 - F10-S2 öncesi onaylanacak: ortak giriş cümlesi (`content/life/common.json`). İçerik testi havuç çizimini yasaklar ("Haşlanmış havuç" başlığı ayrı çizim ister).
 - Ertelendi: listede olmayan ad için talep/admin/ücret (D-048). F9-A (5 yaş harfler) beklemede.
 - Üretim adresi: https://minik-tuslar.pages.dev

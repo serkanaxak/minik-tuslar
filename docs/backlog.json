@@ -654,7 +654,7 @@
       "id": "F10-B",
       "phase": "F10",
       "title": "Planlama skill'i: ağaçta yer seç, bölümü çoktan seçmeli sorularla planla, teyit al, kaydet",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F10-A"
