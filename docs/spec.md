@@ -34,6 +34,11 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
    - Alt konu başına bir evet/hayır sorusu sorulur. Bir soruda iki cevap aynı yolla verilir: ekrandaki iki şekil (biçim ve renk farklı) ya da iki tuş; yol sorudan soruya değişir, dokunmatikte hep şekil (D-037). İki cevap da sıcak, olumlu karşılık alır; cevap verilmezse akış nazikçe sürer.
 5. Serbest modlarda (1, 2) çocuğun ad sesi varsa her 5. öğede anlatıcı "Ad, bak!" der; ad sesi yoksa hiçbir şey değişmez (D-041).
 6. Tuşların işlevi konuya göre değişir. Örneğin renklerde ekran yumuşakça o renge döner, sayılarda rakam kadar nesne birer birer belirir ve yalnız o sayı söylenir (D-030), hayvan ve taşıtlarda ok tuşları karakteri yürütür.
+7. **Hayat Bilgisi modu (D-076):** Ayıcık'ın mini hikâyeleriyle güzel alışkanlıkları sevdirir; ilk seviye 2 yaş, Türkçe.
+   - Üç basamaklı ağaç: ana konu → alt dal → konu başlığı (ör. Yemek → Çiğnemek → Isır, çiğne, yut). Oynanan bölüm konu başlığıdır; ağaç zamanla büyür, hazır olmayan başlık görünmez.
+   - İlk ana konular: Yemek, Uyku, Oyun oynama, Temizlik. İlk partide her birinden 1 deneme bölümü.
+   - Alışkanlığı Ayıcık yapar, her basış hikâyeyi bir adım ilerletir; bölümde bir evet/hayır sorusu ve isteğe bağlı bir hareket olur. Kahraman ayarlardaki rehberden bağımsız, hep Ayıcık'tır.
+   - Zorlama, korkutma, ayıplama ve yemeği ödül ya da ceza yapma yoktur; "istemiyorum" da sıcak karşılanır. 4 yaş altında boğulma riski olan yiyecekler (bütün üzüm, kuruyemiş, patlamış mısır, sert şeker, çiğ havuç gibi sert parçalar) yenirken gösterilmez.
 
 ### Konular (ilk yayın)
 - Hayvanlar (~20) ve sesleri · Renkler (~8) · Taşıtlar (~12) ve sesleri · Sayılar 1-10.
@@ -75,7 +80,7 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 - Analitik ya da takip kodu.
 - Cmd+Q, Cmd+Tab, Alt+F4, Windows tuşu gibi işletim sistemi kısayollarını engellemek. Tarayıcı buna izin vermiyor, ebeveyne bir uyarı gösterilecek.
 - Telif hakkı olan karakterler ve görseller.
-- TR ve EN dışındaki diller, 4 konu dışındaki konular (istisna: öğrenme modunda Harfler, D-048).
+- TR ve EN dışındaki diller, 4 konu dışındaki konular (istisnalar: öğrenme modunda Harfler, D-048; Hayat Bilgisi modu, D-076).
 - Mağaza uygulaması (App Store, Play Store).
 
 ## Kurallar

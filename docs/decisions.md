@@ -119,3 +119,12 @@
 **Karar (Serkan):** Logo ve simgelerin lisansı "Tüm hakları saklıdır" (D-018 logoya da uzanır; MIT kapsamında değil).
 **Gerekçe:** Tuş adla doğrudan örtüşüyor. Ayı logosu elendi: App Store'daki "Minik: Baby & Toddler Games" uygulamasının karakteri Minik adında bir ayı. Ayı oyunda rehber olarak kalır (D-073). Çizim ve harfler bizim, yazı tipi yok.
 **Açık:** Türk Patent marka kaydına bakılmadı. Yüzlü tuş kullanan başka uygulamalar var (ör. MyFidget), çizimleri farklı.
+
+### D-076 — Hayat Bilgisi modu (2026-12-29)
+**Karar (Serkan):** Ayrı bir mod; ağaç üç basamak (ana konu → alt dal → konu başlığı), bölümler karakterli mini hikâye, kahraman hep Ayıcık. İlk konular Yemek, Uyku, Oyun oynama, Temizlik; önce her birinden 1 deneme bölümü, yemekte çiğnemek. F4'ten önce yapılır. Spec'teki "4 konu dışındaki konular" sınırına ikinci istisna.
+**Karar (varsayım):** Öğrenme modunun motoru yeniden kullanılır; ilk sürüm yalnız Türkçe. Seçim yapılmazsa başlıklar ağaç sırasıyla oynanır. Başarı ebeveyn gözlemidir. İçerik zorlamaz, korkutmaz; boğulma riski olan yiyecek yenirken gösterilmez (spec, mod 7).
+**Gerekçe:** 2 yaş taklitle öğrenir; adı kayda gömülü tek kahraman tek kayıt demektir. Faz sırada F3'ün önündedir: F3-S1 Serkan'ı beklerken `/devam` durmasın.
+
+### D-077 — Hayat Bilgisi planlama skill'i (2026-12-29)
+**Karar (Serkan):** Skill önce ağaçta yeri seçtirir, sonra neyin öğretileceğini ve sevdirileceğini çoktan seçmeli sorularla planlar, teyit alır. Onaydan sonra başlığı ağaca, metin tablosunu plana, işi backlog'a yazar ve durur; ses ve görseli `/devam` üretir.
+**Gerekçe:** Arka arkaya birkaç başlık planlanabilsin; günlük ses sınırı planlamayı durdurmasın.

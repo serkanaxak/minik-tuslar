@@ -71,6 +71,19 @@
       ]
     },
     {
+      "id": "F10",
+      "title": "Hayat Bilgisi modu",
+      "status": "todo",
+      "goal": "2 yaşındaki çocuk Ayıcık'ın mini hikâyeleriyle yemek, uyku, oyun ve temizlik alışkanlıklarını tanıyor; Serkan ağaca skill ile yeni başlık ekleyebiliyor",
+      "exit": [
+        "ayarlardan Hayat Bilgisi modu ve ağaçtan ana konu, alt dal, konu başlığı seçilebiliyor (e2e)",
+        "4 deneme bölümü (her ana konudan 1, yemekte çiğnemek) görsel ve sesli, metinleri Serkan onaylı",
+        "hazır olmayan başlık oyunda ve ayarlarda görünmüyor (birim)",
+        "planlama skill'i yeni bir başlığı sorularla planlayıp teyitten sonra ağaca, metin tablosuna ve backlog'a yazıyor",
+        "Serkan çocukla cihazda denedi"
+      ]
+    },
+    {
       "id": "F3",
       "title": "Bölüm modu",
       "status": "todo",
@@ -619,6 +632,97 @@
       "risk": "low",
       "pr": null,
       "note": "Kontrol listesi docs/plans/F3/F3-S1.md"
+    },
+    {
+      "id": "F10-A",
+      "phase": "F10",
+      "title": "Hayat Bilgisi ağacı: 3 basamaklı içerik modeli, hikâye adımları ve seçim kuralları",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [],
+      "risk": "medium",
+      "pr": null,
+      "note": "D-076. Önce testler. Öğrenme modunun motoru (adım, evet/hayır sorusu, hareket, adla seslenme) yeniden kullanılır, ikinci motor yazılmaz. Başlık ancak metni, sesi ve görseli tamsa oynanır. Öneri ağacı docs/plans/F10/F10-agac.md.",
+      "touches": [
+        "content/",
+        "src/content/",
+        "src/domain/",
+        "docs/data-model.md"
+      ]
+    },
+    {
+      "id": "F10-B",
+      "phase": "F10",
+      "title": "Planlama skill'i: ağaçta yer seç, bölümü çoktan seçmeli sorularla planla, teyit al, kaydet",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F10-A"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-077. Çıktı: ağaçta başlık (hazır değil), onaylı metin tablosu ve backlog işi; ses ve görsel üretmez. Çocuğun adı hiçbir çıktıya yazılmaz (D-036).",
+      "touches": [
+        ".claude/skills/hayat-bilgisi/"
+      ]
+    },
+    {
+      "id": "F10-C",
+      "phase": "F10",
+      "title": "Mod ekranı: ayarlarda mod ve ağaç seçimi, oyunda Ayıcık ve nesne yan yana sahne",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F10-A"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-076. Sahne görünüşü yapılmadan önce Serkan'a gösterilir (arayüz yönü). Tek ana sahne, sakin geçiş, yanıp sönme yok.",
+      "touches": [
+        "src/game/",
+        "src/App.tsx",
+        "src/domain/settings.ts",
+        "src/parent/SettingsForm.tsx",
+        "src/i18n/",
+        "src/style.css",
+        "docs/data-model.md",
+        "tests/e2e/"
+      ]
+    },
+    {
+      "id": "F10-D",
+      "phase": "F10",
+      "title": "4 deneme bölümü: Çiğnemek, Uyku vakti, Oyuncakları toplamak, El yıkamak",
+      "status": "todo",
+      "owner": "claude",
+      "deps": [
+        "F10-B",
+        "F10-C"
+      ],
+      "risk": "high",
+      "pr": null,
+      "note": "D-076. Metinler F10-B skill'iyle Serkan'la planlanır (skill'in ilk gerçek kullanımı). Yemek bölümünün çiğnemek olması Serkan'ın seçimi, öbür üçü öneri. Tahmin 60-75 Gemini çağrısı; kesin sınır planda Serkan'a sorulur. Önce bir bölüm dinletilir.",
+      "touches": [
+        "content/",
+        "public/assets/img/",
+        "public/assets/audio/tr/",
+        "scripts/audio/",
+        "assets/LICENSES.md",
+        "src/content/"
+      ]
+    },
+    {
+      "id": "F10-S1",
+      "phase": "F10",
+      "title": "Hayat Bilgisi cihaz denemesi: 4 bölümü çocukla denemek",
+      "status": "todo",
+      "owner": "serkan",
+      "deps": [
+        "F10-D"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "Kontrol listesi faz planında yazılır. Bakılacak: çocuk hikâyeyi izliyor mu, Ayıcık'ı taklit ediyor mu, tarz öbür başlıklara taşınsın mı."
     },
     {
       "id": "F4-A",
