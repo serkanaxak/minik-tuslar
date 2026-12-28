@@ -189,7 +189,7 @@ export function nameClipPath(
 }
 
 /** Harf satırının seçili okunuştaki dosya adı (D-058). */
-export function variantId(
+function variantId(
   line: LearnText,
   letterSound: LearnScript['letterSound'],
 ): string {

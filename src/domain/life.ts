@@ -1,7 +1,7 @@
 import { BEAR_FACES } from '../content/life';
 import type { LifeCatalog, LifeStep, LifeTopic } from '../content/life';
 import type { LearnText } from '../content/learn';
-import { assembleScript, moveStep, stepAssets, variantId } from './learn';
+import { assembleScript, moveStep, stepAssets } from './learn';
 import type { LearnScript, MoveStep, ScriptStep } from './learn';
 import type { LifeSelection, ProfileSettings } from './settings';
 
@@ -62,7 +62,7 @@ function buildScript(
   const place = <T extends LearnText>(line: T): T & { path: string } => ({
     ...line,
     path: line.from
-      ? `assets/audio/${common.lang}/learn/${variantId({ ...line, id: line.from }, letterSound)}.mp3`
+      ? `assets/audio/${common.lang}/learn/${line.from}.mp3`
       : `assets/audio/${common.lang}/learn/life/age${common.age}/${line.id}.mp3`,
   });
   const step = (s: LifeStep): ScriptStep =>

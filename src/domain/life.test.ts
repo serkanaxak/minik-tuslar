@@ -212,6 +212,21 @@ describe('lifeScript', () => {
     expect(twice.slice(s.steps.length)).toEqual(ids(s).slice(1));
   });
 
+  it('çok hareketli havuz: her hareket kendi bölümünün sonunda, başa sarınca da', () => {
+    const s = scriptOf({});
+    const round = [
+      ...['bite-open', 'bite-question', 'bite-end', 'bite-request'],
+      ...['slow-open', 'slow-question', 'slow-end'],
+      ...['glass-open', 'glass-question', 'glass-end', 'glass-request'],
+      ...['yawn-open', 'yawn-question', 'yawn-end', 'yawn-request'],
+    ];
+    expect(walk(s, 1 + round.length * 2)).toEqual([
+      'intro',
+      ...round,
+      ...round,
+    ]);
+  });
+
   it('"oyun bitsin": havuz bir kez, sonra bitiş', () => {
     const s = scriptOf({ topic: 'sleep' }, { onEnd: 'stop' });
     expect(walk(s, 20)).toEqual([

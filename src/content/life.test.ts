@@ -22,18 +22,19 @@ const MB = 1024 * KB;
 /** İçerik kuralları 1-3 ve 5 (docs/plans/F10/F10-agac.md) */
 const BANNED_TEXT: readonly (readonly [string, RegExp])[] = [
   ['zorlama', /m[ae]l[ıi]s[ıi]n/u],
-  ['koşullu uyarı', /m[ae]zs[ae]n/u],
+  // "istemezsen" sıcak karşılıktır, uyarı değil (kural 2)
+  ['koşullu uyarı', /(?<!iste)m[ae]zs[ae]/u],
   ['bitirme baskısı', /(?<!\p{L})bitir/u],
   ['ödül ya da ceza', /(?<!\p{L})(ödül|ceza)/u],
-  ['sağlık iddiası', /(?<!\p{L})hasta ol/u],
+  ['sağlık iddiası', /(?<!\p{L})hasta( ol|lan)/u],
   [
     'boğulma riski',
-    /(?<!\p{L})(üzüm|kuruyemi|fındı|fıst|ceviz|badem|leblebi|patlamış mısır|sert şeker|lolipop|sakız|çiğ havu)/u,
+    /(?<!\p{L})(üzüm|kuruyemi|fındı|fıst|ceviz|badem|leblebi|patlamış mısır|sert şeker|lolipop|sakız|çiğ havu|kiraz|zeytin(?!ya))/u,
   ],
 ];
 /** Üzüm çiziminin adı `purple-object`: ada göre yakalanmaz */
 const BANNED_IMAGE =
-  /colors\/purple-object\.|(grape|peanut|chestnut|hazelnut|popcorn|candy|lollipop|carrot)[^/]*$/;
+  /colors\/purple-object\.|(grape|peanut|chestnut|hazelnut|popcorn|candy|lollipop|carrot|cherr|olive)[^/]*$/;
 
 const chapterLines = ({ steps, move }: LifeChapter): LearnText[] => [
   ...steps.flatMap((s) => (s.kind === 'question' ? [s, s.yes, s.no] : [s])),
@@ -120,7 +121,7 @@ function chapterProblems({ chapters }: LifeCatalog): string[] {
       const rest = line.text.replace(/^\{ad\}, /, '');
       if (/[{}]/.test(rest)) bad(`{ad} yalnız satır başında: ${line.id}`);
       if (rest.trim().split(/\s+/).length > 10) bad(`10 sözcük: ${line.id}`);
-      const lower = rest.toLocaleLowerCase('tr');
+      const lower = rest.normalize('NFC').toLocaleLowerCase('tr');
       for (const [rule, pattern] of BANNED_TEXT) {
         if (pattern.test(lower)) bad(`${rule}: ${line.id}`);
       }
@@ -262,8 +263,14 @@ describe('denetimler bozuk örneği yakalar', () => {
     'Bitirmezsen kalkma.',
     'Tabağını bitir.',
     'Sana ödül var.',
+    'Yemezsek büyüyemeyiz.',
+    'Elini yıkamazsa olmaz.',
     'Bunu ye, hasta olmazsın.',
+    'Bunu ye, hastalanmazsın.',
     'Üzümü ağzına at.',
+    'Üzüm yiyor.'.normalize('NFD'),
+    'Kiraz yiyor.',
+    'Bir zeytin aldı.',
     'Fındığı kır.',
     'Patlamış mısır yiyor.',
     'Çiğ havucu ısırıyor.',
@@ -272,11 +279,19 @@ describe('denetimler bozuk örneği yakalar', () => {
     expect(found.length, text).toBeGreaterThan(0);
   });
 
+  it('sıcak karşılık yasak kalıba takılmaz', () => {
+    const steps = [...good, story('chew-warm', 'İstemezsen sonra bakarız.')];
+    expect(chapterProblems(catalog(steps))).toEqual([]);
+  });
+
   it('riskli görsel, uzun satır, ortada {ad}, yabancı id, ikinci soru', () => {
     const one = (step: LifeChapter['steps'][number]) =>
       chapterProblems(catalog([...good, step]));
     expect(
       one(story('chew-a', 'Bak.', 'assets/img/colors/purple-object.svg')),
+    ).toHaveLength(1);
+    expect(
+      one(story('chew-f', 'Bak.', 'assets/img/learn/cherries.svg')),
     ).toHaveLength(1);
     expect(
       one(story('chew-b', 'bir iki üç dört beş altı yedi sekiz dokuz on on')),
