@@ -2,9 +2,12 @@ import { TOPICS } from '../content';
 import type { Item, TopicId } from '../content';
 import { LEARN, getLearnLevel } from '../content/learn';
 import type { LearnTopicId } from '../content/learn';
+import { LIFE } from '../content/life';
+import type { LifeCatalog } from '../content/life';
 import { learnPreload, learnScript } from './learn';
+import { lifeHeadings, lifePreload, normalizeLife, readyTree } from './life';
 
-export type GameMode = 'next' | 'letter' | 'levels' | 'learn';
+export type GameMode = 'next' | 'letter' | 'levels' | 'learn' | 'life';
 export type Language = 'tr' | 'en' | 'both';
 export type VoiceSource = 'files' | 'tts' | 'parent';
 export type TopicOrder = 'mixed' | 'byTopic';
@@ -24,6 +27,13 @@ export interface LearnSettings {
   letterSound: 'name' | 'sound';
 }
 
+/** Hayat Bilgisi seçimi (D-079); null = o basamakta hepsi */
+export interface LifeSelection {
+  topic: string | null;
+  branch: string | null;
+  heading: string | null;
+}
+
 export interface ProfileSettings {
   mode: GameMode;
   topics: TopicId[];
@@ -38,6 +48,7 @@ export interface ProfileSettings {
   /** Oyunda fare imleci pencerede kalsın (D-047); yalnız masaüstü */
   pointerLock: boolean;
   learn: LearnSettings;
+  life: LifeSelection;
 }
 
 export const MIN_COOLDOWN_MS = 0;
@@ -62,6 +73,7 @@ export const DEFAULT_SETTINGS: ProfileSettings = {
     moves: true,
     letterSound: 'name',
   },
+  life: { topic: null, branch: null, heading: null },
 };
 
 function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
@@ -69,7 +81,10 @@ function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
 }
 
 /** Saklanan (güvenilmeyen) veriyi geçerli ayara çevirir. */
-export function normalizeSettings(raw: unknown): ProfileSettings {
+export function normalizeSettings(
+  raw: unknown,
+  catalog: LifeCatalog = LIFE,
+): ProfileSettings {
   const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Partial<
     Record<keyof ProfileSettings, unknown>
   >;
@@ -78,12 +93,12 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
   const topics = TOPICS.map((t) => t.id).filter((id) => wanted.includes(id));
   const { cooldownMs: cooldown, sessionMinutes: minutes } = r;
   const learn = normalizeLearn(r.learn);
+  const ready = readyTree(catalog);
+  // Hazır başlık yoksa Hayat Bilgisi modu yoktur
+  const modes: GameMode[] = ['next', 'letter', 'levels', 'learn'];
+  if (ready.length > 0) modes.push('life');
   return {
-    mode: oneOf<GameMode>(
-      r.mode,
-      ['next', 'letter', 'levels', 'learn'],
-      d.mode,
-    ),
+    mode: oneOf(r.mode, modes, d.mode),
     topics: topics.length > 0 ? topics : [...d.topics],
     order: oneOf(r.order, ['mixed', 'byTopic'], d.order),
     language: oneOf(r.language, ['tr', 'en', 'both'], d.language),
@@ -101,6 +116,7 @@ export function normalizeSettings(raw: unknown): ProfileSettings {
     wrongKeySound: oneOf(r.wrongKeySound, [true, false], d.wrongKeySound),
     pointerLock: oneOf(r.pointerLock, [true, false], d.pointerLock),
     learn,
+    life: normalizeLife(r.life, ready),
   };
 }
 
@@ -163,7 +179,8 @@ export function playlist(
  */
 export function preloadPlan(
   settings: Pick<ProfileSettings, 'topics' | 'mode' | 'language'> &
-    Partial<Pick<ProfileSettings, 'learn'>>,
+    Partial<Pick<ProfileSettings, 'learn' | 'life'>>,
+  catalog: LifeCatalog = LIFE,
 ): {
   entries: PlaylistEntry[];
   images: string[];
@@ -181,6 +198,19 @@ export function preloadPlan(
       return {
         entries: [],
         ...learnPreload(learn.topic, level, learnScript(level, { learn })),
+        languages: ['tr'],
+      };
+    }
+  }
+  if (settings.mode === 'life') {
+    const picked = {
+      learn: settings.learn ?? DEFAULT_SETTINGS.learn,
+      life: settings.life ?? DEFAULT_SETTINGS.life,
+    };
+    if (lifeHeadings(readyTree(catalog), picked.life).length > 0) {
+      return {
+        entries: [],
+        ...lifePreload(catalog, picked),
         languages: ['tr'],
       };
     }

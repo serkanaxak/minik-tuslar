@@ -134,7 +134,9 @@ export type MoveType =
   | 'clap'
   | 'wave'
   | 'march'
-  | 'sway';
+  | 'sway'
+  /** Ayıcık'ı taklit et (F10-A); yalnız Hayat Bilgisi */
+  | 'mime';
 
 /** Tuş içerikte yazılmaz: türden çıkar (`domain/learn`, D-064) */
 export interface LearnMove {

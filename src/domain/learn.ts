@@ -20,6 +20,7 @@ import type {
   MoveType,
   Question,
 } from '../content/learn';
+import type { BearFace } from '../content/life';
 import { matchesLetter } from './letter';
 import { MAX_COOLDOWN_MS } from './settings';
 import type { ProfileSettings } from './settings';
@@ -40,8 +41,13 @@ export type ScriptStep = LearnLine &
     toneId?: string;
     /** Dokunmatikte seviyeninki yerine söylenen yönerge */
     instruction?: SpokenLine;
+    /** Hayat Bilgisi sahnesinde Ayıcık'ın yüzü */
+    face?: BearFace;
   } & (
-    | { kind: 'intro' | 'outro' | 'subject' | 'name' | 'fact' | 'recap' }
+    | {
+        kind:
+          'intro' | 'outro' | 'subject' | 'name' | 'fact' | 'recap' | 'story';
+      }
     | Question
     | {
         kind: 'move';
@@ -66,6 +72,7 @@ export const MOVE_KEYS: Record<MoveType, MoveKey> = {
   wave: 'space',
   march: 'space',
   sway: 'space',
+  mime: 'space',
 };
 
 /** Ekrandaki tuş çizimi; dokunmatikte Boşluk yerine yeşil yuvarlak (D-065) */
@@ -149,7 +156,11 @@ function moveLine(line: LearnText): SpokenLine & { path: string } {
   return { ...line, path: moveClipPath(MOVES.lang, line.id) };
 }
 
-function moveStep(m: LearnMove): MoveStep {
+/** `place`: istek ve kapanış satırının ses yolu; yönergeler hep `moves/`dan */
+export function moveStep(
+  m: Pick<LearnMove, 'type' | 'request' | 'done'> & { image?: string },
+  place: (line: LearnText) => SpokenLine & { path: string } = moveLine,
+): MoveStep {
   const key = MOVE_KEYS[m.type];
   const instruction = {
     up: MOVES.instructionUp,
@@ -159,12 +170,12 @@ function moveStep(m: LearnMove): MoveStep {
   const touch =
     key === 'space' ? MOVES.instructionCircle : MOVES.instructionTouch;
   return {
-    ...moveLine(m.request),
-    image: m.image,
+    ...place(m.request),
+    ...(m.image ? { image: m.image } : {}),
     kind: 'move',
     moveType: m.type,
     key,
-    done: moveLine(m.done),
+    done: place(m.done),
     instructions: { key: moveLine(instruction), touch: moveLine(touch) },
   };
 }
@@ -259,6 +270,29 @@ const insertSecond = <T>(list: readonly T[], item: T): T[] => [
   ...list.slice(1),
 ];
 
+/** Bir bölüm: adımları ve ardından gelen hareketin yeri */
+export interface ScriptSection {
+  steps: readonly ScriptStep[];
+  /** Yer tutucu: söylenecek hareket oynarken `moves`tan sırayla seçilir */
+  move?: MoveStep;
+}
+
+/** Sıralanmış bölümleri oyun sırasına dizer; giriş bir kez. */
+export function assembleScript({
+  intro,
+  sections,
+  ...rest
+}: Omit<LearnScript, 'steps' | 'loopFrom'> & {
+  intro: ScriptStep;
+  sections: readonly ScriptSection[];
+}): LearnScript {
+  const body = sections.flatMap(({ steps, move }) => [
+    ...steps,
+    ...(move ? [move] : []),
+  ]);
+  return { steps: [intro, ...body], loopFrom: 1, ...rest };
+}
+
 /** Oyun sırası (D-034): rastgelelik yok, giriş bir kez. */
 export function learnScript(
   level: LearnLevel,
@@ -299,15 +333,14 @@ export function learnScript(
   const own = level.age === OWN_NAME.age ? letter : null;
   // Sorular ilk bölümde; ad harfi bölümü varsa (karışık değilse) onda (D-067)
   const asking = extra && at >= 0 ? 1 : 0;
-  const body = sections.flatMap((section, i): ScriptStep[] => [
-    // Yalnız tek bölümde: turda tam 2
-    ...(i === asking && own ? withOwnName(section, own, letterSound) : section),
-    // Yer tutucu: söylenecek hareket oynarken sırayla seçilir
-    ...(moves.length > 0 ? [moves[i % moves.length]!] : []),
-  ]);
-  return {
-    steps: [{ ...level.intro, kind: 'intro' }, ...body],
-    loopFrom: 1,
+  return assembleScript({
+    intro: { ...level.intro, kind: 'intro' },
+    sections: sections.map((section, i) => ({
+      // Yalnız tek bölümde: turda tam 2
+      steps:
+        i === asking && own ? withOwnName(section, own, letterSound) : section,
+      move: moves[i % moves.length],
+    })),
     onEnd,
     outro: { ...level.outro, kind: 'outro' },
     noAnswer: level.noAnswer,
@@ -320,7 +353,7 @@ export function learnScript(
       letterTouch: level.instructionLetterTouch,
     },
     moves,
-  };
+  });
 }
 
 export interface LearnState {
@@ -701,25 +734,21 @@ function ownLettersPool(
 }
 
 /**
- * Önyükleme: oynama sırasıyla görseller ve sesler (yinelenmez). `pool` yalnız
- * istenir, gereken çalınırken çözülür. `script` harfsiz kurulmalı: liste ada
- * göre değişmez.
+ * Verilen adımların oynama sırasıyla görselleri ve sesleri (yinelenebilir).
+ * `clipPath` satırın, `natural` doğal sesin yolunu verir.
  */
-export function learnPreload(
-  topic: LearnTopicId,
-  level: LearnLevel,
+export function stepAssets(
+  steps: readonly ScriptStep[],
   script: LearnScript,
-): { images: string[]; audio: string[]; pool: string[] } {
+  clipPath: (line: SpokenLine) => string,
+  natural: (step: ScriptStep) => string | null = () => null,
+): { images: string[]; audio: string[] } {
   const images: string[] = [];
   const audio: string[] = [];
-  const clip = (line: LearnText) =>
-    audio.push(lineClipPath(topic, level, line, script.letterSound));
+  const clip = (line: LearnText) => audio.push(clipPath(line));
   const playMove = (move: MoveStep) => {
-    images.push(
-      move.image!,
-      moveImage(move.key, false),
-      moveImage(move.key, true),
-    );
+    if (move.image) images.push(move.image);
+    images.push(moveImage(move.key, false), moveImage(move.key, true));
     const { key, touch } = move.instructions;
     audio.push(move.path!, key.path!, touch.path!, move.done.path!);
   };
@@ -731,8 +760,8 @@ export function learnPreload(
     if (step.image) images.push(step.image);
     images.push(...(step.group ?? []));
     clip(step);
-    const natural = stepSound(topic, step);
-    if (natural) audio.push(natural);
+    const sound = natural(step);
+    if (sound) audio.push(sound);
     if (step.kind !== 'question') return;
     // Dokunmatikte klavye soruları şekille sorulur (D-037)
     for (const touch of [false, true]) {
@@ -747,10 +776,31 @@ export function learnPreload(
     if (!noAnswerDone) clip(script.noAnswer);
     noAnswerDone = true;
   };
-  script.steps.forEach(play);
-  // Başa sarınca sıra ilerler: konunun bütün hareketleri gelebilir
-  if (script.onEnd === 'next') script.moves.forEach(playMove);
-  if (script.onEnd === 'stop') play(script.outro);
+  steps.forEach(play);
+  return { images, audio };
+}
+
+/**
+ * Önyükleme: oynama sırasıyla görseller ve sesler (yinelenmez). `pool` yalnız
+ * istenir, gereken çalınırken çözülür. `script` harfsiz kurulmalı: liste ada
+ * göre değişmez.
+ */
+export function learnPreload(
+  topic: LearnTopicId,
+  level: LearnLevel,
+  script: LearnScript,
+): { images: string[]; audio: string[]; pool: string[] } {
+  const { images, audio } = stepAssets(
+    [
+      ...script.steps,
+      // Başa sarınca sıra ilerler: konunun bütün hareketleri gelebilir
+      ...(script.onEnd === 'next' ? script.moves : []),
+      ...(script.onEnd === 'stop' ? [script.outro] : []),
+    ],
+    script,
+    (line) => lineClipPath(topic, level, line, script.letterSound),
+    (step) => stepSound(topic, step),
+  );
   const unique = (list: string[]) => [...new Set(list)];
   const extra = ownLettersPool(level, script);
   // Ad harfi bölümlerinin ortak sesleri (hareket yönergesi) ana listede

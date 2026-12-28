@@ -29,7 +29,7 @@ Planlama skill'inin (D-077) başlangıç listesi. Buradaki başlıklar öneridir
 ## İçerik kuralları
 1. Alışkanlığı Ayıcık yapar, çocuk izler ve taklit eder. "Yapmalısın", "yapmazsan…" ve "bitir" denmez.
 2. "Hayır" cevabı da sıcak karşılanır ("Olsun, sonra yine bakarız"). Yemek ödül ya da ceza olmaz.
-3. Yerken gösterilmez: bütün üzüm, kuruyemiş, patlamış mısır, sert şeker, çiğ havuç gibi sert parçalar. Yemek yerken Ayıcık oturur; lokma küçük ve yumuşaktır.
+3. Yerken gösterilmez: bütün üzüm, kuruyemiş, patlamış mısır, sert şeker, bütün kiraz ve zeytin, çiğ havuç gibi sert parçalar. Yemek yerken Ayıcık oturur; lokma küçük ve yumuşaktır.
 4. Uyku bölümleri korku (karanlık, yalnızlık) üzerinden anlatmaz; sesi ve temposu öbür bölümlerden hızlı olmaz.
 5. Sağlık iddiası yoktur ("bunu yersen hasta olmazsın" gibi).
 

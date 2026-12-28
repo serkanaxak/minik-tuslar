@@ -637,11 +637,11 @@
       "id": "F10-A",
       "phase": "F10",
       "title": "Hayat Bilgisi ağacı: 3 basamaklı içerik modeli, hikâye adımları ve seçim kuralları",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [],
       "risk": "high",
-      "pr": null,
+      "pr": 76,
       "note": "D-076, D-078, D-079. Plan docs/plans/F10/F10-A.md. Önce testler. Öğrenme motoru yeniden kullanılır. Bölüm dosyası olan başlık hazırdır; ayrı bayrak yok. 0 Gemini çağrısı.",
       "touches": [
         "content/life/",
