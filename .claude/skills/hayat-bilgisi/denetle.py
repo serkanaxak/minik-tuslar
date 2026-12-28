@@ -5,6 +5,7 @@ Kullanım: python3 -I .claude/skills/hayat-bilgisi/denetle.py <tablo.md>
 """
 import json
 import re
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -76,6 +77,7 @@ def main():
         fail("ilk satır '# <iş>-<başlık id>: …' olmalı")
     target = ROOT / "content/life" / f"{heading[1]}.json"
     # Bölüm dosyası başlığı hazır yapar: var olana dokunma, geçiciyi hep sil
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
     try:
         with target.open("x", encoding="utf-8") as f:
             json.dump(chapter, f, ensure_ascii=False)
