@@ -13,42 +13,12 @@
 - D-035/D-036/D-037 adla hitap, evet/hayır sorusu, ad yer tutucusu (çocuğun adı repoya, commit/PR metnine, içeriğe girmez), cevap yolu.
 - D-038 anlatım tonu. D-039 cümle ≤ 6 sn, özet ≤ 10,5 sn, dosya ≤ 60/90 KB (toplam: D-045; sayma cümlesi: D-046).
 - D-040 kurulumsuz başlat ekranı. D-041 serbest modda adla hitap. D-042 hazır ad paketi ve diğer konular (F7’de yapıldı).
-
-### D-043 — Hazır ad paketinin gizlilik biçimi (2026-12-17)
-**Karar:** Ad listesi ve dizin (id → bayt aralığı, boyut, özet) uygulama paketinde; eşleşme cihazda. Paket tek sabit dosya (`assets/names/tr/names.bin`), yalnız ebeveyn "hazır sesi kullan" deyince tek istekle, Range olmadan bütünüyle indirilir; adres ve başlıklar addan bağımsız. Seçilen ses `recordings` `learn.name`'e yazılır, paket saklanmaz; service worker önbelleğine girmez.
-**Gerekçe:** D-042 "seçilen ad cihazdan çıkmaz": sunucu hangi adın seçildiğini istekten çıkaramaz; herkese 1-2 MB önbellek yükü bindirilmez.
-
-### D-044 — Öğrenme içerik modelinin genellenmesi (2026-12-17)
-**Karar:** Alt konunun ilk adımı `kind: "subject"` (renkteki `color` yerine; adım id'leri ve ses yolları değişmez). Adımda isteğe bağlı `count` (görsel o kadar tekrar, sayılar) ve doğal ses işareti; alt konuda isteğe bağlı `label` (öğe olmayan grup alt konusu için). D-032'nin "alt konu id = öğe id'si" kuralı grup alt konularında `label` ile gevşer. Kurallar (D-034, D-036) konudan bağımsız kalır.
-**Gerekçe:** Hayvan/taşıt grupları ve sayılar renk modeline sığmıyor; yeni konu yalnız içerik eklesin. Doğal ses ve `label` S6/S1 cevabına bağlı; "hayır" gelirse kaldırılır.
-
-### D-045 — F7 cevapları (2026-12-17)
-**Karar (Serkan):** Hayvan ve taşıtta alt konu = grup, her grupta ≥ 5 örnek (`label`, D-044). Sayılar 1–5. Öğrenme sesleri konu başına hepsi önbellekte; boyut sınırı içeriği kısıtlamaz: test sınırı konu başına (başlangıç 4 MB), gerekirse yükseltilir, içerik kısaltılmaz. Gemini: F7-D 240, ad paketi 230 çağrı. Ad listesi ~100 kız + 100 erkek taslak, Serkan onaylar. Öğrenmede doğal ses bilgi satırından sonra çalar. `docs/plans/F7/ornek.md` tonu onaylandı.
-**Gerekçe:** Serkan: "önemli olan içerik". D-039'daki öğrenme toplamı 4 MB sınırının yerine konu başına sınır.
-
-### D-046 — Sayma cümlelerinin ses sınırı (2026-12-18)
-**Karar (Serkan):** Yalnız sayılar konusundaki sayma cümlelerinde süre ≤ 11 sn, dosya ≤ 90 KB. Üretilen sesler olduğu gibi kalır. Diğer satırlarda ve konularda D-039 sınırları geçerli. `one-recap.mp3` (11,25 sn) için süre ≤ 11,5 sn kabul.
-**Gerekçe:** Tek tek sayılan cümleler onaylanan tonda doğal olarak uzun; metin kısaltılmaz, yeniden üretilmez.
-
-### D-047 — F7 deneme geri bildirimi (2026-12-20)
-**Karar (Serkan):** Karışık öğrenmede alt konu adı söylenmez (D-034'teki "alt konu adımı ilk örneğinden önce" kuralının yerine). Grup tanıtımında gruptaki öğeler bir arada görünür. Masaüstünde imleç kilidi ayarı vardır, varsayılan açık.
-**Gerekçe:** Karışıkta grup adı kafa karıştırıyor; tek örnek görseli o öğe anlatılacakmış gibi duruyor; imleç oyundan çıkıyor.
+- F7 (tam metin: docs/archive/decisions-F8.md): D-043 ad paketi tek dosya, bütünüyle iner; seçilen ad cihazdan çıkmaz. D-044 içerik modeli (`subject`, `count`, `label`). D-045 grup başına ≥ 5 örnek, boyut sınırı konu başına. D-046 sayma cümlesi ≤ 11 sn, ≤ 90 KB.
+- D-047 karışıkta alt konu adı söylenmez, grup öğeleri bir arada, imleç kilidi varsayılan açık. D-049/D-050 büyük imleç yalnız masaüstünde şekil sorusunda, yaşa göre. D-051 iş araçları özgün çizim, "Tüm hakları saklıdır".
 
 ### D-048 — F8 kapsamı; ad talebi ertelendi (2026-12-20)
 **Karar (Serkan):** Cevabın nasıl verileceği anlatılır. 2 yaşta sol yarıdaki herhangi bir tuş evet, sağ yarıdaki hayır de bir cevap yoludur; üçgen gibi temel şekiller eklenir, ağırlık klavye tuşlarındadır. 3 yaşta harf sorular ve ayrı harf öğrenme konusu. Hareket adımları isteğe bağlıdır, yapılmasa da akış sürer (D-036'daki "kendiliğinden ilerleme yok" hareket adımlarında geçmez). Listede olmayan ad için talep toplama, yönetim ekranı ve ücret şimdilik yapılmaz.
 **Gerekçe:** Serkan'ın deneme geri bildirimi. Ad talebi veri göndermeyi gerektirir (kural 2); sonra ayrıca ele alınır.
-
-### D-049 — Büyük imleç, büyük şekiller, iş araçları (2026-12-20)
-**Karar (Serkan):** Seçim ekranında fare imleci yaşa göre büyür (2 yaş 10×, 3 yaş 6×, 4+ 3×), cevap şekilleri büyütülür. Taşıtlara kepçe, vinç, beton mikseri, forklift, çöp arabası eklenir. Sıra: F7-J → F7-K → F7-L.
-**Gerekçe:** Çocuk kolay seçebilsin ve fare kullanmayı öğrensin.
-
-### D-050 — Büyük imlecin kapsamı (planlayıcı varsayımı, 2026-12-20)
-**Karar:** Büyük imleç yalnız öğrenmedeki şekil sorusunda, masaüstünde fareyle çizilir; tuş sorusu klavyede kalır (D-037). Seçen yalnız okun ucudur. Ebeveyn ayarı yok; kat öğrenme yaşından gelir. Cevap şekilleri her cihazda ~2 kat.
-**Gerekçe:** D-049'u koda oturtur; tek cevap yolu kuralı korunur, fare ucu öğrenilir. Serkan F7-S1'de görüp değiştirebilir.
-
-### D-051 — Taşıt görselleri özgün çizim (2026-12-20)
-**Karar (Serkan):** Fluent ve OpenMoji'de olmayan iş araçları (kepçe, vinç, beton mikseri, forklift, çöp arabası) için görseller özgün çizilir; Openclipart ya da başka kaynaktan indirme, kopya veya iz yok. Bu çizimler "Tüm hakları saklıdır" (D-018 görsellere de uzanır).
-**Gerekçe:** Uygun lisanslı hazır görsel yok; tarz tutarlı kalır, lisans riski olmaz.
 
 ### D-052 — Cevap yollarının biçimi (planlayıcı varsayımı, 2026-12-22)
 **Karar:** Klavye yarısı fiziksel yerle ayrılır (sol: 5/T/G/B ve solu; sağ: 6/Y/H/N ve sağı, oklar, Enter, sayı takımı); Boşluk ve Esc ikisi de değil. ControlLeft hiçbir yarıda değildir ve açık soruda/harekette basış sayılmaz (Windows'ta AltGr önce ControlLeft yollar). Yönerge söylenirken söz edilen hedef bir kez yavaşça belirginleşir; cevap yine ses bitince alınır (D-036). Yeşil hep evet, mavi hep hayır. 2 yaş soru dağılımı alt konu sırasıyla: yarılar, şekil, Boşluk/Enter, yarılar, üçgen, Boşluk/Enter. Dokunmatikte hep şekil (D-037).
