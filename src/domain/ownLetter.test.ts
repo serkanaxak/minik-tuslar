@@ -207,8 +207,8 @@ describe('önyükleme harfi ele vermez (D-068)', () => {
   it('oynanacak her ses ve görsel, addan bağımsız listede', () => {
     for (const settings of settingsCases) {
       const plan = learnPreload('letters', level, learnScript(level, settings));
-      const audio = new Set([...plan.audio, ...plan.pool]);
-      const images = new Set(plan.images);
+      const audio = new Set<string | undefined>([...plan.audio, ...plan.pool]);
+      const images = new Set<string | undefined>(plan.images);
       expect(plan.pool.filter((p) => plan.audio.includes(p))).toEqual([]);
       expect(new Set(plan.pool).size).toBe(plan.pool.length);
       for (const [letter] of letters) {
@@ -219,24 +219,27 @@ describe('önyükleme harfi ele vermez (D-068)', () => {
           settings.learn.onEnd === 'next'
             ? script.moves
             : script.moves.slice(0, count);
+        // Yol başına expect yük altında 5 sn sınırına dayanıyordu
+        const missing: (string | undefined)[] = [];
         for (const move of moves) {
           const { key, touch } = move.instructions;
-          expect(images).toContain(move.image);
+          if (!images.has(move.image)) missing.push(move.image);
           for (const l of [move, key, touch, move.done]) {
-            expect(audio, l.path).toContain(l.path);
+            if (!audio.has(l.path)) missing.push(l.path);
           }
         }
         for (const step of [...script.steps, script.outro]) {
           if (step.kind === 'move') continue;
-          if (step.image) expect(images, step.image).toContain(step.image);
+          if (step.image && !images.has(step.image)) missing.push(step.image);
           const path =
             step.path ??
             lineClipPath('letters', level, step, settings.learn.letterSound);
           // Kapanış yalnız "bitsin"de çalar
           if (step.kind !== 'outro' || settings.learn.onEnd === 'stop') {
-            expect(audio, path).toContain(path);
+            if (!audio.has(path)) missing.push(path);
           }
         }
+        expect(missing, letter).toEqual([]);
       }
     }
   });
