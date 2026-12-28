@@ -13,7 +13,7 @@
 7. F8-S1: Serkan cihazda denedi (tamam, 2026-12-26).
 
 ## Sıra
-F8-A → F8-D → F8-B → F8-E → F8-C → F8-G → F8-S1 (hepsi bitti) → **F8-F → F8-H → F8-J → F8-K**. Son dört iş aynı içerik dosyalarına dokunur, paralel yürümez (D-069).
+F8-A → F8-D → F8-B → F8-E → F8-C → F8-G → F8-S1 → F8-F → F8-H → F8-J → F8-K (hepsi bitti). Son dört iş aynı içerik dosyalarına dokunur, paralel yürümez (D-069).
 
 ## İşler
 | id | başlık | touches | sözleşmeler | risk |

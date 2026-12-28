@@ -59,7 +59,7 @@
     {
       "id": "F8",
       "title": "Öğrenme: cevap yolları, 3 yaş harfler, hareketler",
-      "status": "todo",
+      "status": "done",
       "goal": "Çocuk soruyu nasıl cevaplayacağını duyar ve görür; 3 yaşta harf soruları ve ilk harfler; isteğe bağlı hareket adımları",
       "exit": [
         "her soru yolu anlatılıyor (şekil, üçgen, tuş, sol/sağ)",
