@@ -11,7 +11,6 @@
 
 ## Bekleyen Serkan işleri
 - F3-S1: bölüm modunu Mac ve telefonda çocukla denemek (docs/plans/F3/F3-S1.md); "pıt" sesini dinlemek (varsayılan kapalı).
-- F10: Gemini sınırı onayı (öneri: bölüm başına 22, ilk parti 90 çağrı); F10-D'den önce gerekir.
 
 ## Engeller
 - Yok.

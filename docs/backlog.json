@@ -721,7 +721,7 @@
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-076, D-078. Plan docs/plans/F10/F10-D.md. Metinler F10-S2'de onaylanır. 61-73 Gemini çağrısı; önerilen sınır bölüm başına 22, toplam 90, SERKAN ONAYI BEKLİYOR. Önce Çiğnemek bölümü ve Uyku'dan 2 satır dinletilir.",
+      "note": "D-076, D-078. Plan docs/plans/F10/F10-D.md. Metinler F10-S2'de onaylanır. 61-73 Gemini çağrısı; onaylı sınır bölüm başına 22, toplam 90 (D-079). Önce Çiğnemek bölümü ve Uyku'dan 2 satır dinletilir.",
       "touches": [
         "content/life/",
         "public/assets/img/life/",

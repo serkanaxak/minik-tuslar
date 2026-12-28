@@ -42,7 +42,7 @@ F10-S2 sonradan eklendi: skill Serkan'a soru sorar, bunu alt ajan yapamaz. Ayrı
 | Rehber (`companion`) | bölüm modunda seçilir | burada etkisiz: kahraman hep Ayıcık |
 | Adla hitap | `{ad}` yer tutucusu (D-036) | aynı |
 
-## Oynama kuralı (D-079, varsayım)
+## Oynama kuralı (D-079, Serkan onayladı)
 Seçim yoksa ağaçtaki bütün hazır başlıklar sırayla. Ana konu, alt dal ya da başlık seçilirse yalnız onun altındakiler oynanır; "sıradaki" bunların içinde başa sarar, "oyun bitsin" bir kez oynayıp bitirir. Uyku seçen ebeveyne akşam oyun bölümü gelmez.
 
 ## Riskler
@@ -51,5 +51,5 @@ Seçim yoksa ağaçtaki bütün hazır başlıklar sırayla. Ana konu, alt dal y
 - Oyuncak ayının ağzı ve göz kapağı yok; çiğneme ve uyku anlaşılmayabilir. Çözümü F10-C taslağında seçilir.
 - F10-D'ye dek yayında mod görünmez; ekranın uçtan uca testi bu yüzden F10-D'dedir.
 
-## Serkan'a soru (F10-D'den önce cevap ister, F10-A'yı durdurmaz)
-Gemini sınırı: bölüm başına en çok 22 çağrı, ilk parti toplam 90 (öneri). Ayrıntı F10-D.md.
+## Onaylı sınır (Serkan, 2026-12-29)
+Gemini: bölüm başına en çok 22 çağrı, ortak giriş 2, ilk parti toplam 90. Ayrıntı F10-D.md.
