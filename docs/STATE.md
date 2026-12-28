@@ -4,6 +4,12 @@
 ## Şimdi
 - F7 kapandı: Serkan 2026-12-21'de Mac ve telefonda denedi (F7-S1) ve fazı kapattı.
 - F7 çıktısı: hayvan/taşıt/sayı öğrenmesi, hazır ad paketi, 39 hayvan, 17 taşıt, büyük imleç ve şekiller, imleç kilidi (#34-#51).
+- F3 (bölüm modu) F8'in yanında başladı: plan docs/plans/F3/, D-070..D-073. Sıra F3-A → B → D → C → S1; ses kaydı gerekmez.
+- F3-A bitti: bölüm motoru (`src/domain/levels.ts`) ve B1-B5 (`src/content/levels.ts`).
+- F3-B bitti: bölüm ekranı (klavye çizimi, daireler, rehber, kutlama). Serkan görünümü onayladı (2026-12-27): rehber büyütüldü, B4 daireleri dar telefonda iki sıra.
+- F3-D bitti: ilerleme kaydı ve sürdürme, "Baştan başla", altı rehber, isteğe bağlı "pıt" (varsayılan kapalı; kodla üretilir, Serkan henüz dinlemedi).
+- F3-C bitti: ebeveynin özel bölümleri (ekle, düzenle, sil; en çok 4 tuş). Varsa yalnız onlar oynanır (D-074). Serkan ekranı onayladı (2026-12-27).
+- F3-E bitti (#70): gülen tuş logosu (sekme ve ana ekran simgeleri, başlat ekranında üstte logo; 360 px'ten alçak ekranda gizli), D-075; lisans "Tüm hakları saklıdır". Sıradaki F3-S1.
 - F8 sürüyor (plan: docs/plans/F8/, D-048..D-069). Bitenler: F8-A, D, B, E, C, G ve cihaz denemesi F8-S1 (Serkan 2026-12-26: "tamam").
 - F8-G birleşti (#60): her bölümün kendi hareketi var; 60 yeni kaydın 30'unu Serkan dinleyip onayladı, öbür 30'u ona gönderilmedi.
 - F8-F birleşti (#62): ad harfi bölümü düzeneği + C, Ç, D, F. Serkan C'nin 18 ve Ç, D, F'nin 54 kaydını onayladı (2026-12-26).
@@ -14,7 +20,7 @@
 - Üretim adresi: https://minik-tuslar.pages.dev
 
 ## Bekleyen Serkan işleri
-- Yok.
+- F3-S1: bölüm modunu Mac ve telefonda çocukla denemek (docs/plans/F3/F3-S1.md); "pıt" sesini dinlemek.
 
 ## Engeller
 - Yok.

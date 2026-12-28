@@ -3,6 +3,7 @@ import { tr } from '../i18n/tr';
 /**
  * Başlat ekranı (D-040): oynat dairesi + "Oyuna başla" tek düğme (≥ 96 px);
  * altında ebeveyn için Ayarlar ve Nasıl oynanır. Çocuk yazı okumadan oynatabilir.
+ * En üstte küçük logo (D-075); çok alçak ekranda gizlenir.
  */
 export function StartScreen({
   onStart,
@@ -15,6 +16,15 @@ export function StartScreen({
 }) {
   return (
     <div className="start" data-testid="start-screen">
+      <img
+        className="start-logo"
+        data-testid="start-logo"
+        src="/icons/logo.svg"
+        alt={tr.appName}
+        width="1440"
+        height="262"
+        draggable={false}
+      />
       <div className="start-main">
         <button
           type="button"

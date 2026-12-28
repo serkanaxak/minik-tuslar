@@ -7,9 +7,18 @@ export function fakeStore() {
     async get(name, key) {
       return data.get(`${name}/${String(key)}`);
     },
+    async getAll(name) {
+      return [...data]
+        .filter(([k]) => k.startsWith(`${name}/`))
+        .sort(([a], [b]) => (a < b ? -1 : 1))
+        .map(([, v]) => v);
+    },
     async put(name, value, key) {
-      const v = value as { id?: string; itemId?: string; lang?: string };
-      const k = key ?? v.id ?? `${v.itemId},${v.lang}`;
+      const v = value as Record<string, string | undefined>;
+      const k =
+        key ??
+        v.id ??
+        (v.itemId ? `${v.itemId},${v.lang}` : `${v.profileId},${v.levelId}`);
       data.set(`${name}/${k}`, value);
     },
     async delete(name, key) {

@@ -45,6 +45,32 @@
   outline-offset: 3px;
 }
 
+/* Rehber: küçük resim + ad, dar ekranda üç sütun. */
+.guide-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr));
+  gap: 4px 12px;
+}
+
+.guide-choices input[type='radio'],
+.guide-choices img {
+  flex: none;
+}
+
+.guide-choices img {
+  width: 40px;
+  height: 40px;
+}
+
+.restart-status {
+  width: 100%;
+  margin: 0;
+}
+
+.restart-status:empty {
+  height: 0;
+}
+
 .choices-hint {
   width: 100%;
   margin: 0 0 4px;
@@ -135,4 +161,157 @@
 
 .howto li + li {
   margin-top: 8px;
+}
+
+/* Özel bölümler (F3-C) */
+.custom-levels > p {
+  width: 100%;
+  margin: 0 0 4px;
+}
+
+.level-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-list li {
+  padding: 8px 0;
+  border-top: 1px solid #c9c0b5;
+}
+
+.level-list p {
+  margin: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.level-name {
+  font-weight: 600;
+}
+
+.level-summary {
+  font-size: 0.9rem;
+  color: #595959;
+}
+
+.level-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Panelin büyük düğmeleri liste içinde küçülür (en az 44 px). */
+.custom-levels .btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 1rem;
+}
+
+.level-confirm p {
+  width: 100%;
+}
+
+.level-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.level-form h2 {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+}
+
+.field-error {
+  width: 100%;
+  margin: 0;
+  color: #a1260d;
+  font-weight: 600;
+}
+
+.level-form [aria-invalid='true']:is([type='text'], [type='number']) {
+  border: 2px solid #a1260d;
+}
+
+.goal-field input {
+  width: 5em;
+}
+
+.key-picker .key-count {
+  width: 100%;
+  margin: 0;
+}
+
+.key-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+/* Seçim kutusu tuşun kendisi: kutu görünmez, bütün tuş tıklanır. */
+.choices .key-chip {
+  position: relative;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.choices .key-chip input {
+  position: absolute;
+  inset: 0;
+  /* Yazının üstünde: basış hep kutuya gider. */
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.key-chip > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.key-chip svg.face {
+  width: 24px;
+  height: 24px;
+}
+
+.key-chip input:checked + span {
+  border: 3px solid #1d4e89;
+  background: #1d4e89;
+  color: #fff;
+}
+
+.key-chip input:focus-visible + span {
+  outline: 3px solid #1d4e89;
+  outline-offset: 2px;
+}
+
+.choices .key-chip:has(input:disabled) {
+  cursor: default;
+}
+
+.key-chip input:disabled + span {
+  border-style: dashed;
+  color: #767676;
+  background: transparent;
 }

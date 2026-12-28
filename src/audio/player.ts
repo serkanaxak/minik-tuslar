@@ -3,6 +3,7 @@ import { scheduleSequence, soundPlan } from '../domain/sequence';
 import type { PlaylistEntry, Language } from '../domain/settings';
 import { setAudioSession } from './microphone';
 import { LOCAL_PREFIX, NAME_CLIP, prepareNameSamples } from './nameClip';
+import { PIT_GAP_MS, PIT_RATE, pitSamples } from './pit';
 import type { AudioPort } from './port';
 
 /** Ana kazanç tavanı (D-015): hiçbir ses bundan yüksek çalmaz. */
@@ -84,6 +85,12 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
   let master: GainLike | null = null;
   let current: SourceLike[] = [];
   let playToken = 0;
+  /** Sesi henüz yüklenen dizi: başlamak üzere. */
+  let loading = false;
+  let pit: SourceLike | null = null;
+  let pitBuffer: BufferLike | null = null;
+  /** Ses saatinde sıradaki "pıt"ın en erken anı (sn). */
+  let pitFree = 0;
   const buffers = new Map<string, BufferLike>();
 
   function ensure(): AudioContextLike | null {
@@ -168,7 +175,8 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
 
   function stop() {
     playToken++;
-    for (const src of current) {
+    loading = false;
+    for (const src of pit ? [...current, pit] : current) {
       try {
         src.stop();
       } catch {
@@ -176,6 +184,28 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
       }
     }
     current = [];
+    pit = null;
+  }
+
+  function playWrong() {
+    if (loading || current.length > 0) return;
+    try {
+      const c = ensure();
+      if (!c || !master || c.currentTime < pitFree) return;
+      void c.resume().catch(() => {});
+      if (!pitBuffer) {
+        const samples = pitSamples(PIT_RATE);
+        pitBuffer = c.createBuffer(1, samples.length, PIT_RATE);
+        pitBuffer.getChannelData(0).set(samples);
+      }
+      pit = c.createBufferSource();
+      pit.buffer = pitBuffer;
+      pit.connect(master);
+      pit.start();
+      pitFree = c.currentTime + PIT_GAP_MS / 1000;
+    } catch {
+      /* ses hatası oyunu bozmaz */
+    }
   }
 
   /** Parçaları ses saatine dizer; aralar domain kuralından gelir. */
@@ -210,9 +240,11 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
       const c = ensure();
       if (!c) return null;
       void c.resume().catch(() => {});
+      loading = true;
       const loaded = await Promise.all(paths.map(load));
       // Daha yeni bir basış olduysa eski yükleme çalınmaz.
       if (token !== playToken || !master) return null;
+      loading = false;
       return startSequence(c, master, loaded);
     } catch {
       /* ses hatası görseli bozmaz */
@@ -288,6 +320,7 @@ export function createPlayer(deps: PlayerDeps): AudioPort & {
     },
     playClips,
     stop,
+    playWrong,
     setClip,
     clipMs(path: string) {
       const buf = buffers.get(path);

@@ -17,8 +17,9 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 2. **Serbest mod, "harfe göre":** Basılan harf o harfle başlayan bir öğeyi getirir (İ → İnek). Rakam tuşları sayılar konusunu tetikler. Karşılığı olmayan tuş "sıradaki" gibi davranır.
 3. **Bölüm modu:** Her bölümde yalnızca birkaç tuş aktiftir. Ekranın altında sade bir klavye çizimi vardır ve aktif tuş orada yumuşakça parlar. Mobilde aktif alanlar büyük dokunma daireleri olur. Bölümü geçince sıradaki açılır.
    - Hazır müfredat (varsayılan): B1 Boşluk → B2 Boşluk+Enter → B3 ok tuşları (karakter sağa sola yürür) → B4 rakamlar 1-3 → B5 öğenin baş harfi. Bölümler seçili konuyla iç içedir.
-   - Ebeveynin kurduğu özel bölüm: aktif tuşları ve geçmek için gereken doğru basış sayısını o seçer.
-   - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar. İsteğe bağlı nötr "pıt" sesi açılabilir.
+   - Ebeveynin kurduğu özel bölüm: ad, konu, aktif tuşlar (en çok 4) ve geçmek için gereken doğru basış sayısını (1-20) o seçer. En az bir özel bölüm varsa yalnız onlar oynanır, hazır beş bölüm atlanır (D-074).
+   - Aynı anda yalnız parlayan tek tuş geçerlidir. Oyun kaldığı bölümden sürer; ayarlardan baştan başlatılır (D-072).
+   - Yanlış tuş: olumsuz geri bildirim yoktur, rehber karakter doğru tuşa bakar; 5 yanlıştan sonra öğe yine gelir ama sayılmaz (D-072). Rehber varsayılan ayıdır, ebeveyn hazır görsellerden seçebilir (D-073). İsteğe bağlı nötr "pıt" sesi açılabilir.
    - Bölüm sonu: sakin bir kutlama (karakter alkışlar, tek yıldız), yanıp sönme yok.
 4. **Öğrenme modu (D-031):** Anlatıcı ses seçilen konuyu tuşa basıldıkça, her basışta bir adım anlatır. Alt konu (örn. renk → sarı, ya da karışık) ve yaş seviyesi ayarlardan seçilir; seçilmeden de varsayılanlarla oynanır.
    - Karışık sırada alt konu adı söylenmez; grup tanıtımında gruptaki öğeler bir arada görünür (D-047). Masaüstünde imleç kilidi ayarı varsayılan açıktır.
@@ -56,7 +57,7 @@ Minik Tuşlar sakin, yaşa uygun ve seçilen konuya göre kelime öğreten bir t
 - Varsayılan "favori renk + karakter" seçimidir. İsteğe bağlı cinsiyet seçeneği yalnızca hitabı ve karakteri etkiler ya da (ayrı bir seçenekle) konu önerilerini değiştirir.
 
 ### İlk açılış ve ayarlar
-- Kurulum sihirbazı yoktur (D-040). Başlat ekranı tek ve kaydırmasızdır: üstte büyük yuvarlak oynat düğmesi ve "Oyuna başla", altında "Ayarlar" ve "Nasıl oynanır".
+- Kurulum sihirbazı yoktur (D-040). Başlat ekranı tek ve kaydırmasızdır: en üstte tek satır küçük logo (gülen tuş ve "Minik Tuşlar", D-075), altında büyük yuvarlak oynat düğmesi ve "Oyuna başla", altında "Ayarlar" ve "Nasıl oynanır".
 - İlk "Oyuna başla"da "Nasıl oynanır" kendiliğinden açılır ("Atla" ile geçilir); sonraki açılışlarda oyun doğrudan başlar.
 - Ayarlar tek sayfadır; mod en üsttedir ve öğrenme modu ek seçim istemeden makul varsayılanlarla oynanır. İlk oyundan önce ayarlar kilitsiz açılır, sonra kilit sorusunun arkasındadır; eski kurulumu tamamlamış cihazda hep kilitlidir.
 - Birden çok konu seçilirse varsayılan olarak karışık sırayla gelir; ayardan konu konu seçilebilir.

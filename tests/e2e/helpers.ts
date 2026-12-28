@@ -8,7 +8,7 @@ export async function start(page: Page) {
 }
 
 /** IndexedDB kaydı (yazma eşzamansız: yenilemeden önce `expect.poll` ile beklenir). */
-function stored(page: Page, store: string, key: string) {
+function stored(page: Page, store: string, key: string | string[]) {
   return page.evaluate(
     ([store, key]) =>
       new Promise<unknown>((resolve, reject) => {
@@ -34,10 +34,46 @@ export async function storedSettings(page: Page) {
   return (profile as { settings?: unknown } | undefined)?.settings;
 }
 
+/** Cihazdaki profilin rehberi. */
+export async function storedCompanion(page: Page) {
+  const profile = await stored(page, 'profiles', 'default');
+  return (profile as { companion?: string } | undefined)?.companion;
+}
+
+/** Bölüm geçildi olarak saklandı mı. */
+export async function storedPassed(page: Page, levelId: string) {
+  return (await stored(page, 'progress', ['default', levelId])) !== undefined;
+}
+
 /** Cihazdaki `app.howToSeen`. */
 export async function storedHowToSeen(page: Page) {
   const app = await stored(page, 'app', 'app');
   return (app as { howToSeen?: boolean } | undefined)?.howToSeen === true;
+}
+
+/** Cihazdaki özel bölümler. */
+export async function storedCustomLevels(page: Page) {
+  return page.evaluate(
+    () =>
+      new Promise<{ id: string; name: string; keys: string[] }[]>(
+        (resolve, reject) => {
+          const open = indexedDB.open('minik-tuslar');
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result;
+            const get = db
+              .transaction('customLevels')
+              .objectStore('customLevels')
+              .getAll();
+            get.onerror = () => reject(get.error);
+            get.onsuccess = () => {
+              db.close();
+              resolve(get.result);
+            };
+          };
+        },
+      ),
+  );
 }
 
 export type Choice = [role: 'checkbox' | 'radio', name: string];

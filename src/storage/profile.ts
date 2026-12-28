@@ -7,13 +7,15 @@ export type StoreName =
 export interface KeyValueStore {
   /** Dizi anahtar: bileşik anahtarlı depolar (`recordings`). */
   get(store: StoreName, key: string | string[]): Promise<unknown>;
+  /** Depodaki bütün kayıtlar, anahtar sırasıyla. */
+  getAll(store: StoreName): Promise<unknown[]>;
   /** `key` yalnız anahtarı kayıt dışında olan `app` deposunda verilir. */
   put(store: StoreName, value: unknown, key?: string): Promise<void>;
   delete(store: StoreName, key: string | string[]): Promise<void>;
 }
 
 /** F4'e kadar tek profil. */
-const PROFILE_ID = 'default';
+export const PROFILE_ID = 'default';
 
 function defaultProfile(now: number) {
   return {
@@ -97,6 +99,21 @@ export function saveSettings(
   now: number,
 ): Promise<void> {
   return patchProfile(store, { settings }, now);
+}
+
+/** Rehber kimliği (D-073); geçerliliği `guideById` belirler. */
+export async function loadCompanion(store: KeyValueStore): Promise<string> {
+  const profile = (await store.get('profiles', PROFILE_ID)) as
+    { companion?: unknown } | undefined;
+  return typeof profile?.companion === 'string' ? profile.companion : '';
+}
+
+export function saveCompanion(
+  store: KeyValueStore,
+  companion: string,
+  now: number,
+): Promise<void> {
+  return patchProfile(store, { companion }, now);
 }
 
 type NameListener = (name: string) => void;

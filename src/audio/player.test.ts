@@ -8,6 +8,7 @@ import {
   createPlayer,
   wordAudioPath,
 } from './player';
+import { PIT_GAP_MS, PIT_MS, PIT_PEAK, PIT_RATE, pitSamples } from './pit';
 import type { AudioContextLike } from './player';
 
 const buffer = (samples: Float32Array, sampleRate: number) => ({
@@ -405,5 +406,56 @@ describe('adla hitap (D-041)', () => {
     await player(f, fetchFn).playItem(cow, 'animals', 'tr', true);
     expect(urls(fetchFn)).toEqual(['/assets/audio/tr/animals/cow.mp3']);
     expect(f.sources).toHaveLength(1);
+  });
+});
+
+describe('yanlış tuş "pıt"ı (F3-D)', () => {
+  const setup = () => {
+    const f = fakeCtx();
+    const p = createPlayer({
+      createContext: () => f.ctx,
+      fetchFn: ok,
+      baseUrl: '/',
+    });
+    return {
+      f,
+      p,
+      now: (s: number) => ((f.ctx as { currentTime: number }).currentTime = s),
+    };
+  };
+
+  it('kısa, yumuşak ve tepesi sınırlı; ana kazançtan geçer', () => {
+    const samples = pitSamples(PIT_RATE);
+    expect(samples.length / PIT_RATE).toBeCloseTo(PIT_MS / 1000, 3);
+    expect(Math.max(...samples.map(Math.abs))).toBeCloseTo(PIT_PEAK, 5);
+    expect(samples[0]).toBe(0);
+    expect(Math.abs(samples.at(-1)!)).toBeLessThan(0.001);
+    const { f, p } = setup();
+    p.playWrong!();
+    expect(f.gain.gain.value).toBe(MAX_GAIN);
+    expect(f.sources[0]!.start).toHaveBeenCalled();
+  });
+
+  it('art arda basışta çoğalmaz', () => {
+    const { f, p, now } = setup();
+    p.playWrong!();
+    p.playWrong!();
+    now(10 + PIT_GAP_MS / 1000 - 0.01);
+    p.playWrong!();
+    expect(f.sources).toHaveLength(1);
+    now(10 + PIT_GAP_MS / 1000 + 0.01);
+    p.playWrong!();
+    expect(f.sources).toHaveLength(2);
+  });
+
+  it('öğe sesi yüklenirken ve çalarken susar; yeni öğe "pıt"ı keser', async () => {
+    const { f, p } = setup();
+    p.playWrong!();
+    const playing = p.playItem(cow, 'animals', 'tr');
+    expect(f.sources[0]!.stop).toHaveBeenCalled();
+    p.playWrong!();
+    await playing;
+    p.playWrong!();
+    expect(f.sources).toHaveLength(2);
   });
 });

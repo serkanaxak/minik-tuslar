@@ -157,7 +157,10 @@ export function playlist(
   ).flat();
 }
 
-/** Oyun başında önyüklenecekler. Harf modunda rakam tuşları için sayılar da. */
+/**
+ * Oyun başında önyüklenecekler. Harf modunda (rakam tuşları) ve bölümlerde
+ * (rakam hedefleri) sayılar da.
+ */
 export function preloadPlan(
   settings: Pick<ProfileSettings, 'topics' | 'mode' | 'language'> &
     Partial<Pick<ProfileSettings, 'learn'>>,
@@ -183,7 +186,7 @@ export function preloadPlan(
     }
   }
   const topics: TopicId[] =
-    settings.mode === 'letter'
+    settings.mode === 'letter' || settings.mode === 'levels'
       ? [...settings.topics, 'numbers']
       : settings.topics;
   const entries = playlist({ topics, order: 'byTopic' });

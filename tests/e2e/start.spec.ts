@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 const SIZES = [
   { width: 375, height: 667 },
+  { width: 667, height: 375 },
   { width: 1280, height: 800 },
 ];
 
@@ -49,7 +50,21 @@ test('yeni cihaz: başlat ekranı kaydırmasız; Atla ile oyun; sonra doğrudan 
     }
     const hint = (await page.getByTestId('exit-hint').boundingBox())!;
     expect(hint.height).toBeLessThan(30); // tek satır
+    // Logo (D-075): yüklü, düğmenin üstünde, alanı oynat dairesinden küçük.
+    const logo = page.getByTestId('start-logo');
+    await expect(logo).toBeVisible();
+    await expect
+      .poll(() => logo.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+    const mark = (await logo.boundingBox())!;
+    const circle = (await page.locator('.start-circle').boundingBox())!;
+    expect(mark.y + mark.height).toBeLessThanOrEqual(play.y);
+    expect(mark.width * mark.height).toBeLessThan(circle.width * circle.height);
   }
+  // Çok alçak ekran: logo gizlenir, kaydırma yok.
+  await page.setViewportSize({ width: 568, height: 320 });
+  await expect(page.getByTestId('start-logo')).toBeHidden();
+  expect(await fits(page, 'start-screen')).toBe(true);
 
   await page.getByRole('button', { name: 'Oyuna başla' }).click();
   await expect(page.getByTestId('how-to')).toBeVisible();

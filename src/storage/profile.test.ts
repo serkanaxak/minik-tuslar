@@ -4,8 +4,10 @@ import { DEFAULT_SETTINGS } from '../domain/settings';
 import {
   isHowToSeen,
   isSettingsLocked,
+  loadCompanion,
   loadSettings,
   markHowToSeen,
+  saveCompanion,
   saveName,
   saveSettings,
   watchName,
@@ -60,6 +62,22 @@ describe('profil deposu', () => {
     await loadSettings(store, 7);
     await saveSettings(store, { ...DEFAULT_SETTINGS, language: 'en' }, 99);
     expect(data.get('profiles/default')).toMatchObject({
+      createdAt: 7,
+      settings: { language: 'en' },
+    });
+  });
+
+  it('rehber kaydı adı ve ayarları korur (D-073)', async () => {
+    const { data, store } = fakeStore();
+    await loadSettings(store, 7);
+    expect(await loadCompanion(store)).toBe('');
+    await saveName(store, 'Ada', 8);
+    await saveSettings(store, { ...DEFAULT_SETTINGS, language: 'en' }, 9);
+    await saveCompanion(store, 'cat', 10);
+    expect(await loadCompanion(store)).toBe('cat');
+    expect(data.get('profiles/default')).toMatchObject({
+      name: 'Ada',
+      companion: 'cat',
       createdAt: 7,
       settings: { language: 'en' },
     });

@@ -24,4 +24,4 @@ pnpm gen:audio          # kelime seslerini üretir (yerel anahtar ve ffmpeg gere
 - Ayarlar Cloudflare panelindedir: build `pnpm build`, çıktı `dist`, `NODE_VERSION=22` (repoda `.node-version` de var), izleme dışı yol `docs/*`.
 - Güvenlik ve önbellek başlıkları `public/_headers` dosyasındadır (CSP yalnızca kendi kaynağına izin verir).
 
-Kod lisansı: MIT, bkz. [LICENSE](LICENSE). Üretilen kelime sesleri (`public/assets/audio/`) MIT kapsamında değildir: tüm hakları saklıdır (Serkan Aksak), izinsiz kullanılamaz. Üçüncü taraf görsellerin lisansları `assets/LICENSES.md` içindedir.
+Kod lisansı: MIT, bkz. [LICENSE](LICENSE). Üretilen kelime sesleri (`public/assets/audio/`) MIT kapsamında değildir: tüm hakları saklıdır (Serkan Aksak), izinsiz kullanılamaz. Gülen tuş logosu ve simgeleri (`public/icons/`, `assets/logo/`, `docs/plans/F3/logo/`) de MIT kapsamında değildir: tüm hakları saklıdır (Serkan Aksak). Üçüncü taraf görsellerin lisansları `assets/LICENSES.md` içindedir.

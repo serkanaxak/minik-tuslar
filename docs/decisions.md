@@ -121,3 +121,31 @@
 ### D-069 — Ad harfi içeriği ve bölünmesi (planlayıcı varsayımı, 2026-12-26)
 **Karar:** Özet üç örnek sayar. Dokuz harfin hareketi, öğesi aynı olan hazır kaydı kullanır; komşu bölüm aynı tür kuralı bu harflerde aranmaz. İş dört PR: F8-F (kod, C Ç D F), F8-H (G H I İ J), F8-J (L N P R), F8-K (Ş U Ü V Y Z); eksik harf birleşmez. 297 çağrı. Serkan 2026-12-26'da metinleri, ortak 360 sınırını, görselleri ve bölümün yerini onayladı; "Bak, jimnastik!" ve itfaiyecinin baltasız çizimi de.
 **Gerekçe:** Beş örnekli özetler süre sınırını aştı (D-063); hazır hareketler 18 çağrı kazandırır; her parti bir günlük Gemini sınırına sığar.
+
+### D-070 — Bölüm modunun biçimi (planlayıcı varsayımı, 2026-12-27)
+**Karar:** Bölüm modu var olan bekleme, sıra, harf eşleme ve parlama kurallarını kullanır; ayrı düzenek kurulmaz. Hedef sayı her hazır bölümde 5. B3'te rehber yürür, öğe ortada kalır. B4'te sayı öğesi gelir (D-023, D-030). B5'ten sonra B5 sürer. Klavye çizimine tıklanmaz (D-037); dokunmatikte B5 iki harfle (D-053). Sesli yönerge, yeni kayıt ve yeni görsel yok.
+**Gerekçe:** Spec F6-F8'den önce yazıldı; boşlukları yürürlükteki kararlarla doldurur. F3-S1'de değişebilir.
+
+### D-071 — F3'ün sırası (2026-12-27)
+**Karar (Serkan):** Ses üretimi (F8-K) yarına kalır; o arada ses gerektirmeyen ilk işe, F3-A'ya başlanır.
+**Karar (planlayıcı):** F8 açık kalır, F8-K kota açılınca önce biter. F3-C F4-A'yı beklemez: `customLevels` `profileId: null`, `progress` `"default"` ile yazılır; F4-A bu kimlikleri korur.
+**Gerekçe:** Depolar ilk sürümden beri kurulu; çoklu profil bölüm modu için gerekmiyor.
+
+### D-072 — F3 cevapları (2026-12-27)
+**Karar (Serkan):** Bölümde yalnız parlayan tuş geçerlidir. 5 yanlış basıştan sonra öğe yine gelir ama sayılmaz. Rehber varsayılan ayıdır, mevcut görsellerden biriyle değiştirilebilir. Oyun kaldığı bölümden başlar, ayarlarda "Baştan başla" vardır.
+**Gerekçe:** Serkan'ın F3 plan cevapları.
+
+### D-073 — Rehber ve eşlikçi tek ayar (planlayıcı varsayımı, 2026-12-27)
+**Karar:** Rehber = spec'teki "eşlik eden karakter"; profildeki `companion` alanında durur, seçimi F3-D'de yapılır, F4-B yeniden yapmaz. Liste: oyuncak ayı, kedi, köpek, tavşan, panda, robot; boş ya da bilinmeyen değer oyuncak ayıdır.
+**Gerekçe:** Aynı ayar iki kez kurulmasın; alan ilk sürümden beri şemada. Liste F3-S1'de değişebilir.
+
+### D-074 — Ebeveynin özel bölümleri (2026-12-27)
+**Karar (Serkan):** "Yerine oynansın": en az bir özel bölüm varsa yalnız özel bölümler oynanır, hazır beşi atlanır; hiç yoksa hazır bölümler eskisi gibi oynanır.
+**Karar (varsayım):** Harf tuşu fiziksel yerdir (`KeyboardEvent.code`, veri modeli aynen); ebeveyn ekran klavyesinin yazılarıyla seçer (Türkçe Q, dil "en" ise ABD). Bölümler eklenme sırasıyla oynanır, sonuncusu yinelenir; bölümde en çok 4 tuş (375×667'de ≥ 120 px daireler iki sırada sığar; altıda öğe 55 px'e iner), hedef 1-20, ad en çok 30 harf. Konu değişince öğe sırası baştan başlar, bekleme sürer. Düzenleme geçilmiş sayılmayı bozmaz; silme bölümün ilerlemesini de siler; "Baştan başla" hazır ve özel ilerlemeyi siler.
+**Gerekçe:** Serkan'ın F3-C cevabı; kalanı şema değiştirmeden en sade yol. F3-S1'de değişebilir.
+
+### D-075 — İsim ve logo (2026-12-28)
+**Karar (Serkan):** İsim "Minik Tuşlar" kalır. Logo gülen tuştur: açık mavi zeminde (`#cfe8f3`) somon renkli, yüzlü tek tuş; 48 px ve altında sade hali kullanılır. Başlat ekranında en üstte simge ve yazı yan yana, tek satır, küçük durur; oynat düğmesi en büyük öğe kalır (D-040 düzenine ek).
+**Karar (Serkan):** Logo ve simgelerin lisansı "Tüm hakları saklıdır" (D-018 logoya da uzanır; MIT kapsamında değil).
+**Gerekçe:** Tuş adla doğrudan örtüşüyor. Ayı logosu elendi: App Store'daki "Minik: Baby & Toddler Games" uygulamasının karakteri Minik adında bir ayı. Ayı oyunda rehber olarak kalır (D-073). Çizim ve harfler bizim, yazı tipi yok.
+**Açık:** Türk Patent marka kaydına bakılmadı. Yüzlü tuş kullanan başka uygulamalar var (ör. MyFidget), çizimleri farklı.

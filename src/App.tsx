@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { preloadPlan } from './domain/settings';
 import { getLearnLevel } from './content/learn';
+import { guideById } from './content/guides';
 import type { ProfileSettings } from './domain/settings';
 import { useSettings } from './storage/useSettings';
 import { useNameLetter } from './storage/useNameLetter';
 import { createWebPlayer } from './audio/player';
 import { Game } from './game/Game';
 import { Learn } from './game/Learn';
+import { Levels } from './game/Levels';
 import { StartScreen } from './game/StartScreen';
 import { enterFullscreen, exitFullscreen } from './game/fullscreen';
 import { requestLock } from './game/pointerLock';
@@ -43,27 +45,46 @@ export function App() {
   const lastRetry = useRef(0);
   // Öğrenmede her oyun baştan başlar: "Oyunu bitir" ekranı yeniden kurar.
   const [round, setRound] = useState(0);
+  // "Baştan başla" bölüm oyununu B1'den yeniden kurar.
+  const [resets, setResets] = useState(0);
 
   const {
     settings,
+    companion,
+    startLevel,
+    customLevels,
+    saveLevel,
+    deleteLevel,
     howToSeen,
     settingsLocked,
     loaded,
     storageFailed,
     update,
+    updateCompanion,
+    levelDone,
+    resetProgress,
     markSeen,
   } = useSettings();
 
   const { letter, nameLoaded } = useNameLetter();
 
+  // Özel bölüm varsa sesleri onların konularından hazırlanır.
+  const played = useMemo(
+    () =>
+      settings.mode === 'levels' && customLevels.length > 0
+        ? { ...settings, topics: customLevels.map((l) => l.topic) }
+        : settings,
+    [settings, customLevels],
+  );
+
   useEffect(() => {
     if (!loaded) return;
-    const plan = preloadPlan(settings);
+    const plan = preloadPlan(played);
     if (plan.audio.length > 0) void audio.preloadClips(plan.audio);
     // Ana listeden sonra: havuz onun ilk parçalarını bekler (F8-F)
     if (plan.pool.length > 0) void audio.holdClips(plan.pool);
     for (const lang of plan.languages) void audio.preload(plan.entries, lang);
-  }, [audio, loaded, settings]);
+  }, [audio, loaded, played]);
 
   // Oyun etkinken (kilit açılana dek) sekme/pencere kapatma uyarısı.
   useEffect(() => {
@@ -131,6 +152,18 @@ export function App() {
           level={level}
           {...screen}
         />
+      ) : settings.mode === 'levels' ? (
+        <Levels
+          // Adı değişen bölüm oyunu yeniden kurmaz.
+          key={`${gameKey(settings)}|${round}|${resets}|${JSON.stringify(
+            customLevels.map((l) => [l.id, l.topic, l.keys, l.goal]),
+          )}`}
+          level={startLevel}
+          levels={customLevels.length > 0 ? customLevels : undefined}
+          guide={guideById(companion).image}
+          onLevelDone={levelDone}
+          {...screen}
+        />
       ) : (
         <Game key={gameKey(settings)} {...screen} />
       )}
@@ -159,6 +192,17 @@ export function App() {
         <ParentHome
           settings={settings}
           onChange={update}
+          levels={{
+            custom: customLevels,
+            onSaveLevel: saveLevel,
+            onDeleteLevel: deleteLevel,
+            companion,
+            onCompanion: updateCompanion,
+            onRestart: () => {
+              resetProgress();
+              setResets((n) => n + 1);
+            },
+          }}
           storageFailed={storageFailed}
           actions={
             phase === 'parent'
