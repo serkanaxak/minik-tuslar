@@ -5,12 +5,13 @@
 - F8 kapandı (#53-#71, plan: docs/plans/F8/, D-048..D-069): cevap yolları, 3 yaş harf soruları, Harfler konusu, kendi adının harfi, hareketler, 28 harfe tam ad bölümü. Üretim sayacı 307/360.
 - F8-K birleşti (#71): Ş, U, Ü, V, Y, Z; 86 kayıt. Serkan kayıtların olduğu gibi kalmasını istedi (2026-12-28).
 - F3 (bölüm modu) sürüyor: plan docs/plans/F3/, D-070..D-075. F3-A..F3-E bitti (#64-#70): bölüm motoru, bölüm ekranı, ilerleme, özel bölümler, logo. Kalan: F3-S1.
-- Sıradaki faz F10, Hayat Bilgisi modu (D-076, D-077): önce faz planı, sonra F10-A. Öneri ağacı docs/plans/F10/F10-agac.md. F3-S1 bunu beklemez.
+- Sıradaki faz F10, Hayat Bilgisi modu (D-076..D-079): plan docs/plans/F10/, kod yok. Sıradaki iş F10-A. Sıra: A → B → C → S2 → D → S1. F3-S1 bunu beklemez.
 - Ertelendi: listede olmayan ad için talep/admin/ücret (D-048). F9-A (5 yaş harfler) beklemede.
 - Üretim adresi: https://minik-tuslar.pages.dev
 
 ## Bekleyen Serkan işleri
 - F3-S1: bölüm modunu Mac ve telefonda çocukla denemek (docs/plans/F3/F3-S1.md); "pıt" sesini dinlemek (varsayılan kapalı).
+- F10: Gemini sınırı onayı (öneri: bölüm başına 22, ilk parti 90 çağrı); F10-D'den önce gerekir.
 
 ## Engeller
 - Yok.

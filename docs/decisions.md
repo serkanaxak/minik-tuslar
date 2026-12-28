@@ -128,3 +128,11 @@
 ### D-077 — Hayat Bilgisi planlama skill'i (2026-12-29)
 **Karar (Serkan):** Skill önce ağaçta yeri seçtirir, sonra neyin öğretileceğini ve sevdirileceğini çoktan seçmeli sorularla planlar, teyit alır. Onaydan sonra başlığı ağaca, metin tablosunu plana, işi backlog'a yazar ve durur; ses ve görseli `/devam` üretir.
 **Gerekçe:** Arka arkaya birkaç başlık planlanabilsin; günlük ses sınırı planlamayı durdurmasın.
+
+### D-078 — Hayat Bilgisi ağacının biçimi (planlayıcı varsayımı, 2026-12-29)
+**Karar:** Ağaç `content/life/tree.json`'da (konu → dal → başlık; `id` İngilizce, `label` Türkçe, dizi sırası oynama sırası). Bölüm `content/life/<başlık id>.json`; dosyası olan başlık hazırdır, ayrı bayrak yok. Yönergeler hazır seslerden çalar (D-059). Yeni hareket türü `mime` (taklit, Boşluk). `life/` toplamı ≤ 10 MB; dolunca indirme biçimi Serkan'a sorulur.
+**Gerekçe:** Skill küçük tek dosyaya yazar, bölüm dosyaları çakışmaz; bayrak unutulup yarım bölüm açılamaz.
+
+### D-079 — Hayat Bilgisi ayarı ve oynama kuralı (planlayıcı varsayımı, 2026-12-29)
+**Karar:** `mode: "life"` ve ayrı `life: { topic, branch, heading }`; `learn` değişmez, `learn.onEnd` ve `learn.moves` ortaktır. Seçim havuzdur: yalnız altındaki hazır başlıklar oynanır, "sıradaki" havuzda başa sarar, "oyun bitsin" bir kez oynar. Geçersiz seçim en yakın geçerli üst basamağa düşer. Hazır başlık yoksa mod görünmez.
+**Gerekçe:** Uyku seçen ebeveyne akşam oyun bölümü gelmesin; eski kayıt bozulmasın. F10-S1'de değişebilir.
