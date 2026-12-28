@@ -1452,7 +1452,7 @@
       "id": "F8-K",
       "phase": "F8",
       "title": "Adının harfine tam bölüm: Ş, U, Ü, V, Y, Z",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-J"
