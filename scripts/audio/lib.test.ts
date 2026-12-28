@@ -709,10 +709,10 @@ describe('ad harfi bölümleri üretimi (F8-F)', () => {
   const plan = (
     subtopic: string | null,
     exists: (p: string) => boolean = (p) =>
-      /\/moves\/(colors|vehicles|arms-down)-/.test(p),
+      /\/moves\/(colors|vehicles|numbers|arms-down)-/.test(p),
   ) => planOwnLetters('/r', content, moves, { force: false, subtopic }, exists);
 
-  it('çağrı: C 18, Ç 16, D 19, F 19, G 17, H 18, I 10, İ 9, J 15, L 18, N 18, P 14, R 20', () => {
+  it('çağrı: C 18, Ç 16, D 19, F 19, G 17, H 18, I 10, İ 9, J 15, L 18, N 18, P 14, R 20, Ş 18, U 10, Ü 8, V 17, Y 14, Z 19', () => {
     expect(['c', 'c-cedilla', 'd', 'f'].map((id) => plan(id).length)).toEqual([
       18, 16, 19, 19,
     ]);
@@ -722,7 +722,11 @@ describe('ad harfi bölümleri üretimi (F8-F)', () => {
     expect(['l', 'n', 'p', 'r'].map((id) => plan(id).length)).toEqual([
       18, 18, 14, 20,
     ]);
-    expect(plan(null)).toHaveLength(211);
+    expect(
+      ['s-cedilla', 'u-umlaut', 'v', 'y', 'z'].map((id) => plan(id).length),
+    ).toEqual([18, 8, 17, 14, 19]);
+    expect(plan('u')).toHaveLength(10);
+    expect(plan(null)).toHaveLength(297);
     expect(plan('c,d')).toHaveLength(37);
   });
 
@@ -752,7 +756,7 @@ describe('ad harfi bölümleri üretimi (F8-F)', () => {
       'own-letters-d-done',
     ]);
     expect(plan(null, () => true)).toEqual([]);
-    expect(() => plan('z')).toThrow(/Harf yok/);
+    expect(() => plan('x')).toThrow(/Harf yok/);
   });
 
   it('--moves ad harfi hareketlerini üretmez (ayrı bütçe)', () => {

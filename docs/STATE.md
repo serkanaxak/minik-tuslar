@@ -15,23 +15,24 @@
 - F8-F birleşti (#62): ad harfi bölümü düzeneği + C, Ç, D, F. Serkan C'nin 18 ve Ç, D, F'nin 54 kaydını onayladı (2026-12-26).
 - F8-H birleşti (#63): G, H, I, İ, J. Serkan bütün kayıtlarını onayladı (2026-12-26).
 - F8-J bitti: L, N, P, R; 10 görsel, 70 kayıt. Serkan bütün kayıtlarını onayladı (2026-12-27). Üretim sayacı 217/360.
-- F8-K yarım (plan ve metinler onaylı, D-061..D-069): `claude/f8-k-adinin-harfi` dalında, gönderilmedi. Eksik: Y'nin 7 ve Z'nin 19 kaydı; `u-umlaut-uc-fact` yeniden üretilecek. Kota ~11:00 TRT'de yenilenir.
+- F8-K bitti (PR açık, birleşmedi): Ş, U, Ü, V, Y, Z; 13 görsel, 86 kayıt. Serkan henüz hiçbirini dinlemedi. Üretim sayacı 307/360.
 - Ertelendi: listede olmayan ad için talep/admin/ücret (D-048).
 - Üretim adresi: https://minik-tuslar.pages.dev
 
 ## Bekleyen Serkan işleri
 - F3-S1: bölüm modunu Mac ve telefonda çocukla denemek (docs/plans/F3/F3-S1.md); "pıt" sesini dinlemek.
+- F8-K'nin 86 kaydını dinleyip onaylamak (`public/assets/audio/tr/learn/own-letters/age3/`, `moves/`).
 
 ## Engeller
 - Yok.
 
 ## Notlar
 - F8-J birleşince yayını kontrol et.
+- F8-K PR'ı Serkan kayıtları dinleyip onaylamadan birleştirilmez (F8-K ölçüt 3); sonra ölçüt 4: kendi cihazında dener.
 - Bilinen: yavaş ilk ziyarette satır 30 sn'ye dek sessiz bekleyebilir (`src/game/learnRunner.ts:28`). Harfler'de 3 yaşta hareket yönergeleri havuzdadır: inemezse ayar değişene ya da sayfa yenilenene dek sessiz.
 - Gemini günlük sınırı anahtar başına ~100 (~11:00 TRT'de yenilenir). Çocuğun adı repoya girmez (D-036).
 - Dinlenmeyen kayıtlar: F8-B'nin deneme dışı satırları, F8-E, F8-G'nin 30'u. F8-S1 "tamam" dendi, maddeler tek tek cevaplanmadı.
-- Boyut sınırları (test): renkler 4,5 MB, Harfler 6,5 MB, `moves/` 2,5 MB, `own-letters/` + görselleri 11 MB. Çevrimdışı önbellek ~28 MB, F8-K sonunda ~37 MB (hesap).
+- Boyut sınırları (test): renkler 4,5 MB, Harfler 6,5 MB, `moves/` 2,5 MB, `own-letters/` + görselleri 11 MB. Çevrimdışı önbellek ~28 MB, F8-K ile ~37 MB (hesap).
 - İzlenecek: çözülmüş anlatım sesleri bellekte tutuluyor (~78 MB, hesap), yeni konularda büyür.
 - İsteğe bağlı ses düzeltmeleri (agy notu): "Yiğit" adı, `sea-speedboat-fact` cümlesi.
 - e2e'de zamana bağlı testlerde saat durdurulur (`page.clock`), yoksa yük altında kararsız.
-- F8-K dalı F3-A birleşince main'i içine alır; ortak dosyalar yalnız STATE ve backlog.

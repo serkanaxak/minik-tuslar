@@ -1452,7 +1452,7 @@
       "id": "F8-K",
       "phase": "F8",
       "title": "Adının harfine tam bölüm: Ş, U, Ü, V, Y, Z",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F8-J"
@@ -1481,7 +1481,7 @@
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-053, D-054, D-062. Serkan demeden başlamaz. F8-K bitince içeriğin çoğu hazır olur, tahmin yeniden yapılır. Ğ sözcük içinde geçer; eksik harflere yeni görsel; örnek sayısı ve Gemini çağrısı (~210-400) o zaman kararlaştırılır."
+      "note": "D-053, D-054, D-062. Serkan demeden başlamaz. F8-K ile Ğ dışındaki 28 harfin tam bölümü hazır. Tahmin (hesap, 2026-12-27): yalnız Ğ bölümü + hareketi ~20 çağrı, ~5 görsel; her harfe bir de 5 yaş satırı eklenirse toplam ~80; anlatım baştan yazılırsa ~450. Ğ sözcük içinde geçer; anlatım biçimi ve örnek sayısı o zaman kararlaştırılır."
     }
   ]
 }

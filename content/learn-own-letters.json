@@ -1007,6 +1007,492 @@
           "letterLine": true
         }
       ]
+    },
+    {
+      "id": "s-cedilla",
+      "letter": "Ş",
+      "steps": [
+        {
+          "id": "s-cedilla-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu Ş harfi.",
+          "glyph": "Ş",
+          "letterLine": true
+        },
+        {
+          "id": "s-cedilla-sapka-name",
+          "kind": "name",
+          "text": "Bu şapka.",
+          "image": "assets/img/learn/cap.svg"
+        },
+        {
+          "id": "s-cedilla-sapka-fact",
+          "kind": "fact",
+          "text": "Şapka Ş ile başlar. Güneşte takarız!",
+          "image": "assets/img/learn/cap.svg",
+          "letterLine": true
+        },
+        {
+          "id": "s-cedilla-semsiye-name",
+          "kind": "name",
+          "text": "Bu şemsiye.",
+          "image": "assets/img/learn/umbrella.svg",
+          "from": "colors/age2/purple-umbrella-name"
+        },
+        {
+          "id": "s-cedilla-semsiye-fact",
+          "kind": "fact",
+          "text": "Şemsiye Ş ile başlar. Yağmurda açarız!",
+          "image": "assets/img/learn/umbrella.svg",
+          "letterLine": true
+        },
+        {
+          "id": "s-cedilla-seker-name",
+          "kind": "name",
+          "text": "Bu şeker.",
+          "image": "assets/img/learn/candy.svg"
+        },
+        {
+          "id": "s-cedilla-seker-fact",
+          "kind": "fact",
+          "text": "Şeker Ş ile başlar. Tatlı mı tatlı!",
+          "image": "assets/img/learn/candy.svg",
+          "letterLine": true
+        },
+        {
+          "id": "s-cedilla-sato-name",
+          "kind": "name",
+          "text": "Bu şato.",
+          "image": "assets/img/learn/castle.svg"
+        },
+        {
+          "id": "s-cedilla-sato-fact",
+          "kind": "fact",
+          "text": "Şato Ş ile başlar. Kuleleri var!",
+          "image": "assets/img/learn/castle.svg",
+          "letterLine": true
+        },
+        {
+          "id": "s-cedilla-seftali-name",
+          "kind": "name",
+          "text": "Bu şeftali.",
+          "image": "assets/img/learn/peach.svg"
+        },
+        {
+          "id": "s-cedilla-seftali-fact",
+          "kind": "fact",
+          "text": "Şeftali Ş ile başlar. Kabuğu kadife gibi!",
+          "image": "assets/img/learn/peach.svg",
+          "letterLine": true
+        },
+        {
+          "id": "s-cedilla-recap",
+          "kind": "recap",
+          "text": "{ad}, Ş harfini öğrendik! Şapka, şeker, şato; hepsi Ş ile başlar.",
+          "glyph": "Ş",
+          "letterLine": true
+        }
+      ]
+    },
+    {
+      "id": "u",
+      "letter": "U",
+      "steps": [
+        {
+          "id": "u-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu U harfi.",
+          "glyph": "U"
+        },
+        {
+          "id": "u-ucak-name",
+          "kind": "name",
+          "text": "Bu uçak.",
+          "image": "assets/img/vehicles/airplane.svg",
+          "from": "vehicles/age2/air-airplane-name"
+        },
+        {
+          "id": "u-ucak-fact",
+          "kind": "fact",
+          "text": "Uçak U ile başlar. Bulutların üstünde uçar!",
+          "image": "assets/img/vehicles/airplane.svg"
+        },
+        {
+          "id": "u-ucurtma-name",
+          "kind": "name",
+          "text": "Bu uçurtma.",
+          "image": "assets/img/learn/kite.svg"
+        },
+        {
+          "id": "u-ucurtma-fact",
+          "kind": "fact",
+          "text": "Uçurtma U ile başlar. Rüzgârda uçar!",
+          "image": "assets/img/learn/kite.svg"
+        },
+        {
+          "id": "u-ugur-bocegi-name",
+          "kind": "name",
+          "text": "Bu uğur böceği.",
+          "image": "assets/img/animals/ladybug.svg",
+          "from": "animals/age2/tiny-ladybug-name"
+        },
+        {
+          "id": "u-ugur-bocegi-fact",
+          "kind": "fact",
+          "text": "Uğur böceği U ile başlar. Benek benek!",
+          "image": "assets/img/animals/ladybug.svg"
+        },
+        {
+          "id": "u-uzay-name",
+          "kind": "name",
+          "text": "Bu uzay.",
+          "image": "assets/img/learn/space.svg"
+        },
+        {
+          "id": "u-uzay-fact",
+          "kind": "fact",
+          "text": "Uzay U ile başlar. Yıldızlarla dolu!",
+          "image": "assets/img/learn/space.svg"
+        },
+        {
+          "id": "u-uzayli-name",
+          "kind": "name",
+          "text": "Bu uzaylı.",
+          "image": "assets/img/learn/alien.svg"
+        },
+        {
+          "id": "u-uzayli-fact",
+          "kind": "fact",
+          "text": "Uzaylı U ile başlar. Yeşil mi yeşil!",
+          "image": "assets/img/learn/alien.svg"
+        },
+        {
+          "id": "u-recap",
+          "kind": "recap",
+          "text": "{ad}, U harfini öğrendik! Uçak, uçurtma, uzay; hepsi U ile başlar.",
+          "glyph": "U"
+        }
+      ]
+    },
+    {
+      "id": "u-umlaut",
+      "letter": "Ü",
+      "steps": [
+        {
+          "id": "u-umlaut-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu Ü harfi.",
+          "glyph": "Ü"
+        },
+        {
+          "id": "u-umlaut-uzum-name",
+          "kind": "name",
+          "text": "Bu üzüm.",
+          "image": "assets/img/colors/purple-object.svg",
+          "from": "colors/age2/purple-grapes-name"
+        },
+        {
+          "id": "u-umlaut-uzum-fact",
+          "kind": "fact",
+          "text": "Üzüm Ü ile başlar. Tane tane!",
+          "image": "assets/img/colors/purple-object.svg"
+        },
+        {
+          "id": "u-umlaut-uc-name",
+          "kind": "name",
+          "text": "{ad}, bak! Bu üç.",
+          "image": "assets/img/numbers/three.svg",
+          "from": "numbers/age2/three-subject"
+        },
+        {
+          "id": "u-umlaut-uc-fact",
+          "kind": "fact",
+          "text": "Üç Ü ile başlar. Bir, iki, üç!",
+          "image": "assets/img/numbers/three.svg"
+        },
+        {
+          "id": "u-umlaut-ucgen-name",
+          "kind": "name",
+          "text": "Bu üçgen.",
+          "image": "assets/img/learn/answer-triangle.svg"
+        },
+        {
+          "id": "u-umlaut-ucgen-fact",
+          "kind": "fact",
+          "text": "Üçgen Ü ile başlar. Üç köşesi var!",
+          "image": "assets/img/learn/answer-triangle.svg"
+        },
+        {
+          "id": "u-umlaut-recap",
+          "kind": "recap",
+          "text": "{ad}, Ü harfini öğrendik! Üzüm, üç, üçgen; hepsi Ü ile başlar.",
+          "glyph": "Ü"
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "letter": "V",
+      "steps": [
+        {
+          "id": "v-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu V harfi.",
+          "glyph": "V",
+          "letterLine": true
+        },
+        {
+          "id": "v-vapur-name",
+          "kind": "name",
+          "text": "{ad}, bu ne? Bu vapur!",
+          "image": "assets/img/learn/ferry.svg",
+          "from": "vehicles/age2/sea-ferry-name"
+        },
+        {
+          "id": "v-vapur-fact",
+          "kind": "fact",
+          "text": "Vapur V ile başlar. Denizde gider!",
+          "image": "assets/img/learn/ferry.svg",
+          "letterLine": true
+        },
+        {
+          "id": "v-valiz-name",
+          "kind": "name",
+          "text": "Bu valiz.",
+          "image": "assets/img/learn/suitcase.svg"
+        },
+        {
+          "id": "v-valiz-fact",
+          "kind": "fact",
+          "text": "Valiz V ile başlar. Tatile götürürüz!",
+          "image": "assets/img/learn/suitcase.svg",
+          "letterLine": true
+        },
+        {
+          "id": "v-vinc-name",
+          "kind": "name",
+          "text": "Bu vinç.",
+          "image": "assets/img/vehicles/crane.svg",
+          "from": "vehicles/age2/work-crane-name"
+        },
+        {
+          "id": "v-vinc-fact",
+          "kind": "fact",
+          "text": "Vinç V ile başlar. Ağır yükleri kaldırır!",
+          "image": "assets/img/vehicles/crane.svg",
+          "letterLine": true
+        },
+        {
+          "id": "v-vagon-name",
+          "kind": "name",
+          "text": "Bu vagon.",
+          "image": "assets/img/learn/wagon.svg"
+        },
+        {
+          "id": "v-vagon-fact",
+          "kind": "fact",
+          "text": "Vagon V ile başlar. Raylarda gider!",
+          "image": "assets/img/learn/wagon.svg",
+          "letterLine": true
+        },
+        {
+          "id": "v-voleybol-topu-name",
+          "kind": "name",
+          "text": "Bu voleybol topu.",
+          "image": "assets/img/learn/volleyball.svg"
+        },
+        {
+          "id": "v-voleybol-topu-fact",
+          "kind": "fact",
+          "text": "Voleybol topu V ile başlar. Elimizle vururuz!",
+          "image": "assets/img/learn/volleyball.svg",
+          "letterLine": true
+        },
+        {
+          "id": "v-recap",
+          "kind": "recap",
+          "text": "{ad}, V harfini öğrendik! Vapur, valiz, vinç; hepsi V ile başlar.",
+          "glyph": "V",
+          "letterLine": true
+        }
+      ]
+    },
+    {
+      "id": "y",
+      "letter": "Y",
+      "steps": [
+        {
+          "id": "y-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu Y harfi.",
+          "glyph": "Y",
+          "letterLine": true
+        },
+        {
+          "id": "y-yildiz-name",
+          "kind": "name",
+          "text": "Bu yıldız.",
+          "image": "assets/img/learn/star.svg",
+          "from": "colors/age2/yellow-star-name"
+        },
+        {
+          "id": "y-yildiz-fact",
+          "kind": "fact",
+          "text": "Yıldız Y ile başlar. Geceleri parlar!",
+          "image": "assets/img/learn/star.svg",
+          "letterLine": true
+        },
+        {
+          "id": "y-yaprak-name",
+          "kind": "name",
+          "text": "{ad}, bu ne? Bu yaprak!",
+          "image": "assets/img/learn/leaf.svg",
+          "from": "colors/age2/green-leaf-name"
+        },
+        {
+          "id": "y-yaprak-fact",
+          "kind": "fact",
+          "text": "Yaprak Y ile başlar. Hışır hışır!",
+          "image": "assets/img/learn/leaf.svg",
+          "letterLine": true
+        },
+        {
+          "id": "y-yunus-name",
+          "kind": "name",
+          "text": "Bu yunus.",
+          "image": "assets/img/animals/dolphin.svg",
+          "from": "animals/age2/water-dolphin-name"
+        },
+        {
+          "id": "y-yunus-fact",
+          "kind": "fact",
+          "text": "Yunus Y ile başlar. Suda zıplar!",
+          "image": "assets/img/animals/dolphin.svg",
+          "letterLine": true
+        },
+        {
+          "id": "y-yengec-name",
+          "kind": "name",
+          "text": "Bu yengeç.",
+          "image": "assets/img/animals/crab.svg",
+          "from": "animals/age2/water-crab-name"
+        },
+        {
+          "id": "y-yengec-fact",
+          "kind": "fact",
+          "text": "Yengeç Y ile başlar. Yan yan yürür!",
+          "image": "assets/img/animals/crab.svg",
+          "letterLine": true
+        },
+        {
+          "id": "y-yelkenli-name",
+          "kind": "name",
+          "text": "Bu yelkenli.",
+          "image": "assets/img/learn/sailboat.svg",
+          "from": "vehicles/age2/sea-sailboat-name"
+        },
+        {
+          "id": "y-yelkenli-fact",
+          "kind": "fact",
+          "text": "Yelkenli Y ile başlar. Rüzgârla gider!",
+          "image": "assets/img/learn/sailboat.svg",
+          "letterLine": true
+        },
+        {
+          "id": "y-recap",
+          "kind": "recap",
+          "text": "{ad}, Y harfini öğrendik! Yıldız, yaprak, yunus; hepsi Y ile başlar.",
+          "glyph": "Y",
+          "letterLine": true
+        }
+      ]
+    },
+    {
+      "id": "z",
+      "letter": "Z",
+      "steps": [
+        {
+          "id": "z-subject",
+          "kind": "subject",
+          "text": "{ad}, bak, senin harfin! Bu Z harfi.",
+          "glyph": "Z",
+          "letterLine": true
+        },
+        {
+          "id": "z-zebra-name",
+          "kind": "name",
+          "text": "{ad}, bu ne? Bu zebra!",
+          "image": "assets/img/animals/zebra.svg",
+          "from": "animals/age2/faraway-zebra-name"
+        },
+        {
+          "id": "z-zebra-fact",
+          "kind": "fact",
+          "text": "Zebra Z ile başlar. Çizgi çizgi!",
+          "image": "assets/img/animals/zebra.svg",
+          "letterLine": true
+        },
+        {
+          "id": "z-zil-name",
+          "kind": "name",
+          "text": "Bu zil.",
+          "image": "assets/img/learn/bell.svg"
+        },
+        {
+          "id": "z-zil-fact",
+          "kind": "fact",
+          "text": "Zil Z ile başlar. Çın çın!",
+          "image": "assets/img/learn/bell.svg",
+          "letterLine": true
+        },
+        {
+          "id": "z-zeytin-name",
+          "kind": "name",
+          "text": "Bu zeytin.",
+          "image": "assets/img/learn/olive.svg"
+        },
+        {
+          "id": "z-zeytin-fact",
+          "kind": "fact",
+          "text": "Zeytin Z ile başlar. Kahvaltıda yeriz!",
+          "image": "assets/img/learn/olive.svg",
+          "letterLine": true
+        },
+        {
+          "id": "z-zarf-name",
+          "kind": "name",
+          "text": "Bu zarf.",
+          "image": "assets/img/learn/envelope.svg"
+        },
+        {
+          "id": "z-zarf-fact",
+          "kind": "fact",
+          "text": "Zarf Z ile başlar. İçine mektup koyarız!",
+          "image": "assets/img/learn/envelope.svg",
+          "letterLine": true
+        },
+        {
+          "id": "z-zurafa-name",
+          "kind": "name",
+          "text": "Bu zürafa.",
+          "image": "assets/img/animals/giraffe.svg",
+          "from": "animals/age2/faraway-giraffe-name"
+        },
+        {
+          "id": "z-zurafa-fact",
+          "kind": "fact",
+          "text": "Zürafa Z ile başlar. Boynu upuzun!",
+          "image": "assets/img/animals/giraffe.svg",
+          "letterLine": true
+        },
+        {
+          "id": "z-recap",
+          "kind": "recap",
+          "text": "{ad}, Z harfini öğrendik! Zebra, zil, zürafa; hepsi Z ile başlar.",
+          "glyph": "Z",
+          "letterLine": true
+        }
+      ]
     }
   ]
 }

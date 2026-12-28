@@ -172,7 +172,7 @@ describe('önyükleme addan ve harften bağımsız (D-056)', () => {
       const plan = (letter: string | null) =>
         learnPreload(topic, level, learnScript(level, settings, letter));
       expect(plan('K')).toEqual(plan(null));
-      expect(plan('Ş')).toEqual(plan(null));
+      expect(plan('S')).toEqual(plan(null));
       // Seçili okunuşta 28 soru, cevap, yönerge
       expect(plan(null).pool.filter((p) => p.includes('/name/'))).toHaveLength(
         30,
