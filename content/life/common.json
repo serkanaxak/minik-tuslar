@@ -1,0 +1,40 @@
+{
+  "lang": "tr",
+  "age": 2,
+  "intro": {
+    "id": "intro",
+    "text": "{ad}, bak! Ayıcık'ın bir hikâyesi var.",
+    "face": "normal"
+  },
+  "instructionShapes": {
+    "id": "instruction-shapes",
+    "text": "Evet dersen yeşil yuvarlağa, hayır dersen mavi kareye dokun.",
+    "from": "colors/age2/instruction-shapes"
+  },
+  "instructionKeys": {
+    "id": "instruction-keys",
+    "text": "Evet dersen boşluk tuşuna, hayır dersen Enter tuşuna bas.",
+    "from": "colors/age2/instruction-keys"
+  },
+  "instructionTriangle": {
+    "id": "instruction-triangle",
+    "text": "Evet dersen yeşil üçgene, hayır dersen mavi kareye dokun.",
+    "from": "colors/age2/instruction-triangle"
+  },
+  "instructionHalves": {
+    "id": "instruction-halves",
+    "text": "Evet dersen sol taraftaki, hayır dersen sağ taraftaki tuşlara bas.",
+    "from": "colors/age2/instruction-halves"
+  },
+  "noAnswer": {
+    "id": "no-answer",
+    "text": "Hadi devam edelim.",
+    "from": "colors/age2/no-answer"
+  },
+  "outro": {
+    "id": "outro",
+    "text": "Bugünlük bu kadar.",
+    "from": "colors/age2/outro",
+    "face": "normal"
+  }
+}

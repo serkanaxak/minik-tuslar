@@ -858,6 +858,7 @@ describe('hareket adımları (F8-D, D-048)', () => {
       wave: 'space',
       march: 'space',
       sway: 'space',
+      mime: 'space',
     });
   });
 

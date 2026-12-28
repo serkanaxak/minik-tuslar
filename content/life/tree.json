@@ -1,0 +1,8 @@
+{
+  "topics": [
+    { "id": "eating", "label": "Yemek", "branches": [] },
+    { "id": "sleep", "label": "Uyku", "branches": [] },
+    { "id": "play", "label": "Oyun oynama", "branches": [] },
+    { "id": "cleaning", "label": "Temizlik", "branches": [] }
+  ]
+}
