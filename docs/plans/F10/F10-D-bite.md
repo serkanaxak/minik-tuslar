@@ -15,7 +15,7 @@
 | 9 | hikâye | bite-bite | Ham! Küçücük ısırdı. | eating | - |
 | 10 | hikâye | bite-chew | Çiğniyor, çiğniyor. Yavaş yavaş, acele yok. | eating | - |
 | 11 | hikâye | bite-taste | Makarna ağzında yumuşacık oldu. Mmm, ne lezzetli! | eating | - |
-| 12 | hikâye | bite-swallow | Sonra hop, yuttu! Ağzı bomboş oldu. | eating | - |
+| 12 | hikâye | bite-swallow | Sonra hop, yuttu! Ağzı bomboş oldu. | normal | - |
 | 13 | soru: shapes | bite-question | {ad}, sen de makarna sever misin? | normal | life/pasta.svg |
 |  | evet | bite-yes | Ne güzel! Ayıcık da çok seviyor. | | |
 |  | hayır | bite-no | Olsun! Belki sen köfte seversin. | | |
@@ -23,4 +23,4 @@
 | 15 | hareket: mime | bite-request | {ad}, hadi Ayıcık gibi çiğne! Ham ham ham. | normal | - |
 |  | kapanış | bite-done | Ne güzel çiğnedin! Ayıcık sana gülümsüyor. | | |
 
-**Görseller (F10-E):** `pasta`, `meatballs`, `vegetable-stew`, `omelette`, `fork-big`, `fork-small` (hepsi `life/`) ve `eating` pozu (çatalla makarna yiyen Ayıcık, 9-12. satırlar); hazır. **Ses:** 18 kayıt (sınır 22 çağrı, D-079).
+**Görseller (F10-E):** `pasta`, `meatballs`, `vegetable-stew`, `omelette`, `fork-big`, `fork-small` (hepsi `life/`) ve `eating` pozu (çatalla makarna yiyen Ayıcık, 9-11. satırlar); hazır. **Ses:** 18 kayıt (sınır 22 çağrı, D-079).
