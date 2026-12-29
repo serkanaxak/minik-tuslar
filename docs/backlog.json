@@ -704,10 +704,30 @@
       ],
       "risk": "low",
       "pr": null,
-      "note": "Plan docs/plans/F10/F10-S2.md. Skill Serkan'a soru sorar, alt ajan yapamaz. Dört tablo onaylanınca done olur, F10-D açılır.",
+      "note": "Plan docs/plans/F10/F10-S2.md. Skill Serkan'a soru sorar, alt ajan yapamaz. Dört tablo onaylanınca done olur, F10-D açılır. Onaylanan: Çiğnemek (F10-D-bite.md).",
       "touches": [
         "content/life/tree.json",
         "docs/plans/F10/"
+      ]
+    },
+    {
+      "id": "F10-E",
+      "phase": "F10",
+      "title": "Çiğnemek'in çizimleri: dört yemek, iki lokma, çatalla yiyen Ayıcık",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F10-C"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-080, D-081. Plan docs/plans/F10/F10-E.md. Çizimler sahnede Serkan'a gösterilir, onaysız birleşmez.",
+      "touches": [
+        "public/assets/img/life/",
+        "scripts/img/",
+        "src/content/life.ts",
+        "assets/LICENSES.md",
+        "docs/plans/F10/F10-D-bite.md"
       ]
     },
     {
@@ -718,7 +738,8 @@
       "owner": "claude",
       "deps": [
         "F10-S2",
-        "F10-C"
+        "F10-C",
+        "F10-E"
       ],
       "risk": "high",
       "pr": null,

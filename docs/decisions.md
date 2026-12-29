@@ -142,3 +142,7 @@
 **Karar (Serkan):** Taslak C (`docs/plans/F10/taslak/`). Ayıcık bir şeyi tanıtırken oturur, nesne sağında durur; eylemi (çiğneme, uyku, el yıkama) kendi pozuyla ve nesnesi elinde, ortada gösterir.
 **Karar (varsayım):** Pozlar Fluent oyuncak ayısının parçalarından türetilir (MIT, "değiştirildi" notuyla), `scripts/img/bear-poses.py` üretir. Eylem pozunun yanına ayrıca nesne konmaz (içerik testi). Pozu olmayan başlık `normal` ile yazılır; yeni poz ayrı çizim işidir.
 **Gerekçe:** 2 yaş taklitle öğrenir, eylemi görmesi gerekir. Aynı gövde üst üste geldiği için geçiş yalnız kol ve yüzde olur, sakin kalır. Çiğneme pozundaki ekmek çizimin parçasıdır; başka yiyecek o parçanın yeniden çizilmesini ister.
+
+### D-081 — Bir dal, sırayla oynayan kısa bölümlerdir (2026-12-29)
+**Karar (Serkan):** Dalın öğreteceği birden çok davranış olur; her biri ağaç sırasıyla oynayan ayrı kısa bölümdür. Bütün Hayat Bilgisi için geçerli. İlk partide her dalın yalnız 1. bölümü üretilir. Çiğnemek'te ekmek yerine Ayıcık'ın annesinin yemekleri; çatal kaşık tutmak ayrı dal.
+**Gerekçe:** Bir bölümde 18 satır ve tek soru sınırı var, uzun bölüm 2 yaşı yorar. Dal seçilince sıralı oynama zaten var (D-079), kod değişmez.
