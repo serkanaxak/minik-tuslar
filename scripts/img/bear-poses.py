@@ -71,6 +71,10 @@ bite = ('<g transform="rotate(12 24.65 14)"><ellipse cx="24.65" cy="10.9" rx="2"
         + noodle('M23.2 11.2C23.4 9.6 26 9.5 26.1 10.9C26.1 12.2 23.8 12.4 23.6 11.2C23.6 10.3 25.2 10 25.4 10.9') + noodle('M25.6 11.6C26.6 12.6 25.6 13.4 26.3 14.2')
         + '<path d="M23.7 9.9C24 9 25.6 9.1 25.6 10C25.2 10.6 24.9 9.9 24.5 10.5C24 10.8 23.5 10.4 23.7 9.9Z" fill="#D9364A"/></g>')
 save('eating', '\n'.join([ears, l_arm, torso, legs, leg_hl, face(happy, chew, blush, cheek(13.55)), f'<g transform="translate(.6 -3.2)">{fork}{bite}</g>', arm('M22.4 18.9Q27.6 21.4 24 17.6', 4.7)]))
+# Esneme: gözler kapalı, ağız yumuşak yuvarlak; el ağzın yanında, ağzı kapatmaz
+yawn = (f'<ellipse cx="15.96" cy="13" rx="1.05" ry="1.3" fill="#7A3440" stroke="{INK}" stroke-width=".3"/>'
+        '<ellipse cx="15.96" cy="13.68" rx=".65" ry=".44" fill="#E8838A"/>')
+save('yawning', '\n'.join([ears, l_arm, torso, legs, leg_hl, face(closed, yawn, blush), arm('M24.4 20Q23.4 16.8 20.4 14.6', 4.7)]))
 hands = arm('M9.3 18.3Q7 22.4 13.6 21.6') + arm('M22.6 18.3Q24.9 22.4 18.3 21.6')
 suds = foam([(12.9,20.4,1.7),(19.1,20.5,1.75),(14.4,22.9,1.8),(17.6,23,1.8),(16,19.5,1.8),(15.1,21.2,1.7),(17.2,21.1,1.75)]) + bubble(24.9,15.6,1.1) + bubble(27.2,12.7,.75) + bubble(6.5,15.2,.95) + bubble(4.9,12.4,.6)
 save('washing', '\n'.join([ears, torso, legs, leg_hl, face(happy, smile, blush), hands, suds]))

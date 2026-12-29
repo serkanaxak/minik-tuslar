@@ -15,6 +15,7 @@ export const BEAR_FACES = {
   eating: 'assets/img/life/bear-eating.svg',
   sleeping: 'assets/img/life/bear-sleeping.svg',
   washing: 'assets/img/life/bear-washing.svg',
+  yawning: 'assets/img/life/bear-yawning.svg',
 } as const;
 
 export type BearFace = keyof typeof BEAR_FACES;

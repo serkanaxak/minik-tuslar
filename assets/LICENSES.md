@@ -1392,3 +1392,5 @@
 | `public/assets/img/life/omelette.svg` | kendi üretimimiz (özgün çizim, D-051 tarzı) | Tüm hakları saklıdır | özgün çizim: tabakta katlanmış omlet; kaynaktan kopya ya da iz yok |
 | `public/assets/img/life/fork-big.svg` | kendi üretimimiz (özgün çizim, D-051 tarzı) | Tüm hakları saklıdır | özgün çizim: çatalda büyük makarna lokması; kaynaktan kopya ya da iz yok |
 | `public/assets/img/life/fork-small.svg` | kendi üretimimiz (özgün çizim, D-051 tarzı) | Tüm hakları saklıdır | özgün çizim: çatalda minik makarna lokması; kaynaktan kopya ya da iz yok |
+| `public/assets/img/life/bear-yawning.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Teddy%20bear/Color | MIT | Fluent Emoji Color: Teddy bear, **değiştirildi** (esneyen; kapalı gözler, açık ağız ve kol eklendi); `scripts/img/bear-poses.py` üretir (D-080) |
+| `public/assets/img/life/moon.svg` | https://github.com/microsoft/fluentui-emoji/tree/main/assets/Crescent%20moon/Color | MIT | Fluent Emoji Color: Crescent moon |
