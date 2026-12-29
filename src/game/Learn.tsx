@@ -157,11 +157,14 @@ export function Learn({
     step?.kind === 'question' && step.answer === 'letter' ? step : null;
   // Bir arada çizilenler: grubun örnekleri (D-047) ya da sayım (D-044).
   const count = step?.count ?? 1;
-  /** Hayat Bilgisi'nde oyunda geçen Ayıcık pozları; hepsi sahnede durur */
-  const faces = useMemo(
-    () => [...new Set(script.steps.flatMap((s) => s.face ?? []))],
-    [script],
-  );
+  /** Hayat Bilgisi'nin poz ve nesneleri: hepsi sahnede durur, yavaşça solar */
+  const scene = useMemo(() => {
+    const steps = script.steps.filter((s) => s.face);
+    return {
+      faces: [...new Set(steps.map((s) => s.face!))],
+      things: [...new Set(steps.flatMap((s) => s.image ?? []))],
+    };
+  }, [script]);
   const pictures =
     step?.group ?? (count > 1 ? Array<string>(count).fill(step!.image!) : null);
 
@@ -188,7 +191,7 @@ export function Learn({
             <div
               className={`life-bear${view.moved && motion ? ` item-${motion}` : ''}`}
             >
-              {faces.map((face) => (
+              {scene.faces.map((face) => (
                 <img
                   key={face}
                   className={face === step.face ? 'life-shown' : undefined}
@@ -198,15 +201,15 @@ export function Learn({
                 />
               ))}
             </div>
-            {step.image ? (
+            {scene.things.map((image) => (
               <img
-                key={step.image}
-                className="life-thing"
-                src={`${import.meta.env.BASE_URL}${step.image}`}
+                key={image}
+                className={`life-thing${image === step.image ? ' life-shown' : ''}`}
+                src={`${import.meta.env.BASE_URL}${image}`}
                 alt=""
                 draggable={false}
               />
-            ) : null}
+            ))}
           </div>
         ) : step && pictures ? (
           <div
