@@ -1,6 +1,16 @@
 {
   "topics": [
-    { "id": "eating", "label": "Yemek", "branches": [] },
+    {
+      "id": "eating",
+      "label": "Yemek",
+      "branches": [
+        {
+          "id": "chewing",
+          "label": "Çiğnemek",
+          "headings": [{ "id": "bite", "label": "Isır, çiğne, yut" }]
+        }
+      ]
+    },
     { "id": "sleep", "label": "Uyku", "branches": [] },
     { "id": "play", "label": "Oyun oynama", "branches": [] },
     { "id": "cleaning", "label": "Temizlik", "branches": [] }

@@ -19,14 +19,14 @@ Bir seferde bir başlık planlanır (D-076..D-079). Ana oturumda çalış; alt a
 **1. Yer.** Ana konu → alt dal → başlık, sırayla sorulur; her soru öncekinin cevabına bağlıdır. Seçenekler ağaçtakiler ve henüz girmemiş önerilerdir. Komutla gelen basamak sorulmaz. Ağaçta zaten olan başlık seçilirse söyle ve başka başlık sor.
 
 **2. Ne ve neden** (tek tur, 4 soru; seçenekler o başlığa özel yazılır):
-- Öğretilecek **tek** davranış ne?
+- Dalda hangi davranışlar, hangi sırayla öğretilsin (çoklu seçim)? Her biri ayrı bölümdür (D-081); bu turda sıradaki planlanır, öbürleri kayıtta `F10-agac.md`'ye sırayla yazılır. Sıra orada varsa bu soru sorulmaz.
 - Neyi sevdirelim: tadı ya da dokusu, birlikte olmak, kendi başarmak, rahatlamak?
 - Çocuk bugün ne yapıyor: reddediyor, yeni tanışıyor, acele ediyor, zaten seviyor?
 - Ayıcık'ın başına ne geliyor (hikâyenin durumu)?
 
 **3. Biçim** (tek tur, 4 soru):
 - Sahnedeki nesneler (çoklu seçim). Repoda olan ile yeni gereken ayrı yazılır.
-- Evet/hayır sorusu.
+- Evet/hayır sorusu (bölümde bir tane; fazlası istenirse sonraki bölümlere dağıtılır).
 - Hareket: var olan türlerden biri ya da yok.
 - Kapanış.
 

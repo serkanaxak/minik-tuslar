@@ -6,13 +6,13 @@ Planlama skill'inin (D-077) başlangıç listesi. Buradaki başlıklar öneridir
 | ana konu | alt dal | konu başlığı fikirleri |
 |---|---|---|
 | Yemek (S) | Yemek yemeyi sevmek (S) | Sofraya oturuyoruz · Birlikte yemek · Afiyet olsun |
-| | Çiğnemek (S) ★ | Isır, çiğne, yut · Yavaş yavaş yemek |
+| | Çiğnemek (S) ★ | Sırayla (S): 1 Isır, çiğne, yut (metni onaylı) · 2 Ağzım boşalınca bir lokma daha · 3 Uzun uzun çiğnemek · 4 Oturarak yemek. Ayrıca: Yavaş yavaş yemek |
 | | Tadına bakmak (S) | Tadına bakmak ne demek · Kokla, dokun, minik bir ısırık · Bugün istemiyorum, sonra yine bakarım |
 | | Et yemek (S) | Yumuşacık köfte · Tavuk · Balık |
 | | Sebze yemek (S) | Brokoli minik ağaç · Haşlanmış havuç · Bezelye |
 | | Meyve yemek (Ö) | Muz · Çilek · Armut |
 | | Su içmek (Ö) | Bardaktan su · Susadım demek |
-| | Kendim yiyorum (Ö) | Kaşığımı tutuyorum · Döküldü, sileriz |
+| | Kendim yiyorum (Ö) | Kaşığımı, çatalımı tutuyorum (S) · Döküldü, sileriz |
 | Uyku (S) | Uyku vakti (Ö) ★ | Esneyen Ayıcık · Oyuncaklara iyi geceler |
 | | Uykuya hazırlık (Ö) | Pijama · Kitap okuyoruz |
 | | Yatağımda (Ö) | Uyku arkadaşım · Işığı kapatıyoruz · Günaydın |
@@ -25,6 +25,8 @@ Planlama skill'inin (D-077) başlangıç listesi. Buradaki başlıklar öneridir
 | | Tuvalet (Ö) | Lazımlıkla tanışmak · Bezim değişiyor |
 | Duygular ve nezaket (Ö, sonraki parti) | Nazik sözler (Ö) | Teşekkür ederim · Lütfen · Merhaba ve hoşça kal |
 | | Duygularım (Ö) | Üzülünce sarılmak · Kızınca derin nefes |
+
+**Bir dal, sırayla oynayan kısa bölümlerdir (D-081).** Çiğnemek'in 2-4. bölümleri F10-S1'den sonra planlanır. Serkan'ın soru sırası: 2. bölüm "Ayıcık'ın lokması minicik mi?", 3. bölüm "Sen de Ayıcık gibi çiğner misin?". Öneri: her bölümde annenin öbür yemeklerinden biri yenir (köfte, sebze yemeği, omlet).
 
 ## İçerik kuralları
 1. Alışkanlığı Ayıcık yapar, çocuk izler ve taklit eder. "Yapmalısın", "yapmazsan…" ve "bitir" denmez.
