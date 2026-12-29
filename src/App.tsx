@@ -34,7 +34,8 @@ type Phase =
 /** Ebeveynin seçtikleri değişince oyun baştan kurulur. */
 function gameKey(s: ProfileSettings): string {
   const { topic, subtopic, age, onEnd, moves, letterSound } = s.learn;
-  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}|${topic}|${subtopic}|${age}|${onEnd}|${moves}|${letterSound}`;
+  const life = Object.values(s.life).join('/');
+  return `${s.topics.join()}|${s.order}|${s.mode}|${s.language}|${topic}|${subtopic}|${age}|${onEnd}|${moves}|${letterSound}|${life}`;
 }
 
 export function App() {
@@ -144,7 +145,7 @@ export function App() {
 
   return (
     <>
-      {topic && level ? (
+      {(topic && level) || settings.mode === 'life' ? (
         <Learn
           key={`${gameKey(settings)}|${ownLetter}|${round}`}
           nameLetter={ownLetter}

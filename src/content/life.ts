@@ -4,14 +4,21 @@ import type { LearnText, MoveType, YesNoMode } from './learn';
 
 /** Hayat Bilgisi içeriğinin biçimi (D-076..D-078, docs/plans/F10/README.md). */
 
-/** Ayıcık'ın yüzleri → çizimi; F10-C genişletir */
+/**
+ * Ayıcık'ın pozları → çizimi (D-080). `normal` oturur, yanında bir nesne
+ * olabilir; öbürleri eylemi kendi nesnesiyle gösterir, yanına nesne konmaz.
+ * Yeni poz: `scripts/img/bear-poses.py`.
+ */
 export const BEAR_FACES = {
   normal: 'assets/img/learn/teddy-bear.svg',
+  chewing: 'assets/img/life/bear-chewing.svg',
+  sleeping: 'assets/img/life/bear-sleeping.svg',
+  washing: 'assets/img/life/bear-washing.svg',
 } as const;
 
 export type BearFace = keyof typeof BEAR_FACES;
 
-/** Sahne: Ayıcık ve en çok bir nesne */
+/** Sahne: Ayıcık ve en çok bir nesne (`image` yalnız `normal` ile) */
 export interface LifeScene {
   face: BearFace;
   image?: string;

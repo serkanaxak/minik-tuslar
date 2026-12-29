@@ -353,6 +353,8 @@ body {
 
 /* Öğrenme: görsel kalan yüksekliğe sığar, hedeflerle hiç çakışmaz. */
 .learn {
+  /* Dar ekranda iki hedef ve 48 px boşluk yan yana sığar. */
+  --target: max(120px, min(44vmin, 360px, 50vw - 40px));
   flex-direction: column;
 }
 
@@ -493,6 +495,122 @@ body {
   }
 }
 
+/* Taklit (D-078): tek, yavaş baş sallama */
+.learn-main .item-mime {
+  animation: move-mime 2400ms ease-in-out;
+}
+
+@keyframes move-mime {
+  30%,
+  70% {
+    transform: translateY(2%) rotate(-3deg);
+  }
+}
+
+/*
+ * Hayat Bilgisi sahnesi (D-080): Ayıcık tek başınayken ortada; yanında nesne
+ * varken küçülüp sola geçer. Pozlar üst üste durur, yalnız saydamlık değişir.
+ * Hedefler yerleşimi itmez: sahne, yer açmak için yavaşça yükselir.
+ */
+.learn-life {
+  --room: 100svh;
+  justify-content: flex-start;
+}
+
+.learn-life:has(> .targets) {
+  --room: calc(100svh - var(--target) - 40px);
+}
+
+.learn-life .learn-main {
+  flex: none;
+  height: 100%;
+  transition: height 700ms ease;
+}
+
+.learn-life:has(> .targets) .learn-main {
+  height: calc(100% - var(--target) - 40px);
+}
+
+.learn-life .targets {
+  position: absolute;
+  inset: auto 0 0;
+  justify-content: center;
+}
+
+.life {
+  /* Hedef boyu tek adımda değişir: sahne ve Ayıcık aynı anda yerine oturur. */
+  --bear: min(78vmin, var(--room));
+  /* Nesne varken: Ayıcık 1 + boşluk 0,05 + nesne 0,6 */
+  --pair: min(56vmin, var(--room));
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: scene-in 700ms ease both;
+}
+
+.life-pair {
+  --bear: var(--pair);
+}
+
+.life-bear {
+  grid-area: 1 / 1;
+  display: grid;
+  width: var(--bear);
+  height: var(--bear);
+  transition:
+    width 700ms ease,
+    height 700ms ease,
+    translate 700ms ease;
+}
+
+.life-pair .life-bear {
+  translate: calc(var(--bear) * -0.325) 0;
+}
+
+.life-bear img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.life-thing {
+  grid-area: 1 / 1;
+  width: calc(var(--pair) * 0.6);
+  height: calc(var(--pair) * 0.6);
+  object-fit: contain;
+  translate: calc(var(--pair) * 0.525) 0;
+}
+
+.life img {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms ease,
+    visibility 0s 700ms;
+}
+
+.life .life-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms ease;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-life .learn-main,
+  .life-bear {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .learn-main .item-up,
   .learn-main .item-down,
@@ -500,14 +618,13 @@ body {
   .learn-main .item-clap,
   .learn-main .item-wave,
   .learn-main .item-march,
-  .learn-main .item-sway {
+  .learn-main .item-sway,
+  .learn-main .item-mime {
     animation: none;
   }
 }
 
 .targets {
-  /* Dar ekranda iki hedef ve 48 px boşluk yan yana sığar. */
-  --target: max(120px, min(44vmin, 360px, 50vw - 40px));
   flex: none;
   display: flex;
   gap: 48px;

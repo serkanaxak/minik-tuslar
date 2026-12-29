@@ -670,14 +670,14 @@
       "id": "F10-C",
       "phase": "F10",
       "title": "Mod ekranı: ayarlarda mod ve ağaç seçimi, oyunda Ayıcık ve nesne yan yana sahne",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F10-A"
       ],
       "risk": "high",
       "pr": null,
-      "note": "D-076, D-079. Plan docs/plans/F10/F10-C.md. Önce sahne taslağı Serkan'a gösterilir, seçmeden ekran yazılmaz. Mod F10-D'ye dek yayında görünmez; smoke e2e F10-D'de. 0 Gemini çağrısı.",
+      "note": "D-076, D-079. Plan docs/plans/F10/F10-C.md. Serkan C taslağını seçti (D-080). Mod F10-D'ye dek yayında görünmez; smoke e2e F10-D'de. 0 Gemini çağrısı.",
       "touches": [
         "src/game/",
         "src/App.tsx",
@@ -686,6 +686,7 @@
         "src/parent/",
         "src/i18n/",
         "src/style.css",
+        "scripts/img/",
         "public/assets/img/life/",
         "assets/LICENSES.md",
         "docs/plans/F10/taslak/"

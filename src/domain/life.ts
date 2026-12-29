@@ -1,5 +1,10 @@
 import { BEAR_FACES } from '../content/life';
-import type { LifeCatalog, LifeStep, LifeTopic } from '../content/life';
+import type {
+  LifeCatalog,
+  LifeNode,
+  LifeStep,
+  LifeTopic,
+} from '../content/life';
 import type { LearnText } from '../content/learn';
 import { assembleScript, moveStep, stepAssets } from './learn';
 import type { LearnScript, MoveStep, ScriptStep } from './learn';
@@ -51,6 +56,22 @@ export function lifeHeadings(
     .filter((b) => branch === null || b.id === branch)
     .flatMap((b) => b.headings)
     .filter((h) => heading === null || h.id === heading);
+}
+
+/**
+ * Ayarda gösterilecek basamaklar: üstteki seçilince alttaki açılır. Üst seçim
+ * değişince alttakini `normalizeLife` sıfırlar.
+ */
+export function lifeChoices(
+  ready: readonly LifeTopic[],
+  { topic, branch }: LifeSelection,
+): { [level in keyof LifeSelection]: readonly LifeNode[] } {
+  const branches = ready.find((t) => t.id === topic)?.branches ?? [];
+  return {
+    topic: ready,
+    branch: branches,
+    heading: branches.find((b) => b.id === branch)?.headings ?? [],
+  };
 }
 
 function buildScript(

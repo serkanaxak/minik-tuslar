@@ -137,3 +137,8 @@
 **Karar (Serkan):** Seçim havuzdur: yalnız altındaki hazır başlıklar oynanır, "sıradaki" havuzda başa sarar, "oyun bitsin" bir kez oynar. Gemini sınırı bölüm başına 22, ilk parti toplam 90 çağrı.
 **Karar (varsayım):** `mode: "life"` ve ayrı `life: { topic, branch, heading }`; `learn` değişmez, `learn.onEnd` ve `learn.moves` ortaktır. Geçersiz seçim en yakın geçerli üst basamağa düşer. Hazır başlık yoksa mod görünmez.
 **Gerekçe:** Uyku seçen ebeveyne akşam oyun bölümü gelmesin; eski kayıt bozulmasın. F10-S1'de değişebilir.
+
+### D-080 — Ayıcık'ın sahnesi: aynı ayı, eyleme göre poz (2026-12-29)
+**Karar (Serkan):** Taslak C (`docs/plans/F10/taslak/`). Ayıcık bir şeyi tanıtırken oturur, nesne sağında durur; eylemi (çiğneme, uyku, el yıkama) kendi pozuyla ve nesnesi elinde, ortada gösterir.
+**Karar (varsayım):** Pozlar Fluent oyuncak ayısının parçalarından türetilir (MIT, "değiştirildi" notuyla), `scripts/img/bear-poses.py` üretir. Eylem pozunun yanına ayrıca nesne konmaz (içerik testi). Pozu olmayan başlık `normal` ile yazılır; yeni poz ayrı çizim işidir.
+**Gerekçe:** 2 yaş taklitle öğrenir, eylemi görmesi gerekir. Aynı gövde üst üste geldiği için geçiş yalnız kol ve yüzde olur, sakin kalır. Çiğneme pozundaki ekmek çizimin parçasıdır; başka yiyecek o parçanın yeniden çizilmesini ister.

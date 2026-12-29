@@ -3,8 +3,19 @@ import { BEAR_FACES, LIFE } from '../content/life';
 import type { LifeCatalog, LifeChapter } from '../content/life';
 import { INITIAL_LEARN_STATE, learnPress, learnTick, moveImage } from './learn';
 import type { LearnScript, LearnState } from './learn';
-import { lifeHeadings, lifePreload, lifeScript, readyTree } from './life';
-import { DEFAULT_SETTINGS, normalizeSettings, preloadPlan } from './settings';
+import {
+  lifeChoices,
+  lifeHeadings,
+  lifePreload,
+  lifeScript,
+  readyTree,
+} from './life';
+import {
+  DEFAULT_SETTINGS,
+  gameModes,
+  normalizeSettings,
+  preloadPlan,
+} from './settings';
 import type { LifeSelection, ProfileSettings } from './settings';
 
 const dir = 'assets/audio/tr/learn/life/age2';
@@ -153,6 +164,35 @@ describe('lifeHeadings: seçim → oynanacak başlıklar (D-079)', () => {
     expect(
       headingIds({ topic: 'eating', branch: 'chewing', heading: 'slow' }),
     ).toEqual(['slow']);
+  });
+});
+
+describe('ayarda görünen seçenekler (F10-C)', () => {
+  const shown = (selection: Partial<LifeSelection>) =>
+    Object.values(lifeChoices(ready, { ...all, ...selection })).map((nodes) =>
+      nodes.map((n) => n.id),
+    );
+
+  it('mod yalnız hazır başlık varken seçenekte', () => {
+    expect(gameModes(ready)).toContain('life');
+    expect(gameModes(readyTree({ ...catalog, chapters: {} }))).toEqual([
+      'next',
+      'letter',
+      'levels',
+      'learn',
+    ]);
+  });
+
+  it('üst basamak seçilince alttaki açılır; hazır olmayan görünmez', () => {
+    const topics = ['eating', 'sleep'];
+    const branches = ['chewing', 'water'];
+    expect(shown({})).toEqual([topics, [], []]);
+    expect(shown({ topic: 'eating' })).toEqual([topics, branches, []]);
+    expect(shown({ topic: 'eating', branch: 'chewing' })).toEqual([
+      topics,
+      branches,
+      ['bite', 'slow'],
+    ]);
   });
 });
 

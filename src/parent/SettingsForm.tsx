@@ -4,12 +4,21 @@ import type { TopicId } from '../content';
 import { GUIDES, guideById } from '../content/guides';
 import { LEARN, getLearnLevel } from '../content/learn';
 import type { LearnTopicId } from '../content/learn';
-import { normalizeSettings } from '../domain/settings';
-import type { LearnSettings, ProfileSettings } from '../domain/settings';
+import { LIFE } from '../content/life';
+import { lifeChoices, readyTree } from '../domain/life';
+import { gameModes, normalizeSettings } from '../domain/settings';
+import type {
+  GameMode,
+  LearnSettings,
+  LifeSelection,
+  ProfileSettings,
+} from '../domain/settings';
 import type { CustomLevel } from '../domain/customLevels';
 import { tr } from '../i18n/tr';
 import { CustomLevels } from './CustomLevels';
 import { TOPIC_LABELS } from './topicLabels';
+
+const LIFE_READY = readyTree(LIFE);
 
 interface FieldProps {
   settings: ProfileSettings;
@@ -43,6 +52,12 @@ export function SettingsForm({
       {props.settings.mode === 'learn' ? (
         <>
           <LearnFields {...props} />
+          <OnEndField {...props} />
+          <MovesField {...props} />
+        </>
+      ) : props.settings.mode === 'life' ? (
+        <>
+          <LifeFields {...props} />
           <OnEndField {...props} />
           <MovesField {...props} />
         </>
@@ -114,18 +129,21 @@ function OrderField({ settings, onChange }: FieldProps) {
   );
 }
 
+const MODE_LABELS: Record<GameMode, string> = {
+  next: tr.modeNext,
+  letter: tr.modeLetter,
+  levels: tr.modeLevels,
+  learn: tr.modeLearn,
+  life: tr.modeLife,
+};
+
 function ModeField({ settings, onChange }: FieldProps) {
   return (
     <Radios
       legend={tr.modeLegend}
       name="mode"
       value={settings.mode}
-      options={[
-        ['next', tr.modeNext],
-        ['letter', tr.modeLetter],
-        ['levels', tr.modeLevels],
-        ['learn', tr.modeLearn],
-      ]}
+      options={gameModes(LIFE_READY).map((id) => [id, MODE_LABELS[id]])}
       onSelect={(mode) => onChange({ ...settings, mode })}
     />
   );
@@ -205,14 +223,48 @@ function LearnFields({ settings, onChange }: FieldProps) {
   );
 }
 
+/** Hayat Bilgisi'nin üç basamağı (D-079): üstteki seçilince alttaki açılır. */
+function LifeFields({ settings, onChange }: FieldProps) {
+  const choices = lifeChoices(LIFE_READY, settings.life);
+  const levels: readonly (readonly [keyof LifeSelection, string])[] = [
+    ['topic', tr.lifeTopicLegend],
+    ['branch', tr.lifeBranchLegend],
+    ['heading', tr.lifeHeadingLegend],
+  ];
+  return levels.map(([level, legend]) =>
+    choices[level].length > 0 ? (
+      <Radios
+        key={level}
+        legend={legend}
+        name={`life-${level}`}
+        value={settings.life[level] ?? ''}
+        options={[
+          ['', tr.lifeAll] as const,
+          ...choices[level].map((n) => [n.id, n.label] as const),
+        ]}
+        // Üst basamak değişince alttaki geçersiz kalır ve "Hepsi"ye döner
+        onSelect={(id) =>
+          onChange(
+            normalizeSettings({
+              ...settings,
+              life: { ...settings.life, [level]: id || null },
+            }),
+          )
+        }
+      />
+    ) : null,
+  );
+}
+
 function OnEndField({ settings, onChange }: FieldProps) {
+  const life = settings.mode === 'life';
   return (
     <Radios
-      legend={tr.onEndLegend}
+      legend={life ? tr.lifeOnEndLegend : tr.onEndLegend}
       name="onEnd"
       value={settings.learn.onEnd}
       options={[
-        ['next', tr.onEndNext],
+        ['next', life ? tr.lifeOnEndNext : tr.onEndNext],
         ['stop', tr.onEndStop],
       ]}
       onSelect={(onEnd) =>

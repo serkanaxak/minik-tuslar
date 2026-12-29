@@ -10,7 +10,7 @@ Bir seferde bir başlık planlanır (D-076..D-079). Ana oturumda çalış; alt a
 ## Önce oku
 - `content/life/tree.json`: ağaçta olanlar. `content/life/<başlık id>.json` varsa başlık hazırdır.
 - `docs/plans/F10/F10-agac.md`: öneriler ve beş içerik kuralı. Kurallar burada yinelenmez, oradan uygulanır.
-- `src/content/life.ts` → `BEAR_FACES`: kullanılabilen Ayıcık yüzleri. `src/domain/learn.ts` → `MOVE_KEYS`: hareket türleri.
+- `src/content/life.ts` → `BEAR_FACES`: kullanılabilen Ayıcık pozları (tabloda "yüz"). `src/domain/learn.ts` → `MOVE_KEYS`: hareket türleri.
 - Aynı daldaki son metin tablosu (`docs/plans/*/*-<başlık id>.md`): cevap yolu ve hareket ondan farklı seçilir.
 
 ## Sorular (AskUserQuestion)
@@ -54,7 +54,8 @@ Dosyanın biçimi (F10-D ve sonraki üretim işleri bunu okur):
 
 - Başlık, dal ve konu `id`'si İngilizce, küçük harf, tireli ve ağaçta tektir; satır `<başlık id>-…`.
 - Cevap yolu: `shapes`, `triangle`, `keys` ya da `halves`. Nesne `public/assets/img/` altındaki yoldur; repoda yoksa `life/<ad>.svg (yeni)`.
-- `BEAR_FACES`'te olmayan bir yüz gerekiyorsa uydurma: var olanla yaz, gereken yüzü Serkan'a not et.
+- `normal`: Ayıcık oturur, yanında nesne olabilir. Öbür pozlar eylemi kendi nesnesiyle gösterir (`chewing`'de elinde ekmek var): nesne sütunu `-` kalır (D-080).
+- `BEAR_FACES`'te olmayan bir poz gerekiyorsa uydurma: `normal` ile yaz, gereken pozu Serkan'a not et.
 
 ## Denetim (teyitten önce)
 1. Tabloyu oturumun geçici klasörüne yaz, sonra:
