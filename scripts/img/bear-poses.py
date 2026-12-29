@@ -39,6 +39,7 @@ MORE = '''
 <linearGradient id="yorgan" x1="0" y1="19" x2="0" y2="33.5" gradientUnits="userSpaceOnUse"><stop stop-color="#9CC4DF"/><stop offset="1" stop-color="#6F9FC4"/></linearGradient>
 <linearGradient id="katlama" x1="0" y1="19" x2="0" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#FDFBF5"/><stop offset="1" stop-color="#DDE8F0"/></linearGradient>
 <linearGradient id="ekmekIc" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE9BE"/><stop offset="1" stop-color="#F8CF92"/></linearGradient>
+<linearGradient id="catal" x1="22" y1="8" x2="28" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#E4E0EA"/><stop offset="1" stop-color="#948BA5"/></linearGradient>
 '''
 INK = '#49343B'
 def line(d, w=0.42, c=INK): return f'<path d="{d}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -62,6 +63,14 @@ def face(e, mouth, extra='', under=''): return '\n'.join([head, e, extra, under,
 slice_ = '<g transform="translate(18.3 11.6) rotate(-10)"><path d="M0.6 .9C.2 -.6 1.6 -1.5 3 -1.35C4.6 -1.6 6.3 -.8 6 .8C5.95 1.3 5.7 1.6 5.6 1.9V5.2C5.6 5.8 5.2 6.1 4.7 6.1H1.9C1.3 6.1 1 5.8 1 5.2V4.3C1.7 4.1 1.9 3.4 1.5 2.9C2 2.4 1.7 1.6 1 1.6C.8 1.4 .65 1.2 .6 .9Z" fill="url(#ekmekIc)" stroke="#C98142" stroke-width=".55" stroke-linejoin="round"/></g>'
 chew = line('M17.2 12.35Q16.1 13.35 14.7 12.5', 0.36) + line('M14.85 12.05Q14.4 12.4 14.5 12.95', 0.28)
 save('chewing', '\n'.join([ears, l_arm, torso, legs, leg_hl, face(happy, chew, blush, cheek(13.55)), slice_, arm('M22.4 18.9Q27.6 21.4 23.2 17', 4.7)]))
+# Çatal, sap kolun altında kalır; dişlerde minik bir makarna lokması
+tines = ''.join(f'M{x} 13.9V11.2' for x in (23.35, 24.65, 25.95))
+fork = ''.join(f'<g stroke="{c}" stroke-linecap="round" stroke-linejoin="round" transform="rotate(12 24.65 14)"><path d="M24.65 14.6V23" stroke-width="{1.25+w}"/><path d="M23.35 13.7Q23.35 15.1 24.65 15.1Q25.95 15.1 25.95 13.7" stroke-width="{.85+w}"/><path d="{tines}" stroke-width="{.75+w}"/></g>' for c, w in [('#5F5675', .4), ('url(#catal)', 0)])
+def noodle(d): return f'<path d="{d}" stroke="#B9720F" stroke-width=".85" stroke-linecap="round"/><path d="{d}" stroke="#FFDB4D" stroke-width=".5" stroke-linecap="round"/>'
+bite = ('<g transform="rotate(12 24.65 14)"><ellipse cx="24.65" cy="10.9" rx="2" ry="1.6" fill="#F4B62C" stroke="#B9720F" stroke-width=".25"/>'
+        + noodle('M23.2 11.2C23.4 9.6 26 9.5 26.1 10.9C26.1 12.2 23.8 12.4 23.6 11.2C23.6 10.3 25.2 10 25.4 10.9') + noodle('M25.6 11.6C26.6 12.6 25.6 13.4 26.3 14.2')
+        + '<path d="M23.7 9.9C24 9 25.6 9.1 25.6 10C25.2 10.6 24.9 9.9 24.5 10.5C24 10.8 23.5 10.4 23.7 9.9Z" fill="#D9364A"/></g>')
+save('eating', '\n'.join([ears, l_arm, torso, legs, leg_hl, face(happy, chew, blush, cheek(13.55)), f'<g transform="translate(.6 -3.2)">{fork}{bite}</g>', arm('M22.4 18.9Q27.6 21.4 24 17.6', 4.7)]))
 hands = arm('M9.3 18.3Q7 22.4 13.6 21.6') + arm('M22.6 18.3Q24.9 22.4 18.3 21.6')
 suds = foam([(12.9,20.4,1.7),(19.1,20.5,1.75),(14.4,22.9,1.8),(17.6,23,1.8),(16,19.5,1.8),(15.1,21.2,1.7),(17.2,21.1,1.75)]) + bubble(24.9,15.6,1.1) + bubble(27.2,12.7,.75) + bubble(6.5,15.2,.95) + bubble(4.9,12.4,.6)
 save('washing', '\n'.join([ears, torso, legs, leg_hl, face(happy, smile, blush), hands, suds]))

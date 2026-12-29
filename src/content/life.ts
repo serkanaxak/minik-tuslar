@@ -12,6 +12,7 @@ import type { LearnText, MoveType, YesNoMode } from './learn';
 export const BEAR_FACES = {
   normal: 'assets/img/learn/teddy-bear.svg',
   chewing: 'assets/img/life/bear-chewing.svg',
+  eating: 'assets/img/life/bear-eating.svg',
   sleeping: 'assets/img/life/bear-sleeping.svg',
   washing: 'assets/img/life/bear-washing.svg',
 } as const;

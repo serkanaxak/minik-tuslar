@@ -714,7 +714,7 @@
       "id": "F10-E",
       "phase": "F10",
       "title": "Çiğnemek'in çizimleri: dört yemek, iki lokma, çatalla yiyen Ayıcık",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F10-C"
