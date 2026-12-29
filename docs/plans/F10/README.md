@@ -48,7 +48,7 @@ Seçim yoksa ağaçtaki bütün hazır başlıklar sırayla. Ana konu, alt dal y
 ## Riskler
 - Ağaç büyüdükçe önbellek büyür: bölüm başına ~0,6 MB (hesap). 4 bölümle ~37 → ~40 MB. `life/` toplamı 10 MB'a varınca (~16 bölüm) indirme biçimi Serkan'a sorulur; sınır testtedir.
 - "Hepsi" seçiliyken bütün sesler çözülürse bellek şişer: yalnız ilk bölüm çözülür, kalanlar bekletilir (`holdClips`, D-068'deki yol).
-- Oyuncak ayının ağzı ve göz kapağı yok; çiğneme ve uyku anlaşılmayabilir. Çözümü F10-C taslağında seçilir.
+- Oyuncak ayının ağzı ve göz kapağı yok; çözüm F10-C'de seçildi: eyleme göre poz (D-080).
 - F10-D'ye dek yayında mod görünmez; ekranın uçtan uca testi bu yüzden F10-D'dedir.
 
 ## Onaylı sınır (Serkan, 2026-12-29)
