@@ -734,7 +734,7 @@
       "id": "F10-F",
       "phase": "F10",
       "title": "Uyku'nun çizimleri: ay, esneyen Ayıcık",
-      "status": "planned",
+      "status": "done",
       "owner": "claude",
       "deps": [
         "F10-C",
