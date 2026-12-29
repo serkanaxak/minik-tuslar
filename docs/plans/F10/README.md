@@ -12,7 +12,7 @@
 6. F10-S1: Serkan çocukla cihazda denedi.
 
 ## Sıra
-**F10-A → F10-B → F10-C → F10-S2 → F10-D → F10-S1.** Paralel yürümez: A ve C ayar kuralına, B ve D aynı ağaca dokunur. F10-E, F10-S2'yi beklemeden yapılır, F10-D'den önce biter.
+**F10-A → F10-B → F10-C → F10-S2 → F10-D → F10-S1.** Paralel yürümez: A ve C ayar kuralına, B ve D aynı ağaca dokunur. F10-E ve F10-F, F10-S2'yi beklemeden yapılır, F10-D'den önce biter.
 
 ## İşler
 | id | başlık | touches | sözleşmeler | risk |
@@ -22,6 +22,7 @@
 | F10-C | Mod ekranı ve sahne | `src/game/`, `src/App.tsx`, `src/domain/settings.ts`, `src/content/`, `src/parent/`, `src/i18n/`, `src/style.css`, `public/assets/img/life/`, `assets/LICENSES.md`, `docs/plans/F10/taslak/` | Ayıcık yüzlerinin listesi (skill ve içerik kullanır) | high |
 | F10-S2 | 4 bölümün metinlerini skill ile planlamak (Serkan) | `content/life/tree.json`, `docs/plans/F10/` | onaylı metin tablosu F10-D'nin girdisidir | low |
 | F10-E | Çiğnemek'in çizimleri: yemekler, çatalla yiyen Ayıcık | `public/assets/img/life/`, `scripts/img/`, `src/content/life.ts`, `assets/LICENSES.md`, `docs/plans/F10/F10-D-bite.md` | `eating` pozu `BEAR_FACES`'e girer | low |
+| F10-F | Uyku'nun çizimleri: ay, esneyen Ayıcık | `public/assets/img/life/`, `scripts/img/`, `src/content/life.ts`, `assets/LICENSES.md`, `docs/plans/F10/F10-D-yawn.md` | `yawning` pozu `BEAR_FACES`'e girer | low |
 | F10-D | 4 deneme bölümü: içerik, görsel, ses | `content/life/`, `public/assets/img/life/`, `public/assets/audio/tr/learn/life/`, `scripts/audio/`, `src/content/`, `assets/LICENSES.md`, `tests/e2e/` | sonraki başlık yalnız içerik, görsel ve sesle gelir, kod değişmez | high |
 | F10-S1 | Cihaz denemesi (Serkan) | - | kontrol listesi | low |
 

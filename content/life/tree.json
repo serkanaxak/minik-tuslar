@@ -11,7 +11,17 @@
         }
       ]
     },
-    { "id": "sleep", "label": "Uyku", "branches": [] },
+    {
+      "id": "sleep",
+      "label": "Uyku",
+      "branches": [
+        {
+          "id": "bedtime",
+          "label": "Uyku vakti",
+          "headings": [{ "id": "yawn", "label": "Esneyen Ayıcık" }]
+        }
+      ]
+    },
     { "id": "play", "label": "Oyun oynama", "branches": [] },
     { "id": "cleaning", "label": "Temizlik", "branches": [] }
   ]
