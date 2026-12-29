@@ -2,12 +2,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TOPICS } from '../content';
 import { ANSWER_PATHS } from '../content/learn';
 import type { LearnLevel, LearnTopicId } from '../content/learn';
+import { BEAR_FACES, LIFE } from '../content/life';
 import { NAME_CLIP } from '../audio/nameClip';
 import { noopAudio } from '../audio/port';
 import type { AudioPort } from '../audio/port';
 import { lightTone } from '../domain/color';
 import { learnScript, moveImage } from '../domain/learn';
 import type { RawPress } from '../domain/learn';
+import { lifeScript } from '../domain/life';
 import { preloadPlan } from '../domain/settings';
 import type { ProfileSettings } from '../domain/settings';
 import { tr } from '../i18n/tr';
@@ -21,7 +23,10 @@ import type { View } from './learnRunner';
 
 const TOUCH_QUERY = '(pointer: coarse) and (hover: none)';
 
-/** Öğrenme modu (D-031..D-037): kurallar `domain/learn`, burada yalnız ekran. */
+/**
+ * Öğrenme (D-031..D-037) ve Hayat Bilgisi (D-076) modu: kurallar
+ * `domain/learn` ve `domain/life`, burada yalnız ekran.
+ */
 export function Learn({
   topic,
   level,
@@ -32,8 +37,9 @@ export function Learn({
   onCornerHold,
   onActivity,
 }: {
-  topic: LearnTopicId;
-  level: LearnLevel;
+  /** Konu ve seviye yoksa Hayat Bilgisi oynanır */
+  topic: LearnTopicId | null;
+  level: LearnLevel | null;
   /** Ayar değişince bileşen yeniden kurulur. */
   settings: ProfileSettings;
   /** Adın ilk harfi (F8-E); yalnız oyun kurulurken okunur */
@@ -47,7 +53,7 @@ export function Learn({
   const tones = useMemo(() => {
     const items = TOPICS.find((t) => t.id === topic)?.items ?? [];
     return new Map(
-      level.subtopics.flatMap((sub) => {
+      (level?.subtopics ?? []).flatMap((sub) => {
         const item = items.find((i) => i.id === sub.id);
         if (!item || !('hex' in item)) return [];
         const tone = lightTone(item.hex as string);
@@ -67,12 +73,17 @@ export function Learn({
     view.mode !== null && ANSWER_PATHS[view.mode].onScreen,
   );
   const cursor = useBigCursor(active, view.mode, view.open);
-  // Ayar değişince bileşen yeniden kurulur: yürütücü bir kez yaratılır.
+  // Ayar değişince bileşen yeniden kurulur: sıra ve yürütücü bir kez yaratılır.
+  const [script] = useState(() =>
+    level
+      ? learnScript(level, settings, nameLetter)
+      : lifeScript(LIFE, settings),
+  );
   const [runner] = useState(() =>
     createLearnRunner({
       topic,
       level,
-      script: learnScript(level, settings, nameLetter),
+      script,
       cooldownMs: settings.cooldownMs,
       audio,
       isTouch: () => window.matchMedia(TOUCH_QUERY).matches,
@@ -146,12 +157,17 @@ export function Learn({
     step?.kind === 'question' && step.answer === 'letter' ? step : null;
   // Bir arada çizilenler: grubun örnekleri (D-047) ya da sayım (D-044).
   const count = step?.count ?? 1;
+  /** Hayat Bilgisi'nde oyunda geçen Ayıcık pozları; hepsi sahnede durur */
+  const faces = useMemo(
+    () => [...new Set(script.steps.flatMap((s) => s.face ?? []))],
+    [script],
+  );
   const pictures =
     step?.group ?? (count > 1 ? Array<string>(count).fill(step!.image!) : null);
 
   return (
     <main
-      className={`stage learn${cursor.shown ? ' big-cursor' : ''}`}
+      className={`stage learn${level ? '' : ' learn-life'}${cursor.shown ? ' big-cursor' : ''}`}
       style={tone ? { backgroundColor: tone } : undefined}
       aria-label={tr.appName}
       data-line={view.line ?? undefined}
@@ -160,7 +176,39 @@ export function Learn({
       onPointerDown={(e) => press(e, { source: 'other' })}
     >
       <div className="learn-main">
-        {step && pictures ? (
+        {step?.face ? (
+          <div
+            className={`life${step.image ? ' life-pair' : ''}`}
+            data-testid="item"
+            data-step-id={step.id}
+            data-face={step.face}
+            role="img"
+            aria-label={step.text.replace('{ad}, ', '')}
+          >
+            <div
+              className={`life-bear${view.moved && motion ? ` item-${motion}` : ''}`}
+            >
+              {faces.map((face) => (
+                <img
+                  key={face}
+                  className={face === step.face ? 'life-shown' : undefined}
+                  src={`${import.meta.env.BASE_URL}${BEAR_FACES[face]}`}
+                  alt=""
+                  draggable={false}
+                />
+              ))}
+            </div>
+            {step.image ? (
+              <img
+                key={step.image}
+                className="life-thing"
+                src={`${import.meta.env.BASE_URL}${step.image}`}
+                alt=""
+                draggable={false}
+              />
+            ) : null}
+          </div>
+        ) : step && pictures ? (
           <div
             key={step.id}
             className={step.group ? 'learn-group' : 'learn-count'}
@@ -313,7 +361,7 @@ export function Learn({
       <BigCursor
         cursorRef={cursor.ref}
         shown={cursor.shown}
-        age={settings.learn.age}
+        age={level ? level.age : LIFE.common.age}
       />
       {active && onCornerHold ? <Corner onHold={onCornerHold} /> : null}
     </main>

@@ -76,8 +76,9 @@ export function createLearnRunner({
   onView,
   onBubble,
 }: {
-  topic: LearnTopicId;
-  level: LearnLevel;
+  /** Hayat Bilgisi'nde ikisi de yok: satırların ses yolu hazır gelir */
+  topic: LearnTopicId | null;
+  level: LearnLevel | null;
   script: LearnScript;
   cooldownMs: number;
   audio: AudioPort;
@@ -109,7 +110,7 @@ export function createLearnRunner({
   }
 
   const clipOf = (l: SpokenLine) =>
-    l.path ?? lineClipPath(topic, level, l, script.letterSound);
+    l.path ?? lineClipPath(topic!, level!, l, script.letterSound);
 
   function clearCues() {
     cueTimers.forEach(clearTimeout);
@@ -188,7 +189,7 @@ export function createLearnRunner({
         const control = move ? (touch ? 'button' : 'key') : null;
         const open = mode !== null || move !== null;
         show({ step, mode, control, moved: false, open, hints: 0 });
-        const natural = stepSound(topic, step);
+        const natural = topic && stepSound(topic, step);
         // Kendi adı sorusu dokunmatikte her konuda "harfe dokun" der
         const ownInstruction =
           mode === 'letterTouch' ? step.instruction : undefined;

@@ -106,6 +106,10 @@ function chapterProblems({ chapters }: LifeCatalog): string[] {
     }
     for (const scene of chapterScenes(chapter)) {
       if (!(scene.face in BEAR_FACES)) bad(`yüz: ${scene.face}`);
+      // Eylem pozunun nesnesi çizimde: yanına ikinci nesne konmaz (D-080)
+      if (scene.face !== 'normal' && scene.image) {
+        bad(`pozun yanında nesne: ${scene.face}`);
+      }
       if (scene.image && BANNED_IMAGE.test(scene.image)) {
         bad(`boğulma riski görseli: ${scene.image}`);
       }
@@ -303,6 +307,15 @@ describe('denetimler bozuk örneği yakalar', () => {
       story(`chew-${i}`, 'Bak.'),
     );
     expect(chapterProblems(catalog([...good, ...long]))).toHaveLength(1);
+  });
+
+  it('eylem pozunun yanına nesne konmaz, tek başına olur', () => {
+    const pose = { ...story('chew-g', 'Çiğniyor.'), face: 'chewing' } as const;
+    const image = 'assets/img/learn/bread.svg';
+    expect(chapterProblems(catalog([...good, pose]))).toEqual([]);
+    expect(chapterProblems(catalog([...good, { ...pose, image }]))).toEqual([
+      'chew: pozun yanında nesne: chewing',
+    ]);
   });
 
   it('yinelenen id ve kardeş label, biçimsiz id, fazladan basamak', () => {

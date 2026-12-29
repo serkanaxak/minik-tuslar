@@ -3,7 +3,7 @@ import type { Item, TopicId } from '../content';
 import { LEARN, getLearnLevel } from '../content/learn';
 import type { LearnTopicId } from '../content/learn';
 import { LIFE } from '../content/life';
-import type { LifeCatalog } from '../content/life';
+import type { LifeCatalog, LifeTopic } from '../content/life';
 import { learnPreload, learnScript } from './learn';
 import { lifeHeadings, lifePreload, normalizeLife, readyTree } from './life';
 
@@ -76,6 +76,12 @@ export const DEFAULT_SETTINGS: ProfileSettings = {
   life: { topic: null, branch: null, heading: null },
 };
 
+/** Seçilebilen modlar; hazır başlık yoksa Hayat Bilgisi yoktur (D-079) */
+export function gameModes(ready: readonly LifeTopic[]): GameMode[] {
+  const modes: GameMode[] = ['next', 'letter', 'levels', 'learn'];
+  return ready.length > 0 ? [...modes, 'life'] : modes;
+}
+
 function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
   return allowed.includes(value as T) ? (value as T) : fallback;
 }
@@ -94,11 +100,8 @@ export function normalizeSettings(
   const { cooldownMs: cooldown, sessionMinutes: minutes } = r;
   const learn = normalizeLearn(r.learn);
   const ready = readyTree(catalog);
-  // Hazır başlık yoksa Hayat Bilgisi modu yoktur
-  const modes: GameMode[] = ['next', 'letter', 'levels', 'learn'];
-  if (ready.length > 0) modes.push('life');
   return {
-    mode: oneOf(r.mode, modes, d.mode),
+    mode: oneOf(r.mode, gameModes(ready), d.mode),
     topics: topics.length > 0 ? topics : [...d.topics],
     order: oneOf(r.order, ['mixed', 'byTopic'], d.order),
     language: oneOf(r.language, ['tr', 'en', 'both'], d.language),
