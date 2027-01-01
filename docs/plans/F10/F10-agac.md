@@ -16,7 +16,7 @@ Planlama skill'inin (D-077) başlangıç listesi. Buradaki başlıklar öneridir
 | Uyku (S) | Uyku vakti (Ö) ★ | Sırayla (S): 1 Esneyen Ayıcık (metni onaylı) · 2 Yatağa girip sakince uzanmak · 3 Uyumanın faydaları. Ayrıca: Oyuncaklara iyi geceler |
 | | Uykuya hazırlık (Ö) | Pijama · Kitap okuyoruz |
 | | Yatağımda (Ö) | Uyku arkadaşım · Işığı kapatıyoruz · Günaydın |
-| Oyun oynama (S) | Oyuncakları toplamak (Ö) ★ | Her oyuncağın bir evi var · Birlikte toplayalım |
+| Oyun oynama (S) | Oyuncakları toplamak (Ö) ★ | Sırayla (S): 1 Her oyuncağın bir evi var (metni onaylı) · 2 Birlikte toplamak · 3 Önce topla, sonra yenisini al · 4 Oyuna veda etmek |
 | | Birlikte oynamak (Ö) | Sıra sende, sıra bende · Paylaşmak |
 | | Sakin oyun (Ö) | Kitaba bakmak · Küplerle kule |
 | Temizlik (Ö, Serkan ilk kapsama aldı) | El yıkamak (Ö) ★ | Köpük köpük eller · Yemekten önce |
@@ -29,6 +29,8 @@ Planlama skill'inin (D-077) başlangıç listesi. Buradaki başlıklar öneridir
 **Bir dal, sırayla oynayan kısa bölümlerdir (D-081).** Çiğnemek'in 2-4. bölümleri F10-S1'den sonra planlanır. Serkan'ın soru sırası: 2. bölüm "Ayıcık'ın lokması minicik mi?", 3. bölüm "Sen de Ayıcık gibi çiğner misin?". Öneri: her bölümde annenin öbür yemeklerinden biri yenir (köfte, sebze yemeği, omlet).
 
 Uyku vakti'nin 2-3. bölümleri de F10-S1'den sonra planlanır. Sorular (S): 2. bölüm "Sen de yıldızlara iyi geceler der misin?", 3. bölüm "Sen de annene sarılır mısın?"; yedek: "Senin de uykun geldi mi?" (pazarlığa dönebilir). Öneri: 3. bölüm sabahı anlatır.
+
+Oyuncakları toplamak'ın 2-4. bölümleri de F10-S1'den sonra planlanır. 1. bölüm toplamayı zaten seven çocuk içindir; Serkan öbür durumların da ayrı sürümünü ister: yarıda bırakan, yeni tanışan, istemeyen (sıraları o zaman sorulur). Kullanılmayan soru önerileri: "Topun evi sepet mi?", "Senin de topun var mı?", "Ayıcık'la dans eder misin?".
 
 ## İçerik kuralları
 1. Alışkanlığı Ayıcık yapar, çocuk izler ve taklit eder. "Yapmalısın", "yapmazsan…" ve "bitir" denmez.

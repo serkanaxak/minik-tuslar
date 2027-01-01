@@ -704,7 +704,7 @@
       ],
       "risk": "low",
       "pr": null,
-      "note": "Plan docs/plans/F10/F10-S2.md. Skill Serkan'a soru sorar, alt ajan yapamaz. Dört tablo onaylanınca done olur, F10-D açılır. Onaylanan: Çiğnemek (F10-D-bite.md), Uyku vakti (F10-D-yawn.md).",
+      "note": "Plan docs/plans/F10/F10-S2.md. Skill Serkan'a soru sorar, alt ajan yapamaz. Dört tablo onaylanınca done olur, F10-D açılır. Onaylanan: Çiğnemek (F10-D-bite.md), Uyku vakti (F10-D-yawn.md), Oyuncakları toplamak (F10-D-toys.md), ortak giriş cümlesi.",
       "touches": [
         "content/life/tree.json",
         "docs/plans/F10/"
@@ -752,6 +752,24 @@
       ]
     },
     {
+      "id": "F10-G",
+      "phase": "F10",
+      "title": "Oyuncakları toplamak'ın çizimleri: boş ve dolu sepet",
+      "status": "planned",
+      "owner": "claude",
+      "deps": [
+        "F10-F"
+      ],
+      "risk": "low",
+      "pr": null,
+      "note": "D-066, D-080. Plan docs/plans/F10/F10-G.md. Çizimler sahnede Serkan'a gösterilir, onaysız birleşmez.",
+      "touches": [
+        "public/assets/img/life/",
+        "assets/LICENSES.md",
+        "docs/plans/F10/F10-D-toys.md"
+      ]
+    },
+    {
       "id": "F10-D",
       "phase": "F10",
       "title": "4 deneme bölümü: Çiğnemek, Uyku vakti, Oyuncakları toplamak, El yıkamak",
@@ -761,7 +779,8 @@
         "F10-S2",
         "F10-C",
         "F10-E",
-        "F10-F"
+        "F10-F",
+        "F10-G"
       ],
       "risk": "high",
       "pr": null,
