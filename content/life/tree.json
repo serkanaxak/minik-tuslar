@@ -22,7 +22,17 @@
         }
       ]
     },
-    { "id": "play", "label": "Oyun oynama", "branches": [] },
+    {
+      "id": "play",
+      "label": "Oyun oynama",
+      "branches": [
+        {
+          "id": "tidying",
+          "label": "Oyuncakları toplamak",
+          "headings": [{ "id": "toys", "label": "Her oyuncağın bir evi var" }]
+        }
+      ]
+    },
     { "id": "cleaning", "label": "Temizlik", "branches": [] }
   ]
 }
